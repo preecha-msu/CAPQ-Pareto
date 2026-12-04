@@ -26,6 +26,7 @@
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{}
 
 
+
 % Clean IEEEtran float & math spacing for 10-page ComSoc/TNSM budget
 \renewcommand{\baselinestretch}{0.990}
 \setlength{\textfloatsep}{5.5pt plus 1.5pt minus 1.5pt}
@@ -44,7 +45,7 @@
 
 \author{Preecha~Noiumkar,~\IEEEmembership{Member,~IEEE}%
 \thanks{P. Noiumkar is with the Department of Information Technology, Faculty of Informatics, Mahasarakham University, Maha Sarakham 44150, Thailand (e-mail: preecha.n@msu.ac.th; ORCID: \protect\url{https://orcid.org/0009-0000-5964-4896}). Corresponding author: Preecha Noiumkar (e-mail: preecha.n@msu.ac.th).}%
-\thanks{This research project was financially supported by the Faculty of Informatics, Mahasarakham University. Public code, raw execution logs, and full 64-character SHA-256 manifests are available at \protect\url{https://github.com/preecha-msu/CAPQ-Pareto/tree/v6} (permanent Zenodo archive: \protect\url{https://doi.org/10.5281/zenodo.24575614}).}}
+\thanks{This research project was financially supported by the Faculty of Informatics, Mahasarakham University. Public code, raw execution logs, and full 64-character SHA-256 manifests are available at \protect\url{https://github.com/preecha-msu/CAPQ-Pareto} (permanent Zenodo archive: \protect\url{https://doi.org/10.5281/zenodo.24575614}).}}
 \markboth{IEEE TRANSACTIONS ON NETWORK AND SERVICE MANAGEMENT}{NOIUMKAR: CAPQ-PARETO CROSS-LAYER TRANSPORT AND PAYLOAD MANAGEMENT}
 
 
@@ -62,7 +63,7 @@ Network and service management, post-quantum TLS, QUIC/UDP fallback, SLA-aware t
 
 
 
-\IEEEraisesectionheading{\section{Introduction}\label{sec:intro}}
+\section{Introduction}\label{sec:intro}
 \IEEEPARstart{C}{loud-hosted} retrieval-augmented generation (RAG) and operational analytics increasingly serve mixed request streams combining structured SQL lookups, JSON document reads, public approximate nearest-neighbor (ANN) vector search, and privacy-sensitive embedding queries~\cite{pan2024vectordbsurvey,chen2024bgem3,malkov2020hnsw}. Hardening such pipelines against harvest-now-decrypt-later adversaries requires migrating transport handshakes to NIST FIPS~203 Module-Lattice Key-Encapsulation (\texttt{ML-KEM})~\cite{nist_fips203_2024} and FIPS~204 Digital Signatures (\texttt{ML-DSA})~\cite{nist_fips204_2024}, while protecting confidential query coordinates from untrusted cloud operators motivates approximate Ring-LWE homomorphic encryption via Cheon--Kim--Kim--Song (\texttt{CKKS})~\cite{cheon2017ckks,albadawi2022openfhe}.
 
 When deployed together over wide-area networks (WANs), these mechanisms interact non-trivially. Fresh hybrid \nolinkurl{X25519+ML-KEM-768} handshakes authenticated by \texttt{ML-DSA-65} certificate chains exceed standard 10-segment TCP initial congestion windows~\cite{paquin2020pqctls,sikeridis2020pqctls}. In the confidential search tier, returning unaggregated SIMD inner-product ciphertexts inflates response payloads to nearly $1$~MiB per query, whereas compacting scores into a single ciphertext increases server homomorphic multiplication depth and ring dimension. Meanwhile, user-space UDP/QUIC framing~\cite{langley2017quic,rfc9000,rfc9002} eliminates TCP head-of-line (HOL) stalls under random wireless packet loss, yet enterprise firewalls frequently rate-police or block UDP bursts on port~443, requiring TCP fallback as specified in IETF RFC~9308~\cite{rfc9308}.
@@ -270,7 +271,7 @@ Five scope boundaries govern our findings: (i)~reaching $\ge 0.92$ confidential 
 We presented CAPQ-Pareto, a cross-layer transport and payload management framework for SLA-aware post-quantum relational and confidential vector services across wide-area networks. By pairing persistent hybrid PQC session pooling ($+52.15$~pp SLA gain) with Law~1's sharp conditional variance bound ($\Delta_q^2/4$, tightening 95th-percentile error bounds by $5.39\times$--$22.76\times$), CAPQ-Pareto enforces single-MTU public query admission without sacrificing filtered HNSW recall. Under Law~2, closed-form downlink crossover analysis ($B_{\mathrm{down}}^\star = 423.1$--$464.2$~Mbps) and $N=8192$ single-ciphertext slot aggregation compress confidential responses $7.05\times$ to a constant $129.01$~KiB while decoupling candidate-slot provisioning ($M \in \{512, 1536, 2048\}$) from negligible homomorphic noise ($|\Delta R_{\mathrm{CKKS}}| \le 0.0052$). Finally, Law~3 establishes that RTT-scaled RFC~9308 fallback gated by per-class SLA indicators prevents fixed-timeout false trips on transcontinental paths and matches five-dimensional contextual bandits under enterprise UDP policing without incurring TCP exploration tail stalls.
 
 \section*{Acknowledgment, Data Availability, and AI Disclosure}
-This research project was financially supported by the Faculty of Informatics, Mahasarakham University. Source code, C++ OpenFHE/liboqs bridges, raw CSV/JSON execution logs, and full 64-character SHA-256 verification manifests are publicly available at \url{https://github.com/preecha-msu/CAPQ-Pareto/tree/v6} (permanent Zenodo archive: \url{https://doi.org/10.5281/zenodo.24575614}). In accordance with IEEE publication policies, generative AI tools (Claude and Gemini) assisted in Python data-processing/plotting script maintenance and LaTeX prose editing; all experimental logs, mathematical proofs, statistical tests, and numerical claims were executed and verified programmatically against ground-truth hardware outputs by the author.
+This research project was financially supported by the Faculty of Informatics, Mahasarakham University. Source code, C++ OpenFHE/liboqs bridges, raw CSV/JSON execution logs, and full 64-character SHA-256 verification manifests are publicly available at \url{https://github.com/preecha-msu/CAPQ-Pareto} (permanent Zenodo archive: \url{https://doi.org/10.5281/zenodo.24575614}). In accordance with IEEE publication policies, generative AI tools (Claude and Gemini) assisted in Python data-processing/plotting script maintenance and LaTeX prose editing; all experimental logs, mathematical proofs, statistical tests, and numerical claims were executed and verified programmatically against ground-truth hardware outputs by the author.
 
 {\emergencystretch=2.4em\sloppy
 \bibliographystyle{IEEEtran}
