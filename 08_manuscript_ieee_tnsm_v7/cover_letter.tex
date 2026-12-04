@@ -1,0 +1,44 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.78in]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{url}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\Urlmuskip=0mu plus 2mu\relax
+\emergencystretch=2.5em
+\pagestyle{empty}
+
+\begin{document}
+
+\noindent\textbf{Date:} December 4, 2026\\[6pt]
+\textbf{To:} Editor-in-Chief, \textit{IEEE Transactions on Network and Service Management (IEEE TNSM)}\\[6pt]
+\textbf{Subject:} Manuscript Submission --- ``CAPQ-Pareto: Cross-Layer Transport and Payload Management for SLA-Aware Post-Quantum and Confidential Retrieval Over Wide-Area Networks''
+
+\vspace{4pt}
+\noindent Dear Editor-in-Chief and Associate Editors,
+
+\vspace{3pt}
+\noindent Please consider our manuscript, \textit{``CAPQ-Pareto: Cross-Layer Transport and Payload Management for SLA-Aware Post-Quantum and Confidential Retrieval Over Wide-Area Networks,''} for publication as a Regular Paper in the \textit{IEEE Transactions on Network and Service Management}.
+
+\vspace{3pt}
+\noindent Transitioning enterprise cloud-edge database and retrieval-augmented generation (RAG) services to post-quantum cryptography (NIST FIPS~203 ML-KEM and FIPS~204 ML-DSA) alongside Ring-LWE homomorphic encryption (CKKS) introduces severe cross-layer network and service-management bottlenecks over wide-area networks (WANs). Multi-frame ML-DSA certificate chains trigger TCP congestion-window stalls under packet loss, unaggregated homomorphic inner-product ciphertexts saturate regional downlinks, and enterprise firewall UDP rate-policing disrupts user-space datagram framing.
+
+\vspace{3pt}
+\noindent Directly addressing \textit{IEEE TNSM}'s core scope in network protocol management, middlebox resilience, and quantitative service-level agreement (SLA) assurance, this paper introduces \textbf{CAPQ-Pareto}, a cross-layer transport and payload management framework governed by three analytical provisioning and routing laws:
+\begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+    \item \textbf{Single-MTU Payload Admission \& PQC Session Amortization (Law~1):} We pair persistent hybrid \texttt{X25519+ML-KEM-768} and \texttt{ML-DSA-65} session pooling ($+52.15$~percentage-point SLA gain, Monte Carlo block-randomization $p=0.0005$) with a sharp conditional quantization variance bound ($\Delta_q^2/4$, tightening 95th-percentile bounds by $5.39\times$--$22.76\times$), ensuring single-MTU query transmission while preserving $0.987$--$0.996$ filtered HNSW recall down to $1\%$ SQL selectivity.
+    \item \textbf{Closed-Form Downlink Goodput Crossover \& Constant-Wire 1-CT Provisioning (Law~2):} We derive the exact downlink bandwidth threshold ($423.1$--$464.2$~Mbps) below which server-side $N=8192$ single-ciphertext (1-CT) slot aggregation outperforms multi-ciphertext return, compressing responses $7.05\times$ ($909.33$ to $129.01$~KiB across up to $3{,}072$ candidate slots) and establishing exact $\ge 0.92$ recall slot-provisioning curves up to $100{,}000$ vectors.
+    \item \textbf{RTT-Scaled RFC~9308 Fallback \& Per-Class SLA Control (Law~3):} Across native-C AES-256-GCM socket pairs (480 ABBA runs), 10-seed online control campaigns, and three-region WAN deployments (Bangkok, Singapore, and US-Central), we show that RTT-scaled RFC~9308 timeout fallback ($\tau_{\mathrm{stall}}=\max(350\text{ ms},4.5\,\mathrm{RTT})$) eliminates fixed-timeout false trips on transcontinental paths and matches five-dimensional contextual bandits under UDP policing ($92.41\%$--$94.47\%$ SLA) without incurring TCP exploration tail stalls.
+\end{enumerate}
+
+\vspace{3pt}
+\noindent\textbf{Declarations and Open-Science Reproducibility:} This manuscript is original, has not been published previously, and is not under consideration elsewhere. All native C/C++ cryptographic and socket bridges, orchestration code, raw telemetry CSV/JSON logs, and full 64-character SHA-256 manifests are permanently archived on Zenodo at \url{https://doi.org/10.5281/zenodo.24575614} and available at \url{https://github.com/preecha-msu/CAPQ-Pareto}. In accordance with IEEE policy, generative AI tools are transparently disclosed in the Acknowledgment section for prose editing and script maintenance only.
+
+\vspace{4pt}
+\noindent Sincerely,\\[10pt]
+\textbf{Preecha Noiumkar} (Member, IEEE)\\
+Department of Information Technology, Faculty of Informatics\\
+Mahasarakham University, Maha Sarakham 44150, Thailand\\
+E-mail: \href{mailto:preecha.n@msu.ac.th}{preecha.n@msu.ac.th} $\mid$ ORCID: \url{https://orcid.org/0009-0000-5964-4896}
+
+\end{document}
