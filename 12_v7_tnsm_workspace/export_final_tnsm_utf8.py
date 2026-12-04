@@ -13,7 +13,12 @@ p1_txt = subprocess.check_output(
     encoding="utf-8",
     errors="replace",
 )
-assert "SLA-aware" in p1_txt and "INTRODUCTION" in p1_txt, "Page 1 heading check failed!"
+p1_up = p1_txt.upper().replace("-\n", "-")
+assert "SLA-AWARE" in p1_up and "INTRODUCTION" in p1_up, "Page 1 heading check failed!"
+assert not any("SLA-AWARE" in ln and "INTRODUCTION" in ln for ln in p1_txt.upper().splitlines()), "Heading still overlaps Index Terms!"
+for ln in p1_txt.splitlines():
+    if any(k in ln.upper() for k in ("INDEX TERMS", "SLA-AWARE", "INTRODUCTION")):
+        print("  [PAGE 1 LINE]", ln)
 assert r"\IEEEraisesectionheading" not in main_p.read_text(encoding="utf-8")
 print("[VERIFIED PAGE 1 UTF-8] 'SLA-aware' and 'I. INTRODUCTION' cleanly separated!")
 
