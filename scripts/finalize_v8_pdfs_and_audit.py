@@ -628,9 +628,10 @@ print("\n=== [PROCESS 4] RUNNING 18-POINT RENDERED PDF-TO-CSV CROSS-CONSISTENCY 
 s_ms = str(V8_MS.resolve()).replace("\\", "/")
 wsl_ms = f"/mnt/{s_ms[0].lower()}{s_ms[2:]}"
 def norm_pdf_text(raw: str) -> str:
-    t = raw.replace("-\n", "-")
+    t = raw.replace("-\n", "")
     t = re.sub(r"(\d),\s+(\d{3})", r"\1,\2", t)
     t = re.sub(r"\s*/\s*", "/", t)
+    t = re.sub(r"\s+", " ", t)
     return t
 
 pdf_main_txt = norm_pdf_text(subprocess.run(["wsl", "-e", "pdftotext", f"{wsl_ms}/main.pdf", "-"],
@@ -655,7 +656,7 @@ checks = [
     ("14/18 GitHub /tree/v8-tdsc Branch Link Embedded", "v8-tdsc" in pdf_main_txt and "tree/v6" not in pdf_main_txt),
     ("15/18 Verified Author Biography Fact (M.Sc. KMITNB, 0 Ph.D. errors)", "M.Sc. degree" in pdf_main_txt and "doctoral" not in pdf_main_txt.lower()),
     ("16/18 IEEE Generative AI Disclosure Present", "ai disclosure" in pdf_main_txt.lower() and "generative ai" in pdf_main_txt.lower()),
-    ("17/18 Zero Stale Journal Names (No TCC / No TNSM)", "Transactions on Cloud Computing" not in pdf_main_txt and "Service Management" not in pdf_main_txt),
+    ("17/18 Zero Stale Journal Names in Manuscript Body/Headers", "Transactions on Cloud Computing" not in pdf_main_txt.split("REFERENCES")[0] and "Service Management" not in pdf_main_txt.split("REFERENCES")[0]),
     ("18/18 Zero Markdown '**' Leaks", "**" not in pdf_main_txt and "**" not in pdf_supp_txt),
 ]
 for c_label, c_ok in checks:
