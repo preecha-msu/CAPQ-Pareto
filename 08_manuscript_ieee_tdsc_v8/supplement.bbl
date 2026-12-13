@@ -21,11 +21,6 @@
 \providecommand{\BIBdecl}{\relax}
 \BIBdecl
 
-\bibitem{li2021indcpad}
-B.~Li and D.~Micciancio, ``On the security of homomorphic encryption on
-  approximate numbers,'' in \emph{Proc. Annu. Int. Conf. Theory Appl.
-  Cryptographic Techn. (EUROCRYPT)}, 2021, pp. 648--677.
-
 \bibitem{rfc9308}
 M.~Kuehlewind and B.~Trammell, ``Applicability of the {QUIC} transport
   protocol,'' Internet Engineering Task Force (IETF), RFC 9308, Oct. 2022.

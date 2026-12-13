@@ -18,7 +18,7 @@
 \extrafloats{64}
 \emergencystretch=2em
 \begin{document}
-\title{Electronic Supplementary Material for ``CAPQ-Pareto: Dependable Post-Quantum Session Pooling, Verifiable Single-Ciphertext Retrieval, and Fail-Closed WAN Failover Across Cloud-Edge Vector-SQL Streams''}
+\title{Electronic Supplementary Material for ``CAPQ-Pareto: Dependable Post-Quantum Session Pooling, Spot-Checked Single-Ciphertext Retrieval, and Fail-Closed WAN Failover Across Cloud-Edge Vector-SQL Streams''}
 \author{Preecha~Noiumkar,~\IEEEmembership{Member,~IEEE}\\
 \small Department of Information Technology, Faculty of Informatics, Mahasarakham University, Maha Sarakham 44150, Thailand\\
 Repository: \protect\url{https://github.com/preecha-msu/CAPQ-Pareto/tree/v8-tdsc} (permanent Zenodo archive: \url{})}
@@ -66,7 +66,7 @@ Tables~1--2 and Figs.~S1--S6 provide the granular link-bandwidth crossover sched
 \toprule
 \textbf{Test ID} & \textbf{Injected Operational Fault or Abuse Scenario} & \textbf{Trials} & \textbf{Recovery / Block} & \textbf{Overhead} & \textbf{Pass} \\
 \midrule
-\texttt{F1\_Replay\_0RTT\_Attack} & 1,000 verbatim 0-RTT early-data replay packets & 1000 & 100.0\% & 0.012~ms & True \\
+\texttt{F1\_Replay\_0RTT\_Attack} & 1,000 verbatim 0-RTT early-data replay packets & 1000 & 100.0\% & 8.7~ns in-register ($0.181~\mu$s full-frame) & True \\
 \texttt{F2\_Bloom\_False\_Positive\_Quantification} & 5,000 fresh unseen 0-RTT nonces after 4,000 insertions (m=64Kb, k=5) & 5000 & 99.8\% & 0.24~ms & True \\
 \texttt{F3\_Bloom\_False\_Negative\_Zero\_Proof} & 4,000 previously seen nonces within active epoch & 4000 & 100.0\% & 0.0~ms & True \\
 \texttt{F4\_Strike\_Register\_Epoch\_Expiry} & Expired timestamp ($>$TTL) + register salt rotation across epoch boundary & 100 & 100.0\% & 0.09~ms & True \\
@@ -121,13 +121,13 @@ Tables~1--2 and Figs.~S1--S6 provide the granular link-bandwidth crossover sched
 \FloatBarrier
 \onecolumn
 
-\section{Formal Proofs of Proposition~3 (Client-Cached Anchors, Near-Threshold Step Curve \& Steady-State Dual-Bloom Bounds)}
-\textbf{Proof of Proposition~3 \& Dual-Bloom Steady-State Bound:} (1) \emph{$\mathsf{IND\mbox{-}CPA}^{\mathsf{D}}$ Decryption Isolation:} Keeping $\mathsf{sk}_{\mathrm{CKKS}}$ and decrypted slot vectors $\tilde{\mathbf{s}} \in \mathbb{R}^{4096}$ strictly on the client edge gateway exposes zero approximate decryption residuals to the server~\cite{li2021indcpad}. (2) \emph{Client-Cached Plaintext Tuple Anchor Soundness:} Because the client caches $1$ existing unit-norm database vector per cluster ($96 \times 128\text{ B} = 12.0\text{ KiB}$ client RAM) without modifying server buckets ($B_{\max}=128$), the server holds all bucket plaintexts yet has zero side information identifying which $C_{\mathrm{anc}}$ real candidate slots inside $[0, M-1]$ the client verifies. Under centered stochastic unbiased \texttt{INT8} pre-encoding ($\mathbb{E}[e_j]=0, \Delta_{q,\sup}=2/255$), Hoeffding's inequality union-bounded over $C_{\mathrm{anc}}=16$ anchors yields $\tau_{\mathrm{INT8}}(10^{-6}) = \allowbreak 0.0052 + \frac{2}{255}\sqrt{0.5\ln(32\times 10^6)} = \allowbreak 0.028255$ (and $\tau_{\mathrm{FP}} = 0.0060$ for FP64 RNS plaintexts, vs.\ benign max $|\Delta|=0.001109$) at exact 132,103~B ($129.01$~KiB, $\Delta W_{\mathrm{can}}=0$~B). If an adaptive slack-avoiding adversary leaves $[3072, 4095]$ untouched and perturbs $s \in [1, M]$ candidate slots by $\delta \ge \tau$, sampling $C_{\mathrm{anc}}$ distinct anchor positions without replacement from $M$ active slots yields exact evasion probability $\binom{M - C_{\mathrm{anc}}}{s}/\binom{M}{s}$, proving Eq.~(3) ($5.0\%$ vs.\ $4.17\%$ at $s=1$; $94.0\%$ vs.\ $94.9\%$ at $s=64$; $100.0\%$ at $s=128$ for $M=384, C_{\mathrm{anc}}=16$). (3) \emph{Exact Discrete Dual-Bloom Union Bound:} With two $m=65,536$-bit registers ($16$~KiB total, $k=5, n=4,000$) and $P_1(i)=(1-(1-2^{-16})^{5i})^5$, terminal single-buffer FP is $P_1(4000)=0.1258\%$ (measured $0.1240\%$), steady-state epoch-averaged FP is $\frac{1}{n}\sum_{i=0}^{n-1}[1-(1-P_1(n))(1-P_1(i))] = 0.1492\%$ (measured $0.154\%$), and union supremum is $0.2514\%$ (measured $0.255\%$, $0/10,000$ replays accepted at $8.7$~ns/pkt).
+\section{Proofs of Proposition~3 (Stratified \texttt{FP32} Spot-Check, Single-Bucket Concavity, Multi-Query \& Dual-Bloom Bounds)}
+\textbf{Proof of Proposition~3:} (1) \emph{Persistent Stratified \texttt{FP32} Cache Precision:} At bootstrap, the client caches $k=6$ unit-norm vectors per cluster in \texttt{IEEE-754 FP32} plus $1$-byte intra-bucket indices ($96 \times 6 \times 513 = 295,488$~B $= 288.56$~KiB). Rounding $d=128$ unit coordinates to \texttt{FP32} ($\varepsilon_{32}=2^{-24}$) perturbs inner products by at most $\sqrt{d}\varepsilon_{32} \approx 6.7\times 10^{-7} \ll \epsilon_{\mathrm{CKKS,max}}$ (measured benign max $|\Delta|=0.000952$), justifying $\tau_{\mathrm{FP32}}=0.0060$ ($100\%$ detection for $\delta \ge 0.0060$, $0\%$ false alarms). (2) \emph{Stratified Hypergeometric Law \& Single-Bucket Concentration Inequality:} Because anchors are sampled independently without replacement within each bucket $b \in \{1,\dots,r\}$ ($|B_b|=B_{\max}=128$), an adaptive slack-avoiding adversary corrupting $s_b$ candidate slots in bucket $b$ evades bucket $b$ with probability $E(s_b) = \binom{B_{\max}-k}{s_b}/\binom{B_{\max}}{s_b}$ and evades all $r$ buckets with $\prod_{b=1}^r E(s_b)$, yielding Eq.~(3). Taking logs, $g(x) = \ln E(x) = \sum_{j=0}^{k-1} \ln(1 - \frac{x}{B_{\max}-j})$ satisfies $g(x+1) - 2g(x) + g(x-1) = \sum_{j=0}^{k-1} \ln\bigl[1 - \frac{1}{(B_{\max}-j-x)^2}\bigr] < 0$ for all $1 \le x < B_{\max}-k$. By discrete strict concavity of $g(x)$ and $g(0)=0$, $g(s) < \sum_{b=1}^r g(s_b)$ whenever $\sum_b s_b = s \le B_{\max}-k$ with at least two positive summands, proving $1 - E(s) > 1 - \prod_{b=1}^r E(s_b)$: concentrating $s$ tampered slots into one bucket is \emph{strictly easier to detect} than spreading them across buckets (e.g., at $s=64, k=6$: single-bucket theory $98.62\%$, empirical $100.0\%$ vs.\ $3$-bucket spread theory $96.51\%$, empirical $95.0\%$). (3) \emph{Silent Fail-Closed Multi-Query Bound:} Suppressing client abort/retry notifications yields zero rejection-oracle leakage ($0.00/6$ anchors learned vs.\ $6.00/6$ under immediate-abort over $128$ single-slot probes) and accumulates detection $1-(1-P_{\mathrm{det}})^Q$ ($98.5\%$ at $s=8, Q=10$). (4) \emph{Independent Spec-Only Client Audit \& Steady-State Dual-Bloom:} An independent Python verifier reading only the $295,488$-byte cache file achieves $285/285$ ($100.00\%$) verdict parity with C++ OpenFHE; the $16$-KiB dual-Bloom register ($k=5, n=4,000$) achieves $0.154\%$ steady-state FP ($0.1492\%$ exact theory) at $8.7$~ns/packet.
 
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=0.94\textwidth]{figures/fig_s7_v8_dummy_1ct_and_skew_kl.pdf}
-\caption{Supplementary Fig.~S7: (a) Empirical C++ \texttt{OpenFHE} near-threshold perturbation step curve across $\delta \in [0, 35\times 10^{-3}]$ showing $0\%$ benign false alarms and sharp transitions at $\tau_{\mathrm{FP}}=6.0\times 10^{-3}$ and $\tau_{\mathrm{INT8}}=28.3\times 10^{-3}$; (b) Direct \texttt{1-CT} slot scaling across $M \in [128, 3072]$ at invariant $129.01$~KiB (132,103~B).}
+\caption{Supplementary Fig.~S7: (a) Persistent \texttt{FP32} ($288.56$~KiB, $\tau_{\mathrm{FP32}}=6.0\times 10^{-3}$) vs.\ \texttt{INT8} ($72.56$~KiB, $\tau_{\mathrm{INT8}}=28.3\times 10^{-3}$) anchor step curves across $\delta \in [0, 35\times 10^{-3}]$; (b) Direct \texttt{1-CT} slot scaling across $M \in [128, 3072]$ at invariant $129.01$~KiB (132,103~B).}
 \label{fig:s7_v8}
 \end{figure*}
 
@@ -291,15 +291,17 @@ Every digest below is programmatically verified to contain all \textbf{64 hexade
 
 \begin{table*}[!t]
 \centering
-\caption{Zero-Estimation IEEE TDSC Security, Adaptive Canary Curve, and Policy-Aware LAA Raw CSV Telemetry (64-Hex SHA-256 Digests)}
+\caption{Zero-Estimation IEEE TDSC Stratified Spot-Check, Baselines, Multi-Query, and Policy-Aware LAA Raw CSV Telemetry (64-Hex SHA-256)}
 \footnotesize
 \begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{@{}ll@{}}
 \toprule
 Raw Experimental CSV Telemetry Artifact (In-Repo \texttt{06\_experiments\_results/v8\_tdsc\_raw\_logs/}) & Full 64-Character SHA-256 Digest \\
 \midrule
-\texttt{v8\_tdsc\_canary\_integrity\_audit.csv} ($1,400$ Global/Wire Fault Trials, 132,103~B) & \texttt{f934ed589c0370dc91691820b66675a241bba4880757429aa8491b5cd011c980} \\
-\texttt{v8\_tdsc\_canary\_threshold\_adaptive\_curve.csv} ($1,300$ Near-Threshold \& Adaptive $s$-Slot Trials) & \texttt{c60329f1eaf7602db1718d9960064591bad5a01697b522fde7c9c959311fb026} \\
+\texttt{v8\_tdsc\_canary\_threshold\_adaptive\_curve.csv} (Persistent \texttt{FP32}/\texttt{INT8} Cache \& Stratified Topologies) & \texttt{fc57927c30abc6c798bf92b46851653ad6bcde9460b2ea1d30b3e33165f426af} \\
+\texttt{v8\_tdsc\_spotcheck\_baselines\_and\_multiquery.csv} (\texttt{B0} vs.\ Top-$32$ Fetch \texttt{B1} \& $2\times$ Slot Dup \texttt{B2}) & \texttt{9f4e429e5ad6b493f5f000bcc8ae0f8349908c0c8f8ee3d12b33ed3187120b41} \\
+\texttt{v8\_tdsc\_multiquery\_and\_oracle\_audit.csv} (Multi-Query $Q \in [1,20]$ \& Silent vs.\ Abort Oracle) & \texttt{deb4a7c6f83398729ab3f716c1995ad0c3586afa6ff4056342b3f476aadbd0cc} \\
+\texttt{v8\_tdsc\_canary\_integrity\_audit.csv} ($1,400$ Global Rotation/Scale \& Wire Fault Trials, 132,103~B) & \texttt{f934ed589c0370dc91691820b66675a241bba4880757429aa8491b5cd011c980} \\
 \texttt{v8\_tdsc\_laa\_leakage\_tradeoff.csv} ($30$ Policy-Aware LAA Cells $\times 15$ Direct OpenFHE Calls) & \texttt{749be3fd39bdf041c5c76279a50cfa8e3c55b0f0caf200dede96bb0b41707e44} \\
 \texttt{v8\_tdsc\_openfhe\_1ct\_dummy\_slot\_overhead.csv} ($N=8192, M \in [128,3072]$, 129.01~KiB) & \texttt{802879b5a31fa4f6cfa5a0562f41267c070b47e1efa652398cc831d572bd1179} \\
 \texttt{v8\_tdsc\_unified\_dependability\_f1\_f4.csv} (Unified \texttt{F1--F4} Matrix) & \texttt{2168d28b57f946d676f7595bd164b4a1cd1a327e10236d006e8cb0d47beb7ed8} \\

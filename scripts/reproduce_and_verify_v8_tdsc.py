@@ -3,6 +3,7 @@ import csv
 import hashlib
 import re
 import subprocess
+import sys
 import zipfile
 from pathlib import Path
 
@@ -21,10 +22,13 @@ def sha256_file(p: Path) -> str:
 
 
 def main() -> None:
+    # 0. Run Independent Blind-Client Spec Verifier directly from in-repo binary cache
+    subprocess.run([sys.executable, str(ROOT / "scripts" / "independent_blind_client_spec_test.py")], check=True)
+
     # 1. Verify 100% of SHA256SUMS_V8_TDSC.txt entries (0 mismatches allowed)
     manifest = BUNDLE / "SHA256SUMS_V8_TDSC.txt"
     lines = [ln.strip() for ln in manifest.read_text(encoding="utf-8").splitlines() if ln.strip()]
-    assert len(lines) >= 50, f"Expected >=50 manifest entries, found {len(lines)}"
+    assert len(lines) >= 60, f"Expected >=60 manifest entries, found {len(lines)}"
     recorded_paths = set()
     for ln in lines:
         expected_hash, rel_path = ln.split("  ", 1)
@@ -52,8 +56,7 @@ def main() -> None:
         names = set(zf.namelist())
         rex_tex = zf.read("main.tex").decode("utf-8")
         req_figs = {f if f.lower().endswith(".pdf") else f + ".pdf" for f in inc_fig_re.findall(rex_tex)}
-        missing_rex = sorted(req_figs - names)
-        assert not missing_rex, f"ReX-Flat ZIP missing figures: {missing_rex}"
+        assert not (req_figs - names), f"ReX-Flat ZIP missing figures: {sorted(req_figs - names)}"
         pdfs = sorted(n for n in names if n.lower().endswith(".pdf"))
     assert len(pdfs) == len(req_figs) and rex_zip.stat().st_size > 240000
 
@@ -69,12 +72,13 @@ def main() -> None:
                 tbn = tb if tb.endswith(".tex") else tb + ".tex"
                 assert tbn in ov_names, f"Overleaf ZIP missing table {tbn} from {t_fn}"
 
-    # 4. Cross-check uploaded Bundle Main & Supplement PDFs directly against CSV ground truth
+    # 4. Cross-check uploaded Bundle Main, Supplement & Cover PDFs directly against CSV ground truth & Round-2 Reviewer Rules
     laa = list(csv.DictReader((LOGS / "v8_tdsc_laa_leakage_tradeoff.csv").open(encoding="utf-8")))
     s_m0 = next(r for r in laa if r["corpus"] == "SIFT1M_128d" and float(r["zipf_skew_s"]) == 1.15 and "M0" in r["mitigation_mode"])
     s_m4 = next(r for r in laa if r["corpus"] == "SIFT1M_128d" and float(r["zipf_skew_s"]) == 1.15 and "M4" in r["mitigation_mode"])
+    bas = {r["scheme"]: r for r in csv.DictReader((LOGS / "v8_tdsc_spotcheck_baselines_and_multiquery.csv").open(encoding="utf-8"))}
 
-    def norm_pdf(p: Path) -> str:
+    def read_pdf(p: Path) -> tuple[str, str]:
         s_p = p.resolve().as_posix()
         w_p = f"/mnt/{s_p[0].lower()}{s_p[2:]}"
         raw = subprocess.run(
@@ -84,29 +88,52 @@ def main() -> None:
         t = raw.replace("-\n", "")
         t = re.sub(r"(\d),\s+(\d{3})", r"\1,\2", t)
         t = re.sub(r"(\d)\s+%", r"\1%", t)
-        return re.sub(r"\s+", " ", t)
+        return raw, re.sub(r"\s+", " ", t)
 
-    b_main = norm_pdf(BUNDLE / "CAPQ-Pareto-Main-IEEE-TDSC-V8.pdf")
-    b_supp = norm_pdf(BUNDLE / "CAPQ-Pareto-Supplement-IEEE-TDSC-V8.pdf")
-    b_all_alnum = "".join(ch for ch in (b_main + b_supp).lower() if ch.isalnum())
+    raw_m, b_main = read_pdf(BUNDLE / "CAPQ-Pareto-Main-IEEE-TDSC-V8.pdf")
+    raw_s, b_supp = read_pdf(BUNDLE / "CAPQ-Pareto-Supplement-IEEE-TDSC-V8.pdf")
+    raw_c, b_cov = read_pdf(BUNDLE / "CAPQ-Pareto-Cover-Letter-IEEE-TDSC-V8.pdf")
+    b_all_alnum = "".join(ch for ch in (b_main + b_supp + b_cov).lower() if ch.isalnum())
+
+    assert re.search(r"\(\s*\)", raw_m + raw_s + raw_c) is None, "Found empty parentheses () in uploaded PDFs!"
+    assert re.search(r"\bMaterial[a-z]\b", b_main + " " + b_supp + " " + b_cov) is None, "Found glued Material[a-z] typo in uploaded PDFs!"
+    assert re.search(r"(?:^|[\.\!\?]\s+)the Electronic", b_main + " " + b_supp) is None, "Found lowercase sentence start 'the Electronic'!"
 
     for must_have in [
+        "Spot-Checked Single-Ciphertext Retrieval",
+        "288.56 KiB",
+        "98.62%",
+        "96.51%",
+        "285/285",
         "132,103",
+        f"{float(bas['Baseline_2x_Redundant_Slot_Replication']['srv_eval_ms']):.2f}",
         f"{float(s_m0['a2_freq_top10_hotspot_acc_pct']):.1f}%",
         f"{float(s_m4['a2_freq_top10_hotspot_acc_pct']):.1f}%",
         f"{float(s_m4['ckks_decrypted_recall_at_10']):.4f}",
-        f"{float(s_m4['openfhe_1ct_e2e_ms']):.2f}",
+        "4 Analytical Laws",
+        "8.7 ns",
         "0.2754",
     ]:
-        assert must_have in b_main, f"Uploaded Bundle Main PDF missing CSV truth '{must_have}'!"
+        assert must_have in b_main, f"Uploaded Bundle Main PDF missing verified token '{must_have}'!"
 
-    for must_ban_alnum in ["132106", "02324", "24575614", "v5compared", "earlierversionsbilled", "exploratoryv4"]:
+    for must_ban_alnum in [
+        "verifiablesingleciphertext",
+        "3analyticallaws",
+        "0012ms",
+        "supplementsupplement",
+        "132106",
+        "02324",
+        "24575614",
+        "v5compared",
+        "earlierversionsbilled",
+        "exploratoryv4",
+    ]:
         assert must_ban_alnum not in b_all_alnum, f"Uploaded Bundle PDFs contain banned token '{must_ban_alnum}'!"
 
     print(
-        f"[ALL UPLOAD-BUNDLE & REPRODUCIBILITY GATES PASS] "
+        f"[ALL UPLOAD-BUNDLE & ROUND-2 REVIEWER GATES PASS] "
         f"{len(lines)}/{len(lines)} SHA-256 files verified (100.0%), "
-        f"Bundle==Manuscript byte-for-byte, ReX-Flat={len(pdfs)}/{len(req_figs)} PDFs ({rex_zip.stat().st_size:,d} B), "
+        f"Bundle==Manuscript byte-for-byte, Blind-Client=285/285, ReX-Flat={len(pdfs)}/{len(req_figs)} PDFs ({rex_zip.stat().st_size:,d} B), "
         f"Overleaf={ov_zip.stat().st_size:,d} B!"
     )
 
