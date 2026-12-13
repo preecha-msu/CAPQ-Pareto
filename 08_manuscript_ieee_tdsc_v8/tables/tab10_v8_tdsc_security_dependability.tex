@@ -1,0 +1,30 @@
+\begin{table*}[!t]
+\centering
+\caption{Reconciled IEEE TDSC Security, Integrity, and Dependability Audit: (Panel A) Proposition~3 Dual-Zone 16-Canary (8 Indistinguishable Dummy-Bucket + 8 Slack Anchors) \& AES-256-GCM Verification ($1,200$ Trials at Exact $129.01$~KiB); (Panel B) Tier-1 SLA-Compliant ($\mathrm{Recall@10}\ge 0.92$, $K_c=96, B_{\max}=128$) Water-Filling Dummy-1CT LAA Audit ($N_q=5,000$/Cell, $s=1.15$, Random Guess $=1.04\%$); and (Panel C) Native-C Socket Fault-Recovery Matrix (\texttt{F1--F3})}
+\label{tab:v8_tdsc_audit}
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.01}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}lllcccccc@{}}
+\toprule
+\textbf{Audit Panel} & \textbf{Scenario / Corpus} & \textbf{Evaluated Mechanism or Policy} & \textbf{Wire / RTT} & \textbf{Key Metric 1} & \textbf{Key Metric 2} & \textbf{Key Metric 3} & \textbf{Fail-Closed / Recall} & \textbf{Viol.\ / FHE} \\
+\midrule
+\multirow{3}{*}{\shortstack[l]{\textbf{Panel A: F4}\\\textbf{Dual-Zone Canary}\\($1,200$ Trials)}}
+ & \texttt{F4\_0} Benign ($8$ Dummy+$8$ Slack) & 1-CT Level-1 ($N\!=\!8192, \log_2 QP\!=\!140$) & 132,103~B ($129.01$~KiB) & Max $|\Delta_{\mathrm{can}}|\!=\!0.000000$ & $\tau_{\mathrm{can}}^{\mathrm{FP}}\!=\!0.0060 / \tau_{\mathrm{can}}^{\mathrm{INT8}}\!=\!0.0283$ & Verify $881.4\,\mu$s & $0.0\%$ False Alarm & $0 / 200$ ($0.0\%$) \\
+ & \texttt{F4\_1/2} Wire 1-Bit Flip / Trunc. & Native-C \texttt{EVP\_aes\_256\_gcm} Tag & $129.01$~KiB ($\Delta\!=\!0$~B) & $400$ Wire Attacks & Tag Reject $100\%$ & Verify $33.7\,\mu$s & \textbf{100.0\% Fail-Closed} & $\mathbf{0 / 400}$ (\textbf{0.0\%}) \\
+ & \texttt{F4\_3/4/5} Rot./Scale/\textbf{Selective} & \textbf{Dual-Zone Dummy+Slack Canaries} & \textbf{129.01~KiB ($\Delta\!=\!0$~B)} & $600$ Compute/Sel.\ Faults & Catches Active $[0..1023]$ & Verify $774.3\,\mu$s & \textbf{100.0\% Fail-Closed} & $\mathbf{0 / 600}$ (\textbf{0.0\%}) \\
+\midrule
+\multirow{4}{*}{\shortstack[l]{\textbf{Panel B: LAA}\\\textbf{SLA Dummy-1CT}\\($K_c\!=\!96, N_q\!=\!5\text{k}$)}}
+ & SIFT1M ($128$d, $s\!=\!1.15$) & \texttt{M0} Unpad SLA $\rightarrow$ \texttt{M1} Pad $r\!=\!1$ & $129.01$~KiB (1-CT) & Vol: $3.57\!\rightarrow\!0.00$~b & A1: $21.9\%\!\rightarrow\!1.0\%$ & A2-Top10: $10\%\!\rightarrow\!\mathbf{80\%}$ & R@10: $0.9403\!\rightarrow\!0.5795$ & $66.2 / 16.7$~ms \\
+ & \textbf{SIFT1M ($128$d, $s\!=\!1.15$)} & \textbf{\texttt{M4} CAPQ Water-Fill ($M\!=\!1280 \le 3072$)} & \textbf{129.01~KiB ($\Delta\!=\!0$~B)} & \textbf{$D_{\mathrm{KL}}\!:\!1.85\!\rightarrow\!0.074$~b} & \textbf{A1 Vol: 2.08\%} & \textbf{A2-Top10: 0.0\%} & \textbf{R@10: 0.9632 ($\ge\!0.92$)} & \textbf{FHE: 128.34~ms} \\
+ & BGE-M3 ($s\!=\!1.15$) & \texttt{M1} Constant-Padded Fixed $r\!=\!1$ ($M\!=\!128$) & $129.01$~KiB (1-CT) & Vol: $0.00$~bits & $D_{\mathrm{KL}}\!=\!2.0893$~b & A2-Top10: \textbf{70.0\%} & R@10: $0.6521$ ($<\!0.92$) & FHE: $16.73$~ms \\
+ & \textbf{BGE-M3 ($s\!=\!1.15$)} & \textbf{\texttt{M3/M4} CAPQ Water-Fill ($M\!\le\!2048 \le 3072$)} & \textbf{129.01~KiB ($\Delta\!=\!0$~B)} & \textbf{$D_{\mathrm{KL}}\!\rightarrow\!0.08 / 0.036$~b} & \textbf{A1 Vol: 0.00\%} & \textbf{A2-Top10: 0.0\%} & \textbf{R@10: 0.9801 ($\ge\!0.92$)} & \textbf{FHE: 183.4--210.1~ms} \\
+\midrule
+\multirow{3}{*}{\shortstack[l]{\textbf{Panel C: F1--F3}\\\textbf{Dependability}\\(Native-C Sock)}}
+ & \texttt{F1} Key-Rotation Storm & Cold PQC Reset vs.\ \textbf{Dual-Epoch Pool} & $225$~ms Intercont.\ RTT & MTTR: $451.39\!\rightarrow\!\mathbf{0.05}$~ms & Fault P95: $679.6\!\rightarrow\!\mathbf{227.9}$~ms & $9,027\times$ Faster Swap & Avail: $66.7\%\!\rightarrow\!\mathbf{97.8\%}$ & $0.0\%$ Dropped \\
+ & \texttt{F2} Silent UDP Blackhole & Fixed $100$~ms vs.\ \textbf{RTT-Scaled RFC~9308} & $10 / 56 / 225$~ms RTT & False-Trip (225ms): $100\%\!\rightarrow\!\mathbf{0\%}$ & Metro MTTR: $103.6\!\rightarrow\!\mathbf{43.1}$~ms & Pooled-TCP Replay & \textbf{100.0\% Completion} & \textbf{0.0\% Dropped} \\
+ & \texttt{F3} 0-RTT Replay Flood & \textbf{64-Kb Dual-Bloom ($k\!=\!5, \pm 5$~s Win.)} & $10,000$ Replay Pkts & $5\text{k}$ In-Win $+ 5\text{k}$ Stale & Benign FP: $0.060\%$ ($\le 0.126\%$) & Latency: $\mathbf{0.181\,\mu}$\textbf{s/pkt} & \textbf{100.0\% 1-RTT Safe} & $\mathbf{0 / 10,000}$ (\textbf{0.000\%}) \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table*}

@@ -1,0 +1,5 @@
+wave,packets_tested,replays_accepted,replays_blocked,empirical_benign_fp_pct,theory_fp_pct,mean_check_us
+Benign_Warmup_n4000,4000,0,0,0.0250,0.1258,0.3390
+Attack_InWindow_Replay_5000,5000,0,5000,0.0000,0.1258,0.1813
+Attack_OutWindow_Stale_5000,5000,0,5000,0.0000,0.1258,0.0000
+PeakOccupancy_Benign_Probe_20000,20000,0,0,0.0600,0.1258,0.1813

@@ -1,0 +1,175 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\citation{pan2024vectordbsurvey,chen2024bgem3,malkov2020hnsw}
+\citation{nist_fips203_2024}
+\citation{nist_fips204_2024}
+\citation{cheon2017ckks,albadawi2022openfhe}
+\citation{paquin2020pqctls,sikeridis2020pqctls}
+\citation{langley2017quic,rfc9000,rfc9002}
+\citation{rfc9308}
+\providecommand \oddpage@label [2]{}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.1}\protected@file@percent }
+\newlabel{sec:intro}{{1}{1}{Introduction}{section.1}{}}
+\citation{li2021indcpad}
+\citation{li2010linucb,garivier2011swucb,russac2019dlinucb}
+\citation{paquin2020pqctls}
+\citation{sikeridis2020pqctls}
+\citation{sosnowski2023pqctls}
+\citation{rfc9000,rfc9002,rfc9308}
+\citation{chen2020sanns}
+\citation{henzinger2023tiptoe}
+\citation{russac2019dlinucb}
+\citation{garivier2011swucb}
+\citation{paquin2020pqctls}
+\citation{sikeridis2020pqctls}
+\citation{sosnowski2023pqctls}
+\citation{rfc8879}
+\citation{sikeridis2020pqctls}
+\citation{chen2020sanns}
+\citation{henzinger2023tiptoe}
+\citation{cheon2017ckks,albadawi2022openfhe}
+\citation{chen2021spann}
+\citation{langley2017quic}
+\citation{rfc9000,rfc9002}
+\citation{rfc9308}
+\citation{li2010linucb}
+\citation{garivier2011swucb}
+\citation{russac2019dlinucb}
+\citation{shen2025cumldsa}
+\citation{yang2024phantom}
+\citation{xu2025sparseip}
+\citation{tang2025pluto}
+\citation{zhang2025violin}
+\citation{wu2025flash}
+\citation{li2021indcpad}
+\citation{albadawi2022openfhe}
+\citation{li2021indcpad}
+\citation{albadawi2022openfhe}
+\@writefile{toc}{\contentsline {section}{\numberline {2}Related Work}{2}{section.2}\protected@file@percent }
+\newlabel{sec:related}{{2}{2}{Related Work}{section.2}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {3}System Model, Security Scope, Transport Stack, and Per-Class SLA}{2}{section.3}\protected@file@percent }
+\newlabel{sec:model}{{3}{2}{System Model, Security Scope, Transport Stack, and Per-Class SLA}{section.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Workload Model and Coordinate-Confidential Security Scope}{2}{subsection.3.1}\protected@file@percent }
+\citation{paninski2003entropy}
+\citation{chen2020sanns}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces CAPQ-Pareto system architecture and verified empirical scope across the edge-to-cloud data plane, illustrating hybrid 1-RTT PQC key establishment, pooled kernel TCP vs.\ user-space paced UDP framing with RFC~9308 fallback, public PG18.6 HNSW, and $N=8192$ 1-CT RNS-CKKS search.}}{3}{figure.1}\protected@file@percent }
+\newlabel{fig:arch}{{1}{3}{CAPQ-Pareto system architecture and verified empirical scope across the edge-to-cloud data plane, illustrating hybrid 1-RTT PQC key establishment, pooled kernel TCP vs.\ user-space paced UDP framing with RFC~9308 fallback, public PG18.6 HNSW, and $N=8192$ 1-CT RNS-CKKS search}{figure.1}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Positioning of CAPQ-Pareto Relative to Representative Post-Quantum Transport, Encrypted ANN, and Bandit Systems}}{3}{table.1}\protected@file@percent }
+\newlabel{tab:related}{{1}{3}{Positioning of CAPQ-Pareto Relative to Representative Post-Quantum Transport, Encrypted ANN, and Bandit Systems}{table.1}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Empirical Adversarial Leakage Audit on Confidential Routing (\texttt  {A1--A3}, $K_c=64$, $N=5{,}000$)}}{3}{table.2}\protected@file@percent }
+\newlabel{tab:leakage}{{2}{3}{Empirical Adversarial Leakage Audit on Confidential Routing (\texttt {A1--A3}, $K_c=64$, $N=5{,}000$)}{table.2}{}}
+\citation{stebila2017oqs}
+\citation{rfc8446}
+\citation{gupta2015stochastic,jacob2018quantization}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Transport Implementation Details and Confounder Disclosure}{4}{subsection.3.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Explicit Per-Query and Per-Class SLA Formulation}{4}{subsection.3.3}\protected@file@percent }
+\newlabel{eq:sla_lp}{{1}{4}{Explicit Per-Query and Per-Class SLA Formulation}{equation.1}{}}
+\newlabel{eq:sla_s92}{{2}{4}{Explicit Per-Query and Per-Class SLA Formulation}{equation.2}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4}Public Tier: Asymmetric INT8 Bounds and Million-Scale PG18.6 HNSW}{4}{section.4}\protected@file@percent }
+\newlabel{sec:public}{{4}{4}{Public Tier: Asymmetric INT8 Bounds and Million-Scale PG18.6 HNSW}{section.4}{}}
+\newlabel{prop:int8}{{1}{4}{Inner-Product Quantization Error: Conditional vs.\ Marginal Variance}{table.4}{}}
+\citation{jegou2011sift}
+\citation{chen2024bgem3}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Controlled Confounder \& Hybrid Query Audits: (Part A) Native-C \texttt  {OpenSSL EVP AES-256-GCM} Pooled TCP vs.\ Paced UDP Socket Benchmark ($480$ ABBA Pairs) and (Part B) \texttt  {PostgreSQL 18.6} Predicate-Filtered Hybrid SQL+HNSW ($4{,}000$ Queries)}}{5}{table.3}\protected@file@percent }
+\newlabel{tab:confounder_hybrid}{{3}{5}{Controlled Confounder \& Hybrid Query Audits: (Part A) Native-C \texttt {OpenSSL EVP AES-256-GCM} Pooled TCP vs.\ Paced UDP Socket Benchmark ($480$ ABBA Pairs) and (Part B) \texttt {PostgreSQL 18.6} Predicate-Filtered Hybrid SQL+HNSW ($4{,}000$ Queries)}{table.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Proposition~1 Verification on 10,000 Real Vector Pairs (Distinguishing Sharp Conditional Bound $\Delta _q^2/4$ vs.\ Marginal $\Delta _q^2/6$) and Public Tier PG18.6 HNSW Benchmarks}}{5}{table.4}\protected@file@percent }
+\newlabel{tab:prop1_hnsw}{{4}{5}{Proposition~1 Verification on 10,000 Real Vector Pairs (Distinguishing Sharp Conditional Bound $\Delta _q^2/4$ vs.\ Marginal $\Delta _q^2/6$) and Public Tier PG18.6 HNSW Benchmarks}{table.4}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Proposition~1 validation on $10{,}000$ real \texttt  {SIFT1M} ($128$d) and \texttt  {BGE-M3} ($1024$d) vector pairs: (a)~empirical 95th-percentile $|\mathcal  {E}|$ vs.\ marginal $1.96\sigma $ and worst-case H\"older $\ell _1$ bounds; (b)~same-quantile (95\%) tightening factors.}}{5}{figure.2}\protected@file@percent }
+\newlabel{fig:prop1}{{2}{5}{Proposition~1 validation on $10{,}000$ real \texttt {SIFT1M} ($128$d) and \texttt {BGE-M3} ($1024$d) vector pairs: (a)~empirical 95th-percentile $|\mathcal {E}|$ vs.\ marginal $1.96\sigma $ and worst-case H\"older $\ell _1$ bounds; (b)~same-quantile (95\%) tightening factors}{figure.2}{}}
+\newlabel{eq:prop1_cond}{{3}{5}{Inner-Product Quantization Error: Conditional vs.\ Marginal Variance}{equation.3}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Public tier \texttt  {PostgreSQL~18.6} (\texttt  {pgvector~0.8.1}) evaluation: (a)~million-scale \texttt  {SIFT1M} ($10^6$ vectors) and $100\text  {k}$ \texttt  {BGE-M3} HNSW recall-latency trade-off; (b)~filtered hybrid SQL+HNSW Recall@10 across \texttt  {WHERE} selectivities.}}{5}{figure.3}\protected@file@percent }
+\newlabel{fig:hnsw}{{3}{5}{Public tier \texttt {PostgreSQL~18.6} (\texttt {pgvector~0.8.1}) evaluation: (a)~million-scale \texttt {SIFT1M} ($10^6$ vectors) and $100\text {k}$ \texttt {BGE-M3} HNSW recall-latency trade-off; (b)~filtered hybrid SQL+HNSW Recall@10 across \texttt {WHERE} selectivities}{figure.3}{}}
+\citation{li2021indcpad}
+\citation{zhang2025violin,wu2025flash}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Coordinate-confidential CKKS evaluation ($N_q=500$ SIFT queries): (a)~$N=8192$ 1-CT slot-provisioning curves ($M\in [128,3072]$) across 5k--100k vectors; (b)~1-CT vs.\ Multi-CT compute+downlink latency crossover ($B^\star = 426.2$~Mbps at $N=5\text  {k}$).}}{6}{figure.4}\protected@file@percent }
+\newlabel{fig:ckks}{{4}{6}{Coordinate-confidential CKKS evaluation ($N_q=500$ SIFT queries): (a)~$N=8192$ 1-CT slot-provisioning curves ($M\in [128,3072]$) across 5k--100k vectors; (b)~1-CT vs.\ Multi-CT compute+downlink latency crossover ($B^\star = 426.2$~Mbps at $N=5\text {k}$)}{figure.4}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5}Coordinate-Confidential CKKS Tier: True 1-CT Aggregation, Noise Decomposition, and Scaling Limits}{6}{section.5}\protected@file@percent }
+\newlabel{sec:ckks}{{5}{6}{Coordinate-Confidential CKKS Tier: True 1-CT Aggregation, Noise Decomposition, and Scaling Limits}{section.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}True 1-CT Slot-Aggregation Mathematics and Bandwidth Crossover}{6}{subsection.5.1}\protected@file@percent }
+\newlabel{eq:bstar}{{4}{6}{True 1-CT Slot-Aggregation Mathematics and Bandwidth Crossover}{equation.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Plaintext-vs.-CKKS Noise Decomposition, Equal-Budget Controls, and Scaling}{6}{subsection.5.2}\protected@file@percent }
+\citation{rfc9308}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Coordinate-Confidential OpenFHE RNS-CKKS Evaluation ($N_q=500$ SIFT Queries): Equal-Budget Controls, Plaintext-vs.-CKKS Noise Decomposition, 100k Scaling, Downlink Crossover $B^\star $, and Exact $\ge 0.92$ 1-CT Slot-Provisioning Law}}{7}{table.5}\protected@file@percent }
+\newlabel{tab:ckks_full}{{5}{7}{Coordinate-Confidential OpenFHE RNS-CKKS Evaluation ($N_q=500$ SIFT Queries): Equal-Budget Controls, Plaintext-vs.-CKKS Noise Decomposition, 100k Scaling, Downlink Crossover $B^\star $, and Exact $\ge 0.92$ 1-CT Slot-Provisioning Law}{table.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}$\mathsf  {IND\mbox  {-}CPA}^{\mathsf  {D}}$ Isolation, Dual-Zone Zero-Wire Canaries, and SLA-Reconciled LAA Defense}{7}{subsection.5.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces (a)~Campaign C3 (RFC~9308 enterprise UDP policing): Latency+Privacy SLA comparing static \texttt  {M8} (no fallback), stateless RFC~9308 timeout fallback ($H=32$), Stationary LinUCB, and CAPQ D-LinUCB; (b)~Intel RAPL gross and net package energy ($\pm U_{95}$) across OpenMP threads.}}{7}{figure.5}\protected@file@percent }
+\newlabel{fig:bandit_rapl}{{5}{7}{(a)~Campaign C3 (RFC~9308 enterprise UDP policing): Latency+Privacy SLA comparing static \texttt {M8} (no fallback), stateless RFC~9308 timeout fallback ($H=32$), Stationary LinUCB, and CAPQ D-LinUCB; (b)~Intel RAPL gross and net package energy ($\pm U_{95}$) across OpenMP threads}{figure.5}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6}Online Transport Control vs.\ RFC 9308 Fallback and Silicon Energy Metrology}{7}{section.6}\protected@file@percent }
+\newlabel{sec:bandit_energy}{{6}{7}{Online Transport Control vs.\ RFC 9308 Fallback and Silicon Energy Metrology}{section.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}Bandit Evaluation Against Stateless RFC 9308 Timeout Fallback}{7}{subsection.6.1}\protected@file@percent }
+\citation{bipm2008gum,david2010rapl}
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Reconciled IEEE TDSC Security, Integrity, and Dependability Audit: (Panel A) Proposition~3 Dual-Zone 16-Canary (8 Indistinguishable Dummy-Bucket + 8 Slack Anchors) \& AES-256-GCM Verification ($1,200$ Trials at Exact $129.01$~KiB); (Panel B) Tier-1 SLA-Compliant ($\mathrm  {Recall@10}\ge 0.92$, $K_c=96, B_{\max }=128$) Water-Filling Dummy-1CT LAA Audit ($N_q=5,000$/Cell, $s=1.15$, Random Guess $=1.04\%$); and (Panel C) Native-C Socket Fault-Recovery Matrix (\texttt  {F1--F3})}}{8}{table.6}\protected@file@percent }
+\newlabel{tab:v8_tdsc_audit}{{6}{8}{Reconciled IEEE TDSC Security, Integrity, and Dependability Audit: (Panel A) Proposition~3 Dual-Zone 16-Canary (8 Indistinguishable Dummy-Bucket + 8 Slack Anchors) \& AES-256-GCM Verification ($1,200$ Trials at Exact $129.01$~KiB); (Panel B) Tier-1 SLA-Compliant ($\mathrm {Recall@10}\ge 0.92$, $K_c=96, B_{\max }=128$) Water-Filling Dummy-1CT LAA Audit ($N_q=5,000$/Cell, $s=1.15$, Random Guess $=1.04\%$); and (Panel C) Native-C Socket Fault-Recovery Matrix (\texttt {F1--F3})}{table.6}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Online Transport Control Across Three 10-Seed Campaigns ($T=320$ Queries/Seed): Adding the Standard RFC~9308 Timeout-Triggered TCP Fallback Rule and Uncapped Latency Percentiles}}{8}{table.7}\protected@file@percent }
+\newlabel{tab:bandit}{{7}{8}{Online Transport Control Across Three 10-Seed Campaigns ($T=320$ Queries/Seed): Adding the Standard RFC~9308 Timeout-Triggered TCP Fallback Rule and Uncapped Latency Percentiles}{table.7}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Steady-State Intel RAPL Package Energy, Idle Power Drift, and GUM $U_{95}$ Uncertainty (\nolinkurl  {v5_steady_rapl_omp_energy_gum_u95.csv})}}{8}{table.8}\protected@file@percent }
+\newlabel{tab:rapl}{{8}{8}{Steady-State Intel RAPL Package Energy, Idle Power Drift, and GUM $U_{95}$ Uncertainty (\nolinkurl {v5_steady_rapl_omp_energy_gum_u95.csv})}{table.8}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.2}Silicon RAPL Energy Metrology and Idle-Drift Uncertainty Limits}{8}{subsection.6.2}\protected@file@percent }
+\citation{phipson2010permutation}
+\citation{kunsch1989mbb}
+\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces $2^5$ Factorial Main Effects: HC3 Logit GLM and Monte Carlo Within-Block Randomization ($B=10{,}000$, $\hat  {p}_{\text  {MC}}=(1+k)/(B+1)$)}}{9}{table.9}\protected@file@percent }
+\newlabel{tab:factorial}{{9}{9}{$2^5$ Factorial Main Effects: HC3 Logit GLM and Monte Carlo Within-Block Randomization ($B=10{,}000$, $\hat {p}_{\text {MC}}=(1+k)/(B+1)$)}{table.9}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {7}Factorial Attribution and Reconciled Multi-Region WAN Evaluation}{9}{section.7}\protected@file@percent }
+\newlabel{sec:wan}{{7}{9}{Factorial Attribution and Reconciled Multi-Region WAN Evaluation}{section.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.1}$2^5$ Factorial Monte Carlo Within-Block Randomization}{9}{subsection.7.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.2}Provenance Reconciliation and Unified Cost/SLA Audit Across Track 1 and Track 2}{9}{subsection.7.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Reconciled IEEE TDSC security and dependability verification: (a) Volumetric (\texttt  {A1}) and Hotspot Frequency (\texttt  {A2}) LAA accuracy under Tier-1 SLA-compliant ($\mathrm  {Recall@10}\ge 0.96$, $K_c=96$) water-filling dummy probes inside a constant $129.01$~KiB \texttt  {1-CT} response; (b) Fault-onset P95 latency during \texttt  {F1} PQC key-rotation storms and \texttt  {F2} silent UDP blackholes.}}{10}{figure.6}\protected@file@percent }
+\newlabel{fig:v8_tdsc}{{6}{10}{Reconciled IEEE TDSC security and dependability verification: (a) Volumetric (\texttt {A1}) and Hotspot Frequency (\texttt {A2}) LAA accuracy under Tier-1 SLA-compliant ($\mathrm {Recall@10}\ge 0.96$, $K_c=96$) water-filling dummy probes inside a constant $129.01$~KiB \texttt {1-CT} response; (b) Fault-onset P95 latency during \texttt {F1} PQC key-rotation storms and \texttt {F2} silent UDP blackholes}{figure.6}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {10}{\ignorespaces Reconciled Multi-Region WAN Evaluation Under Per-Class SLA Accounting and the Unified Cloud CPU+Egress Cost Model}}{10}{table.10}\protected@file@percent }
+\newlabel{tab:wan_reconciled}{{10}{10}{Reconciled Multi-Region WAN Evaluation Under Per-Class SLA Accounting and the Unified Cloud CPU+Egress Cost Model}{table.10}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces (a)~$2^5$ factorial main effects on SLA pass rate under $B=10{,}000$ Monte Carlo within-block permutations; (b)~empirical adversarial identification rates across leakage attacks \texttt  {A1--A3}.}}{10}{figure.7}\protected@file@percent }
+\newlabel{fig:fact_leak}{{7}{10}{(a)~$2^5$ factorial main effects on SLA pass rate under $B=10{,}000$ Monte Carlo within-block permutations; (b)~empirical adversarial identification rates across leakage attacks \texttt {A1--A3}}{figure.7}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces Three-region WAN mean latency (log scale): (a)~Track~1 historical live wireless/cellular-to-GCP campaign (\texttt  {M1--M5}); (b)~Track~2 calibrated \texttt  {netns} campaign (\texttt  {M7, M8, M5}), highlighting US-Central TCP exploration tail.}}{10}{figure.8}\protected@file@percent }
+\newlabel{fig:wan_lat}{{8}{10}{Three-region WAN mean latency (log scale): (a)~Track~1 historical live wireless/cellular-to-GCP campaign (\texttt {M1--M5}); (b)~Track~2 calibrated \texttt {netns} campaign (\texttt {M7, M8, M5}), highlighting US-Central TCP exploration tail}{figure.8}{}}
+\bibstyle{IEEEtran}
+\bibdata{references}
+\bibcite{pan2024vectordbsurvey}{1}
+\bibcite{chen2024bgem3}{2}
+\bibcite{malkov2020hnsw}{3}
+\bibcite{nist_fips203_2024}{4}
+\bibcite{nist_fips204_2024}{5}
+\bibcite{cheon2017ckks}{6}
+\bibcite{albadawi2022openfhe}{7}
+\bibcite{paquin2020pqctls}{8}
+\bibcite{sikeridis2020pqctls}{9}
+\bibcite{langley2017quic}{10}
+\bibcite{rfc9000}{11}
+\bibcite{rfc9002}{12}
+\bibcite{rfc9308}{13}
+\bibcite{li2021indcpad}{14}
+\bibcite{li2010linucb}{15}
+\@writefile{lof}{\contentsline {figure}{\numberline {9}{\ignorespaces Singapore Track~2 reconciled trade-offs: (a)~Unified cloud CPU+egress cost vs.\ mean latency (\texttt  {*}~denotes plaintext non-FHE modes); (b)~confidential SLA pass rate vs.\ deadline threshold ($\tau _R=0.75$).}}{11}{figure.9}\protected@file@percent }
+\newlabel{fig:pareto}{{9}{11}{Singapore Track~2 reconciled trade-offs: (a)~Unified cloud CPU+egress cost vs.\ mean latency (\texttt {*}~denotes plaintext non-FHE modes); (b)~confidential SLA pass rate vs.\ deadline threshold ($\tau _R=0.75$)}{figure.9}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {8}Limitations}{11}{section.8}\protected@file@percent }
+\newlabel{sec:limitations}{{8}{11}{Limitations}{section.8}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {9}Conclusion}{11}{section.9}\protected@file@percent }
+\newlabel{sec:conclusion}{{9}{11}{Conclusion}{section.9}{}}
+\@writefile{toc}{\contentsline {section}{References}{11}{section*.2}\protected@file@percent }
+\bibcite{garivier2011swucb}{16}
+\bibcite{russac2019dlinucb}{17}
+\bibcite{sosnowski2023pqctls}{18}
+\bibcite{chen2020sanns}{19}
+\bibcite{henzinger2023tiptoe}{20}
+\bibcite{rfc8879}{21}
+\bibcite{chen2021spann}{22}
+\bibcite{shen2025cumldsa}{23}
+\bibcite{yang2024phantom}{24}
+\bibcite{xu2025sparseip}{25}
+\bibcite{tang2025pluto}{26}
+\bibcite{zhang2025violin}{27}
+\bibcite{wu2025flash}{28}
+\bibcite{paninski2003entropy}{29}
+\bibcite{stebila2017oqs}{30}
+\bibcite{rfc8446}{31}
+\bibcite{gupta2015stochastic}{32}
+\bibcite{jacob2018quantization}{33}
+\bibcite{jegou2011sift}{34}
+\bibcite{bipm2008gum}{35}
+\bibcite{david2010rapl}{36}
+\bibcite{phipson2010permutation}{37}
+\bibcite{kunsch1989mbb}{38}
+\@writefile{toc}{\contentsline {section}{Biographies}{12}{IEEEbiography.0}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{Preecha Noiumkar}{12}{IEEEbiography.1}\protected@file@percent }
+\gdef \@abspage@last{12}
