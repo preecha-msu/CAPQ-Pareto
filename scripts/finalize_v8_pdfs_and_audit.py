@@ -654,7 +654,7 @@ checks = [
     ("13/18 Permanent Zenodo DOI 10.5281/zenodo.24575614 Embedded", "10.5281/zenodo.24575614" in pdf_main_txt),
     ("14/18 GitHub /tree/v8-tdsc Branch Link Embedded", "v8-tdsc" in pdf_main_txt and "tree/v6" not in pdf_main_txt),
     ("15/18 Verified Author Biography Fact (M.Sc. KMITNB, 0 Ph.D. errors)", "M.Sc. degree" in pdf_main_txt and "doctoral" not in pdf_main_txt.lower()),
-    ("16/18 IEEE Generative AI Disclosure Present", "AI Disclosure" in pdf_main_txt),
+    ("16/18 IEEE Generative AI Disclosure Present", "ai disclosure" in pdf_main_txt.lower() and "generative ai" in pdf_main_txt.lower()),
     ("17/18 Zero Stale Journal Names (No TCC / No TNSM)", "Transactions on Cloud Computing" not in pdf_main_txt and "Service Management" not in pdf_main_txt),
     ("18/18 Zero Markdown '**' Leaks", "**" not in pdf_main_txt and "**" not in pdf_supp_txt),
 ]
