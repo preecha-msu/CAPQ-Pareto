@@ -1,6 +1,5 @@
-﻿* text=auto eol=lf
-*.ps1 text eol=crlf
+*.csv -text
+*.json -text
 *.pdf binary
 *.png binary
 *.zip binary
-

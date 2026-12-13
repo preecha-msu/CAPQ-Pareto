@@ -48,6 +48,10 @@ v6_candidates = [p for p in (V6_REPO / "06_experiments_results").rglob("*") if p
 copied_foundation = 0
 for raw_name, expected_sha in prov_pairs:
     clean_name = raw_name.replace(r"\_", "_")
+    if clean_name.startswith("v8_"):
+        v8_f = V8_LOGS / clean_name
+        assert v8_f.is_file() and sha256_file(v8_f) == expected_sha, f"V8 log mismatch: {clean_name}"
+        continue
     matches = [p for p in v6_candidates if p.name == clean_name and sha256_file(p) == expected_sha]
     assert matches, f"Could not locate foundation artifact {clean_name} with SHA-256 {expected_sha}"
     dst_f = V8_FOUND / clean_name
@@ -211,85 +215,10 @@ for z_src in [bundle_main, bundle_supp, bundle_zip, rex_zip, sha_manifest, V8_RO
         shutil.copy2(z_src, V8_ZENODO / z_src.name)
 
 # 6. Write & Run Standalone Upload-Bundle Verifier `scripts/reproduce_and_verify_v8_tdsc.py`
-verifier_py = '''from __future__ import annotations
-import csv
-import hashlib
-import subprocess
-import zipfile
-from pathlib import Path
-
-ROOT = Path(__file__).resolve().parents[1]
-MS = ROOT / "08_manuscript_ieee_tdsc_v8"
-BUNDLE = ROOT / "09_submission_bundle_ieee_tdsc_v8"
-LOGS = ROOT / "06_experiments_results" / "v8_tdsc_raw_logs"
-
-
-def sha256_file(p: Path) -> str:
-    h = hashlib.sha256()
-    with p.open("rb") as f:
-        for chunk in iter(lambda: f.read(1 << 16), b""):
-            h.update(chunk)
-    return h.hexdigest()
-
-
-def main() -> None:
-    manifest = BUNDLE / "SHA256SUMS_V8_TDSC.txt"
-    lines = [ln.strip() for ln in manifest.read_text(encoding="utf-8").splitlines() if ln.strip()]
-    assert len(lines) >= 55, f"Expected >=55 manifest entries, found {len(lines)}"
-    for ln in lines:
-        expected_hash, rel_path = ln.split("  ", 1)
-        target = ROOT / rel_path
-        assert target.is_file(), f"MISSING FILE: {rel_path}"
-        actual_hash = sha256_file(target)
-        assert actual_hash == expected_hash, f"SHA-256 MISMATCH on {rel_path}: {actual_hash} != {expected_hash}"
-
-    assert sha256_file(BUNDLE / "CAPQ-Pareto-Main-IEEE-TDSC-V8.pdf") == sha256_file(MS / "main.pdf")
-    assert sha256_file(BUNDLE / "CAPQ-Pareto-Supplement-IEEE-TDSC-V8.pdf") == sha256_file(MS / "supplement.pdf")
-    assert sha256_file(BUNDLE / "CAPQ-Pareto-Cover-Letter-IEEE-TDSC-V8.pdf") == sha256_file(MS / "cover_letter_tdsc.pdf")
-
-    rex_zip = BUNDLE / "CAPQ-Pareto-ReX-Flat-IEEE-TDSC-V8.zip"
-    with zipfile.ZipFile(rex_zip, "r") as zf:
-        pdfs = [n for n in zf.namelist() if n.lower().endswith(".pdf")]
-    assert len(pdfs) >= 7 and rex_zip.stat().st_size > 250000, f"ReX-Flat incomplete: {len(pdfs)} PDFs, {rex_zip.stat().st_size} B"
-
-    laa = list(csv.DictReader((LOGS / "v8_tdsc_laa_leakage_tradeoff.csv").open(encoding="utf-8")))
-    s_m0 = next(r for r in laa if r["corpus"] == "SIFT1M_128d" and float(r["zipf_skew_s"]) == 1.15 and "M0" in r["mitigation_mode"])
-    s_m4 = next(r for r in laa if r["corpus"] == "SIFT1M_128d" and float(r["zipf_skew_s"]) == 1.15 and "M4" in r["mitigation_mode"])
-
-    s_bpdf = str((BUNDLE / "CAPQ-Pareto-Main-IEEE-TDSC-V8.pdf").resolve()).replace("\\\\", "/")
-    w_bpdf = f"/mnt/{s_bpdf[0].lower()}{s_bpdf[2:]}"
-    b_txt = subprocess.run(
-        ["wsl", "-e", "pdftotext", w_bpdf, "-"],
-        capture_output=True, text=True, encoding="utf-8", errors="replace", check=True,
-    ).stdout
-    b_norm = " ".join(b_txt.replace("-\\n", "").split())
-
-    for must_have in [
-        "132,103",
-        f"{float(s_m0['a2_freq_top10_hotspot_acc_pct']):.1f}%",
-        f"{float(s_m4['a2_freq_top10_hotspot_acc_pct']):.1f}%",
-        f"{float(s_m4['ckks_decrypted_recall_at_10']):.4f}",
-        f"{float(s_m4['openfhe_1ct_e2e_ms']):.2f}",
-        "0.2754",
-    ]:
-        assert must_have in b_norm, f"Uploaded Bundle Main PDF missing CSV truth '{must_have}'!"
-
-    for must_ban in ["132,106", "0.2324", "24575614", "V5 compared", "Earlier versions billed", "exploratory V4"]:
-        assert must_ban.lower() not in b_norm.lower(), f"Uploaded Bundle Main PDF contains banned token '{must_ban}'!"
-
-    print(
-        f"[ALL UPLOAD-BUNDLE & REPRODUCIBILITY GATES PASS] "
-        f"{len(lines)}/{len(lines)} SHA-256 files verified (100.0%), "
-        f"Bundle==Manuscript byte-for-byte, ReX-Flat={len(pdfs)} PDFs ({rex_zip.stat().st_size:,d} B)!"
-    )
-
-
-if __name__ == "__main__":
-    main()
-'''
-(V8_ROOT / "scripts" / "reproduce_and_verify_v8_tdsc.py").write_text(verifier_py, encoding="utf-8", newline="\n")
-
-ver_res = subprocess.run(["python", str(V8_ROOT / "scripts" / "reproduce_and_verify_v8_tdsc.py")], capture_output=True, text=True, check=True)
+ver_res = subprocess.run(["python", str(V8_ROOT / "scripts" / "reproduce_and_verify_v8_tdsc.py")], capture_output=True, text=True)
+if ver_res.returncode != 0:
+    print("[VERIFIER STDERR]\n" + ver_res.stderr)
+    raise RuntimeError("reproduce_and_verify_v8_tdsc.py failed")
 print("[STEP 9.4 UPLOAD-BUNDLE GATE] " + ver_res.stdout.strip())
 
 for rec in locked_records:
