@@ -187,6 +187,7 @@ def render_clean_3box_fig1() -> None:
         assert num_ban not in all_fig1_str, f"Result number {num_ban} should not be in clean 3-box Fig. 1!"
 
     fig.savefig(V8_FIG / "fig1_architecture.pdf", bbox_inches="tight", pad_inches=0.06)
+    fig.savefig(V8_FIG / "fig1_architecture.png", bbox_inches="tight", pad_inches=0.06)
     fig.savefig(V8_BUNDLE / "CAPQ-Pareto-Fig1-Architecture-Preview-V8.png", bbox_inches="tight", pad_inches=0.06)
     plt.close(fig)
 
@@ -352,7 +353,7 @@ def apply_tokens(template: str, mapping: dict[str, str]) -> str:
 
 
 for sub_f in (V6_MS / "figures").glob("*"):
-    if sub_f.is_file() and sub_f.name != "fig1_architecture.pdf":
+    if sub_f.is_file() and sub_f.name not in {"fig1_architecture.pdf", "fig1_architecture.png"}:
         shutil.copy2(sub_f, V8_FIG / sub_f.name)
 for sub_t in (V6_MS / "tables").glob("*.tex"):
     if sub_t.is_file():

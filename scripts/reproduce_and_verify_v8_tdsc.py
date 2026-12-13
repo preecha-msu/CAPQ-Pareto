@@ -63,6 +63,8 @@ def main() -> None:
         assert rel_l in recorded_paths, f"Manifest missing V8 raw artifact: {rel_l}"
 
     # 2. Byte-for-byte parity between compiled 08_manuscript PDFs and uploaded 09_submission_bundle PDFs
+    assert sha256_file(BUNDLE / "CAPQ-Pareto-Fig1-Architecture-Preview-V8.png") == sha256_file(MS / "figures" / "fig1_architecture.png"), "Fig1 PNG mismatch!"
+    assert sha256_file(MS / "figures" / "fig1_architecture.pdf") == sha256_file(BUNDLE / "ieee_rex_flat_upload" / "fig1_architecture.pdf"), "Fig1 PDF mismatch!"
     assert sha256_file(BUNDLE / "CAPQ-Pareto-Main-IEEE-TDSC-V8.pdf") == sha256_file(MS / "main.pdf")
     assert sha256_file(BUNDLE / "CAPQ-Pareto-Supplement-IEEE-TDSC-V8.pdf") == sha256_file(MS / "supplement.pdf")
     assert sha256_file(BUNDLE / "CAPQ-Pareto-Cover-Letter-IEEE-TDSC-V8.pdf") == sha256_file(MS / "cover_letter_tdsc.pdf")
