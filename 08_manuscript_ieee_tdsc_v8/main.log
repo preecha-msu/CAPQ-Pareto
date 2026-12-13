@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.11.24)  14 DEC 2026 03:10
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.11.24)  14 DEC 2026 05:22
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -478,24 +478,24 @@ File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
 (./main.aux)
 \openout1 = `main.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 40.
-LaTeX Font Info:    ... okay on input line 40.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 40.
-LaTeX Font Info:    ... okay on input line 40.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 40.
-LaTeX Font Info:    ... okay on input line 40.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 40.
-LaTeX Font Info:    ... okay on input line 40.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 40.
-LaTeX Font Info:    ... okay on input line 40.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 40.
-LaTeX Font Info:    ... okay on input line 40.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 40.
-LaTeX Font Info:    ... okay on input line 40.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 40.
-LaTeX Font Info:    ... okay on input line 40.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 40.
-LaTeX Font Info:    ... okay on input line 40.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 41.
+LaTeX Font Info:    ... okay on input line 41.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 41.
+LaTeX Font Info:    ... okay on input line 41.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 41.
+LaTeX Font Info:    ... okay on input line 41.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 41.
+LaTeX Font Info:    ... okay on input line 41.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 41.
+LaTeX Font Info:    ... okay on input line 41.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 41.
+LaTeX Font Info:    ... okay on input line 41.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 41.
+LaTeX Font Info:    ... okay on input line 41.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 41.
+LaTeX Font Info:    ... okay on input line 41.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 41.
+LaTeX Font Info:    ... okay on input line 41.
 
 -- Lines per column: 61 (exact).
 (/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
@@ -523,13 +523,13 @@ e
 Package microtype Info: Patching varwidth to enable character protrusion.
 \MT@vwid@leftmargin=\dimen274
 \MT@vwid@rightmargin=\dimen275
-LaTeX Info: Redefining \microtypecontext on input line 40.
-Package microtype Info: Applying patch `item' on input line 40.
-Package microtype Info: Applying patch `toc' on input line 40.
-Package microtype Info: Applying patch `eqnum' on input line 40.
-Package microtype Info: Applying patch `footnote' on input line 40.
-Package microtype Info: Applying patch `verbatim' on input line 40.
-LaTeX Info: Redefining \microtypesetup on input line 40.
+LaTeX Info: Redefining \microtypecontext on input line 41.
+Package microtype Info: Applying patch `item' on input line 41.
+Package microtype Info: Applying patch `toc' on input line 41.
+Package microtype Info: Applying patch `eqnum' on input line 41.
+Package microtype Info: Applying patch `footnote' on input line 41.
+Package microtype Info: Applying patch `verbatim' on input line 41.
+LaTeX Info: Redefining \microtypesetup on input line 41.
 Package microtype Info: Generating PDF output.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using default protrusion set `alltext'.
@@ -544,14 +544,14 @@ Package microtype Info: No adjustment of character kerning.
 (/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-ppl.cfg
 File: mt-ppl.cfg 2005/11/16 v1.6 microtype config. file: Palatino (RS)
 )
-Package hyperref Info: Link coloring OFF on input line 40.
+Package hyperref Info: Link coloring OFF on input line 41.
  (./main.out)
 (./main.out)
 \@outlinefile=\write3
 \openout3 = `main.out'.
 
 LaTeX Font Info:    Trying to load font information for OT1+phv on input line 6
-0.
+3.
  (/usr/share/texlive/texmf-dist/tex/latex/psnfss/ot1phv.fd
 File: ot1phv.fd 2020/03/25 scalable font definitions for OT1/phv.
 )
@@ -560,15 +560,15 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 LaTeX Font Info:    Font shape `OT1/phv/m/it' in size <11.04124> not available
-(Font)              Font shape `OT1/phv/m/sl' tried instead on input line 60.
-LaTeX Font Info:    Calculating math sizes for size <11.04124> on input line 60
+(Font)              Font shape `OT1/phv/m/sl' tried instead on input line 63.
+LaTeX Font Info:    Calculating math sizes for size <11.04124> on input line 63
 .
 
 (/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-cmr.cfg
 File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman 
 (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+msa on input line 60.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 63.
 
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
@@ -577,7 +577,7 @@ File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 (/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-msa.cfg
 File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 60.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 63.
 
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
@@ -586,40 +586,69 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 (/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-msb.cfg
 File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+pzd on input line 60.
+LaTeX Font Info:    Trying to load font information for U+pzd on input line 63.
 
 
 (/usr/share/texlive/texmf-dist/tex/latex/psnfss/upzd.fd
 File: upzd.fd 2001/06/04 font definitions for U/pzd.
 )
-LaTeX Font Info:    Calculating math sizes for size <8.03> on input line 60.
+LaTeX Font Info:    Calculating math sizes for size <8.03> on input line 63.
 LaTeX Font Info:    Trying to load font information for OT1+pcr on input line 6
-4.
+7.
 
 (/usr/share/texlive/texmf-dist/tex/latex/psnfss/ot1pcr.fd
 File: ot1pcr.fd 2001/06/04 font definitions for OT1/pcr.
 )
-Underfull \hbox (badness 1721) in paragraph at lines 64--65
+Underfull \hbox (badness 1721) in paragraph at lines 67--68
 \OT1/ppl/m/n/9.53561 (+20) doc-u-ment reads, pub-lic ap-prox-i-mate nearest-nei
 ghbor
  []
 
-LaTeX Font Info:    Calculating math sizes for size <9.53561> on input line 66.
+
+Underfull \hbox (badness 2753) in paragraph at lines 67--68
+\OT1/ppl/m/n/9.53561 (+20) ap-prox-i-mate Ring-LWE ho-mo-mor-phic en-cryp-tion 
+via
+ []
+
+LaTeX Font Info:    Calculating math sizes for size <9.53561> on input line 69.
+
+
+Underfull \hbox (badness 1552) in paragraph at lines 69--70
+\OT1/ppl/m/n/9.53561 (+20) ran-dom wire-less packet loss, yet en-ter-prise fire
+-walls
+ []
 
 [1{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texlive/texmf-
 dist/fonts/enc/dvips/base/8r.enc}
 
 
 ]
-<figures/fig1_architecture.pdf, id=145, 586.9052pt x 246.32025pt>
+<figures/fig1_architecture.pdf, id=144, 409.69862pt x 143.34032pt>
 File: figures/fig1_architecture.pdf Graphic file (type pdf)
 <use figures/fig1_architecture.pdf>
-Package pdftex.def Info: figures/fig1_architecture.pdf  used on input line 79.
-(pdftex.def)             Requested size: 507.57408pt x 213.03401pt.
+Package pdftex.def Info: figures/fig1_architecture.pdf  used on input line 82.
+(pdftex.def)             Requested size: 507.57408pt x 177.58702pt.
  (./tables/tab1_related.tex)
-Underfull \hbox (badness 2302) in paragraph at lines 90--91
+Underfull \hbox (badness 2302) in paragraph at lines 93--94
 \OT1/ppl/b/n/9.53561 (+20) Encrypted Nearest-Neighbor Search. \OT1/ppl/m/n/9.53
 561 (+20) Fully obliv-i-ous
+ []
+
+
+Underfull \hbox (badness 1394) in paragraph at lines 93--94
+\OT1/ppl/m/n/9.53561 (+20) FHE/MPC vec-tor search such as SANNS [[]19[]] hides
+ []
+
+
+Underfull \hbox (badness 5161) in paragraph at lines 93--94
+\OT1/ppl/m/n/9.53561 (+20) en-cryp-tion / PIR, trad-ing cluster-ID ex-po-sure f
+or
+ []
+
+
+Underfull \hbox (badness 3386) in paragraph at lines 93--94
+\OT1/ppl/m/n/9.53561 (+20) ex-plic-itly quan-ti-fy-ing equal-candidate-budget c
+on-trols
  []
 
 Package microtype Info: Loading generic protrusion settings for font family
@@ -627,118 +656,125 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 
-Underfull \hbox (badness 1584) in paragraph at lines 102--103
+Underfull \hbox (badness 1584) in paragraph at lines 105--106
 \OT1/ppl/m/n/9.53561 (+20) database (\OT1/pcr/m/n/9.53561 PostgreSQL 18.6 \OT1/
 ppl/m/n/9.53561 (+20) with \OT1/pcr/m/n/9.53561 pgvector 0.8.1\OT1/ppl/m/n/9.53
 561 (+20) ),
  []
 
-[2] (./tables/tab2_leakage.tex
+LaTeX Font Info:    Trying to load font information for TS1+ppl on input line 1
+07.
+(/usr/share/texlive/texmf-dist/tex/latex/psnfss/ts1ppl.fd
+File: ts1ppl.fd 2001/06/04 font definitions for TS1/ppl.
+) [2]
+(./tables/tab2_leakage.tex
 LaTeX Font Info:    Calculating math sizes for size <7.02625> on input line 17.
 
 ) (./tables/tab9_native_c_and_filtered.tex)
-Underfull \hbox (badness 1701) in paragraph at lines 120--121
-[]\OT1/ppl/b/n/9.53561 (+20) Hybrid 1-RTT PQC Hand-shake and Cer-tifi-
+Underfull \hbox (badness 10000) in paragraph at lines 123--124
+\OT1/ppl/b/n/9.53561 (+20) Chains: \OT1/ppl/m/n/9.53561 (+20) Con-nec-tion es-t
+ab-lish-ment uses C
+ []
+
+
+Underfull \hbox (badness 1997) in paragraph at lines 123--124
+\OT1/pcr/m/n/9.53561 OpenSSL 3.5.5 \OT1/ppl/m/n/9.53561 (+20) in-te-grated with
+ \OT1/pcr/m/n/9.53561 liboqs \OT1/ppl/m/n/9.53561 (+20) [[]30[]]
+ []
+
+
+Underfull \hbox (badness 3460) in paragraph at lines 123--124
+\OT1/ppl/m/n/9.53561 (+20) pack-ets in 8.7 ns in-register ($\OT1/cmr/m/n/10 0\O
+ML/cmm/m/it/10 :\OT1/cmr/m/n/10 181 \OML/cmm/m/it/10 ^^V$\OT1/ppl/m/n/9.53561 (
++20) s full-
  []
 
 [3 <./figures/fig1_architecture.pdf>] (./tables/tab3_prop1_hnsw.tex) [4]
-<figures/fig2_prop1_same_quantile95.pdf, id=436, 522.34926pt x 203.91417pt>
+<figures/fig2_prop1_same_quantile95.pdf, id=368, 522.34926pt x 203.91417pt>
 File: figures/fig2_prop1_same_quantile95.pdf Graphic file (type pdf)
 <use figures/fig2_prop1_same_quantile95.pdf>
 Package pdftex.def Info: figures/fig2_prop1_same_quantile95.pdf  used on input 
-line 156.
+line 159.
 (pdftex.def)             Requested size: 252.94499pt x 98.74268pt.
-<figures/fig3_pg18_hnsw_million_and_concurrency.pdf, id=437, 525.10246pt x 204.
+<figures/fig3_pg18_hnsw_million_and_concurrency.pdf, id=369, 525.10246pt x 204.
 17479pt>
 File: figures/fig3_pg18_hnsw_million_and_concurrency.pdf Graphic file (type pdf
 )
 <use figures/fig3_pg18_hnsw_million_and_concurrency.pdf>
 Package pdftex.def Info: figures/fig3_pg18_hnsw_million_and_concurrency.pdf  us
-ed on input line 163.
+ed on input line 166.
 (pdftex.def)             Requested size: 252.94499pt x 98.35172pt.
 
 (./tables/tab4_ckks.tex) [5 <./figures/fig2_prop1_same_quantile95.pdf> <./figur
 es/fig3_pg18_hnsw_million_and_concurrency.pdf>]
-<figures/fig4_ckks_1ct_scaling_and_crossover.pdf, id=504, 525.31517pt x 208.591
+<figures/fig4_ckks_1ct_scaling_and_crossover.pdf, id=439, 525.31517pt x 208.591
 3pt>
 File: figures/fig4_ckks_1ct_scaling_and_crossover.pdf Graphic file (type pdf)
 <use figures/fig4_ckks_1ct_scaling_and_crossover.pdf>
 Package pdftex.def Info: figures/fig4_ckks_1ct_scaling_and_crossover.pdf  used 
-on input line 182.
+on input line 185.
 (pdftex.def)             Requested size: 252.94499pt x 100.43777pt.
  [6 <./figures/fig4_ckks_1ct_scaling_and_crossover.pdf>]
 LaTeX Font Info:    Font shape `OT1/pcr/m/it' in size <9.53561> not available
-(Font)              Font shape `OT1/pcr/m/sl' tried instead on input line 209.
+(Font)              Font shape `OT1/pcr/m/sl' tried instead on input line 211.
  (./tables/tab10_v8_tdsc_security_dependability.tex
-Overfull \vbox (1.00731pt too high) detected at line 25
+Overfull \vbox (1.00731pt too high) detected at line 26
  []
 
 ) [7]
-LaTeX Font Info:    Trying to load font information for TS1+ppl on input line 2
-28.
- (/usr/share/texlive/texmf-dist/tex/latex/psnfss/ts1ppl.fd
-File: ts1ppl.fd 2001/06/04 font definitions for TS1/ppl.
-)
-Underfull \hbox (badness 1648) in paragraph at lines 228--229
-\OT1/ppl/m/n/9.53561 (+20) Table []6[] (Panel C) and Fig. []5[](c) ver-ify nati
-ve-C de-
- []
-
-
-Underfull \hbox (badness 7740) in paragraph at lines 228--229
-\OT1/ppl/m/n/9.53561 (+20) for $\OT1/cmr/m/n/10 98$\OT1/ppl/m/n/9.53561 (+20) -
-datagram \OT1/pcr/m/n/9.53561 1-CT \OT1/ppl/m/n/9.53561 (+20) re-sponses (\TS1/
-ppl/m/n/9.53561 (+20) §[]\OT1/ppl/m/n/9.53561 (+20) 3[]). Dual-epoch
- []
-
-<figures/fig9_v8_tdsc_laa_and_dependability.pdf, id=554, 532.74086pt x 201.2992
+<figures/fig9_v8_tdsc_laa_and_dependability.pdf, id=490, 532.74086pt x 201.2992
 1pt>
 File: figures/fig9_v8_tdsc_laa_and_dependability.pdf Graphic file (type pdf)
 <use figures/fig9_v8_tdsc_laa_and_dependability.pdf>
 Package pdftex.def Info: figures/fig9_v8_tdsc_laa_and_dependability.pdf  used o
-n input line 232.
+n input line 234.
 (pdftex.def)             Requested size: 507.57408pt x 191.79524pt.
 
-Underfull \hbox (badness 1776) in paragraph at lines 244--245
-\OT1/ppl/m/n/9.53561 (+20) billing only server vCPU time with com-pact
+Underfull \hbox (badness 10000) in paragraph at lines 245--246
+\OT1/ppl/m/n/9.53561 (+20) (\TS1/ppl/m/n/9.53561 (+20) $$\OT1/cmr/m/n/10 0\OML/
+cmm/m/it/10 :\OT1/cmr/m/n/10 2264$\OT1/ppl/m/n/9.53561 (+20) /\TS1/ppl/m/n/9.53
+561 (+20) $$\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 2216$\OT1/ppl/m/
+n/9.53561 (+20) /\TS1/ppl/m/n/9.53561 (+20) $$\OT1/cmr/m/n/10 0\OML/cmm/m/it/10
+ :\OT1/cmr/m/n/10 1896$ \OT1/ppl/m/n/9.53561 (+20) per vCPU-h and
  []
 
 
-Underfull \hbox (badness 1755) in paragraph at lines 244--245
-\OT1/ppl/m/n/9.53561 (+20) ap-ply-ing the uni-fied re-gional GCP CPU-plus-
+Underfull \hbox (badness 10000) in paragraph at lines 245--246
+\TS1/ppl/m/n/9.53561 (+20) $$\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10
+ 12$\OT1/ppl/m/n/9.53561 (+20) /\TS1/ppl/m/n/9.53561 (+20) $$\OT1/cmr/m/n/10 0\
+OML/cmm/m/it/10 :\OT1/cmr/m/n/10 12$\OT1/ppl/m/n/9.53561 (+20) /\TS1/ppl/m/n/9.
+53561 (+20) $$\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 085$ \OT1/ppl/
+m/n/9.53561 (+20) per GiB egress in
  []
 
 
-Underfull \hbox (badness 2253) in paragraph at lines 244--245
-\OT1/ppl/m/n/9.53561 (+20) h and \TS1/ppl/m/n/9.53561 (+20) $$\OT1/cmr/m/n/10 0
-\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 12$\OT1/ppl/m/n/9.53561 (+20) /\TS1/ppl/m/n/9
-.53561 (+20) $$\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 12$\OT1/ppl/m
-/n/9.53561 (+20) /\TS1/ppl/m/n/9.53561 (+20) $$\OT1/cmr/m/n/10 0\OML/cmm/m/it/1
-0 :\OT1/cmr/m/n/10 085$ \OT1/ppl/m/n/9.53561 (+20) per GiB egress in
- []
-
-
-Underfull \hbox (badness 4181) in paragraph at lines 244--245
+Underfull \hbox (badness 4181) in paragraph at lines 245--246
 \OT1/ppl/m/n/9.53561 (+20) queries, whereas 1-CT slot ag-gre-ga-tion cuts
  []
 
-[8] (./main.bbl [9 <./figures/fig9_v8_tdsc_laa_and_dependability.pdf>])
+
+Underfull \hbox (badness 3525) in paragraph at lines 245--246
+\OT1/ppl/m/n/9.53561 (+20) con-fi-den-tial queries con-sti-tute $\OT1/cmr/m/n/1
+0 25%$ \OT1/ppl/m/n/9.53561 (+20) along-side
+ []
+
+[8] [9 <./figures/fig9_v8_tdsc_laa_and_dependability.pdf>] (./main.bbl)
 [10] (./main.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 68423ECB327A44A3A0F2BFD80864A7CA;6662.
+(rerunfilecheck)             Checksum: 06874E0EC075FC70A5886CC6305512EF;6700.
  ) 
 Here is how much of TeX's memory you used:
- 15194 strings out of 469438
- 240766 string characters out of 5468409
- 722987 words of memory out of 5000000
- 42898 multiletter control sequences out of 15000+600000
- 723360 words of font info for 583 fonts, out of 8000000 for 9000
+ 15195 strings out of 469438
+ 240775 string characters out of 5468409
+ 727885 words of memory out of 5000000
+ 42900 multiletter control sequences out of 15000+600000
+ 723112 words of font info for 583 fonts, out of 8000000 for 9000
  59 hyphenation exceptions out of 8191
- 75i,16n,79p,1727b,736s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,16n,79p,2113b,738s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></us
 r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx7.pfb></usr/share
 /texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx8.pfb></usr/share/texliv
@@ -756,22 +792,24 @@ sr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/share
 /texmf-dist/fonts/type1/public/amsfonts/cm/cmss10.pfb></usr/share/texlive/texmf
 -dist/fonts/type1/public/amsfonts/cm/cmss8.pfb></usr/share/texlive/texmf-dist/f
 onts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/t
-ype1/public/amsfonts/cm/cmsy7.pfb></usr/share/texlive/texmf-dist/fonts/type1/pu
-blic/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/am
-sfonts/symbols/msbm10.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/courie
-r/ucrb8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb>
-</usr/share/texlive/texmf-dist/fonts/type1/urw/courier/ucrro8a.pfb></usr/share/
-texlive/texmf-dist/fonts/type1/urw/helvetic/uhvb8a.pfb></usr/share/texlive/texm
-f-dist/fonts/type1/urw/helvetic/uhvr8a.pfb></usr/share/texlive/texmf-dist/fonts
-/type1/urw/helvetic/uhvro8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/
-palatino/uplb8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/palatino/upl
-bi8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/palatino/uplr8a.pfb></u
-sr/share/texlive/texmf-dist/fonts/type1/urw/palatino/uplri8a.pfb></usr/share/te
-xlive/texmf-dist/fonts/type1/urw/zapfding/uzdr.pfb>
-Output written on main.pdf (10 pages, 640787 bytes).
+ype1/public/amsfonts/cm/cmsy5.pfb></usr/share/texlive/texmf-dist/fonts/type1/pu
+blic/amsfonts/cm/cmsy6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/am
+sfonts/cm/cmsy7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/
+cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols
+/msbm10.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/courier/ucrb8a.pfb><
+/usr/share/texlive/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb></usr/share/te
+xlive/texmf-dist/fonts/type1/urw/courier/ucrro8a.pfb></usr/share/texlive/texmf-
+dist/fonts/type1/urw/helvetic/uhvb8a.pfb></usr/share/texlive/texmf-dist/fonts/t
+ype1/urw/helvetic/uhvr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/hel
+vetic/uhvro8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/palatino/uplb8
+a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/palatino/uplbi8a.pfb></usr
+/share/texlive/texmf-dist/fonts/type1/urw/palatino/uplr8a.pfb></usr/share/texli
+ve/texmf-dist/fonts/type1/urw/palatino/uplri8a.pfb></usr/share/texlive/texmf-di
+st/fonts/type1/urw/zapfding/uzdr.pfb>
+Output written on main.pdf (10 pages, 638935 bytes).
 PDF statistics:
- 855 PDF objects out of 1000 (max. 8388607)
- 485 compressed objects within 5 object streams
+ 800 PDF objects out of 1000 (max. 8388607)
+ 477 compressed objects within 5 object streams
  100 named destinations out of 1000 (max. 500000)
  142018 words of extra memory for PDF output out of 154059 (max. 10000000)
 

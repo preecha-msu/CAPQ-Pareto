@@ -1,0 +1,6 @@
+epoch_horizon_queries_QE,full_corpus_refresh_bytes,full_corpus_refresh_mib,retained_client_ram_kib,client_local_sample_ms,amortized_extra_bytes_per_query,amortized_overhead_vs_1ct_pct,server_anchor_index_leakage_bits
+500,6291456,6.00,288.56,0.036,12582.91,9.525,0.00
+1000,6291456,6.00,288.56,0.036,6291.46,4.763,0.00
+5000,6291456,6.00,288.56,0.036,1258.29,0.953,0.00
+10000,6291456,6.00,288.56,0.036,629.15,0.476,0.00
+50000,6291456,6.00,288.56,0.036,125.83,0.095,0.00

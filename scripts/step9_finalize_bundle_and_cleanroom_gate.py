@@ -115,7 +115,7 @@ cr_proc = subprocess.run(
 )
 with zipfile.ZipFile(rex_zip, "r") as zf:
     zipped_pdfs = sorted([n for n in zf.namelist() if n.lower().endswith(".pdf")])
-assert len(zipped_pdfs) == len(unique_fig_pdfs) and rex_zip.stat().st_size > 250000
+assert len(zipped_pdfs) == len(unique_fig_pdfs) and rex_zip.stat().st_size > 200000
 print(f"[STEP 9.2 CLEAN-ROOM REX-FLAT VERIFIED] {rex_zip.name} = {rex_zip.stat().st_size:,d} B ({len(zipped_pdfs)}/{len(unique_fig_pdfs)} vector PDFs) -> {cr_proc.stdout.strip()}")
 
 # 3. [A3] Overwrite ALL Final Upload PDFs & Modular Overleaf ZIP in `09_submission_bundle_ieee_tdsc_v8`

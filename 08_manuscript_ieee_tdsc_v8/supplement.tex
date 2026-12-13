@@ -18,10 +18,14 @@
 \extrafloats{64}
 \emergencystretch=2em
 \begin{document}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+
 \title{Electronic Supplementary Material for ``CAPQ-Pareto: Dependable Post-Quantum Session Pooling, Spot-Checked Single-Ciphertext Retrieval, and Fail-Closed WAN Failover Across Cloud-Edge Vector-SQL Streams''}
 \author{Preecha~Noiumkar,~\IEEEmembership{Member,~IEEE}\\
 \small Department of Information Technology, Faculty of Informatics, Mahasarakham University, Maha Sarakham 44150, Thailand\\
-Repository: \protect\url{https://github.com/preecha-msu/CAPQ-Pareto/tree/v8-tdsc} (permanent Zenodo archive: \url{})}
+Repository: \protect\url{https://github.com/preecha-msu/CAPQ-Pareto/tree/v8-tdsc}}
 \markboth{IEEE TRANSACTIONS ON DEPENDABLE AND SECURE COMPUTING --- SUPPLEMENTARY MATERIAL}{NOIUMKAR: CAPQ-PARETO SUPPLEMENTARY MATERIAL}
 \maketitle
 
@@ -121,12 +125,13 @@ Tables~1--2 and Figs.~S1--S6 provide the granular link-bandwidth crossover sched
 \FloatBarrier
 \onecolumn
 
-\section{Proofs of Proposition~3 (Triangle-Inequality Margin, Discrete Log-Concavity, Multi-Epoch Refresh \& $N=200$ Binomial GoF Audit)}
-\textbf{Proof of Proposition~3:} (1) \emph{Triangle-Inequality Margin \& Zero-Slack Trap:} Let $\eta_a = \tilde{s}_a - \hat{s}_a$ denote the combined depth-2 CKKS decryption plus \texttt{FP32} cache rounding residual on anchor or zero-slack slot $a$, bounded empirically by $\epsilon_{\max} = 0.001116 < \tau_{\mathrm{FP32}} = 0.0060$. Under benign execution ($\delta=0$), $|\eta_a| \le \epsilon_{\max} < \tau_{\mathrm{FP32}}$ yields zero false alarms; under additive tampering $|\delta| \ge \tau_{\mathrm{FP32}} + \epsilon_{\max} = 0.0071$, the reverse triangle inequality guarantees $|\eta_a + \delta| \ge |\delta| - |\eta_a| \ge \tau_{\mathrm{FP32}} + \epsilon_{\max} - \epsilon_{\max} = \tau_{\mathrm{FP32}}$ on every touched anchor, while cyclic Galois spills into $\{3072+128z\}_{z=0}^7$ fail closed at $100.0\%$ ($50/50$). (2) \emph{Stratified Hypergeometric Law \& Discrete Log-Concavity:} Independent without-replacement sampling of $k=6$ anchors in each bucket $b \in \{1,\dots,r\}$ ($B_{\max}=128$) gives evasion probability $E(s_b)=\binom{B_{\max}-k}{s_b}/\binom{B_{\max}}{s_b}$ and joint detection $1-\prod_{b=1}^r E(s_b)$. For $1 \le x < B_{\max}-k$, $g(x)=\ln E(x)=\sum_{j=0}^{k-1}\ln(1-\frac{x}{B_{\max}-j})$ satisfies $\Delta^2 g(x) = \sum_{j=0}^{k-1}\ln\bigl[1 - \frac{1}{(B_{\max}-j-x)^2}\bigr] < 0$, and for $x \ge B_{\max}-k$, $E(x)=0$; hence $1-E(s) \ge 1-\prod_{b=1}^r E(s_b)$ whenever $\sum_b s_b = s$, proving single-bucket concentration never lowers detection. (3) \emph{Intra-Epoch Fixed-Victim Dependency vs.\ Multi-Epoch Refresh:} If an adversary corrupts independent random slot subsets across $Q$ silent-suppressed queries, evasion compounds as $(1-P_{\mathrm{det}})^Q$ ($96.2\%$ at $s=8, Q=10$). Conversely, repeatedly corrupting the \emph{identical} victim tuple indices within a static epoch ($E=1$) intersects the same cached anchor set ($37.5\%$ across $Q=10$), whereas refreshing cached anchors across $E$ independent maintenance epochs restores geometric accumulation $1-(1-P_{\mathrm{det}})^E$ ($97.9\%$ at $s=8, E=10$).
+\section{Proofs of Proposition~3, Oblivious $6.00$~MiB Epoch Refresh, Symmetric Baseline Suite \& Top-10 Hijack Audit}\label{sec:supp_prop3}
+\textbf{Proof of Proposition~3 \& Oblivious Anchor Acquisition:} (1) \emph{Zero-Leakage Full-Bucket Bootstrap \& Refresh:} Requesting only $k=6$ tuples per cluster would reveal anchor positions to the server. Instead, during bootstrap and periodic epoch refresh, the client streams all $K_c \times B_{\max} = 96 \times 128 = 12,288$ \texttt{FP32} vectors ($6,291,456$~B $= 6.00$~MiB) and samples $k=6$ anchors per cluster locally in $0.036$~ms, retaining $295,488$~B ($288.56$~KiB) in RAM while leaking $0.00$~bits of anchor identity. Amortized over $Q_E = 10,000$ queries, refresh traffic adds $+629.15$~B/query ($+0.48\%$ over the 132,103~B \texttt{1-CT}; $+4.76\%$ at $Q_E = 1,000$). (2) \emph{Triangle-Inequality Margin:} With benign residual supremum $\epsilon_{\max} = 0.001116 < \tau_{\mathrm{FP32}} = 0.0060$, any anchor perturbation $|\delta| \ge \tau_{\mathrm{FP32}} + \epsilon_{\max} = 0.0071$ satisfies $|\eta_a + \delta| \ge |\delta| - \epsilon_{\max} \ge \tau_{\mathrm{FP32}}$ deterministically, while Galois spills into $\{3072+128z\}_{z=0}^7$ trigger at $100.0\%$ ($50/50$). (3) \emph{Discrete Log-Concavity:} $g(x)=\ln[\binom{B_{\max}-k}{x}/\binom{B_{\max}}{x}]$ satisfies $\Delta^2 g(x) < 0$ for $1 \le x < B_{\max}-k$ (and $E(x)=0$ for $x \ge B_{\max}-k$), so single-bucket concentration $(s,0,\dots,0)$ never lowers detection relative to multi-bucket spreading. (4) \emph{Post-Drop Non-Observability \& Multi-Epoch Refresh:} Silent fail-closed suppression leaks $0/6$ anchors provided post-drop client behavior (query pacing, absence of immediate retries) is indistinguishable from benign completion; fixed-victim tampering within one static epoch ($E=1$) remains at $37.5\%$ across $Q=10$ queries and compounds as $1-(1-P_{\mathrm{det}})^E$ across refreshed epochs ($97.9\%$ at $E=10$).
 
 \begin{table*}[!t]
 \centering
 \caption{High-Power $N=200$ C++ OpenFHE Trials per Stratified Attack Topology ($k=6$ Persistent \texttt{FP32} Anchors/Cluster, $r=3, M=384, \delta=0.020$): Empirical Detection, $95\%$ Wilson CIs, and Exact Two-Sided Binomial Goodness-of-Fit $p$-Values}
+\label{tab:supp_gof}
 \setlength{\tabcolsep}{4.5pt}
 \footnotesize
 \begin{adjustbox}{max width=\textwidth}
@@ -150,16 +155,42 @@ Attack Topology & Tampered $s$ & OpenFHE Trials $N$ & Detected $k$ & Empirical (
 \end{adjustbox}
 \end{table*}
 
+\begin{table*}[!t]
+\centering
+\caption{Empirical Top-10 Ranking Hijack vs.\ Spot-Check Stealth Audit in C++ OpenFHE ($N=100$ Encrypted Queries/Row, $k=6$ Anchors/Cluster): Blind Random Promotion vs.\ Worst-Case Rank-11 Surgical Oracle}
+\label{tab:supp_hijack}
+\setlength{\tabcolsep}{5.0pt}
+\footnotesize
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Adversary Targeting Mode & Boosted Slots $s$ & Additive Boost $+\delta$ & OpenFHE Queries $N$ & Top-10 Set Altered (\%) & Caught by Spot-Check (\%) & \textbf{Undetected Top-10 Hijack (\%)} \\
+\midrule
+\texttt{RandomNonTop10\_Promotion} & $1$ & $0.020$ & $100$ & $6.0\%$ & $3.0\%$ & $\mathbf{6.0\%}$ \\
+\texttt{RandomNonTop10\_Promotion} & $1$ & $0.050$ & $100$ & $9.0\%$ & $7.0\%$ & $\mathbf{8.0\%}$ \\
+\texttt{RandomNonTop10\_Promotion} & $1$ & $0.120$ & $100$ & $29.0\%$ & $5.0\%$ & $\mathbf{28.0\%}$ \\
+\texttt{OracleRank11\_SurgicalBoost} & $1$ & $0.020$ & $100$ & $100.0\%$ & $7.0\%$ & $\mathbf{93.0\%}$ \\
+\texttt{OracleRank11\_SurgicalBoost} & $1$ & $0.080$ & $100$ & $100.0\%$ & $7.0\%$ & $\mathbf{93.0\%}$ \\
+\texttt{BlindSubtleBoost\_s8} & $8$ & $0.050$ & $100$ & $41.0\%$ & $32.0\%$ & $\mathbf{28.0\%}$ \\
+\texttt{BlindSubtleBoost\_s16} & $16$ & $0.050$ & $100$ & $64.0\%$ & $51.0\%$ & $\mathbf{29.0\%}$ \\
+\texttt{BlindSubtleBoost\_s32} & $32$ & $0.050$ & $100$ & $89.0\%$ & $86.0\%$ & $\mathbf{13.0\%}$ \\
+\texttt{BlindSubtleBoost\_s64} & $64$ & $0.050$ & $100$ & $100.0\%$ & $99.0\%$ & $\mathbf{1.0\%}$ \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table*}
+
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=0.94\textwidth]{figures/fig_s7_v8_dummy_1ct_and_skew_kl.pdf}
-\caption{Supplementary Fig.~S7: (a) Persistent \texttt{FP32}+Slack8 ($288.56$~KiB, $\tau_{\mathrm{FP32}}=6.0\times 10^{-3}$, $\tau_{\mathrm{FP32}}+\epsilon_{\max}=0.0071$) vs.\ \texttt{INT8}+Slack8 ($72.56$~KiB) step curves ($N=80$/point); (b) Direct \texttt{1-CT} slot scaling across $M \in [128, 3072]$ at invariant $129.01$~KiB (132,103~B).}
+\caption{(a) Persistent \texttt{FP32}+Slack8 ($288.56$~KiB, $\tau_{\mathrm{FP32}}=6.0\times 10^{-3}$, $\tau_{\mathrm{FP32}}+\epsilon_{\max}=0.0071$) vs.\ \texttt{INT8}+Slack8 ($72.56$~KiB) step curves ($N=80$/point); (b) Direct \texttt{1-CT} slot scaling across $M \in [128, 3072]$ at invariant $129.01$~KiB (132,103~B).}
 \label{fig:s7_v8}
 \end{figure*}
 
 \begin{table*}[!t]
 \centering
 \caption{Complete 30-Cell Kerckhoffs Policy-Aware Multi-Probe LAA Sweep With Direct In-Cell C++ OpenFHE Execution ($K_c=96, B_{\max}=128, N_q=5,000$/Cell, $25$ Permutations/Cell, Disjoint Queries)}
+\label{tab:supp_laa30}
 \setlength{\tabcolsep}{3.5pt}
 \footnotesize
 \begin{adjustbox}{max width=\textwidth}
@@ -259,7 +290,7 @@ Table~\ref{tab:factorial} and Fig.~\ref{fig:fact_leak}(a) analyze the $2^5 \time
 \input{tables/tab8_wan.tex}
 
 \section{Full 64-Character SHA-256 Provenance Manifest}
-Every digest below is programmatically verified to contain all \textbf{64 hexadecimal characters} (no truncation) and matches \nolinkurl{SHA256SUMS_V6.txt} in \url{https://github.com/preecha-msu/CAPQ-Pareto/tree/v8-tdsc} (permanent Zenodo archive: \url{}).
+Every digest below is programmatically verified to contain all \textbf{64 hexadecimal characters} (no truncation) and matches \nolinkurl{SHA256SUMS_V6.txt} in \url{https://github.com/preecha-msu/CAPQ-Pareto/tree/v8-tdsc}.
 
 \begin{table}[!ht]
 \centering
@@ -317,7 +348,8 @@ Every digest below is programmatically verified to contain all \textbf{64 hexade
 
 \begin{table*}[!t]
 \centering
-\caption{Zero-Estimation IEEE TDSC Stratified Spot-Check, Binomial GoF, Baselines, Multi-Epoch, Blind-Client Binary Cache, and Policy-Aware LAA Artifacts (64-Hex SHA-256)}
+\caption{Empirical Security, Stratified Spot-Check, Symmetric Baselines, Top-10 Hijack, Oblivious Refresh, Blind-Client Binary Cache, and Policy-Aware LAA Artifacts (64-Hex SHA-256)}
+\label{tab:supp_v8_sha}
 \footnotesize
 \begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{@{}ll@{}}
@@ -326,7 +358,10 @@ Raw Experimental CSV / Binary Artifact (In-Repo \texttt{06\_experiments\_results
 \midrule
 \texttt{v8\_tdsc\_canary\_threshold\_adaptive\_curve.csv} ($N=200$/Topology + $N=80$/pt Step + Galois Spill) & \texttt{369a51937b766f24c827cae2c8d5b413e13c016d9ae1ebb7bbd4e6d9d03b232b} \\
 \texttt{v8\_tdsc\_stratified\_binomial\_ci\_gof.csv} ($95\%$ Wilson CIs \& Exact Binomial GoF $p$-Values) & \texttt{9de8715a32b8af64d5d432d4c2c1cf3d3a30bba747f20e91476bb90857136a1d} \\
-\texttt{v8\_tdsc\_spotcheck\_baselines\_and\_multiquery.csv} (Real OpenFHE Attacks on \texttt{B0}, \texttt{B1} \& \texttt{B2}) & \texttt{4c89fa3e1273f6f9a6c9faa37a6bac65448af55d4e78f329d5bf2e1ad2013713} \\
+\texttt{v8\_tdsc\_symmetric\_6attack\_baselines.csv} (Symmetric 6-Attack Suite Across \texttt{B0}, \texttt{B1} \& \texttt{B2}) & \texttt{69d27cbb3860bd5f4883d21dc9277bb9ad7428bd85cc1b5a6c08c0e67df27fde} \\
+\texttt{v8\_tdsc\_top10\_hijack\_vs\_stealth.csv} (Empirical Top-10 Ranking Hijack vs.\ Stealth Audit) & \texttt{45e2eaa49dcca0e80ff3f2d0dc0364a2e5cc6e22aa26530b8dcbf67751a20036} \\
+\texttt{v8\_tdsc\_oblivious\_6mib\_epoch\_refresh.csv} ($6.00$~MiB Full-Corpus Stream \& Amortized Cost) & \texttt{28c22e822ce14b4c1260eda021514125eb33293bd736b124791c43afd8ec28e5} \\
+\texttt{v8\_tdsc\_spotcheck\_baselines\_and\_multiquery.csv} (Baseline Overhead \& Verification Timing) & \texttt{4c89fa3e1273f6f9a6c9faa37a6bac65448af55d4e78f329d5bf2e1ad2013713} \\
 \texttt{v8\_tdsc\_multiquery\_and\_oracle\_audit.csv} (OpenFHE Random-$Q$, Fixed-Victim Epoch $E$ \& $128$-Probe Oracle) & \texttt{8be78d25c5c863937e9071c84b3321c5adeaf698c045bae76b26cdaffde68501} \\
 \texttt{v8\_tdsc\_client\_fp32\_anchor\_cache\_288kib.bin} ($295,488$-Byte Persistent \texttt{FP32} Bootstrap Cache) & \texttt{3b57ebc1ecf4fe2a8ec89c350e52468fef1dcf875d1535bafc62b0aa90ab53f3} \\
 \texttt{v8\_tdsc\_blind\_client\_spec\_traces.bin} ($370$ Decrypted OpenFHE + $8$-Slack Blind-Verifier Traces) & \texttt{c94aa1bcf3c7e27a02c6ad50891d44e96cd157b56a88514b317174b10d397f93} \\
