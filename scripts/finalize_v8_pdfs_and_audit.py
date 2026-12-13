@@ -627,10 +627,16 @@ assert supp_ovf == 0.0 and cover_pages == 1, f"Supp/Cover gate failed: supp_ovf=
 print("\n=== [PROCESS 4] RUNNING 18-POINT RENDERED PDF-TO-CSV CROSS-CONSISTENCY VERIFIER ===")
 s_ms = str(V8_MS.resolve()).replace("\\", "/")
 wsl_ms = f"/mnt/{s_ms[0].lower()}{s_ms[2:]}"
-pdf_main_txt = subprocess.run(["wsl", "-e", "pdftotext", f"{wsl_ms}/main.pdf", "-"],
-                              capture_output=True, text=True, encoding="utf-8", errors="replace", check=True).stdout
-pdf_supp_txt = subprocess.run(["wsl", "-e", "pdftotext", f"{wsl_ms}/supplement.pdf", "-"],
-                              capture_output=True, text=True, encoding="utf-8", errors="replace", check=True).stdout
+def norm_pdf_text(raw: str) -> str:
+    t = raw.replace("-\n", "-")
+    t = re.sub(r"(\d),\s+(\d{3})", r"\1,\2", t)
+    t = re.sub(r"\s*/\s*", "/", t)
+    return t
+
+pdf_main_txt = norm_pdf_text(subprocess.run(["wsl", "-e", "pdftotext", f"{wsl_ms}/main.pdf", "-"],
+                              capture_output=True, text=True, encoding="utf-8", errors="replace", check=True).stdout)
+pdf_supp_txt = norm_pdf_text(subprocess.run(["wsl", "-e", "pdftotext", f"{wsl_ms}/supplement.pdf", "-"],
+                              capture_output=True, text=True, encoding="utf-8", errors="replace", check=True).stdout)
 
 checks = [
     ("01/18 12-Page Exact IEEE CS Free Limit ($0 APC)", main_pages == 12),
