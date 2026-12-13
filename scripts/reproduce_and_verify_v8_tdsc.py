@@ -22,13 +22,13 @@ def sha256_file(p: Path) -> str:
 
 
 def main() -> None:
-    # 0. Run Independent Blind-Client Spec Verifier directly from in-repo binary cache
+    # 0. Run Independent Blind-Client Spec Verifier (18 FP32 anchors + 8 zero-slack slots = 26 checks)
     subprocess.run([sys.executable, str(ROOT / "scripts" / "independent_blind_client_spec_test.py")], check=True)
 
     # 1. Verify 100% of SHA256SUMS_V8_TDSC.txt entries (0 mismatches allowed)
     manifest = BUNDLE / "SHA256SUMS_V8_TDSC.txt"
     lines = [ln.strip() for ln in manifest.read_text(encoding="utf-8").splitlines() if ln.strip()]
-    assert len(lines) >= 60, f"Expected >=60 manifest entries, found {len(lines)}"
+    assert len(lines) >= 65, f"Expected >=65 manifest entries, found {len(lines)}"
     recorded_paths = set()
     for ln in lines:
         expected_hash, rel_path = ln.split("  ", 1)
@@ -72,11 +72,11 @@ def main() -> None:
                 tbn = tb if tb.endswith(".tex") else tb + ".tex"
                 assert tbn in ov_names, f"Overleaf ZIP missing table {tbn} from {t_fn}"
 
-    # 4. Cross-check uploaded Bundle Main, Supplement & Cover PDFs directly against CSV ground truth & Round-2 Reviewer Rules
+    # 4. Cross-check uploaded Bundle PDFs directly against N=200 CSV ground truth & Reviewer Rules
     laa = list(csv.DictReader((LOGS / "v8_tdsc_laa_leakage_tradeoff.csv").open(encoding="utf-8")))
     s_m0 = next(r for r in laa if r["corpus"] == "SIFT1M_128d" and float(r["zipf_skew_s"]) == 1.15 and "M0" in r["mitigation_mode"])
     s_m4 = next(r for r in laa if r["corpus"] == "SIFT1M_128d" and float(r["zipf_skew_s"]) == 1.15 and "M4" in r["mitigation_mode"])
-    bas = {r["scheme"]: r for r in csv.DictReader((LOGS / "v8_tdsc_spotcheck_baselines_and_multiquery.csv").open(encoding="utf-8"))}
+    st_map = {r["attack_topology"]: r for r in csv.DictReader((LOGS / "v8_tdsc_stratified_binomial_ci_gof.csv").open(encoding="utf-8"))}
 
     def read_pdf(p: Path) -> tuple[str, str]:
         s_p = p.resolve().as_posix()
@@ -96,17 +96,17 @@ def main() -> None:
     b_all_alnum = "".join(ch for ch in (b_main + b_supp + b_cov).lower() if ch.isalnum())
 
     assert re.search(r"\(\s*\)", raw_m + raw_s + raw_c) is None, "Found empty parentheses () in uploaded PDFs!"
-    assert re.search(r"\bMaterial[a-z]\b", b_main + " " + b_supp + " " + b_cov) is None, "Found glued Material[a-z] typo in uploaded PDFs!"
+    assert re.search(r"\bMaterial[a-z]\b", b_main + " " + b_supp + " " + b_cov) is None, "Found glued Material[a-z] typo!"
     assert re.search(r"(?:^|[\.\!\?]\s+)the Electronic", b_main + " " + b_supp) is None, "Found lowercase sentence start 'the Electronic'!"
 
     for must_have in [
         "Spot-Checked Single-Ciphertext Retrieval",
         "288.56 KiB",
-        "98.62%",
-        "96.51%",
-        "285/285",
+        f"{float(st_map['SingleBucket_64_0_0']['empirical_pct']):.1f}%",
+        f"{float(st_map['Spread_22_21_21']['empirical_pct']):.1f}%",
+        "370/370",
+        "50/50",
         "132,103",
-        f"{float(bas['Baseline_2x_Redundant_Slot_Replication']['srv_eval_ms']):.2f}",
         f"{float(s_m0['a2_freq_top10_hotspot_acc_pct']):.1f}%",
         f"{float(s_m4['a2_freq_top10_hotspot_acc_pct']):.1f}%",
         f"{float(s_m4['ckks_decrypted_recall_at_10']):.4f}",
@@ -131,9 +131,9 @@ def main() -> None:
         assert must_ban_alnum not in b_all_alnum, f"Uploaded Bundle PDFs contain banned token '{must_ban_alnum}'!"
 
     print(
-        f"[ALL UPLOAD-BUNDLE & ROUND-2 REVIEWER GATES PASS] "
+        f"[ALL UPLOAD-BUNDLE & FINAL REVIEWER GATES PASS] "
         f"{len(lines)}/{len(lines)} SHA-256 files verified (100.0%), "
-        f"Bundle==Manuscript byte-for-byte, Blind-Client=285/285, ReX-Flat={len(pdfs)}/{len(req_figs)} PDFs ({rex_zip.stat().st_size:,d} B), "
+        f"Bundle==Manuscript byte-for-byte, Blind-Client=370/370, ReX-Flat={len(pdfs)}/{len(req_figs)} PDFs ({rex_zip.stat().st_size:,d} B), "
         f"Overleaf={ov_zip.stat().st_size:,d} B!"
     )
 

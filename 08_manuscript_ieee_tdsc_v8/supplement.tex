@@ -121,13 +121,39 @@ Tables~1--2 and Figs.~S1--S6 provide the granular link-bandwidth crossover sched
 \FloatBarrier
 \onecolumn
 
-\section{Proofs of Proposition~3 (Stratified \texttt{FP32} Spot-Check, Single-Bucket Concavity, Multi-Query \& Dual-Bloom Bounds)}
-\textbf{Proof of Proposition~3:} (1) \emph{Persistent Stratified \texttt{FP32} Cache Precision:} At bootstrap, the client caches $k=6$ unit-norm vectors per cluster in \texttt{IEEE-754 FP32} plus $1$-byte intra-bucket indices ($96 \times 6 \times 513 = 295,488$~B $= 288.56$~KiB). Rounding $d=128$ unit coordinates to \texttt{FP32} ($\varepsilon_{32}=2^{-24}$) perturbs inner products by at most $\sqrt{d}\varepsilon_{32} \approx 6.7\times 10^{-7} \ll \epsilon_{\mathrm{CKKS,max}}$ (measured benign max $|\Delta|=0.000952$), justifying $\tau_{\mathrm{FP32}}=0.0060$ ($100\%$ detection for $\delta \ge 0.0060$, $0\%$ false alarms). (2) \emph{Stratified Hypergeometric Law \& Single-Bucket Concentration Inequality:} Because anchors are sampled independently without replacement within each bucket $b \in \{1,\dots,r\}$ ($|B_b|=B_{\max}=128$), an adaptive slack-avoiding adversary corrupting $s_b$ candidate slots in bucket $b$ evades bucket $b$ with probability $E(s_b) = \binom{B_{\max}-k}{s_b}/\binom{B_{\max}}{s_b}$ and evades all $r$ buckets with $\prod_{b=1}^r E(s_b)$, yielding Eq.~(3). Taking logs, $g(x) = \ln E(x) = \sum_{j=0}^{k-1} \ln(1 - \frac{x}{B_{\max}-j})$ satisfies $g(x+1) - 2g(x) + g(x-1) = \sum_{j=0}^{k-1} \ln\bigl[1 - \frac{1}{(B_{\max}-j-x)^2}\bigr] < 0$ for all $1 \le x < B_{\max}-k$. By discrete strict concavity of $g(x)$ and $g(0)=0$, $g(s) < \sum_{b=1}^r g(s_b)$ whenever $\sum_b s_b = s \le B_{\max}-k$ with at least two positive summands, proving $1 - E(s) > 1 - \prod_{b=1}^r E(s_b)$: concentrating $s$ tampered slots into one bucket is \emph{strictly easier to detect} than spreading them across buckets (e.g., at $s=64, k=6$: single-bucket theory $98.62\%$, empirical $100.0\%$ vs.\ $3$-bucket spread theory $96.51\%$, empirical $95.0\%$). (3) \emph{Silent Fail-Closed Multi-Query Bound:} Suppressing client abort/retry notifications yields zero rejection-oracle leakage ($0.00/6$ anchors learned vs.\ $6.00/6$ under immediate-abort over $128$ single-slot probes) and accumulates detection $1-(1-P_{\mathrm{det}})^Q$ ($98.5\%$ at $s=8, Q=10$). (4) \emph{Independent Spec-Only Client Audit \& Steady-State Dual-Bloom:} An independent Python verifier reading only the $295,488$-byte cache file achieves $285/285$ ($100.00\%$) verdict parity with C++ OpenFHE; the $16$-KiB dual-Bloom register ($k=5, n=4,000$) achieves $0.154\%$ steady-state FP ($0.1492\%$ exact theory) at $8.7$~ns/packet.
+\section{Proofs of Proposition~3 (Triangle-Inequality Margin, Discrete Log-Concavity, Multi-Epoch Refresh \& $N=200$ Binomial GoF Audit)}
+\textbf{Proof of Proposition~3:} (1) \emph{Triangle-Inequality Margin \& Zero-Slack Trap:} Let $\eta_a = \tilde{s}_a - \hat{s}_a$ denote the combined depth-2 CKKS decryption plus \texttt{FP32} cache rounding residual on anchor or zero-slack slot $a$, bounded empirically by $\epsilon_{\max} = 0.001116 < \tau_{\mathrm{FP32}} = 0.0060$. Under benign execution ($\delta=0$), $|\eta_a| \le \epsilon_{\max} < \tau_{\mathrm{FP32}}$ yields zero false alarms; under additive tampering $|\delta| \ge \tau_{\mathrm{FP32}} + \epsilon_{\max} = 0.0071$, the reverse triangle inequality guarantees $|\eta_a + \delta| \ge |\delta| - |\eta_a| \ge \tau_{\mathrm{FP32}} + \epsilon_{\max} - \epsilon_{\max} = \tau_{\mathrm{FP32}}$ on every touched anchor, while cyclic Galois spills into $\{3072+128z\}_{z=0}^7$ fail closed at $100.0\%$ ($50/50$). (2) \emph{Stratified Hypergeometric Law \& Discrete Log-Concavity:} Independent without-replacement sampling of $k=6$ anchors in each bucket $b \in \{1,\dots,r\}$ ($B_{\max}=128$) gives evasion probability $E(s_b)=\binom{B_{\max}-k}{s_b}/\binom{B_{\max}}{s_b}$ and joint detection $1-\prod_{b=1}^r E(s_b)$. For $1 \le x < B_{\max}-k$, $g(x)=\ln E(x)=\sum_{j=0}^{k-1}\ln(1-\frac{x}{B_{\max}-j})$ satisfies $\Delta^2 g(x) = \sum_{j=0}^{k-1}\ln\bigl[1 - \frac{1}{(B_{\max}-j-x)^2}\bigr] < 0$, and for $x \ge B_{\max}-k$, $E(x)=0$; hence $1-E(s) \ge 1-\prod_{b=1}^r E(s_b)$ whenever $\sum_b s_b = s$, proving single-bucket concentration never lowers detection. (3) \emph{Intra-Epoch Fixed-Victim Dependency vs.\ Multi-Epoch Refresh:} If an adversary corrupts independent random slot subsets across $Q$ silent-suppressed queries, evasion compounds as $(1-P_{\mathrm{det}})^Q$ ($96.2\%$ at $s=8, Q=10$). Conversely, repeatedly corrupting the \emph{identical} victim tuple indices within a static epoch ($E=1$) intersects the same cached anchor set ($37.5\%$ across $Q=10$), whereas refreshing cached anchors across $E$ independent maintenance epochs restores geometric accumulation $1-(1-P_{\mathrm{det}})^E$ ($97.9\%$ at $s=8, E=10$).
+
+\begin{table*}[!t]
+\centering
+\caption{High-Power $N=200$ C++ OpenFHE Trials per Stratified Attack Topology ($k=6$ Persistent \texttt{FP32} Anchors/Cluster, $r=3, M=384, \delta=0.020$): Empirical Detection, $95\%$ Wilson CIs, and Exact Two-Sided Binomial Goodness-of-Fit $p$-Values}
+\setlength{\tabcolsep}{4.5pt}
+\footnotesize
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Attack Topology & Tampered $s$ & OpenFHE Trials $N$ & Detected $k$ & Empirical (\%) & $95\%$ Wilson CI & Stratified Theory (\%) & Exact Binomial GoF $p$ \\
+\midrule
+\texttt{SingleSlot\_1\_0\_0} & $1$ & $200$ & $9$ & $4.5\%$ & $[2.4\%, 8.3\%]$ & $4.69\%$ & $1.0000$ \\
+\texttt{Spread\_3\_3\_2} & $8$ & $200$ & $73$ & $36.5\%$ & $[30.1\%, 43.4\%]$ & $32.08\%$ & $0.1976$ \\
+\texttt{SingleBucket\_8\_0\_0} & $8$ & $200$ & $57$ & $28.5\%$ & $[22.7\%, 35.1\%]$ & $32.65\%$ & $0.2279$ \\
+\texttt{Spread\_6\_5\_5} & $16$ & $200$ & $106$ & $53.0\%$ & $[46.1\%, 59.8\%]$ & $54.25\%$ & $0.7234$ \\
+\texttt{SingleBucket\_16\_0\_0} & $16$ & $200$ & $99$ & $49.5\%$ & $[42.6\%, 56.4\%]$ & $55.89\%$ & $0.0749$ \\
+\texttt{Spread\_11\_11\_10} & $32$ & $200$ & $156$ & $78.0\%$ & $[71.8\%, 83.2\%]$ & $79.80\%$ & $0.5374$ \\
+\texttt{SingleBucket\_32\_0\_0} & $32$ & $200$ & $170$ & $85.0\%$ & $[79.4\%, 89.3\%]$ & $82.91\%$ & $0.5105$ \\
+\texttt{Spread\_22\_21\_21} & $64$ & $200$ & $195$ & $97.5\%$ & $[94.3\%, 98.9\%]$ & $96.51\%$ & $0.5647$ \\
+\texttt{SingleBucket\_64\_0\_0} & $64$ & $200$ & $197$ & $98.5\%$ & $[95.7\%, 99.5\%]$ & $98.62\%$ & $0.7581$ \\
+\texttt{Spread\_43\_43\_42} & $128$ & $200$ & $200$ & $100.0\%$ & $[98.1\%, 100.0\%]$ & $99.94\%$ & $1.0000$ \\
+\texttt{SingleBucket\_128\_0\_0} & $128$ & $200$ & $200$ & $100.0\%$ & $[98.1\%, 100.0\%]$ & $100.00\%$ & $1.0000$ \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table*}
 
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=0.94\textwidth]{figures/fig_s7_v8_dummy_1ct_and_skew_kl.pdf}
-\caption{Supplementary Fig.~S7: (a) Persistent \texttt{FP32} ($288.56$~KiB, $\tau_{\mathrm{FP32}}=6.0\times 10^{-3}$) vs.\ \texttt{INT8} ($72.56$~KiB, $\tau_{\mathrm{INT8}}=28.3\times 10^{-3}$) anchor step curves across $\delta \in [0, 35\times 10^{-3}]$; (b) Direct \texttt{1-CT} slot scaling across $M \in [128, 3072]$ at invariant $129.01$~KiB (132,103~B).}
+\caption{Supplementary Fig.~S7: (a) Persistent \texttt{FP32}+Slack8 ($288.56$~KiB, $\tau_{\mathrm{FP32}}=6.0\times 10^{-3}$, $\tau_{\mathrm{FP32}}+\epsilon_{\max}=0.0071$) vs.\ \texttt{INT8}+Slack8 ($72.56$~KiB) step curves ($N=80$/point); (b) Direct \texttt{1-CT} slot scaling across $M \in [128, 3072]$ at invariant $129.01$~KiB (132,103~B).}
 \label{fig:s7_v8}
 \end{figure*}
 
@@ -291,16 +317,19 @@ Every digest below is programmatically verified to contain all \textbf{64 hexade
 
 \begin{table*}[!t]
 \centering
-\caption{Zero-Estimation IEEE TDSC Stratified Spot-Check, Baselines, Multi-Query, and Policy-Aware LAA Raw CSV Telemetry (64-Hex SHA-256)}
+\caption{Zero-Estimation IEEE TDSC Stratified Spot-Check, Binomial GoF, Baselines, Multi-Epoch, Blind-Client Binary Cache, and Policy-Aware LAA Artifacts (64-Hex SHA-256)}
 \footnotesize
 \begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{@{}ll@{}}
 \toprule
-Raw Experimental CSV Telemetry Artifact (In-Repo \texttt{06\_experiments\_results/v8\_tdsc\_raw\_logs/}) & Full 64-Character SHA-256 Digest \\
+Raw Experimental CSV / Binary Artifact (In-Repo \texttt{06\_experiments\_results/v8\_tdsc\_raw\_logs/}) & Full 64-Character SHA-256 Digest \\
 \midrule
-\texttt{v8\_tdsc\_canary\_threshold\_adaptive\_curve.csv} (Persistent \texttt{FP32}/\texttt{INT8} Cache \& Stratified Topologies) & \texttt{fc57927c30abc6c798bf92b46851653ad6bcde9460b2ea1d30b3e33165f426af} \\
-\texttt{v8\_tdsc\_spotcheck\_baselines\_and\_multiquery.csv} (\texttt{B0} vs.\ Top-$32$ Fetch \texttt{B1} \& $2\times$ Slot Dup \texttt{B2}) & \texttt{9f4e429e5ad6b493f5f000bcc8ae0f8349908c0c8f8ee3d12b33ed3187120b41} \\
-\texttt{v8\_tdsc\_multiquery\_and\_oracle\_audit.csv} (Multi-Query $Q \in [1,20]$ \& Silent vs.\ Abort Oracle) & \texttt{deb4a7c6f83398729ab3f716c1995ad0c3586afa6ff4056342b3f476aadbd0cc} \\
+\texttt{v8\_tdsc\_canary\_threshold\_adaptive\_curve.csv} ($N=200$/Topology + $N=80$/pt Step + Galois Spill) & \texttt{369a51937b766f24c827cae2c8d5b413e13c016d9ae1ebb7bbd4e6d9d03b232b} \\
+\texttt{v8\_tdsc\_stratified\_binomial\_ci\_gof.csv} ($95\%$ Wilson CIs \& Exact Binomial GoF $p$-Values) & \texttt{9de8715a32b8af64d5d432d4c2c1cf3d3a30bba747f20e91476bb90857136a1d} \\
+\texttt{v8\_tdsc\_spotcheck\_baselines\_and\_multiquery.csv} (Real OpenFHE Attacks on \texttt{B0}, \texttt{B1} \& \texttt{B2}) & \texttt{4c89fa3e1273f6f9a6c9faa37a6bac65448af55d4e78f329d5bf2e1ad2013713} \\
+\texttt{v8\_tdsc\_multiquery\_and\_oracle\_audit.csv} (OpenFHE Random-$Q$, Fixed-Victim Epoch $E$ \& $128$-Probe Oracle) & \texttt{8be78d25c5c863937e9071c84b3321c5adeaf698c045bae76b26cdaffde68501} \\
+\texttt{v8\_tdsc\_client\_fp32\_anchor\_cache\_288kib.bin} ($295,488$-Byte Persistent \texttt{FP32} Bootstrap Cache) & \texttt{3b57ebc1ecf4fe2a8ec89c350e52468fef1dcf875d1535bafc62b0aa90ab53f3} \\
+\texttt{v8\_tdsc\_blind\_client\_spec\_traces.bin} ($370$ Decrypted OpenFHE + $8$-Slack Blind-Verifier Traces) & \texttt{c94aa1bcf3c7e27a02c6ad50891d44e96cd157b56a88514b317174b10d397f93} \\
 \texttt{v8\_tdsc\_canary\_integrity\_audit.csv} ($1,400$ Global Rotation/Scale \& Wire Fault Trials, 132,103~B) & \texttt{f934ed589c0370dc91691820b66675a241bba4880757429aa8491b5cd011c980} \\
 \texttt{v8\_tdsc\_laa\_leakage\_tradeoff.csv} ($30$ Policy-Aware LAA Cells $\times 15$ Direct OpenFHE Calls) & \texttt{749be3fd39bdf041c5c76279a50cfa8e3c55b0f0caf200dede96bb0b41707e44} \\
 \texttt{v8\_tdsc\_openfhe\_1ct\_dummy\_slot\_overhead.csv} ($N=8192, M \in [128,3072]$, 129.01~KiB) & \texttt{802879b5a31fa4f6cfa5a0562f41267c070b47e1efa652398cc831d572bd1179} \\

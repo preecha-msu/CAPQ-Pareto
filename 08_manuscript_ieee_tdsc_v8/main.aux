@@ -71,13 +71,13 @@
 \newlabel{eq:sla_s92}{{2}{4}{Explicit Per-Query and Per-Class SLA Formulation}{equation.2}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {4}Public Tier: Asymmetric INT8 Bounds and Million-Scale PG18.6 HNSW}{4}{section.4}\protected@file@percent }
 \newlabel{sec:public}{{4}{4}{Public Tier: Asymmetric INT8 Bounds and Million-Scale PG18.6 HNSW}{section.4}{}}
+\newlabel{prop:int8}{{1}{4}{Inner-Product Quantization Error: Conditional vs.\ Marginal Variance}{table.4}{}}
 \citation{jegou2011sift}
 \citation{chen2024bgem3}
 \@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Proposition~1 Verification on 10,000 Real Vector Pairs (Distinguishing Sharp Conditional Bound $\Delta _q^2/4$ vs.\ Marginal $\Delta _q^2/6$) and Public Tier PG18.6 HNSW Benchmarks}}{5}{table.4}\protected@file@percent }
 \newlabel{tab:prop1_hnsw}{{4}{5}{Proposition~1 Verification on 10,000 Real Vector Pairs (Distinguishing Sharp Conditional Bound $\Delta _q^2/4$ vs.\ Marginal $\Delta _q^2/6$) and Public Tier PG18.6 HNSW Benchmarks}{table.4}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Proposition~1 validation on $10{,}000$ real \texttt  {SIFT1M} ($128$d) and \texttt  {BGE-M3} ($1024$d) vector pairs: (a)~empirical 95th-percentile $|\mathcal  {E}|$ vs.\ marginal $1.96\sigma $ and worst-case H\"older $\ell _1$ bounds; (b)~same-quantile (95\%) tightening factors.}}{5}{figure.2}\protected@file@percent }
 \newlabel{fig:prop1}{{2}{5}{Proposition~1 validation on $10{,}000$ real \texttt {SIFT1M} ($128$d) and \texttt {BGE-M3} ($1024$d) vector pairs: (a)~empirical 95th-percentile $|\mathcal {E}|$ vs.\ marginal $1.96\sigma $ and worst-case H\"older $\ell _1$ bounds; (b)~same-quantile (95\%) tightening factors}{figure.2}{}}
-\newlabel{prop:int8}{{1}{5}{Inner-Product Quantization Error: Conditional vs.\ Marginal Variance}{table.4}{}}
 \newlabel{eq:prop1_cond}{{3}{5}{Inner-Product Quantization Error: Conditional vs.\ Marginal Variance}{equation.3}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Public tier \texttt  {PostgreSQL~18.6} (\texttt  {pgvector~0.8.1}) evaluation: (a)~million-scale \texttt  {SIFT1M} ($10^6$ vectors) and $100\text  {k}$ \texttt  {BGE-M3} HNSW recall-latency trade-off; (b)~filtered hybrid SQL+HNSW Recall@10 across \texttt  {WHERE} selectivities.}}{5}{figure.3}\protected@file@percent }
 \newlabel{fig:hnsw}{{3}{5}{Public tier \texttt {PostgreSQL~18.6} (\texttt {pgvector~0.8.1}) evaluation: (a)~million-scale \texttt {SIFT1M} ($10^6$ vectors) and $100\text {k}$ \texttt {BGE-M3} HNSW recall-latency trade-off; (b)~filtered hybrid SQL+HNSW Recall@10 across \texttt {WHERE} selectivities}{figure.3}{}}
@@ -97,21 +97,21 @@
 \newlabel{eq:stratified_hypergeom}{{5}{7}{\texorpdfstring {$\mathsf {IND\mbox {-}CPA}^{\mathsf {D}}$}{IND-CPA-D} Isolation, Stratified \texttt {FP32} Anchor Spot-Checking, and Baseline Trade-offs}{equation.5}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {6.2}Kerckhoffs Policy-Aware Multi-Probe LAA Audit}{7}{subsection.6.2}\protected@file@percent }
 \citation{kunsch1989mbb}
-\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Zero-Estimation IEEE TDSC Security, Probabilistic Spot-Checking, and Dependability Audit: (Panel A) Persistent Stratified \texttt  {FP32} Spot-Check ($k=6$/Cluster $= 288.56$~KiB, $C_{\mathrm  {anc}}=18$ at $r=3$), Single-Bucket vs.\ Multi-Bucket Tampering, Multi-Query Silent Suppression, and Baselines (132,103~B $= 129.01$~KiB); (Panel B) Kerckhoffs Policy-Aware Multi-Probe LAA ($K_c=96, B_{\max }=128, s=1.15$); and (Panel C) Native-C Transport Fault-Recovery \& $16$-KiB Dual-Bloom Matrix (\texttt  {F1--F3})}}{8}{table.6}\protected@file@percent }
-\newlabel{tab:v8_tdsc_audit}{{6}{8}{Zero-Estimation IEEE TDSC Security, Probabilistic Spot-Checking, and Dependability Audit: (Panel A) Persistent Stratified \texttt {FP32} Spot-Check ($k=6$/Cluster $= 288.56$~KiB, $C_{\mathrm {anc}}=18$ at $r=3$), Single-Bucket vs.\ Multi-Bucket Tampering, Multi-Query Silent Suppression, and Baselines (132,103~B $= 129.01$~KiB); (Panel B) Kerckhoffs Policy-Aware Multi-Probe LAA ($K_c=96, B_{\max }=128, s=1.15$); and (Panel C) Native-C Transport Fault-Recovery \& $16$-KiB Dual-Bloom Matrix (\texttt {F1--F3})}{table.6}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Zero-Estimation IEEE TDSC Security, Probabilistic Spot-Checking, and Dependability Audit: (Panel A) Persistent Stratified \texttt  {FP32} Spot-Check ($k=6$/Cluster $= 288.56$~KiB $+8$ Zero-Slack Slots, $N=200$ Real C++ Trials/Topology, Exact Binomial GoF $\min p=0.0749$) \& Baselines (132,103~B $= 129.01$~KiB); (Panel B) Kerckhoffs Policy-Aware Multi-Probe LAA ($K_c=96, B_{\max }=128, s=1.15$); and (Panel C) Native-C Transport Fault-Recovery \& $16$-KiB Dual-Bloom Matrix (\texttt  {F1--F3})}}{8}{table.6}\protected@file@percent }
+\newlabel{tab:v8_tdsc_audit}{{6}{8}{Zero-Estimation IEEE TDSC Security, Probabilistic Spot-Checking, and Dependability Audit: (Panel A) Persistent Stratified \texttt {FP32} Spot-Check ($k=6$/Cluster $= 288.56$~KiB $+8$ Zero-Slack Slots, $N=200$ Real C++ Trials/Topology, Exact Binomial GoF $\min p=0.0749$) \& Baselines (132,103~B $= 129.01$~KiB); (Panel B) Kerckhoffs Policy-Aware Multi-Probe LAA ($K_c=96, B_{\max }=128, s=1.15$); and (Panel C) Native-C Transport Fault-Recovery \& $16$-KiB Dual-Bloom Matrix (\texttt {F1--F3})}{table.6}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {6.3}Transport Fault-Recovery, Unified Timeout Scaling, and Supplementary Control/Energy Summary}{8}{subsection.6.3}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {7}Multi-Region Cloud-Edge WAN and Unified Egress-Cost Evaluation}{8}{section.7}\protected@file@percent }
 \newlabel{sec:wan}{{7}{8}{Multi-Region Cloud-Edge WAN and Unified Egress-Cost Evaluation}{section.7}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {7.1}Provenance Reconciliation and Unified Cost/SLA Audit Across Track 1 and Track 2}{8}{subsection.7.1}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Zero-estimation IEEE TDSC security and dependability audit at invariant $129.01$~KiB (132,103~B) \texttt  {1-CT} wire size: (a) Empirical C++ \texttt  {OpenFHE} detection vs.\ Stratified Hypergeometric theory across $3$-bucket spread and single-bucket concentrated attacks ($k=6$ persistent \texttt  {FP32} anchors/cluster, $C_{\mathrm  {anc}}=18, \delta =0.020$); (b) Volumetric (\texttt  {A1}) and Kerckhoffs Policy-Aware Hotspot (\texttt  {A2}) LAA across \texttt  {M0--M4}; (c) Fault-onset P95 latency during \texttt  {F1} PQC key rotation and \texttt  {F2} silent UDP blackholes.}}{9}{figure.5}\protected@file@percent }
-\newlabel{fig:v8_tdsc}{{5}{9}{Zero-estimation IEEE TDSC security and dependability audit at invariant $129.01$~KiB (132,103~B) \texttt {1-CT} wire size: (a) Empirical C++ \texttt {OpenFHE} detection vs.\ Stratified Hypergeometric theory across $3$-bucket spread and single-bucket concentrated attacks ($k=6$ persistent \texttt {FP32} anchors/cluster, $C_{\mathrm {anc}}=18, \delta =0.020$); (b) Volumetric (\texttt {A1}) and Kerckhoffs Policy-Aware Hotspot (\texttt {A2}) LAA across \texttt {M0--M4}; (c) Fault-onset P95 latency during \texttt {F1} PQC key rotation and \texttt {F2} silent UDP blackholes}{figure.5}{}}
+\bibstyle{IEEEtran}
+\bibdata{references}
+\bibcite{pan2024vectordbsurvey}{1}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Zero-estimation IEEE TDSC security and dependability audit at invariant $129.01$~KiB (132,103~B) \texttt  {1-CT} wire size: (a) Empirical C++ \texttt  {OpenFHE} detection ($N=200$ trials/bar with $95\%$ Wilson CIs, exact binomial GoF $\min p=0.0749$) vs.\ Stratified Hypergeometric theory across $3$-bucket spread and single-bucket concentrated attacks ($k=6$ persistent \texttt  {FP32} anchors/cluster, $\delta =0.020$); (b) Volumetric (\texttt  {A1}) and Policy-Aware Hotspot (\texttt  {A2}) LAA across \texttt  {M0--M4}; (c) Fault-onset P95 latency during \texttt  {F1} PQC rotation and \texttt  {F2} silent blackholes.}}{9}{figure.5}\protected@file@percent }
+\newlabel{fig:v8_tdsc}{{5}{9}{Zero-estimation IEEE TDSC security and dependability audit at invariant $129.01$~KiB (132,103~B) \texttt {1-CT} wire size: (a) Empirical C++ \texttt {OpenFHE} detection ($N=200$ trials/bar with $95\%$ Wilson CIs, exact binomial GoF $\min p=0.0749$) vs.\ Stratified Hypergeometric theory across $3$-bucket spread and single-bucket concentrated attacks ($k=6$ persistent \texttt {FP32} anchors/cluster, $\delta =0.020$); (b) Volumetric (\texttt {A1}) and Policy-Aware Hotspot (\texttt {A2}) LAA across \texttt {M0--M4}; (c) Fault-onset P95 latency during \texttt {F1} PQC rotation and \texttt {F2} silent blackholes}{figure.5}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {8}Limitations}{9}{section.8}\protected@file@percent }
 \newlabel{sec:limitations}{{8}{9}{Limitations}{section.8}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {9}Conclusion}{9}{section.9}\protected@file@percent }
 \newlabel{sec:conclusion}{{9}{9}{Conclusion}{section.9}{}}
-\bibstyle{IEEEtran}
-\bibdata{references}
-\bibcite{pan2024vectordbsurvey}{1}
 \bibcite{chen2024bgem3}{2}
 \bibcite{malkov2020hnsw}{3}
 \bibcite{nist_fips203_2024}{4}
@@ -149,4 +149,4 @@
 \@writefile{toc}{\contentsline {section}{References}{10}{section*.2}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{Biographies}{10}{IEEEbiography.0}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{Preecha Noiumkar}{10}{IEEEbiography.1}\protected@file@percent }
-\gdef \@abspage@last{11}
+\gdef \@abspage@last{10}
