@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.11.24)  13 DEC 2026 19:48
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.11.24)  13 DEC 2026 22:22
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -473,24 +473,24 @@ File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
 (./supplement.aux)
 \openout1 = `supplement.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 19.
-LaTeX Font Info:    ... okay on input line 19.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 19.
-LaTeX Font Info:    ... okay on input line 19.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 19.
-LaTeX Font Info:    ... okay on input line 19.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 19.
-LaTeX Font Info:    ... okay on input line 19.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 19.
-LaTeX Font Info:    ... okay on input line 19.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 19.
-LaTeX Font Info:    ... okay on input line 19.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 19.
-LaTeX Font Info:    ... okay on input line 19.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 19.
-LaTeX Font Info:    ... okay on input line 19.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 19.
-LaTeX Font Info:    ... okay on input line 19.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 20.
+LaTeX Font Info:    ... okay on input line 20.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 20.
+LaTeX Font Info:    ... okay on input line 20.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 20.
+LaTeX Font Info:    ... okay on input line 20.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 20.
+LaTeX Font Info:    ... okay on input line 20.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 20.
+LaTeX Font Info:    ... okay on input line 20.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 20.
+LaTeX Font Info:    ... okay on input line 20.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 20.
+LaTeX Font Info:    ... okay on input line 20.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 20.
+LaTeX Font Info:    ... okay on input line 20.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 20.
+LaTeX Font Info:    ... okay on input line 20.
 
 -- Lines per column: 61 (exact).
 (/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
@@ -518,13 +518,13 @@ e
 Package microtype Info: Patching varwidth to enable character protrusion.
 \MT@vwid@leftmargin=\dimen273
 \MT@vwid@rightmargin=\dimen274
-LaTeX Info: Redefining \microtypecontext on input line 19.
-Package microtype Info: Applying patch `item' on input line 19.
-Package microtype Info: Applying patch `toc' on input line 19.
-Package microtype Info: Applying patch `eqnum' on input line 19.
-Package microtype Info: Applying patch `footnote' on input line 19.
-Package microtype Info: Applying patch `verbatim' on input line 19.
-LaTeX Info: Redefining \microtypesetup on input line 19.
+LaTeX Info: Redefining \microtypecontext on input line 20.
+Package microtype Info: Applying patch `item' on input line 20.
+Package microtype Info: Applying patch `toc' on input line 20.
+Package microtype Info: Applying patch `eqnum' on input line 20.
+Package microtype Info: Applying patch `footnote' on input line 20.
+Package microtype Info: Applying patch `verbatim' on input line 20.
+LaTeX Info: Redefining \microtypesetup on input line 20.
 Package microtype Info: Generating PDF output.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using default protrusion set `alltext'.
@@ -539,14 +539,14 @@ Package microtype Info: No adjustment of character kerning.
 (/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-ppl.cfg
 File: mt-ppl.cfg 2005/11/16 v1.6 microtype config. file: Palatino (RS)
 )
-Package hyperref Info: Link coloring OFF on input line 19.
+Package hyperref Info: Link coloring OFF on input line 20.
 
 (./supplement.out) (./supplement.out)
 \@outlinefile=\write3
 \openout3 = `supplement.out'.
 
 LaTeX Font Info:    Trying to load font information for OT1+phv on input line 2
-6.
+7.
 
 (/usr/share/texlive/texmf-dist/tex/latex/psnfss/ot1phv.fd
 File: ot1phv.fd 2020/03/25 scalable font definitions for OT1/phv.
@@ -556,15 +556,15 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 LaTeX Font Info:    Font shape `OT1/phv/m/it' in size <11.04124> not available
-(Font)              Font shape `OT1/phv/m/sl' tried instead on input line 26.
-LaTeX Font Info:    Calculating math sizes for size <9.03374> on input line 26.
+(Font)              Font shape `OT1/phv/m/sl' tried instead on input line 27.
+LaTeX Font Info:    Calculating math sizes for size <9.03374> on input line 27.
 
 
 (/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-cmr.cfg
 File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman 
 (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+msa on input line 26.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 27.
 
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
@@ -573,7 +573,7 @@ File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 (/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-msa.cfg
 File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 26.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 27.
 
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
@@ -582,34 +582,34 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 (/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-msb.cfg
 File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+pzd on input line 26.
+LaTeX Font Info:    Trying to load font information for U+pzd on input line 27.
 
 
 (/usr/share/texlive/texmf-dist/tex/latex/psnfss/upzd.fd
 File: upzd.fd 2001/06/04 font definitions for U/pzd.
 )
-LaTeX Font Info:    Calculating math sizes for size <11.04124> on input line 27
+LaTeX Font Info:    Calculating math sizes for size <11.04124> on input line 28
 .
-LaTeX Font Info:    Calculating math sizes for size <9.53561> on input line 28.
+LaTeX Font Info:    Calculating math sizes for size <9.53561> on input line 29.
 
 LaTeX Font Info:    Trying to load font information for OT1+pcr on input line 3
-5.
+6.
 
 (/usr/share/texlive/texmf-dist/tex/latex/psnfss/ot1pcr.fd
 File: ot1pcr.fd 2001/06/04 font definitions for OT1/pcr.
 )
-LaTeX Font Info:    Calculating math sizes for size <8.03> on input line 42.
+LaTeX Font Info:    Calculating math sizes for size <8.03> on input line 43.
 <figures/fig_s1_ckks_stage_and_wire.pdf, id=26, 524.97754pt x 199.46317pt>
 File: figures/fig_s1_ckks_stage_and_wire.pdf Graphic file (type pdf)
 <use figures/fig_s1_ckks_stage_and_wire.pdf>
 Package pdftex.def Info: figures/fig_s1_ckks_stage_and_wire.pdf  used on input 
-line 84.
+line 85.
 (pdftex.def)             Requested size: 455.78532pt x 173.17543pt.
 <figures/fig_s2_netns_socket_profiles.pdf, id=27, 526.5372pt x 203.71721pt>
 File: figures/fig_s2_netns_socket_profiles.pdf Graphic file (type pdf)
 <use figures/fig_s2_netns_socket_profiles.pdf>
 Package pdftex.def Info: figures/fig_s2_netns_socket_profiles.pdf  used on inpu
-t line 90.
+t line 91.
 (pdftex.def)             Requested size: 455.78532pt x 176.3435pt.
  [1{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texlive/texmf
 -dist/fonts/enc/dvips/base/8r.enc}
@@ -620,14 +620,14 @@ t line 90.
 File: figures/fig_s3_heavy_omp_rapl_gum.pdf Graphic file (type pdf)
 <use figures/fig_s3_heavy_omp_rapl_gum.pdf>
 Package pdftex.def Info: figures/fig_s3_heavy_omp_rapl_gum.pdf  used on input l
-ine 97.
+ine 98.
 (pdftex.def)             Requested size: 455.78532pt x 176.32901pt.
 <figures/fig_s4_bandit_three_campaigns_sla.pdf, id=60, 524.7649pt x 206.69016pt
 >
 File: figures/fig_s4_bandit_three_campaigns_sla.pdf Graphic file (type pdf)
 <use figures/fig_s4_bandit_three_campaigns_sla.pdf>
 Package pdftex.def Info: figures/fig_s4_bandit_three_campaigns_sla.pdf  used on
- input line 103.
+ input line 104.
 (pdftex.def)             Requested size: 455.78532pt x 179.52567pt.
  [2 <./figures/fig_s1_ckks_stage_and_wire.pdf> <./figures/fig_s2_netns_socket_p
 rofiles.pdf>] [3 <./figures/fig_s3_heavy_omp_rapl_gum.pdf> <./figures/fig_s4_ba
@@ -637,14 +637,14 @@ ndit_three_campaigns_sla.pdf>]
 File: figures/fig_s5_live_gcp_mbb_and_conf_sla.pdf Graphic file (type pdf)
 <use figures/fig_s5_live_gcp_mbb_and_conf_sla.pdf>
 Package pdftex.def Info: figures/fig_s5_live_gcp_mbb_and_conf_sla.pdf  used on 
-input line 110.
+input line 111.
 (pdftex.def)             Requested size: 455.78532pt x 176.23846pt.
 <figures/fig_s6_factorial_10_interactions.pdf, id=124, 513.40244pt x 188.26712p
 t>
 File: figures/fig_s6_factorial_10_interactions.pdf Graphic file (type pdf)
 <use figures/fig_s6_factorial_10_interactions.pdf>
 Package pdftex.def Info: figures/fig_s6_factorial_10_interactions.pdf  used on 
-input line 116.
+input line 117.
 (pdftex.def)             Requested size: 455.78532pt x 167.1464pt.
  [4 <./figures/fig_s5_live_gcp_mbb_and_conf_sla.pdf> <./figures/fig_s6_factoria
 l_10_interactions.pdf>]
@@ -652,37 +652,33 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `cmss' (encoding: OT1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
-<figures/fig_s7_v8_dummy_1ct_and_skew_kl.pdf, id=167, 538.97626pt x 191.14536pt
+<figures/fig_s7_v8_dummy_1ct_and_skew_kl.pdf, id=167, 544.87175pt x 191.14536pt
 >
 File: figures/fig_s7_v8_dummy_1ct_and_skew_kl.pdf Graphic file (type pdf)
 <use figures/fig_s7_v8_dummy_1ct_and_skew_kl.pdf>
 Package pdftex.def Info: figures/fig_s7_v8_dummy_1ct_and_skew_kl.pdf  used on i
-nput line 128.
-(pdftex.def)             Requested size: 476.49924pt x 168.99008pt.
+nput line 129.
+(pdftex.def)             Requested size: 476.49924pt x 167.16718pt.
  [5
 
 
 
- <./figures/fig_s7_v8_dummy_1ct_and_skew_kl.pdf>]
-
-LaTeX Warning: Text page 6 contains only floats.
-
-[6] (./supplement.aux)
+ <./figures/fig_s7_v8_dummy_1ct_and_skew_kl.pdf>] [6] [7] (./supplement.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
 Package rerunfilecheck Info: File `supplement.out' has not changed.
-(rerunfilecheck)             Checksum: 92C9E5C9CA00BCCD6054BB264006820A;1812.
+(rerunfilecheck)             Checksum: 6087D6EA2EA2C312E3E13939287AA2F3;1723.
  ) 
 Here is how much of TeX's memory you used:
- 14370 strings out of 469438
- 231022 string characters out of 5468409
- 708053 words of memory out of 5000000
- 42613 multiletter control sequences out of 15000+600000
- 689883 words of font info for 279 fonts, out of 8000000 for 9000
+ 14385 strings out of 469438
+ 231188 string characters out of 5468409
+ 705039 words of memory out of 5000000
+ 42615 multiletter control sequences out of 15000+600000
+ 690995 words of font info for 287 fonts, out of 8000000 for 9000
  59 hyphenation exceptions out of 8191
- 75i,13n,79p,1254b,677s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,13n,79p,2235b,677s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></us
 r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx7.pfb></usr/share
 /texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texli
@@ -707,11 +703,12 @@ b8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/helvetic/uhvr8a.pfb></us
 r/share/texlive/texmf-dist/fonts/type1/urw/helvetic/uhvro8a.pfb></usr/share/tex
 live/texmf-dist/fonts/type1/urw/palatino/uplb8a.pfb></usr/share/texlive/texmf-d
 ist/fonts/type1/urw/palatino/uplr8a.pfb></usr/share/texlive/texmf-dist/fonts/ty
-pe1/urw/zapfding/uzdr.pfb>
-Output written on supplement.pdf (6 pages, 439830 bytes).
+pe1/urw/palatino/uplri8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/zap
+fding/uzdr.pfb>
+Output written on supplement.pdf (7 pages, 462521 bytes).
 PDF statistics:
- 387 PDF objects out of 1000 (max. 8388607)
- 199 compressed objects within 2 object streams
- 24 named destinations out of 1000 (max. 500000)
- 76356 words of extra memory for PDF output out of 89155 (max. 10000000)
+ 400 PDF objects out of 1000 (max. 8388607)
+ 208 compressed objects within 3 object streams
+ 25 named destinations out of 1000 (max. 500000)
+ 80452 words of extra memory for PDF output out of 89155 (max. 10000000)
 

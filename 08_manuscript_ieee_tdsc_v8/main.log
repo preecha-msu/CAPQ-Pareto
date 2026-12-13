@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.11.24)  13 DEC 2026 19:48
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.11.24)  13 DEC 2026 22:22
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -670,8 +670,14 @@ on input line 176.
  [6 <./figures/fig4_ckks_1ct_scaling_and_crossover.pdf>]
 LaTeX Font Info:    Font shape `OT1/pcr/m/it' in size <9.53561> not available
 (Font)              Font shape `OT1/pcr/m/sl' tried instead on input line 200.
- (./tables/tab10_v8_tdsc_security_dependability.tex
-Overfull \vbox (1.00731pt too high) detected at line 12
+
+Underfull \hbox (badness 1389) in paragraph at lines 202--203
+[]\OT1/ppl/m/n/9.53561 (+20) Table []6[] (Pan-els A--B) and Fig. []6[](a) ver-i
+fy Propo-
+ []
+
+(./tables/tab10_v8_tdsc_security_dependability.tex
+Overfull \vbox (0.86278pt too high) detected at line 12
  []
 
 
@@ -686,25 +692,15 @@ File: figures/fig5_bandit_rfc9308_and_rapl_energy.pdf Graphic file (type pdf)
 Package pdftex.def Info: figures/fig5_bandit_rfc9308_and_rapl_energy.pdf  used 
 on input line 218.
 (pdftex.def)             Requested size: 252.94499pt x 101.19696pt.
- [7 <./figures/fig5_bandit_rfc9308_and_rapl_energy.pdf>] (./tables/tab6_rapl.te
-x) [8]
-Underfull \hbox (badness 10000) in paragraph at lines 235--236
-[]\OT1/ppl/b/n/9.53561 (+20) Native-C Fault-Injection De-pend-abil-ity Ma-trix
- []
-
-
-Underfull \hbox (badness 5446) in paragraph at lines 235--236
-\OT1/ppl/m/n/9.53561 (+20) epoch pre-warmed \OT1/pcr/m/n/9.53561 X25519+ML-KEM-
-768\OT1/ppl/m/n/9.53561 (+20) /\OT1/pcr/m/n/9.53561 ML-DSA-65
- []
-
-<figures/fig9_v8_tdsc_laa_and_dependability.pdf, id=448, 516.38649pt x 168.5067
+ [7] (./tables/tab6_rapl.tex) [8 <./figures/fig5_bandit_rfc9308_and_rapl_energy
+.pdf>]
+<figures/fig9_v8_tdsc_laa_and_dependability.pdf, id=448, 519.20978pt x 168.3212
 4pt>
 File: figures/fig9_v8_tdsc_laa_and_dependability.pdf Graphic file (type pdf)
 <use figures/fig9_v8_tdsc_laa_and_dependability.pdf>
 Package pdftex.def Info: figures/fig9_v8_tdsc_laa_and_dependability.pdf  used o
 n input line 239.
-(pdftex.def)             Requested size: 476.49924pt x 155.49345pt.
+(pdftex.def)             Requested size: 476.49924pt x 154.47986pt.
 
 Underfull \hbox (badness 1371) in paragraph at lines 244--244
  \OT1/phv/b/sc/11.04124 (+20) 7 Fac-to-rial At-tri-bu-tion and Rec-on-ciled
@@ -762,14 +758,14 @@ LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 09199C1851AB989B2684DC06738D6129;6867.
+(rerunfilecheck)             Checksum: A7C11C08FF36E59A3C1A917B94F0C0F4;6847.
  ) 
 Here is how much of TeX's memory you used:
  15329 strings out of 469438
- 243841 string characters out of 5468409
- 753181 words of memory out of 5000000
+ 243838 string characters out of 5468409
+ 755522 words of memory out of 5000000
  42953 multiletter control sequences out of 15000+600000
- 728591 words of font info for 618 fonts, out of 8000000 for 9000
+ 728643 words of font info for 618 fonts, out of 8000000 for 9000
  59 hyphenation exceptions out of 8191
  75i,19n,79p,1716b,736s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></us
@@ -803,7 +799,7 @@ a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/palatino/uplbi8a.pfb></usr
 /share/texlive/texmf-dist/fonts/type1/urw/palatino/uplr8a.pfb></usr/share/texli
 ve/texmf-dist/fonts/type1/urw/palatino/uplri8a.pfb></usr/share/texlive/texmf-di
 st/fonts/type1/urw/zapfding/uzdr.pfb>
-Output written on main.pdf (12 pages, 755821 bytes).
+Output written on main.pdf (12 pages, 758608 bytes).
 PDF statistics:
  824 PDF objects out of 1000 (max. 8388607)
  581 compressed objects within 6 object streams
