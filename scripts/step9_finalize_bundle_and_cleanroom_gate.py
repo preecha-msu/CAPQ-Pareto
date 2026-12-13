@@ -15,9 +15,8 @@ V8_FOUND = V8_ROOT / "06_experiments_results" / "foundation_raw_logs"
 V8_MS = V8_ROOT / "08_manuscript_ieee_tdsc_v8"
 V8_BUNDLE = V8_ROOT / "09_submission_bundle_ieee_tdsc_v8"
 V8_REX_FLAT = V8_BUNDLE / "ieee_rex_flat_upload"
-V8_ZENODO = V8_ROOT / "10_zenodo_v8_deposit_ready"
 
-for d in [V8_FOUND, V8_BUNDLE, V8_REX_FLAT, V8_ZENODO]:
+for d in [V8_FOUND, V8_BUNDLE, V8_REX_FLAT]:
     d.mkdir(parents=True, exist_ok=True)
 
 
@@ -161,27 +160,91 @@ ov_cmd = (
 subprocess.run(["wsl", "-u", "root", "-e", "bash", "-lc", ov_cmd], check=True)
 print(f"[STEP 9.3 CLEAN-ROOM OVERLEAF ZIP VERIFIED] {bundle_zip.name} = {bundle_zip.stat().st_size:,d} B (Main & Supplement compiled cleanly!)")
 
-# 4. [C2/C3] Write Clean `README.md` (Zero Unpublished DOI, Explicit Library Versions & Single-Command Rebuild)
+# 4. [C2/C3] Write Comprehensive, Up-to-Date IEEE TDSC V8 `README.md` With Embedded Clean 3-Box Fig. 1 & 14-Artifact Manifest
+v8_raw_dir = V8_ROOT / "06_experiments_results" / "v8_tdsc_raw_logs"
+v8_artifact_specs = [
+    ("v8_tdsc_canary_threshold_adaptive_curve.csv", "N=200/Topology Stratified Spot-Check + N=80/pt FP32 vs. INT8 Step + 50/50 Galois Spill"),
+    ("v8_tdsc_stratified_binomial_ci_gof.csv", "95% Wilson CIs & Exact Two-Sided Binomial Goodness-of-Fit p-Values (min p = 0.0749 > 0.05)"),
+    ("v8_tdsc_symmetric_6attack_baselines.csv", "Symmetric 6-Attack Suite Across B0 (CAPQ k=6), B1 (Top-32 Fetch) & B2 (2x Slot Duplication)"),
+    ("v8_tdsc_top10_hijack_vs_stealth.csv", "Empirical Top-10 Ranking Hijack vs. Stealth Audit in C++ OpenFHE (N=100 Encrypted Queries/Row)"),
+    ("v8_tdsc_oblivious_6mib_epoch_refresh.csv", "Oblivious 6.00 MiB Full-Corpus Bootstrap/Refresh Stream (0.00-bit Anchor Leakage, +0.48% @ Q_E=10k)"),
+    ("v8_tdsc_spotcheck_baselines_and_multiquery.csv", "Baseline Compute/Bandwidth Overhead & Client Spot-Check Verification Timing"),
+    ("v8_tdsc_multiquery_and_oracle_audit.csv", "OpenFHE Multi-Query Random-Q, Fixed-Victim Multi-Epoch Refresh (E=1..10) & 128-Probe Oracle Sweep"),
+    ("v8_tdsc_client_fp32_anchor_cache_288kib.bin", "295,488-Byte (288.56 KiB) Persistent Client FP32 Tuple Anchor Bootstrap Cache (96 x 6 x 513 B)"),
+    ("v8_tdsc_blind_client_spec_traces.bin", "370 Decrypted OpenFHE + 8 Zero-Slack Blind-Client Verifier Traces (370/370 = 100.00% Spec Parity)"),
+    ("v8_tdsc_canary_integrity_audit.csv", "1,400 Global Galois-Rotation, Scale-Mismatch & Wire-Tamper Fault Trials (132,103 B 1-CT)"),
+    ("v8_tdsc_laa_leakage_tradeoff.csv", "30-Cell Kerckhoffs Policy-Aware Multi-Probe LAA Sweep (450 Direct C++ OpenFHE 1-CT Evaluations)"),
+    ("v8_tdsc_openfhe_1ct_dummy_slot_overhead.csv", "Direct Ring-8192 RNS-CKKS 1-CT Slot-Packing Scaling Across M in [128, 3072] (129.01 KiB Invariant)"),
+    ("v8_tdsc_unified_dependability_f1_f4.csv", "Native-C Multi-Region Socket Fault-Recovery Matrix (F1 Dual-Epoch PQC, F2 Probe-Scaled, F3--F4)"),
+    ("v8_tdsc_f3_dual_bloom_steadystate_audit.csv", "16-KiB (2 x 64-Kb) Steady-State Dual-Bloom 0-RTT Replay Guard (10,000 Replays, 8.7 ns Core)"),
+]
+
+artifact_md_rows = [
+    f"| `{fn}` | {desc} | `{sha256_file(v8_raw_dir / fn)}` |"
+    for fn, desc in v8_artifact_specs
+]
+
 readme_lines = [
-    "# CAPQ-Pareto (IEEE TDSC Submission Branch v8-tdsc)",
+    "# CAPQ-Pareto ? IEEE Transactions on Dependable and Secure Computing (TDSC) Replication Package (`v8-tdsc`)",
     "",
-    "**Title:** *CAPQ-Pareto: Dependable Post-Quantum Session Pooling, Spot-Checked Single-Ciphertext Retrieval, and Fail-Closed WAN Failover Across Cloud-Edge Vector-SQL Streams*",
+    "**Manuscript Title:** *CAPQ-Pareto: Dependable Post-Quantum Session Pooling, Spot-Checked Single-Ciphertext Retrieval, and Fail-Closed WAN Failover Across Cloud-Edge Vector-SQL Streams*",
     "",
-    "## 1. Exact Software and Hardware Environment",
-    "- **Host / WSL2 CPU:** Intel Core Ultra 9 185H (x86_64 AVX2/AES-NI) and Cloud ARM64 (t2a-standard-4, Ampere Altra)",
-    "- **Homomorphic Encryption:** C++17 OpenFHE v1.2.3 (RNS-CKKS, N = 8192, FIXEDAUTO (56, 42), log2(QP) = 140.0, exact 1-CT response 132,103 B = 129.01 KiB)",
-    "- **Post-Quantum and AEAD Cryptography:** OpenSSL 3.5.5 + liboqs (X25519+ML-KEM-768, ML-DSA-65, native-C EVP_aes_256_gcm)",
-    "- **Database Engine:** PostgreSQL 18.6 + pgvector 0.8.2 (HNSW)",
-    "- **Compiler and Typesetting:** GCC/G++ 13.3 (-O3 -march=native -fopenmp), Python 3.11+ (numpy, matplotlib), TeX Live pdflatex + bibtex",
+    "**Author:** Preecha Noiumkar (Member, IEEE), Faculty of Informatics, Mahasarakham University (`preecha.n@msu.ac.th`, ORCID: `0009-0000-5964-4896`)",
     "",
-    "## 2. Complete In-Repo Raw Experimental Telemetry",
-    "- `06_experiments_results/v8_tdsc_raw_logs/`: All 9 IEEE TDSC C/C++ raw CSV logs and binary blind-client traces (2,700 OpenFHE canary, near-threshold, and adaptive sparse-slot trials; 30-cell Kerckhoffs policy-aware LAA with 450 direct OpenFHE evaluations; 1-CT slot-scaling curve; steady-state 16-KiB dual-Bloom audit; and F1--F4 dependability matrix).",
-    "- `06_experiments_results/foundation_raw_logs/`: All 40 foundation multi-region WAN, PG18.6 HNSW, RAPL, bandit, and factorial raw CSV/JSON artifacts matching the 64-hex SHA-256 provenance manifest in the Electronic Supplementary Material.",
+    "---",
     "",
-    "## 3. Single-Source Build and Upload-Bundle Verification",
-    "    python scripts/step8_single_source_focused_tdsc_build.py",
-    "    python scripts/step9_finalize_bundle_and_cleanroom_gate.py",
-    "    python scripts/reproduce_and_verify_v8_tdsc.py",
+    "## 1. Cross-Layer Architecture & Key Empirical Results",
+    "",
+    "### Fig. 1 ? Cross-Layer System Architecture and Dual Cloud Threat Boundary",
+    "![CAPQ-Pareto Clean 3-Box Architecture](09_submission_bundle_ieee_tdsc_v8/CAPQ-Pareto-Fig1-Architecture-Preview-V8.png)",
+    "",
+    "CAPQ-Pareto separates two cloud adversary models across a unified post-quantum WAN and homomorphic vector-SQL stack:",
+    "- **Passive Honest-but-Curious Observer ($\\mathcal{A}_{\\mathrm{passive}}$):** Observes ciphertexts and coarse bucket access patterns (`IND-CPA^D` client secret-key isolation with $\\log_2 QP = 140 \\le 218$ bits; Kerckhoffs policy-aware multi-probe LAA reduced from **58.0% -> 8.8%** on `SIFT1M` and **31.2% -> 8.0%** on `BGE-M3` via `+4` water-filling dummy buckets at decrypted CKKS `Recall@10 = 0.9912--0.9933`).",
+    "- **Faulty or Compromised Pre-AEAD Evaluation Worker ($\\mathcal{A}_{\\mathrm{tamper}}$):** Injects Galois rotation/scale faults or additive slot perturbations prior to transport AEAD sealing. Using an **oblivious `6.00 MiB` full-corpus epoch stream** (`0.00-bit` anchor-index leakage; `+629.15 B/query` = `+0.48%` amortized at $Q_E=10,000$), the client retains `k = 6` `FP32` tuple anchors/cluster (`288.56 KiB` RAM, `+0 B` per-query wire growth) plus `8` zero-slack slots `{3072 + 128z}`, catching **100%** of global rotation/step faults (`|delta| >= tau_FP32 + eps_max = 0.0069`) and **97.5%--98.5%** of `64`-slot multi-bucket/single-bucket corruptions (`N = 200` OpenFHE trials/topology, exact binomial GoF `min p = 0.0749 > 0.05`).",
+    "- **Dependable Hybrid PQC Transport (`F1--F3`):** Dual-epoch `X25519 + ML-KEM-768` / `ML-DSA-65` session pools cut `225 ms` intercontinental rotation MTTR from **451.35 ms -> 0.05 ms** (`P95: 677.1 -> 227.4 ms`), probe-scaled failover (`tau_probe = max(2.2 RTT, 40 ms)`) eliminates **100%** intercontinental false trips, and a `16-KiB` (`2 x 64-Kb`) dual-Bloom strike register blocks **10,000 / 10,000** `0-RTT` replays in **8.7 ns** (`0.181 us` full-frame; `0.104%` steady-state FP vs. `0.1059%` exact theory).",
+    "",
+    "### Fig. 5 ? Stratified `FP32` Spot-Check (`N = 200`/Bar, 95% Wilson CIs), Policy-Aware LAA & WAN Failover",
+    "![CAPQ-Pareto Security and Dependability](09_submission_bundle_ieee_tdsc_v8/CAPQ-Pareto-Fig9-Security-Dependability-V8.png)",
+    "",
+    "---",
+    "",
+    "## 2. Final Submission Deliverables (`09_submission_bundle_ieee_tdsc_v8/`)",
+    "",
+    "| Deliverable File | Description & Verified Specification |",
+    "| :--- | :--- |",
+    "| `CAPQ-Pareto-Main-IEEE-TDSC-V8.pdf` | Main *IEEE TDSC* Regular Paper (**10 pages**, `0.00pt` overfull, `184`-word abstract, clean 3-box `Fig. 1`, symmetric 6-attack `Table 6`, `0` BibTeX warnings) |",
+    "| `CAPQ-Pareto-Supplement-IEEE-TDSC-V8.pdf` | Electronic Supplementary Material (**12 pages**, `0.00pt` overfull, `S1..S11` numbering, Proposition 1--3 proofs, `N=200` binomial GoF, Top-10 hijack `Table S4`, `Table S9` WAN reconciliation & 64-hex SHA-256 manifest) |",
+    "| `CAPQ-Pareto-Cover-Letter-IEEE-TDSC-V8.pdf` | Submission Cover Letter (**1 page**, `0.00pt` overfull) |",
+    "| `CAPQ-Pareto-ReX-Flat-IEEE-TDSC-V8.zip` | Flattened root-level LaTeX archive (`5/5` vector PDFs) verified in clean-room `pdflatex + bibtex` for IEEE ReX portal upload |",
+    "| `CAPQ-Pareto-Overleaf-IEEE-TDSC-V8.zip` | Structured Overleaf project archive compiling both `main.tex` and `supplement.tex` cleanly |",
+    "| `SHA256SUMS_V8_TDSC.txt` | Complete 64-character SHA-256 manifest verified 100% by `scripts/reproduce_and_verify_v8_tdsc.py` |",
+    "",
+    "---",
+    "",
+    "## 3. In-Repo Raw C/C++ Experimental Artifacts (`06_experiments_results/v8_tdsc_raw_logs/`)",
+    "",
+    "All **14** primary security/dependability artifacts below (plus **40** foundation multi-region WAN, PostgreSQL 18.6 HNSW, RAPL, bandit, and factorial logs in `06_experiments_results/foundation_raw_logs/`) are generated from real C/C++ execution (`OpenFHE v1.2.3`, `OpenSSL 3.5.5 + liboqs`, `PostgreSQL 18.6 + pgvector 0.8.2`):",
+    "",
+    "| Raw CSV / Binary Artifact | Experimental Scope | Full 64-Hex SHA-256 Digest |",
+    "| :--- | :--- | :--- |",
+    *artifact_md_rows,
+    "",
+    "---",
+    "",
+    "## 4. Software/Hardware Environment & Single-Command Verification",
+    "",
+    "- **CPU & OS:** Intel Core Ultra 9 185H (`x86_64` AVX2/AES-NI, WSL2 Ubuntu) & GCP Multi-Region (`n4-standard-4` / `t2a-standard-4` ARM64 in `asia-southeast3-a`, `asia-southeast1-b`, `us-central1-a`)",
+    "- **Crypto & DB Stack:** C++17 `OpenFHE v1.2.3` (`RNS-CKKS`, `N = 8192`, `FIXEDAUTO (56, 42)`, `132,103 B = 129.01 KiB` 1-CT), `OpenSSL 3.5.5 + liboqs`, `PostgreSQL 18.6 + pgvector 0.8.2`",
+    "- **Toolchain:** `GCC/G++ 13.3` (`-O3 -march=native -fopenmp`), `Python 3.11+` (`numpy`, `matplotlib`), TeX Live (`pdflatex`, `bibtex`)",
+    "",
+    "```bash",
+    "# 1. Run standalone spec-only blind-client verifier (370/370 = 100.00% parity) + 100% SHA-256 & PDF/ZIP audit:",
+    "python scripts/reproduce_and_verify_v8_tdsc.py",
+    "",
+    "# 2. Rebuild manuscript PDFs from raw CSVs and repackage clean-room IEEE ReX / Overleaf bundles:",
+    "python scripts/step8_single_source_focused_tdsc_build.py",
+    "python scripts/step9_finalize_bundle_and_cleanroom_gate.py",
+    "```",
     "",
 ]
 (V8_ROOT / "README.md").write_text("\n".join(readme_lines), encoding="utf-8", newline="\n")
@@ -211,9 +274,6 @@ for p in manifest_targets:
 sha_manifest = V8_BUNDLE / "SHA256SUMS_V8_TDSC.txt"
 sha_manifest.write_text("\n".join(sha_lines) + "\n", encoding="utf-8", newline="\n")
 
-for z_src in [bundle_main, bundle_supp, bundle_zip, rex_zip, sha_manifest, V8_ROOT / "README.md"]:
-    if z_src.is_file():
-        shutil.copy2(z_src, V8_ZENODO / z_src.name)
 
 # 6. Write & Run Standalone Upload-Bundle Verifier `scripts/reproduce_and_verify_v8_tdsc.py`
 ver_res = subprocess.run(["python", str(V8_ROOT / "scripts" / "reproduce_and_verify_v8_tdsc.py")], capture_output=True, text=True)

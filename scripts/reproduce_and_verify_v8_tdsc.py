@@ -22,6 +22,9 @@ def sha256_file(p: Path) -> str:
 
 
 def main() -> None:
+    rdm_t = (ROOT / "README.md").read_text(encoding="utf-8")
+    assert "CAPQ-Pareto-Fig1-Architecture-Preview-V8.png" in rdm_t and "v8_tdsc_symmetric_6attack_baselines.csv" in rdm_t, "Stale README.md!"
+    assert not (ROOT / "10_zenodo_v8_deposit_ready").exists(), "Obsolete 10_zenodo directory still exists!"
     # 0. Run Independent Blind-Client Spec Verifier (18 FP32 anchors + 8 zero-slack slots = 26 checks)
     subprocess.run([sys.executable, str(ROOT / "scripts" / "independent_blind_client_spec_test.py")], check=True)
 
