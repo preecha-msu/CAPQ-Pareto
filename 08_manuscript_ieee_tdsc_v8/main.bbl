@@ -196,21 +196,6 @@ H.~J{\'e}gou, M.~Douze, and C.~Schmid, ``Product quantization for nearest
   neighbor search,'' \emph{IEEE Trans. Pattern Anal. Mach. Intell.}, vol.~33,
   no.~1, pp. 117--128, Jan. 2011.
 
-\bibitem{bipm2008gum}
-{Joint Committee for Guides in Metrology (JCGM)}, ``Evaluation of measurement
-  data --- guide to the expression of uncertainty in measurement ({GUM}),''
-  Bureau International des Poids et Mesures (BIPM), JCGM 100:2008, 2008.
-
-\bibitem{david2010rapl}
-H.~David, E.~Gorbatov, U.~R. Hanebutte, R.~Khanna, and C.~Le, ``{RAPL}: Memory
-  power estimation and capping,'' in \emph{Proc. ACM/IEEE Int. Symp. Low-Power
-  Electron. Design (ISLPED)}, 2010, pp. 189--194.
-
-\bibitem{phipson2010permutation}
-B.~Phipson and G.~K. Smyth, ``Permutation $p$-values should never be zero:
-  Calculating exact $p$-values when permutations are randomly drawn,''
-  \emph{Stat. Appl. Genet. Mol. Biol.}, vol.~9, no.~1, p. Article 39, 2010.
-
 \bibitem{kunsch1989mbb}
 H.~R. K{\"u}nsch, ``The jackknife and the bootstrap for general stationary
   observations,'' \emph{Ann. Statist.}, vol.~17, no.~3, pp. 1217--1241, Sep.

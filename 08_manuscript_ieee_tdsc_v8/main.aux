@@ -82,7 +82,6 @@
 \@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Public tier \texttt  {PostgreSQL~18.6} (\texttt  {pgvector~0.8.1}) evaluation: (a)~million-scale \texttt  {SIFT1M} ($10^6$ vectors) and $100\text  {k}$ \texttt  {BGE-M3} HNSW recall-latency trade-off; (b)~filtered hybrid SQL+HNSW Recall@10 across \texttt  {WHERE} selectivities.}}{5}{figure.3}\protected@file@percent }
 \newlabel{fig:hnsw}{{3}{5}{Public tier \texttt {PostgreSQL~18.6} (\texttt {pgvector~0.8.1}) evaluation: (a)~million-scale \texttt {SIFT1M} ($10^6$ vectors) and $100\text {k}$ \texttt {BGE-M3} HNSW recall-latency trade-off; (b)~filtered hybrid SQL+HNSW Recall@10 across \texttt {WHERE} selectivities}{figure.3}{}}
 \citation{li2021indcpad}
-\citation{zhang2025violin,wu2025flash}
 \@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Coordinate-confidential CKKS evaluation ($N_q=500$ SIFT queries): (a)~$N=8192$ 1-CT slot-provisioning curves ($M\in [128,3072]$) across 5k--100k vectors; (b)~1-CT vs.\ Multi-CT compute+downlink latency crossover ($B^\star = 426.2$~Mbps at $N=5\text  {k}$).}}{6}{figure.4}\protected@file@percent }
 \newlabel{fig:ckks}{{4}{6}{Coordinate-confidential CKKS evaluation ($N_q=500$ SIFT queries): (a)~$N=8192$ 1-CT slot-provisioning curves ($M\in [128,3072]$) across 5k--100k vectors; (b)~1-CT vs.\ Multi-CT compute+downlink latency crossover ($B^\star = 426.2$~Mbps at $N=5\text {k}$)}{figure.4}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {5}Coordinate-Confidential CKKS Tier: True 1-CT Aggregation, Noise Decomposition, and Scaling Limits}{6}{section.5}\protected@file@percent }
@@ -90,39 +89,27 @@
 \@writefile{toc}{\contentsline {subsection}{\numberline {5.1}True 1-CT Slot-Aggregation Mathematics and Bandwidth Crossover}{6}{subsection.5.1}\protected@file@percent }
 \newlabel{eq:bstar}{{4}{6}{True 1-CT Slot-Aggregation Mathematics and Bandwidth Crossover}{equation.4}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Plaintext-vs.-CKKS Noise Decomposition, Equal-Budget Controls, and Scaling}{6}{subsection.5.2}\protected@file@percent }
-\citation{rfc9308}
+\citation{zhang2025violin,wu2025flash}
 \@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Coordinate-Confidential OpenFHE RNS-CKKS Evaluation ($N_q=500$ SIFT Queries): Equal-Budget Controls, Plaintext-vs.-CKKS Noise Decomposition, 100k Scaling, Downlink Crossover $B^\star $, and Exact $\ge 0.92$ 1-CT Slot-Provisioning Law}}{7}{table.5}\protected@file@percent }
 \newlabel{tab:ckks_full}{{5}{7}{Coordinate-Confidential OpenFHE RNS-CKKS Evaluation ($N_q=500$ SIFT Queries): Equal-Budget Controls, Plaintext-vs.-CKKS Noise Decomposition, 100k Scaling, Downlink Crossover $B^\star $, and Exact $\ge 0.92$ 1-CT Slot-Provisioning Law}{table.5}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}$\mathsf  {IND\mbox  {-}CPA}^{\mathsf  {D}}$ Isolation, Dual-Zone Zero-Wire Canaries, and Direct-FHE LAA Defense}{7}{subsection.5.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {6}Online Transport Control vs.\ RFC 9308 Fallback and Silicon Energy Metrology}{7}{section.6}\protected@file@percent }
-\newlabel{sec:bandit_energy}{{6}{7}{Online Transport Control vs.\ RFC 9308 Fallback and Silicon Energy Metrology}{section.6}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}Bandit Evaluation Against Stateless RFC 9308 Timeout Fallback}{7}{subsection.6.1}\protected@file@percent }
-\citation{bipm2008gum,david2010rapl}
-\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Zero-Estimation IEEE TDSC Security, Homomorphic Integrity, and Dependability Audit: (Panel A) Genuine Depth-2 SIMD Dual-Zone 16-Canary \& AES-256-GCM Verification ($1,400$ Fresh Trials at Exact 132,103~B $= 129.01$~KiB); (Panel B) Direct OpenFHE-Verified Tier-1 SLA ($\mathrm  {Recall@10}\ge 0.92$, $K_c=96, B_{\max }=128$, Disjoint Queries) Water-Filling Dummy-1CT LAA Audit ($N_q=5,000$/Cell, $s=1.15$); and (Panel C) Native-C Fault-Recovery \& Steady-State $16$-KiB ($2\times 64$-Kbit) Dual-Bloom Matrix (\texttt  {F1--F3})}}{8}{table.6}\protected@file@percent }
-\newlabel{tab:v8_tdsc_audit}{{6}{8}{Zero-Estimation IEEE TDSC Security, Homomorphic Integrity, and Dependability Audit: (Panel A) Genuine Depth-2 SIMD Dual-Zone 16-Canary \& AES-256-GCM Verification ($1,400$ Fresh Trials at Exact 132,103~B $= 129.01$~KiB); (Panel B) Direct OpenFHE-Verified Tier-1 SLA ($\mathrm {Recall@10}\ge 0.92$, $K_c=96, B_{\max }=128$, Disjoint Queries) Water-Filling Dummy-1CT LAA Audit ($N_q=5,000$/Cell, $s=1.15$); and (Panel C) Native-C Fault-Recovery \& Steady-State $16$-KiB ($2\times 64$-Kbit) Dual-Bloom Matrix (\texttt {F1--F3})}{table.6}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Online Transport Control Across Three 10-Seed Campaigns ($T=320$ Queries/Seed): Adding the Standard RFC~9308 Timeout-Triggered TCP Fallback Rule and Uncapped Latency Percentiles}}{8}{table.7}\protected@file@percent }
-\newlabel{tab:bandit}{{7}{8}{Online Transport Control Across Three 10-Seed Campaigns ($T=320$ Queries/Seed): Adding the Standard RFC~9308 Timeout-Triggered TCP Fallback Rule and Uncapped Latency Percentiles}{table.7}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces (a)~Campaign C3 (RFC~9308 enterprise UDP policing): Latency+Privacy SLA comparing static \texttt  {M8} (no fallback), stateless RFC~9308 timeout fallback ($H=32$), Stationary LinUCB, and CAPQ D-LinUCB; (b)~Intel RAPL gross and net package energy ($\pm U_{95}$) across OpenMP threads.}}{8}{figure.5}\protected@file@percent }
-\newlabel{fig:bandit_rapl}{{5}{8}{(a)~Campaign C3 (RFC~9308 enterprise UDP policing): Latency+Privacy SLA comparing static \texttt {M8} (no fallback), stateless RFC~9308 timeout fallback ($H=32$), Stationary LinUCB, and CAPQ D-LinUCB; (b)~Intel RAPL gross and net package energy ($\pm U_{95}$) across OpenMP threads}{figure.5}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Steady-State Intel RAPL Package Energy, Idle Power Drift, and GUM $U_{95}$ Uncertainty (\nolinkurl  {v5_steady_rapl_omp_energy_gum_u95.csv})}}{8}{table.8}\protected@file@percent }
-\newlabel{tab:rapl}{{8}{8}{Steady-State Intel RAPL Package Energy, Idle Power Drift, and GUM $U_{95}$ Uncertainty (\nolinkurl {v5_steady_rapl_omp_energy_gum_u95.csv})}{table.8}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.2}Silicon RAPL Energy Metrology and Idle-Drift Uncertainty Limits}{8}{subsection.6.2}\protected@file@percent }
-\citation{phipson2010permutation}
+\@writefile{toc}{\contentsline {section}{\numberline {6}Verifiable 1-CT Slot Integrity, Policy-Aware LAA Defense, and Transport Dependability}{7}{section.6}\protected@file@percent }
+\newlabel{sec:tdsc_security}{{6}{7}{Verifiable 1-CT Slot Integrity, Policy-Aware LAA Defense, and Transport Dependability}{section.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}$\mathsf  {IND\mbox  {-}CPA}^{\mathsf  {D}}$ Isolation, Client-Cached Plaintext Anchors, and Adaptive Slot-Tampering Game}{7}{subsection.6.1}\protected@file@percent }
+\newlabel{eq:hypergeom_slot}{{5}{7}{\texorpdfstring {$\mathsf {IND\mbox {-}CPA}^{\mathsf {D}}$}{IND-CPA-D} Isolation, Client-Cached Plaintext Anchors, and Adaptive Slot-Tampering Game}{equation.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.2}Kerckhoffs Policy-Aware Multi-Probe LAA Audit}{7}{subsection.6.2}\protected@file@percent }
 \citation{kunsch1989mbb}
-\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces $2^5$ Factorial Main Effects: HC3 Logit GLM and Monte Carlo Within-Block Randomization ($B=10{,}000$, $\hat  {p}_{\text  {MC}}=(1+k)/(B+1)$)}}{9}{table.9}\protected@file@percent }
-\newlabel{tab:factorial}{{9}{9}{$2^5$ Factorial Main Effects: HC3 Logit GLM and Monte Carlo Within-Block Randomization ($B=10{,}000$, $\hat {p}_{\text {MC}}=(1+k)/(B+1)$)}{table.9}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {7}Factorial Attribution and Reconciled Multi-Region WAN Evaluation}{9}{section.7}\protected@file@percent }
-\newlabel{sec:wan}{{7}{9}{Factorial Attribution and Reconciled Multi-Region WAN Evaluation}{section.7}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.1}$2^5$ Factorial Monte Carlo Within-Block Randomization}{9}{subsection.7.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.2}Provenance Reconciliation and Unified Cost/SLA Audit Across Track 1 and Track 2}{9}{subsection.7.2}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Zero-estimation IEEE TDSC security and dependability audit: (a) Volumetric (\texttt  {A1}) and Hotspot Frequency (\texttt  {A2}) LAA accuracy under direct OpenFHE-verified Tier-1 SLA ($\mathrm  {Recall@10}\ge 0.92$, $K_c=96$) water-filling dummy probes inside a constant $129.01$~KiB (132,103~B) \texttt  {1-CT} response; (b) Fault-onset P95 latency during \texttt  {F1} PQC key-rotation storms and \texttt  {F2} silent UDP blackholes.}}{10}{figure.6}\protected@file@percent }
-\newlabel{fig:v8_tdsc}{{6}{10}{Zero-estimation IEEE TDSC security and dependability audit: (a) Volumetric (\texttt {A1}) and Hotspot Frequency (\texttt {A2}) LAA accuracy under direct OpenFHE-verified Tier-1 SLA ($\mathrm {Recall@10}\ge 0.92$, $K_c=96$) water-filling dummy probes inside a constant $129.01$~KiB (132,103~B) \texttt {1-CT} response; (b) Fault-onset P95 latency during \texttt {F1} PQC key-rotation storms and \texttt {F2} silent UDP blackholes}{figure.6}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {10}{\ignorespaces Reconciled Multi-Region WAN Evaluation Under Per-Class SLA Accounting and the Unified Cloud CPU+Egress Cost Model}}{10}{table.10}\protected@file@percent }
-\newlabel{tab:wan_reconciled}{{10}{10}{Reconciled Multi-Region WAN Evaluation Under Per-Class SLA Accounting and the Unified Cloud CPU+Egress Cost Model}{table.10}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces (a)~$2^5$ factorial main effects on SLA pass rate under $B=10{,}000$ Monte Carlo within-block permutations; (b)~empirical adversarial identification rates across leakage attacks \texttt  {A1--A3}.}}{10}{figure.7}\protected@file@percent }
-\newlabel{fig:fact_leak}{{7}{10}{(a)~$2^5$ factorial main effects on SLA pass rate under $B=10{,}000$ Monte Carlo within-block permutations; (b)~empirical adversarial identification rates across leakage attacks \texttt {A1--A3}}{figure.7}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces Three-region WAN mean latency (log scale): (a)~Track~1 historical live wireless/cellular-to-GCP campaign (\texttt  {M1--M5}); (b)~Track~2 calibrated \texttt  {netns} campaign (\texttt  {M7, M8, M5}), highlighting US-Central TCP exploration tail.}}{10}{figure.8}\protected@file@percent }
-\newlabel{fig:wan_lat}{{8}{10}{Three-region WAN mean latency (log scale): (a)~Track~1 historical live wireless/cellular-to-GCP campaign (\texttt {M1--M5}); (b)~Track~2 calibrated \texttt {netns} campaign (\texttt {M7, M8, M5}), highlighting US-Central TCP exploration tail}{figure.8}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Zero-Estimation IEEE TDSC Security, Verifiable Slot-Integrity, and Dependability Audit: (Panel A) Client-Cached Plaintext Tuple Anchor Verification, Near-Threshold Step Curve, and Adaptive Slack-Avoiding $s$-Candidate Perturbation ($2,700$ Fresh C++ \texttt  {OpenFHE} Trials at Exact 132,103~B $= 129.01$~KiB); (Panel B) Kerckhoffs Policy-Aware Multi-Probe LAA Audit ($K_c=96, B_{\max }=128, N_q=5,000$/Cell, $s=1.15$, Direct In-Cell OpenFHE); and (Panel C) Native-C Transport Fault-Recovery \& Steady-State $16$-KiB Dual-Bloom Matrix (\texttt  {F1--F3})}}{8}{table.6}\protected@file@percent }
+\newlabel{tab:v8_tdsc_audit}{{6}{8}{Zero-Estimation IEEE TDSC Security, Verifiable Slot-Integrity, and Dependability Audit: (Panel A) Client-Cached Plaintext Tuple Anchor Verification, Near-Threshold Step Curve, and Adaptive Slack-Avoiding $s$-Candidate Perturbation ($2,700$ Fresh C++ \texttt {OpenFHE} Trials at Exact 132,103~B $= 129.01$~KiB); (Panel B) Kerckhoffs Policy-Aware Multi-Probe LAA Audit ($K_c=96, B_{\max }=128, N_q=5,000$/Cell, $s=1.15$, Direct In-Cell OpenFHE); and (Panel C) Native-C Transport Fault-Recovery \& Steady-State $16$-KiB Dual-Bloom Matrix (\texttt {F1--F3})}{table.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.3}Transport Fault-Recovery, Unified Timeout Scaling, and Auxiliary Control/Energy Summary}{8}{subsection.6.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {7}Multi-Region Cloud-Edge WAN and Unified Egress-Cost Evaluation}{8}{section.7}\protected@file@percent }
+\newlabel{sec:wan}{{7}{8}{Multi-Region Cloud-Edge WAN and Unified Egress-Cost Evaluation}{section.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.1}Provenance Reconciliation and Unified Cost/SLA Audit Across Track 1 and Track 2}{8}{subsection.7.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Zero-estimation IEEE TDSC security and dependability audit at invariant $129.01$~KiB (132,103~B) \texttt  {1-CT} wire size: (a) Empirical C++ \texttt  {OpenFHE} detection vs.\ exact Hypergeometric theory under adaptive slack-avoiding $s$-candidate tampering ($M=384, C_{\mathrm  {anc}}=16, \delta =0.020$); (b) Volumetric (\texttt  {A1}) and Kerckhoffs Policy-Aware Hotspot (\texttt  {A2}) LAA across \texttt  {M0--M4} at Tier-1 SLA ($\mathrm  {Recall@10}\ge 0.92$); (c) Fault-onset P95 latency during \texttt  {F1} PQC key rotation and \texttt  {F2} silent UDP blackholes.}}{9}{figure.5}\protected@file@percent }
+\newlabel{fig:v8_tdsc}{{5}{9}{Zero-estimation IEEE TDSC security and dependability audit at invariant $129.01$~KiB (132,103~B) \texttt {1-CT} wire size: (a) Empirical C++ \texttt {OpenFHE} detection vs.\ exact Hypergeometric theory under adaptive slack-avoiding $s$-candidate tampering ($M=384, C_{\mathrm {anc}}=16, \delta =0.020$); (b) Volumetric (\texttt {A1}) and Kerckhoffs Policy-Aware Hotspot (\texttt {A2}) LAA across \texttt {M0--M4} at Tier-1 SLA ($\mathrm {Recall@10}\ge 0.92$); (c) Fault-onset P95 latency during \texttt {F1} PQC key rotation and \texttt {F2} silent UDP blackholes}{figure.5}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {8}Limitations}{9}{section.8}\protected@file@percent }
+\newlabel{sec:limitations}{{8}{9}{Limitations}{section.8}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {9}Conclusion}{9}{section.9}\protected@file@percent }
+\newlabel{sec:conclusion}{{9}{9}{Conclusion}{section.9}{}}
 \bibstyle{IEEEtran}
 \bibdata{references}
 \bibcite{pan2024vectordbsurvey}{1}
@@ -139,13 +126,6 @@
 \bibcite{rfc9002}{12}
 \bibcite{rfc9308}{13}
 \bibcite{li2021indcpad}{14}
-\@writefile{lof}{\contentsline {figure}{\numberline {9}{\ignorespaces Singapore Track~2 reconciled trade-offs: (a)~Unified cloud CPU+egress cost vs.\ mean latency (\texttt  {*}~denotes plaintext non-FHE modes); (b)~confidential SLA pass rate vs.\ deadline threshold ($\tau _R=0.75$).}}{11}{figure.9}\protected@file@percent }
-\newlabel{fig:pareto}{{9}{11}{Singapore Track~2 reconciled trade-offs: (a)~Unified cloud CPU+egress cost vs.\ mean latency (\texttt {*}~denotes plaintext non-FHE modes); (b)~confidential SLA pass rate vs.\ deadline threshold ($\tau _R=0.75$)}{figure.9}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {8}Limitations}{11}{section.8}\protected@file@percent }
-\newlabel{sec:limitations}{{8}{11}{Limitations}{section.8}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {9}Conclusion}{11}{section.9}\protected@file@percent }
-\newlabel{sec:conclusion}{{9}{11}{Conclusion}{section.9}{}}
-\@writefile{toc}{\contentsline {section}{References}{11}{section*.2}\protected@file@percent }
 \bibcite{li2010linucb}{15}
 \bibcite{garivier2011swucb}{16}
 \bibcite{russac2019dlinucb}{17}
@@ -166,10 +146,8 @@
 \bibcite{gupta2015stochastic}{32}
 \bibcite{jacob2018quantization}{33}
 \bibcite{jegou2011sift}{34}
-\bibcite{bipm2008gum}{35}
-\bibcite{david2010rapl}{36}
-\bibcite{phipson2010permutation}{37}
-\bibcite{kunsch1989mbb}{38}
-\@writefile{toc}{\contentsline {section}{Biographies}{12}{IEEEbiography.0}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{Preecha Noiumkar}{12}{IEEEbiography.1}\protected@file@percent }
-\gdef \@abspage@last{12}
+\bibcite{kunsch1989mbb}{35}
+\@writefile{toc}{\contentsline {section}{References}{10}{section*.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{Biographies}{10}{IEEEbiography.0}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{Preecha Noiumkar}{10}{IEEEbiography.1}\protected@file@percent }
+\gdef \@abspage@last{10}

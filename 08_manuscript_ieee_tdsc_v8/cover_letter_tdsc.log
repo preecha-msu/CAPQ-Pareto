@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.11.24)  13 DEC 2026 22:22
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.11.24)  14 DEC 2026 00:42
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -332,7 +332,13 @@ LaTeX Font Info:    Trying to load font information for U+msb on input line 26.
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
-) [1
+)
+Underfull \hbox (badness 1331) in paragraph at lines 26--27
+[]\T1/cmr/bx/n/10 Client-Cached Plain-text Tu-ple An-chors, Near-Threshold Step
+ Curve & Adap-tive Slot-
+ []
+
+[1
 
 {/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}] (./cover_letter_tdsc.aux)
  ***********
@@ -343,29 +349,26 @@ Package rerunfilecheck Info: File `cover_letter_tdsc.out' has not changed.
 (rerunfilecheck)             Checksum: D41D8CD98F00B204E9800998ECF8427E;0.
  ) 
 Here is how much of TeX's memory you used:
- 9468 strings out of 469438
- 141315 string characters out of 5468409
+ 9463 strings out of 469438
+ 141261 string characters out of 5468409
  561970 words of memory out of 5000000
- 38050 multiletter control sequences out of 15000+600000
- 634397 words of font info for 57 fonts, out of 8000000 for 9000
+ 38047 multiletter control sequences out of 15000+600000
+ 633492 words of font info for 54 fonts, out of 8000000 for 9000
  59 hyphenation exceptions out of 8191
- 75i,5n,79p,785b,445s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,5n,79p,758b,445s stack positions out of 10000i,1000n,20000p,200000b,200000s
  </root/.texlive2025/texmf-var/fonts/pk/ljfour/jknappen/ec/ectt1000.600pk> </
 root/.texlive2025/texmf-var/fonts/pk/ljfour/jknappen/ec/ecti1000.600pk> </root/
 .texlive2025/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx1000.600pk> </root/.texl
 ive2025/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm1000.600pk></usr/share/texliv
 e/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texm
-f-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/share/texlive/texmf-dist/
-fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/t
-ype1/public/amsfonts/cm/cmr7.pfb></usr/share/texlive/texmf-dist/fonts/type1/pub
-lic/amsfonts/cm/cmss10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/am
-sfonts/cm/cmss8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/
-cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbol
-s/msbm10.pfb>
-Output written on cover_letter_tdsc.pdf (1 page, 131520 bytes).
+f-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texlive/texmf-dist/
+fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/share/texlive/texmf-dist/fonts/ty
+pe1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/pu
+blic/amsfonts/symbols/msbm10.pfb>
+Output written on cover_letter_tdsc.pdf (1 page, 106078 bytes).
 PDF statistics:
- 284 PDF objects out of 1000 (max. 8388607)
- 56 compressed objects within 1 object stream
+ 258 PDF objects out of 1000 (max. 8388607)
+ 46 compressed objects within 1 object stream
  5 named destinations out of 1000 (max. 500000)
  1 words of extra memory for PDF output out of 10000 (max. 10000000)
 

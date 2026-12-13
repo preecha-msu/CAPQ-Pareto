@@ -11,24 +11,24 @@
 \pagestyle{empty}
 
 \begin{flushright}
-December 13, 2026
+December 14, 2026
 \end{flushright}
 
 \textbf{To:} Editor-in-Chief, \textit{IEEE Transactions on Dependable and Secure Computing (TDSC)}\\
-\textbf{Subject:} Original Regular Paper Submission --- ``CAPQ-Pareto: Dependable Post-Quantum Session Pooling, Single-Ciphertext Confidential Retrieval, and Fail-Closed WAN Failover Across Cloud-Edge Vector-SQL Streams''
+\textbf{Subject:} Original Regular Paper Submission --- ``CAPQ-Pareto: Dependable Post-Quantum Session Pooling, Verifiable Single-Ciphertext Retrieval, and Fail-Closed WAN Failover Across Cloud-Edge Vector-SQL Streams''
 
 Dear Editor-in-Chief,
 
-I am pleased to submit our original manuscript entitled \textbf{``CAPQ-Pareto: Dependable Post-Quantum Session Pooling, Single-Ciphertext Confidential Retrieval, and Fail-Closed WAN Failover Across Cloud-Edge Vector-SQL Streams''} (accompanied by Electronic Supplementary Material containing full proofs, Figures~S1--S7, and 64-character SHA-256 provenance manifests) for consideration as a Regular Paper in \textit{IEEE Transactions on Dependable and Secure Computing}.
+I am pleased to submit our original manuscript entitled \textbf{``CAPQ-Pareto: Dependable Post-Quantum Session Pooling, Verifiable Single-Ciphertext Retrieval, and Fail-Closed WAN Failover Across Cloud-Edge Vector-SQL Streams''} (accompanied by Electronic Supplementary Material containing full proofs, auxiliary control/energy/factorial analyses, and 64-character SHA-256 provenance manifests) for consideration as a Regular Paper in \textit{IEEE Transactions on Dependable and Secure Computing}.
 
-\textbf{Alignment with IEEE TDSC:} Migrating cloud-edge vector-relational databases to NIST post-quantum transport (\texttt{X25519+ML-KEM-768} and \texttt{ML-DSA-65}) and approximate homomorphic encryption (\texttt{OpenFHE RNS-CKKS}) exposes coupled dependability and security vulnerabilities over wide-area networks:
+\textbf{Core Contributions Aligned With IEEE TDSC:}
 \begin{enumerate}
-    \item \textbf{Zero-Wire-Overhead Depth-2 Homomorphic Compute Integrity \& $\mathsf{IND\mbox{-}CPA}^{\mathsf{D}}$ Isolation:} Across $1,400$ fresh native C++ \texttt{OpenFHE} ($N=8192$, exact 132,103~B $= 129.01$~KiB) and \texttt{OpenSSL~3.5.5} fault-injection trials, embedding $16$ dual-zone canary anchors into RLWE-indistinguishable dummy-bucket and slack slots adds \textbf{$0$~bytes of wire overhead}, achieves \textbf{$1,000/1,000$ ($100.0\%$) fail-closed detection} on wire, Galois-shift, scale, and window-wide active perturbations ($0\%$ false alarms), and validates our exact Hypergeometric selective-bucket detection bound ($52.5\%$ per-query, $99.90\%$ within $10$ queries).
-    \item \textbf{Direct-OpenFHE Tier-1 SLA ($\mathrm{Recall@10}\ge 0.92$) Volumetric \& Frequency LAA Suppression:} Across disjoint real \texttt{SIFT1M} and \texttt{BGE-M3} query streams ($5,000$ queries/cell, $K_c=96$, zero interpolation), water-filling dummy probes collapse top-10 hotspot LAA from $80\%$--$90\%$ down to $0.0\%$ while sustaining CKKS-decrypted $\mathrm{Recall@10}$ of $0.9533$--$0.9933$ inside a single $129.01$~KiB ciphertext.
-    \item \textbf{Fault-Tolerant PQC Transport \& Steady-State Dual-Bloom Dependability:} Dual-epoch pre-warmed PQC pools slash emergency key-rotation MTTR from $451.39$~ms to $0.05$~ms; a $16$-KiB ($2\times 64$-Kbit) native-C dual-Bloom register blocks $10,000/10,000$ $0$-RTT replays at $8.7$~ns/packet ($0.154\%$ steady-state FP vs.\ $0.1492\%$ exact theory); and RTT-scaled RFC~9308 failover ($\tau_{\mathrm{fb}}=\max(2.2\,\widehat{\mathrm{RTT}}, 40\text{ ms})$) eliminates $100\%$ intercontinental false trips across Bangkok, Singapore, and US-Central.
+    \item \textbf{Client-Cached Plaintext Tuple Anchors, Near-Threshold Step Curve \& Adaptive Slot-Tampering Game:} Without inserting distinguishable synthetic vectors on the plaintext-bucket server ($12.0$~KiB client anchor cache, $\Delta W_{\mathrm{can}}=0$~B wire growth at exact 132,103~B $= 129.01$~KiB), $2,700$ fresh C++ \texttt{OpenFHE} trials verify $100\%$ detection of global Galois/scale faults and $\delta \ge 0.0060$ window perturbations ($0\%$ false alarms) while matching exact Hypergeometric detection probabilities ($94.0\%$--$100.0\%$ for $s \ge 64/384$ slots; $5.0\%$ vs.\ $4.17\%$ theory at $s=1$) under an adaptive slack-avoiding adversary.
+    \item \textbf{Kerckhoffs Policy-Aware Multi-Probe LAA Defense With Direct OpenFHE Verification:} Across $30$ cells ($450$ direct C++ \texttt{OpenFHE} \texttt{1-CT} evaluations on strictly disjoint \texttt{SIFT1M} and \texttt{BGE-M3} query streams), we show that unpadded retrieval leaks both volumetric (\texttt{A1}: $22.58\%$--$42.92\%$) and policy-aware hotspot frequency (\texttt{A2}: $31.2\%$--$58.0\%$), while constant padding alone still leaks $48.0\%$--$51.6\%$ of hotspots; CAPQ-Pareto water-filling dummy probes eliminate probe-arity entropy ($H(r)=0$) and contract top-10 hotspot LAA down to $8.0\%$--$8.8\%$ at CKKS-decrypted $\mathrm{Recall@10}$ of $0.9467$--$0.9933$.
+    \item \textbf{Dependable PQC Session Pooling, Unified Timeout Scaling \& $16$-KiB Steady-State Dual-Bloom Strike Register:} Dual-epoch hybrid \texttt{X25519+ML-KEM-768}/\texttt{ML-DSA-65} pools cut key-rotation MTTR from $451.39$~ms to $0.05$~ms; probe-scaled failover ($\tau_{\mathrm{probe}}=\max(2.2\,\widehat{\mathrm{RTT}}, 40\text{ ms})$) eliminates $100\%$ intercontinental false trips; and a $16$-KiB native-C dual-Bloom register blocks $10,000/10,000$ $0$-RTT replays in $8.7$~ns ($0.154\%$ steady-state FP vs.\ $0.1492\%$ exact theory).
 \end{enumerate}
 
-\textbf{Reproducibility \& Declarations:} All C/C++ harnesses, raw CSV/JSON logs, and 64-hex SHA-256 manifests are archived on Zenodo (\url{https://doi.org/10.5281/zenodo.24575614}) and GitHub (\url{https://github.com/preecha-msu/CAPQ-Pareto/tree/v8-tdsc}). This manuscript is original, is not under consideration elsewhere, and complies with the 12-page IEEE Computer Society regular-paper format.
+\textbf{Reproducibility \& Declarations:} All C/C++ harnesses, single-command reproduction scripts, and all foundation plus new raw CSV logs with 64-hex SHA-256 digests are publicly available in our repository (\url{https://github.com/preecha-msu/CAPQ-Pareto/tree/v8-tdsc}). This manuscript is original, is not under consideration elsewhere, and adheres to the 12-page IEEE Computer Society format.
 
 Sincerely,\\[0.8em]
 \textbf{Preecha Noiumkar}, Member, IEEE\\

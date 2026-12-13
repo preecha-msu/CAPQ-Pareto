@@ -1,29 +1,30 @@
 \begin{table*}[!t]
 \centering
-\caption{Zero-Estimation IEEE TDSC Security, Homomorphic Integrity, and Dependability Audit: (Panel A) Genuine Depth-2 SIMD Dual-Zone 16-Canary \& AES-256-GCM Verification ($1,400$ Fresh Trials at Exact 132,103~B $= 129.01$~KiB); (Panel B) Direct OpenFHE-Verified Tier-1 SLA ($\mathrm{Recall@10}\ge 0.92$, $K_c=96, B_{\max}=128$, Disjoint Queries) Water-Filling Dummy-1CT LAA Audit ($N_q=5,000$/Cell, $s=1.15$); and (Panel C) Native-C Fault-Recovery \& Steady-State $16$-KiB ($2\times 64$-Kbit) Dual-Bloom Matrix (\texttt{F1--F3})}
+\caption{Zero-Estimation IEEE TDSC Security, Verifiable Slot-Integrity, and Dependability Audit: (Panel A) Client-Cached Plaintext Tuple Anchor Verification, Near-Threshold Step Curve, and Adaptive Slack-Avoiding $s$-Candidate Perturbation ($2,700$ Fresh C++ \texttt{OpenFHE} Trials at Exact 132,103~B $= 129.01$~KiB); (Panel B) Kerckhoffs Policy-Aware Multi-Probe LAA Audit ($K_c=96, B_{\max}=128, N_q=5,000$/Cell, $s=1.15$, Direct In-Cell OpenFHE); and (Panel C) Native-C Transport Fault-Recovery \& Steady-State $16$-KiB Dual-Bloom Matrix (\texttt{F1--F3})}
 \label{tab:v8_tdsc_audit}
-\setlength{\tabcolsep}{3.3pt}
-\renewcommand{\arraystretch}{1.01}
+\setlength{\tabcolsep}{3.1pt}
+\renewcommand{\arraystretch}{1.03}
 \begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{@{}lllcccccc@{}}
 \toprule
-\textbf{Audit Panel} & \textbf{Scenario / Corpus} & \textbf{Evaluated Mechanism or Policy} & \textbf{Wire / RTT} & \textbf{Key Metric 1} & \textbf{Key Metric 2} & \textbf{Key Metric 3} & \textbf{Fail-Closed / CKKS R@10} & \textbf{Viol.\ / Real FHE} \\
+\textbf{Audit Panel} & \textbf{Scenario / Corpus} & \textbf{Evaluated Mechanism or Adversary} & \textbf{Wire / RTT} & \textbf{Key Metric 1} & \textbf{Key Metric 2} & \textbf{Key Metric 3} & \textbf{Det.\ / CKKS R@10} & \textbf{False-Alarm / FHE} \\
 \midrule
-\multirow{3}{*}{\shortstack[l]{\textbf{Panel A: F4}\\\textbf{True-FHE Canary}\\($1,400$ Trials)}}
- & \texttt{F4\_0} Benign ($8$ Dummy+$8$ Slack) & Depth-2 SIMD 1-CT ($N\!=\!8192, \log_2 QP\!=\!140$) & 132,103~B ($129.01$~KiB) & Max $|\Delta_{\mathrm{can}}|\!=\!0.001109$ & $\tau_{\mathrm{can}}^{\mathrm{FP}}\!=\!0.0060 / \tau_{\mathrm{can}}^{\mathrm{INT8}}\!=\!0.0283$ & Verify $701.5\,\mu$s & $0.0\%$ False Alarm & $0 / 200$ ($0.0\%$) \\
- & \texttt{F4\_1/2} Wire 1-Bit Flip / Trunc. & Native-C \texttt{EVP\_aes\_256\_gcm} Tag & 132,103~B ($\Delta\!=\!0$~B) & $400$ Wire Attacks & Tag Reject $100\%$ & Verify $32.5\,\mu$s & \textbf{100.0\% Fail-Closed} & $\mathbf{0 / 400}$ (\textbf{0.0\%}) \\
- & \texttt{F4\_3..6} Rot./Scale/Win./1-Bkt & \textbf{Dual-Zone Dummy+Slack Canaries} & \textbf{129.01~KiB ($\Delta\!=\!0$~B)} & \texttt{F4\_3..5}: $\mathbf{600/600}$ ($100\%$) & \texttt{F4\_6} ($b\!=\!1$): $52.5\%$ ($99.9\%$@$10$q) & Verify $849.3\,\mu$s & \textbf{100\% Global/Win.\ Det.} & $\mathbf{0 / 600}$ (\textbf{0.0\%}) \\
+\multirow{3}{*}{\shortstack[l]{\textbf{Panel A: F4}\\\textbf{Client-Cached}\\\textbf{Anchors} ($2.7\text{k}$)}}
+ & Benign + Galois/Scale Faults & $C_{\mathrm{anc}}\!=\!16$ Cached Real Tuples + $8$ Slack & 132,103~B ($129.01$~KiB) & Benign $|\Delta|\!\le\!0.001109$ & $\tau_{\mathrm{FP}}\!=\!0.0060 / \tau_{\mathrm{INT8}}\!=\!0.0283$ & Verify $701.5$--$849.3\,\mu$s & \textbf{100.0\% Global Fault} & $0.0\%$ False Alarm \\
+ & Near-Threshold Sweep ($\delta$) & Slack-Avoiding Window Perturb ($M\!=\!384$) & 132,103~B ($\Delta\!=\!0$~B) & $\delta\!\le\!0.004$: $0.0\%$ Det. & $\mathbf{\delta\!\ge\!0.006}$: $\mathbf{100.0\%}$ \textbf{Det.} & $\tau_{\mathrm{INT8}}$ Step at $\delta\!=\!0.035$ & \textbf{Sharp $\tau_{\mathrm{FP}}$ Step} & $0.0\%$ Benign Trip \\
+ & Adaptive Sparse $s$-Slot ($\delta\!=\!0.02$) & Slack-Avoiding $s \in \{1,16,64,128\}$ of $384$ & \textbf{129.01~KiB ($\Delta\!=\!0$~B)} & $s\!=\!1$: $5.0\%$ (Th.\ $4.17\%$) & $s\!=\!16$: $45.0\%$ (Th.\ $50.1\%$) & $s\!=\!64 / 128$: $\mathbf{94.0\% / 100.0\%}$ & \textbf{Matches Hypergeom.} & $12.0$~KiB Client RAM \\
 \midrule
-\multirow{4}{*}{\shortstack[l]{\textbf{Panel B: LAA}\\\textbf{Direct-FHE SLA}\\($K_c\!=\!96, N_q\!=\!5\text{k}$)}}
- & SIFT1M ($128$d, $s\!=\!1.15$) & \texttt{M0} Unpad SLA $\rightarrow$ \texttt{M1} Pad $r\!=\!1$ & $129.01$~KiB (1-CT) & Vol: $3.74\!\rightarrow\!0.00$~b & A1: $20.8\%\!\rightarrow\!1.0\%$ & A2-Top10: $0\%\!\rightarrow\!\mathbf{90\%}$ & CKKS: $0.9400\!\rightarrow\!0.5600$ & $79.3 / 28.3$~ms \\
- & \textbf{SIFT1M ($128$d, $s\!=\!1.15$)} & \textbf{\texttt{M4} CAPQ Water-Fill ($+4$ Dummy, $M\!=\!1152$)} & \textbf{129.01~KiB ($\Delta\!=\!0$~B)} & \textbf{$D_{\mathrm{KL}}\!:\!1.87\!\rightarrow\!0.076$~b} & \textbf{A1 Vol: 0.00\%} & \textbf{A2-Top10: 0.0\%} & \textbf{CKKS R@10: 0.9533 ($\ge\!0.92$)} & \textbf{FHE: 147.99~ms} \\
- & BGE-M3 (Disjoint, $s\!=\!1.15$) & \texttt{M1} Const-Padded Fixed $r\!=\!1$ ($M\!=\!128$) & $129.01$~KiB (1-CT) & Vol: $0.00$~bits & $D_{\mathrm{KL}}\!=\!1.831$~b & \textbf{A2-Top10 Leak: 80.0\%} & CKKS R@10: $0.9533$ & FHE: $25.55$~ms \\
- & \textbf{BGE-M3 (Disjoint, $s\!=\!1.15$)} & \textbf{\texttt{M3/M4} CAPQ Water-Fill ($+2/+4$, $M\!\le\!1024$)} & \textbf{129.01~KiB ($\Delta\!=\!0$~B)} & \textbf{$D_{\mathrm{KL}}\!\rightarrow\!0.19 / 0.086$~b} & \textbf{A1 Vol: $1.04$--$3.12\%$} & \textbf{A2-Top10: $10\%$--$\mathbf{0.0\%}$} & \textbf{CKKS R@10: 0.9933 ($\ge\!0.92$)} & \textbf{FHE: 98.4--132.1~ms} \\
+\multirow{5}{*}{\shortstack[l]{\textbf{Panel B: LAA}\\\textbf{Policy-Aware}\\\textbf{Direct-FHE}\\($K_c\!=\!96, s\!=\!1.15$)}}
+ & SIFT1M ($128$d, Disjoint) & \texttt{M0} Unpadded ($r_{\mathrm{SLA}}\!=\!5$, No Pad) & $129.01$~KiB (1-CT) & \textbf{A1 Vol Leak: 22.58\%} & \textbf{Policy-A2 Top10: 58.0\%} & $H(r)\!=\!0.00$~b, $M\!=\!567$ & CKKS R@10: $0.9467$ & FHE: $58.65$~ms \\
+ & SIFT1M ($128$d, Disjoint) & \texttt{M2} Const-Pad Adaptive ($B_{\max}\!=\!128$, No Dummy) & $129.01$~KiB (1-CT) & A1 Vol: $0.96\%$ (Rand $1.04\%$) & \textbf{Policy-A2 Top10: 48.0\%} & \textbf{Arity Leak $H(r)\!=\!1.03$~b} & CKKS R@10: $0.9600$ & FHE: $71.69$~ms \\
+ & \textbf{SIFT1M ($128$d, Disjoint)} & \textbf{\texttt{M4} CAPQ Water-Fill ($+4$ Dummy, $M\!=\!1152$)} & \textbf{129.01~KiB ($\Delta\!=\!0$~B)} & \textbf{A1 Vol: 0.96\%} & \textbf{Policy-A2: 58.0\%$\rightarrow$8.8\%} & \textbf{$H(r)\!=\!0$, $D_{\mathrm{KL}}\!=\!0.0763$~b} & \textbf{CKKS R@10: 0.9467} & \textbf{FHE: 103.13~ms} \\
+ & BGE-M3 (Disjoint $3.5\text{k}/1.5\text{k}$) & \texttt{M0} Unpad $\rightarrow$ \texttt{M2} Const-Pad Adaptive & $129.01$~KiB (1-CT) & A1: $42.92\%\!\rightarrow\!0.96\%$ & \textbf{Policy-A2: 31.2\% / 51.6\%} & \texttt{M2} $H(r)\!=\!0.83$~b (\texttt{M1} A2 $80.0\%$) & CKKS: $0.9533$--$0.9933$ & $32.81$--$42.46$~ms \\
+ & \textbf{BGE-M3 (Disjoint $3.5\text{k}/1.5\text{k}$)} & \textbf{\texttt{M3/M4} CAPQ Water-Fill ($+2/+4$, $M\!\le\!1024$)} & \textbf{129.01~KiB ($\Delta\!=\!0$~B)} & \textbf{A1 Vol: 0.96\%} & \textbf{Policy-A2: 12.0\%$\rightarrow$8.0\%} & \textbf{$H(r)\!=\!0$, $D_{\mathrm{KL}}\!=\!0.0865$~b} & \textbf{CKKS R@10: 0.9933} & \textbf{FHE: 119.88~ms} \\
 \midrule
 \multirow{3}{*}{\shortstack[l]{\textbf{Panel C: F1--F3}\\\textbf{Dependability}\\(Native-C Sock)}}
  & \texttt{F1} Key-Rotation Storm & Cold PQC Reset vs.\ \textbf{Dual-Epoch Pool} & $225$~ms Intercont.\ RTT & MTTR: $451.39\!\rightarrow\!\mathbf{0.05}$~ms & Fault P95: $679.6\!\rightarrow\!\mathbf{227.9}$~ms & $9,027\times$ Faster Swap & Avail: $66.7\%\!\rightarrow\!\mathbf{97.8\%}$ & $0.0\%$ Dropped \\
- & \texttt{F2} Silent UDP Blackhole & Fixed $100$~ms vs.\ \textbf{RTT-Scaled RFC~9308} & $10 / 56 / 225$~ms RTT & False-Trip (225ms): $100\%\!\rightarrow\!\mathbf{0\%}$ & Metro MTTR: $103.6\!\rightarrow\!\mathbf{43.1}$~ms & $\tau_{\mathrm{fb}}\!=\!\max(2.2\widehat{\mathrm{RTT}}, 40\text{ms})$ & \textbf{100.0\% Completion} & \textbf{0.0\% Dropped} \\
- & \texttt{F3} 0-RTT Replay Flood & \textbf{$16$-KiB ($2\times 64$-Kb) Dual-Bloom ($k\!=\!5$)} & $10,000$ Replay Pkts & Steady FP: $0.154\%$ ($\le 0.2514\%$) & Cold FP: $0.021\%$ (1-Buf $0.126\%$) & Core: $\mathbf{8.7}$~\textbf{ns} ($0.181\,\mu$s E2E) & \textbf{100.0\% 1-RTT Safe} & $\mathbf{0 / 10,000}$ (\textbf{0.000\%}) \\
+ & \texttt{F2} Silent UDP Blackhole & Fixed $100$~ms vs.\ \textbf{Probe-Scaled RFC~9308} & $10 / 56 / 225$~ms RTT & False-Trip (225ms): $100\%\!\rightarrow\!\mathbf{0\%}$ & Metro MTTR: $103.6\!\rightarrow\!\mathbf{43.1}$~ms & $\tau_{\mathrm{probe}}\!=\!\max(2.2\widehat{\mathrm{RTT}}, 40\text{ms})$ & \textbf{100.0\% Completion} & \textbf{0.0\% Dropped} \\
+ & \texttt{F3} 0-RTT Replay Flood & \textbf{$16$-KiB ($2\times 64$-Kb) Dual-Bloom ($k\!=\!5$)} & $10,000$ Replay Pkts & Steady FP: $0.154\%$ (Th.\ $0.1492\%$) & Union Sup: $0.255\%$ ($\le 0.2514\%$) & Core: $\mathbf{8.7}$~\textbf{ns} ($0.181\,\mu$s Frame) & \textbf{100.0\% 1-RTT Safe} & $\mathbf{0 / 10,000}$ (\textbf{0.000\%}) \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}

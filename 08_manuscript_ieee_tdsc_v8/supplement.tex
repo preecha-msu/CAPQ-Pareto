@@ -18,10 +18,10 @@
 \extrafloats{64}
 \emergencystretch=2em
 \begin{document}
-\title{Electronic Supplementary Material for ``CAPQ-Pareto: Dependable Post-Quantum Session Pooling, Single-Ciphertext Confidential Retrieval, and Fail-Closed WAN Failover Across Cloud-Edge Vector-SQL Streams''}
+\title{Electronic Supplementary Material for ``CAPQ-Pareto: Dependable Post-Quantum Session Pooling, Verifiable Single-Ciphertext Retrieval, and Fail-Closed WAN Failover Across Cloud-Edge Vector-SQL Streams''}
 \author{Preecha~Noiumkar,~\IEEEmembership{Member,~IEEE}\\
 \small Department of Information Technology, Faculty of Informatics, Mahasarakham University, Maha Sarakham 44150, Thailand\\
-Repository: \protect\url{https://github.com/preecha-msu/CAPQ-Pareto/tree/v8-tdsc} (permanent Zenodo archive: \url{https://doi.org/10.5281/zenodo.24575614})}
+Repository: \protect\url{https://github.com/preecha-msu/CAPQ-Pareto/tree/v8-tdsc} (permanent Zenodo archive: \url{})}
 \markboth{IEEE TRANSACTIONS ON DEPENDABLE AND SECURE COMPUTING --- SUPPLEMENTARY MATERIAL}{NOIUMKAR: CAPQ-PARETO SUPPLEMENTARY MATERIAL}
 \maketitle
 
@@ -121,61 +121,123 @@ Tables~1--2 and Figs.~S1--S6 provide the granular link-bandwidth crossover sched
 \FloatBarrier
 \onecolumn
 
-\section{Formal Proof of Proposition~3 (\texorpdfstring{$\mathsf{IND\mbox{-}CPA}^{\mathsf{D}}$}{IND-CPA-D}, Dual-Zone Canary \& Steady-State Dual-Bloom Bounds)}
-\textbf{Proof of Proposition~3 \& Dual-Buffer Steady-State Strike Bound:} (1) \emph{$\mathsf{IND\mbox{-}CPA}^{\mathsf{D}}$ Isolation:} Holding $\mathsf{sk}_{\mathrm{CKKS}}$ and raw decrypted vectors $\tilde{\mathbf{s}} \in \mathbb{R}^{4096}$ strictly inside the client edge gateway exposes zero decryption residuals to the cloud (Li and Micciancio, EUROCRYPT 2021). (2) \emph{Dual-Threshold \& Hypergeometric Canary Proof:} Under centered stochastic unbiased unit-sphere \texttt{INT8} pre-encoding ($\mathbb{E}[e_j]=0$, $|e_j x_j| \le \Delta_{q,\sup}|x_j|$ with $\Delta_{q,\sup}=2/255$ and $\|\mathbf{x}\|_2=1$), Hoeffding's inequality summed over $C_{\mathrm{can}}=16$ anchors yields $\Pr(\max_c |\varepsilon_{\mathrm{ip},c}| \ge t) \le 2C_{\mathrm{can}}\exp(-2t^2/\Delta_{q,\sup}^2)$, giving $\tau_{\mathrm{can}}^{\mathrm{INT8}}(10^{-6}) = \allowbreak 0.0052 + \frac{2}{255}\sqrt{0.5\ln(32\times 10^6)} = \allowbreak 0.028255$ (and $\tau_{\mathrm{can}}^{\mathrm{FP}} = 0.0060$ for FP64 RNS plaintexts, vs.\ measured benign max $|\Delta_{\mathrm{can}}|=0.001109$) at exact 132,103~B ($129.01$~KiB, $\Delta W_{\mathrm{can}}=0$~B). If a selective adversary perturbs $b \in [1, r_{\mathrm{pad}}]$ buckets out of $r_{\mathrm{pad}}$ RLWE-indistinguishable probes containing $d = r_{\mathrm{pad}}-r_{\mathrm{real}}$ canary-bearing dummy buckets, single-query evasion is $\binom{r_{\mathrm{pad}}-d}{b}/\binom{r_{\mathrm{pad}}}{b}$, so detection within $k$ attacked queries is $P_{\mathrm{det}}(b,k) = 1 - [\binom{r_{\mathrm{pad}}-d}{b}/\binom{r_{\mathrm{pad}}}{b}]^k$ (empirically $52.5\%$ vs.\ $50.0\%$ theory at $b=1, d/r_{\mathrm{pad}}=2/4$ in \texttt{F4\_6}, reaching $99.90\%$ at $k=10$). (3) \emph{Exact Discrete Dual-Bloom Union Bound:} With two $m=65,536$-bit registers ($16$~KiB total, $k=5, n=4,000$) and $P_1(i) = (1-(1-2^{-16})^{5i})^5$, terminal single-buffer FP is $P_1(4000) = 0.1258\%$ (measured $0.1240\%$), exact steady-state epoch-averaged FP is $\frac{1}{n}\sum_{i=0}^{n-1}[1-(1-P_1(n))(1-P_1(i))] = 0.1492\%$ (measured $0.154\%$), and union supremum is $1-(1-P_1(n))(1-P_1(n-1)) = 0.2514\%$ (measured $0.255\%$, $0/10,000$ replays accepted at $8.7$~ns/pkt).
+\section{Formal Proofs of Proposition~3 (Client-Cached Anchors, Near-Threshold Step Curve \& Steady-State Dual-Bloom Bounds)}
+\textbf{Proof of Proposition~3 \& Dual-Bloom Steady-State Bound:} (1) \emph{$\mathsf{IND\mbox{-}CPA}^{\mathsf{D}}$ Decryption Isolation:} Keeping $\mathsf{sk}_{\mathrm{CKKS}}$ and decrypted slot vectors $\tilde{\mathbf{s}} \in \mathbb{R}^{4096}$ strictly on the client edge gateway exposes zero approximate decryption residuals to the server~\cite{li2021indcpad}. (2) \emph{Client-Cached Plaintext Tuple Anchor Soundness:} Because the client caches $1$ existing unit-norm database vector per cluster ($96 \times 128\text{ B} = 12.0\text{ KiB}$ client RAM) without modifying server buckets ($B_{\max}=128$), the server holds all bucket plaintexts yet has zero side information identifying which $C_{\mathrm{anc}}$ real candidate slots inside $[0, M-1]$ the client verifies. Under centered stochastic unbiased \texttt{INT8} pre-encoding ($\mathbb{E}[e_j]=0, \Delta_{q,\sup}=2/255$), Hoeffding's inequality union-bounded over $C_{\mathrm{anc}}=16$ anchors yields $\tau_{\mathrm{INT8}}(10^{-6}) = \allowbreak 0.0052 + \frac{2}{255}\sqrt{0.5\ln(32\times 10^6)} = \allowbreak 0.028255$ (and $\tau_{\mathrm{FP}} = 0.0060$ for FP64 RNS plaintexts, vs.\ benign max $|\Delta|=0.001109$) at exact 132,103~B ($129.01$~KiB, $\Delta W_{\mathrm{can}}=0$~B). If an adaptive slack-avoiding adversary leaves $[3072, 4095]$ untouched and perturbs $s \in [1, M]$ candidate slots by $\delta \ge \tau$, sampling $C_{\mathrm{anc}}$ distinct anchor positions without replacement from $M$ active slots yields exact evasion probability $\binom{M - C_{\mathrm{anc}}}{s}/\binom{M}{s}$, proving Eq.~(3) ($5.0\%$ vs.\ $4.17\%$ at $s=1$; $94.0\%$ vs.\ $94.9\%$ at $s=64$; $100.0\%$ at $s=128$ for $M=384, C_{\mathrm{anc}}=16$). (3) \emph{Exact Discrete Dual-Bloom Union Bound:} With two $m=65,536$-bit registers ($16$~KiB total, $k=5, n=4,000$) and $P_1(i)=(1-(1-2^{-16})^{5i})^5$, terminal single-buffer FP is $P_1(4000)=0.1258\%$ (measured $0.1240\%$), steady-state epoch-averaged FP is $\frac{1}{n}\sum_{i=0}^{n-1}[1-(1-P_1(n))(1-P_1(i))] = 0.1492\%$ (measured $0.154\%$), and union supremum is $0.2514\%$ (measured $0.255\%$, $0/10,000$ replays accepted at $8.7$~ns/pkt).
 
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=0.92\textwidth]{figures/fig_s7_v8_dummy_1ct_and_skew_kl.pdf}
-\caption{Supplementary Fig.~S7: (a) Direct C++ \texttt{OpenFHE v1.2.3} ($N=8192, \log_2 QP=140$) \texttt{1-CT} slot scaling across $M \in [128, 3072]$ at invariant $129.01$~KiB (132,103~B); (b) KL divergence contraction across Zipfian skews $s \in \{0.80, 1.15, 1.40\}$ at Tier-1 $\mathrm{Recall@10}\ge 0.92$ ($K_c=96, B_{\max}=128$).}
+\includegraphics[width=0.94\textwidth]{figures/fig_s7_v8_dummy_1ct_and_skew_kl.pdf}
+\caption{Supplementary Fig.~S7: (a) Empirical C++ \texttt{OpenFHE} near-threshold perturbation step curve across $\delta \in [0, 35\times 10^{-3}]$ showing $0\%$ benign false alarms and sharp transitions at $\tau_{\mathrm{FP}}=6.0\times 10^{-3}$ and $\tau_{\mathrm{INT8}}=28.3\times 10^{-3}$; (b) Direct \texttt{1-CT} slot scaling across $M \in [128, 3072]$ at invariant $129.01$~KiB (132,103~B).}
 \label{fig:s7_v8}
 \end{figure*}
 
 \begin{table*}[!t]
 \centering
-\caption{Complete Multi-Skew Direct-OpenFHE Tier-1 SLA ($\mathrm{Recall@10}\ge 0.92$ on \texttt{M0/M3/M4}, Disjoint Queries) LAA Sweep ($K_c=96, B_{\max}=128, N_q=5,000$/Cell)}
-\setlength{\tabcolsep}{3.8pt}
+\caption{Complete 30-Cell Kerckhoffs Policy-Aware Multi-Probe LAA Sweep With Direct In-Cell C++ OpenFHE Execution ($K_c=96, B_{\max}=128, N_q=5,000$/Cell, $25$ Permutations/Cell, Disjoint Queries)}
+\setlength{\tabcolsep}{3.5pt}
 \footnotesize
 \begin{adjustbox}{max width=\textwidth}
-\begin{tabular}{@{}lclccccccc@{}}
+\begin{tabular}{@{}lclcccccccc@{}}
 \toprule
-Corpus & Zipf $s$ & Mitigation Policy & Slots $M$ & 1-CT (KiB) & $D_{\mathrm{KL}}$ (bits) & A1 Vol.\ (\%) & A2 Top-10 (\%) & CKKS R@10 & Real FHE (ms) \\
+Corpus & Zipf $s$ & Mitigation Policy & Slots $M$ & 1-CT (KiB) & $H(r)$ (b) & $D_{\mathrm{KL}}$ (b) & A1 Vol.\ (\%) & Policy-A2 Top-10 (\%) & CKKS R@10 & Real FHE (ms) \\
 \midrule
-SIFT1M & $0.80$ & \texttt{M0\_Unpadded\_Var\_SLA} & $571$ & $129.01$ & $0.3087$ & $31.25\%$ & $0.0\%$ & $0.9400$ & $79.33$ \\
-SIFT1M & $0.80$ & \texttt{M1\_ConstPadded\_Fixed\_r1} & $128$ & $129.01$ & $0.8582$ & $0.00\%$ & $70.0\%$ & $0.7467$ & $26.07$ \\
-SIFT1M & $0.80$ & \texttt{M3\_CAPQ\_WaterFill\_Plus2} & $896$ & $129.01$ & $0.0981$ & $1.04\%$ & $0.0\%$ & $0.9667$ & $118.19$ \\
-SIFT1M & $0.80$ & \texttt{M4\_CAPQ\_WaterFill\_Plus4} & $1152$ & $129.01$ & $0.0382$ & $2.08\%$ & $0.0\%$ & $0.9667$ & $150.34$ \\
-SIFT1M & $1.15$ & \texttt{M0\_Unpadded\_Var\_SLA} & $567$ & $129.01$ & $0.5395$ & $20.83\%$ & $0.0\%$ & $0.9400$ & $79.32$ \\
-SIFT1M & $1.15$ & \texttt{M1\_ConstPadded\_Fixed\_r1} & $128$ & $129.01$ & $1.8658$ & $1.04\%$ & $90.0\%$ & $0.5600$ & $28.31$ \\
-SIFT1M & $1.15$ & \texttt{M3\_CAPQ\_WaterFill\_Plus2} & $896$ & $129.01$ & $0.1878$ & $0.00\%$ & $0.0\%$ & $0.9533$ & $118.35$ \\
-SIFT1M & $1.15$ & \texttt{M4\_CAPQ\_WaterFill\_Plus4} & $1152$ & $129.01$ & $0.0762$ & $0.00\%$ & $0.0\%$ & $0.9533$ & $147.99$ \\
-SIFT1M & $1.40$ & \texttt{M0\_Unpadded\_Var\_SLA} & $564$ & $129.01$ & $0.6472$ & $25.00\%$ & $10.0\%$ & $0.9667$ & $82.79$ \\
-SIFT1M & $1.40$ & \texttt{M1\_ConstPadded\_Fixed\_r1} & $128$ & $129.01$ & $2.7394$ & $1.04\%$ & $80.0\%$ & $0.5600$ & $26.82$ \\
-SIFT1M & $1.40$ & \texttt{M3\_CAPQ\_WaterFill\_Plus2} & $896$ & $129.01$ & $0.2656$ & $1.04\%$ & $10.0\%$ & $1.0000$ & $119.18$ \\
-SIFT1M & $1.40$ & \texttt{M4\_CAPQ\_WaterFill\_Plus4} & $1152$ & $129.01$ & $0.1176$ & $0.00\%$ & $0.0\%$ & $1.0000$ & $149.30$ \\
-BGE-M3 & $0.80$ & \texttt{M0\_Unpadded\_Var\_SLA} & $174$ & $129.01$ & $0.3349$ & $46.88\%$ & $0.0\%$ & $0.9867$ & $24.40$ \\
-BGE-M3 & $0.80$ & \texttt{M1\_ConstPadded\_Fixed\_r1} & $128$ & $129.01$ & $0.8074$ & $2.08\%$ & $50.0\%$ & $0.9600$ & $24.00$ \\
-BGE-M3 & $0.80$ & \texttt{M3\_CAPQ\_WaterFill\_Plus2} & $768$ & $129.01$ & $0.0530$ & $1.04\%$ & $10.0\%$ & $0.9800$ & $104.43$ \\
-BGE-M3 & $0.80$ & \texttt{M4\_CAPQ\_WaterFill\_Plus4} & $1024$ & $129.01$ & $0.0178$ & $0.00\%$ & $0.0\%$ & $0.9867$ & $138.38$ \\
-BGE-M3 & $1.15$ & \texttt{M0\_Unpadded\_Var\_SLA} & $171$ & $129.01$ & $0.7246$ & $39.58\%$ & $0.0\%$ & $0.9533$ & $33.25$ \\
-BGE-M3 & $1.15$ & \texttt{M1\_ConstPadded\_Fixed\_r1} & $128$ & $129.01$ & $1.8309$ & $1.04\%$ & $80.0\%$ & $0.9533$ & $25.55$ \\
-BGE-M3 & $1.15$ & \texttt{M3\_CAPQ\_WaterFill\_Plus2} & $768$ & $129.01$ & $0.1852$ & $1.04\%$ & $10.0\%$ & $0.9933$ & $98.44$ \\
-BGE-M3 & $1.15$ & \texttt{M4\_CAPQ\_WaterFill\_Plus4} & $1024$ & $129.01$ & $0.0864$ & $3.12\%$ & $0.0\%$ & $0.9933$ & $132.05$ \\
-BGE-M3 & $1.40$ & \texttt{M0\_Unpadded\_Var\_SLA} & $197$ & $129.01$ & $0.9089$ & $37.50\%$ & $10.0\%$ & $0.9533$ & $33.34$ \\
-BGE-M3 & $1.40$ & \texttt{M1\_ConstPadded\_Fixed\_r1} & $128$ & $129.01$ & $2.7180$ & $0.00\%$ & $90.0\%$ & $0.9600$ & $25.91$ \\
-BGE-M3 & $1.40$ & \texttt{M3\_CAPQ\_WaterFill\_Plus2} & $768$ & $129.01$ & $0.2138$ & $1.04\%$ & $0.0\%$ & $0.9733$ & $103.64$ \\
-BGE-M3 & $1.40$ & \texttt{M4\_CAPQ\_WaterFill\_Plus4} & $1024$ & $129.01$ & $0.1107$ & $0.00\%$ & $0.0\%$ & $0.9733$ & $132.42$ \\
+SIFT1M & $0.80$ & \texttt{M0\_Unpadded\_Var\_SLA} & $571$ & $129.01$ & $0.00$ & $0.3087$ & $27.88\%$ & $74.4\%$ & $0.9267$ & $83.74$ \\
+SIFT1M & $0.80$ & \texttt{M1\_ConstPadded\_Fixed\_r1} & $128$ & $129.01$ & $0.00$ & $0.8582$ & $1.33\%$ & $80.4\%$ & $0.7467$ & $21.42$ \\
+SIFT1M & $0.80$ & \texttt{M2\_ConstPadded\_Adapt\_SLA} & $703$ & $129.01$ & $1.11$ & $0.2780$ & $1.33\%$ & $80.0\%$ & $0.9667$ & $79.52$ \\
+SIFT1M & $0.80$ & \texttt{M3\_CAPQ\_WaterFill\_Plus2} & $896$ & $129.01$ & $0.00$ & $0.0981$ & $1.33\%$ & $24.8\%$ & $0.9733$ & $96.61$ \\
+SIFT1M & $0.80$ & \texttt{M4\_CAPQ\_WaterFill\_Plus4} & $1152$ & $129.01$ & $0.00$ & $0.0382$ & $1.33\%$ & $7.2\%$ & $0.9600$ & $109.29$ \\
+SIFT1M & $1.15$ & \texttt{M0\_Unpadded\_Var\_SLA} & $567$ & $129.01$ & $0.00$ & $0.5395$ & $22.58\%$ & $58.0\%$ & $0.9467$ & $58.65$ \\
+SIFT1M & $1.15$ & \texttt{M1\_ConstPadded\_Fixed\_r1} & $128$ & $129.01$ & $0.00$ & $1.8658$ & $0.96\%$ & $94.4\%$ & $0.5600$ & $18.38$ \\
+SIFT1M & $1.15$ & \texttt{M2\_ConstPadded\_Adapt\_SLA} & $697$ & $129.01$ & $1.03$ & $0.4856$ & $0.96\%$ & $48.0\%$ & $0.9600$ & $71.69$ \\
+SIFT1M & $1.15$ & \texttt{M3\_CAPQ\_WaterFill\_Plus2} & $896$ & $129.01$ & $0.00$ & $0.1878$ & $0.96\%$ & $20.8\%$ & $0.9533$ & $91.92$ \\
+SIFT1M & $1.15$ & \texttt{M4\_CAPQ\_WaterFill\_Plus4} & $1152$ & $129.01$ & $0.00$ & $0.0763$ & $0.96\%$ & $8.8\%$ & $0.9467$ & $103.13$ \\
+SIFT1M & $1.40$ & \texttt{M0\_Unpadded\_Var\_SLA} & $564$ & $129.01$ & $0.00$ & $0.6472$ & $25.62\%$ & $70.0\%$ & $0.9667$ & $62.45$ \\
+SIFT1M & $1.40$ & \texttt{M1\_ConstPadded\_Fixed\_r1} & $128$ & $129.01$ & $0.00$ & $2.7394$ & $1.00\%$ & $78.0\%$ & $0.5600$ & $17.43$ \\
+SIFT1M & $1.40$ & \texttt{M2\_ConstPadded\_Adapt\_SLA} & $720$ & $129.01$ & $0.96$ & $0.6018$ & $1.00\%$ & $57.6\%$ & $0.9933$ & $63.91$ \\
+SIFT1M & $1.40$ & \texttt{M3\_CAPQ\_WaterFill\_Plus2} & $896$ & $129.01$ & $0.00$ & $0.2656$ & $1.00\%$ & $22.0\%$ & $1.0000$ & $88.04$ \\
+SIFT1M & $1.40$ & \texttt{M4\_CAPQ\_WaterFill\_Plus4} & $1152$ & $129.01$ & $0.00$ & $0.1175$ & $1.00\%$ & $15.2\%$ & $0.9933$ & $110.16$ \\
+BGE-M3 & $0.80$ & \texttt{M0\_Unpadded\_Var\_SLA} & $174$ & $129.01$ & $0.00$ & $0.3349$ & $45.79\%$ & $42.4\%$ & $0.9933$ & $23.90$ \\
+BGE-M3 & $0.80$ & \texttt{M1\_ConstPadded\_Fixed\_r1} & $128$ & $129.01$ & $0.00$ & $0.8074$ & $1.33\%$ & $55.2\%$ & $0.9467$ & $19.09$ \\
+BGE-M3 & $0.80$ & \texttt{M2\_ConstPadded\_Adapt\_SLA} & $415$ & $129.01$ & $0.88$ & $0.4024$ & $1.33\%$ & $79.6\%$ & $0.9867$ & $42.17$ \\
+BGE-M3 & $0.80$ & \texttt{M3\_CAPQ\_WaterFill\_Plus2} & $768$ & $129.01$ & $0.00$ & $0.0529$ & $1.33\%$ & $7.6\%$ & $0.9867$ & $80.94$ \\
+BGE-M3 & $0.80$ & \texttt{M4\_CAPQ\_WaterFill\_Plus4} & $1024$ & $129.01$ & $0.00$ & $0.0177$ & $1.33\%$ & $3.6\%$ & $0.9867$ & $102.50$ \\
+BGE-M3 & $1.15$ & \texttt{M0\_Unpadded\_Var\_SLA} & $171$ & $129.01$ & $0.00$ & $0.7246$ & $42.92\%$ & $31.2\%$ & $0.9533$ & $32.81$ \\
+BGE-M3 & $1.15$ & \texttt{M1\_ConstPadded\_Fixed\_r1} & $128$ & $129.01$ & $0.00$ & $1.8309$ & $0.96\%$ & $80.0\%$ & $0.9533$ & $20.14$ \\
+BGE-M3 & $1.15$ & \texttt{M2\_ConstPadded\_Adapt\_SLA} & $414$ & $129.01$ & $0.83$ & $0.8891$ & $0.96\%$ & $51.6\%$ & $0.9933$ & $42.46$ \\
+BGE-M3 & $1.15$ & \texttt{M3\_CAPQ\_WaterFill\_Plus2} & $768$ & $129.01$ & $0.00$ & $0.1852$ & $0.96\%$ & $12.0\%$ & $0.9933$ & $78.29$ \\
+BGE-M3 & $1.15$ & \texttt{M4\_CAPQ\_WaterFill\_Plus4} & $1024$ & $129.01$ & $0.00$ & $0.0865$ & $0.96\%$ & $8.0\%$ & $0.9933$ & $119.88$ \\
+BGE-M3 & $1.40$ & \texttt{M0\_Unpadded\_Var\_SLA} & $197$ & $129.01$ & $0.00$ & $0.9089$ & $38.08\%$ & $100.0\%$ & $0.9533$ & $42.08$ \\
+BGE-M3 & $1.40$ & \texttt{M1\_ConstPadded\_Fixed\_r1} & $128$ & $129.01$ & $0.00$ & $2.7180$ & $1.00\%$ & $78.8\%$ & $0.9600$ & $21.47$ \\
+BGE-M3 & $1.40$ & \texttt{M2\_ConstPadded\_Adapt\_SLA} & $392$ & $129.01$ & $0.35$ & $1.0703$ & $1.00\%$ & $42.0\%$ & $0.9733$ & $43.01$ \\
+BGE-M3 & $1.40$ & \texttt{M3\_CAPQ\_WaterFill\_Plus2} & $768$ & $129.01$ & $0.00$ & $0.2138$ & $1.00\%$ & $14.4\%$ & $0.9733$ & $94.88$ \\
+BGE-M3 & $1.40$ & \texttt{M4\_CAPQ\_WaterFill\_Plus4} & $1024$ & $129.01$ & $0.00$ & $0.1107$ & $1.00\%$ & $8.4\%$ & $0.9733$ & $118.73$ \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
 \end{table*}
 
+
+\section{Auxiliary Online Bandit Control, RAPL Idle-Drift Metrology, and $2^5$ Factorial Attribution}\label{sec:bandit_energy}
+\input{tables/tab5_bandit.tex}
+\subsection{Bandit Evaluation Against Stateless RFC 9308 Timeout Fallback}
+At step $t$, our online controller observes a strictly lagged 5D context vector (frozen hyperparameters in \nolinkurl{v5_bandit_frozen_config.json}: $\gamma=0.88, \nu=0.06, \lambda=0.08, \mu_0=0.48, W=32$):
+\begin{multline*}
+\mathbf{x}_{t^-} = \Bigl[1,\; \mathbb{I}_{\texttt{sql}},\; \mathbb{I}_{\texttt{conf}},\\
+\min\!\bigl(\overline{\mathrm{RTT}}_{t^-}/300,\, 2\bigr),\; \min\!\bigl(\overline{\mathrm{Loss}}_{t^-}/0.10,\, 2\bigr)\Bigr]^\top \in \mathbb{R}^5.
+\end{multline*}
+Evaluating online bandits solely against static UDP \texttt{M8} \emph{without} TCP fallback causes \texttt{M8} to stall at $999.21$~ms under UDP policing (\texttt{C3}). Because RFC~9308~\cite{rfc9308} explicitly prescribes falling back to TCP upon UDP blocking or throttling, we evaluate a stateless \textbf{RFC~9308 Timeout-Triggered TCP Fallback Rule} (\nolinkurl{Rule_QUIC_RFC9308_TCP_Fallback}: defaults to \texttt{M8} paced UDP+INT8+1-CT, switches to pooled TCP+1-CT for $H \in \{16,32,64\}$ queries after two consecutive $>300$~ms UDP stalls or one $>600$~ms timeout, and releases hold immediately if TCP stalls).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig5_bandit_rfc9308_and_rapl_energy.pdf}
+\caption{(a)~Campaign C3 (RFC~9308 enterprise UDP policing): Latency+Privacy SLA comparing static \texttt{M8} (no fallback), stateless RFC~9308 timeout fallback ($H=32$), Stationary LinUCB, and CAPQ D-LinUCB; (b)~Intel RAPL gross and net package energy ($\pm U_{95}$) across OpenMP threads.}
+\label{fig:bandit_rapl}
+\end{figure}
+
+Table~\ref{tab:bandit} and Fig.~\ref{fig:bandit_rapl}(a) reveal three candid operational lessons:
+\begin{enumerate}
+    \item \textbf{C1 (Observable WAN Loss Shifts) and Capped-Regret Tail Masking:} Static \texttt{M8} achieves the lowest mean latency ($121.61$~ms, p95 $= 323.5$~ms, p99 $= 444.1$~ms) and highest Lat+Priv SLA ($89.44\%$). Although \texttt{CAPQ D-LinUCB}'s capped regret ($32.13$) is statistically indistinguishable from \texttt{M8} ($28.60$, $p=0.2754$) because the loss function caps latency ratios at $2.0\times$ deadline, \texttt{D-LinUCB}'s uncapped mean latency is $2.48\times$ higher ($301.13$~ms, p99 $= 6{,}671.7$~ms) due to occasional UCB exploration of TCP during $3.5\%\text{--}5\%$ packet loss.
+    \item \textbf{C2 (Backend TCP Queue Contention):} Both static \texttt{M8} and the stateless RFC~9308 rule incur zero false fallbacks ($6.75$ regret, $27.00$~ms mean, $100.0\%$ Lat+Priv SLA), outperforming all bandit variants ($41.9\text{--}45.4$~ms, $p=0.0019$) which pay warm-start exploration costs.
+    \item \textbf{C3 (RFC~9308 Enterprise UDP Policing):} When middleboxes rate-police UDP bursts ($2{,}186$~ms UDP vs.\ $23$~ms TCP), the simple \textbf{stateless RFC~9308 timeout rule} ($H=32$) recovers Lat+Priv SLA from $57.81\%$ to $\mathbf{92.41\%}$ ($165.80$~ms mean; $92.72\%$ and $150.85$~ms at $H=64$), tying \texttt{CAPQ D-LinUCB} ($92.69\%$ SLA, $159.29$~ms, Wilcoxon $p=0.0840$). Moreover, \textbf{Stationary 5D LinUCB ($\gamma=1.00$)} outperforms \texttt{D-LinUCB} ($30.09$ vs.\ $37.21$ regret, $94.47\%$ SLA, $141.60$~ms, p95 $= 279.5$~ms): because the 5D context includes lagged probe RTT ($2{,}024.7$~ms under policing), linear context separation plus the feasibility gate---not exponential forgetting $\gamma=0.88$---drives adaptation, while discounting forgets pre-policing wireless history and re-explores suboptimal arms.
+\end{enumerate}
+
+\subsection{Silicon RAPL Energy Metrology and Idle-Drift Uncertainty Limits}
+\input{tables/tab6_rapl.tex}
+Table~\ref{tab:rapl} and Fig.~\ref{fig:bandit_rapl}(b) report continuous C++ \texttt{OpenFHE} package energy via Intel hardware \texttt{RAPL} (\nolinkurl{rapl_package0_pkg}) with JCGM GUM~\cite{bipm2008gum,david2010rapl} expanded uncertainty $U_{95}$. Internally, gross energy matches physical active power times duration (\emph{e.g.}, $21.99\text{ W} \times 0.1066\text{ s} \approx 2.34\text{ J}$ at \texttt{OMP=1}). However, unpinned OS background tasks and thermal P/E-core boost states induce substantial pre-to-post idle power drift ($-76.9\%$ to $+116.4\%$, Fig.~S3b). In the Heavy 12-block mode at \texttt{OMP=1,2}, long execution durations ($396\text{--}663$~ms) amplify baseline idle uncertainty so severely that $U_{95}$ ($\pm 2{,}367\text{--}2{,}494$~mJ) exceeds the idle-subtracted net energy point estimates ($1{,}563\text{--}1{,}760$~mJ), precluding reliable net-energy ranking at low thread counts. Similarly, for single 1-CT ($M=224$), net energy drops from \texttt{OMP=1} ($1{,}580 \pm 149$~mJ) to \texttt{OMP=8} ($956\pm 195$~mJ) and \texttt{OMP=12} ($791\pm 289$~mJ), where \texttt{OMP=8} and \texttt{OMP=12} are statistically indistinguishable within $\pm U_{95}$ (underscoring sensitivity of idle-subtracted RAPL estimates to thermal integration window duration).
+
+\subsection{\texorpdfstring{$2^5$}{2\^{}5} Factorial Monte Carlo Within-Block Randomization}
+\input{tables/tab7_factorial.tex}
+Table~\ref{tab:factorial} and Fig.~\ref{fig:fact_leak}(a) analyze the $2^5 \times 8 = 256$-run factorial dataset using HC3 binomial logit GLM paired with a \textbf{Monte Carlo within-block randomization test} ($B=10{,}000$ random permutations of the $32$ treatment cells independently within each of the $R=8$ environmental replicate blocks, using the unbiased Phipson--Smyth estimator~\cite{phipson2010permutation} $\hat{p}_{\text{MC}} = (1 + k)/(B + 1)$ with minimum resolution $1/10{,}001 \approx 0.0001$). Once block-level correlation is respected via permutation, \textbf{PQC Session Pooling (Factor~A, $+52.15$~pp, $-188.8$~ms, $\hat{p}_{\text{MC,H5}} = 0.0005$)} is the sole factor surviving 5-factor Holm--Bonferroni correction; Factors~D ($+8.40$~pp, raw $\hat{p}_{\text{MC}}=0.0385$, Holm-5 $= 0.1540$) and~E ($+8.01$~pp, raw $\hat{p}_{\text{MC}}=0.0518$, Holm-5 $= 0.1554$) provide modest secondary gains, and all 10 two-way interactions are non-significant (Fig.~S6).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig6_factorial_and_leakage_audit.pdf}
+\caption{(a)~$2^5$ factorial main effects on SLA pass rate under $B=10{,}000$ Monte Carlo within-block permutations; (b)~empirical adversarial identification rates across leakage attacks \texttt{A1--A3}.}
+\label{fig:fact_leak}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig7_dual_track_wan_latency.pdf}
+\caption{Three-region WAN mean latency (log scale): (a)~Track~1 historical live wireless/cellular-to-GCP campaign (\texttt{M1--M5}); (b)~Track~2 calibrated \texttt{netns} campaign (\texttt{M7, M8, M5}), highlighting US-Central TCP exploration tail.}
+\label{fig:wan_lat}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig8_unified_cost_and_per_class_sla.pdf}
+\caption{Singapore Track~2 reconciled trade-offs: (a)~Unified cloud CPU+egress cost vs.\ mean latency (\texttt{*}~denotes plaintext non-FHE modes); (b)~confidential SLA pass rate vs.\ deadline threshold ($\tau_R=0.75$).}
+\label{fig:pareto}
+\end{figure}
+
+\input{tables/tab8_wan.tex}
+
 \section{Full 64-Character SHA-256 Provenance Manifest}
-Every digest below is programmatically verified to contain all \textbf{64 hexadecimal characters} (no truncation) and matches \nolinkurl{SHA256SUMS_V6.txt} in \url{https://github.com/preecha-msu/CAPQ-Pareto/tree/v8-tdsc} (permanent Zenodo archive: \url{https://doi.org/10.5281/zenodo.24575614}).
+Every digest below is programmatically verified to contain all \textbf{64 hexadecimal characters} (no truncation) and matches \nolinkurl{SHA256SUMS_V6.txt} in \url{https://github.com/preecha-msu/CAPQ-Pareto/tree/v8-tdsc} (permanent Zenodo archive: \url{}).
 
 \begin{table}[!ht]
 \centering
-\caption{Complete 64-Hexadecimal SHA-256 Verification Manifest of Active V6 Real-Data Artifacts}
+\caption{Complete 64-Hexadecimal SHA-256 Verification Manifest of Foundation Multi-Region, PG18.6, and OpenFHE Raw Telemetry Artifacts}
 \resizebox*{0.98\textwidth}{0.78\textheight}{%
 \begin{tabular}{@{}lrl@{}}
 \toprule
@@ -229,16 +291,17 @@ Every digest below is programmatically verified to contain all \textbf{64 hexade
 
 \begin{table*}[!t]
 \centering
-\caption{Zero-Estimation V8 IEEE TDSC Raw Experimental CSV Telemetry Artifacts (Full 64-Character SHA-256 Digests)}
+\caption{Zero-Estimation IEEE TDSC Security, Adaptive Canary Curve, and Policy-Aware LAA Raw CSV Telemetry (64-Hex SHA-256 Digests)}
 \footnotesize
 \begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{@{}ll@{}}
 \toprule
-V8 IEEE TDSC Raw Experimental CSV Artifact & Full 64-Character SHA-256 Cryptographic Digest \\
+Raw Experimental CSV Telemetry Artifact (In-Repo \texttt{06\_experiments\_results/v8\_tdsc\_raw\_logs/}) & Full 64-Character SHA-256 Digest \\
 \midrule
-\texttt{v8\_tdsc\_canary\_integrity\_audit.csv} ($1,400$ Fresh Depth-2 Trials, \texttt{F4\_0--F4\_6}, 132,103~B) & \texttt{f934ed589c0370dc91691820b66675a241bba4880757429aa8491b5cd011c980} \\
-\texttt{v8\_tdsc\_laa\_leakage\_tradeoff.csv} ($30$ Cells $\times 15$ Direct OpenFHE Calls, Disjoint Queries) & \texttt{d476d63f69c9a8d86eb14bc538237699a0eac0d1b12f274150f5936ff61c734d} \\
-\texttt{v8\_tdsc\_openfhe\_1ct\_dummy\_slot\_overhead.csv} ($N=8192$, $M \in [128,3072]$, $129.01$~KiB Exact) & \texttt{802879b5a31fa4f6cfa5a0562f41267c070b47e1efa652398cc831d572bd1179} \\
+\texttt{v8\_tdsc\_canary\_integrity\_audit.csv} ($1,400$ Global/Wire Fault Trials, 132,103~B) & \texttt{f934ed589c0370dc91691820b66675a241bba4880757429aa8491b5cd011c980} \\
+\texttt{v8\_tdsc\_canary\_threshold\_adaptive\_curve.csv} ($1,300$ Near-Threshold \& Adaptive $s$-Slot Trials) & \texttt{c60329f1eaf7602db1718d9960064591bad5a01697b522fde7c9c959311fb026} \\
+\texttt{v8\_tdsc\_laa\_leakage\_tradeoff.csv} ($30$ Policy-Aware LAA Cells $\times 15$ Direct OpenFHE Calls) & \texttt{749be3fd39bdf041c5c76279a50cfa8e3c55b0f0caf200dede96bb0b41707e44} \\
+\texttt{v8\_tdsc\_openfhe\_1ct\_dummy\_slot\_overhead.csv} ($N=8192, M \in [128,3072]$, 129.01~KiB) & \texttt{802879b5a31fa4f6cfa5a0562f41267c070b47e1efa652398cc831d572bd1179} \\
 \texttt{v8\_tdsc\_unified\_dependability\_f1\_f4.csv} (Unified \texttt{F1--F4} Matrix) & \texttt{2168d28b57f946d676f7595bd164b4a1cd1a327e10236d006e8cb0d47beb7ed8} \\
 \texttt{v8\_tdsc\_f3\_dual\_bloom\_steadystate\_audit.csv} ($16$-KiB Steady-State \& $10,000$-Replay C Audit) & \texttt{ebe1c2af771df0d301c2bc0168780509675f4aa0bd819bd0c454da98bd9c411b} \\
 \bottomrule
@@ -246,4 +309,6 @@ V8 IEEE TDSC Raw Experimental CSV Artifact & Full 64-Character SHA-256 Cryptogra
 \end{adjustbox}
 \end{table*}
 
+\bibliographystyle{IEEEtran}
+\bibliography{references}
 \end{document}
