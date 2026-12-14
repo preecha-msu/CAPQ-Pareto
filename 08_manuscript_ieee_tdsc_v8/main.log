@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.11.24)  14 DEC 2026 05:22
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.11.24)  14 DEC 2026 15:29
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -666,71 +666,56 @@ LaTeX Font Info:    Trying to load font information for TS1+ppl on input line 1
 07.
 (/usr/share/texlive/texmf-dist/tex/latex/psnfss/ts1ppl.fd
 File: ts1ppl.fd 2001/06/04 font definitions for TS1/ppl.
-) [2]
-(./tables/tab2_leakage.tex
-LaTeX Font Info:    Calculating math sizes for size <7.02625> on input line 17.
+)
+(./tables/tab_crossover_tdsc.tex
+LaTeX Font Info:    Calculating math sizes for size <7.02625> on input line 20.
 
-) (./tables/tab9_native_c_and_filtered.tex)
-Underfull \hbox (badness 10000) in paragraph at lines 123--124
+) [2] (./tables/tab2_leakage.tex) [3 <./figures/fig1_architecture.pdf>] (./tabl
+es/tab9_native_c_and_filtered.tex)
+Underfull \hbox (badness 10000) in paragraph at lines 126--127
 \OT1/ppl/b/n/9.53561 (+20) Chains: \OT1/ppl/m/n/9.53561 (+20) Con-nec-tion es-t
 ab-lish-ment uses C
  []
 
 
-Underfull \hbox (badness 1997) in paragraph at lines 123--124
+Underfull \hbox (badness 1997) in paragraph at lines 126--127
 \OT1/pcr/m/n/9.53561 OpenSSL 3.5.5 \OT1/ppl/m/n/9.53561 (+20) in-te-grated with
  \OT1/pcr/m/n/9.53561 liboqs \OT1/ppl/m/n/9.53561 (+20) [[]30[]]
  []
 
 
-Underfull \hbox (badness 3460) in paragraph at lines 123--124
+Underfull \hbox (badness 3460) in paragraph at lines 126--127
 \OT1/ppl/m/n/9.53561 (+20) pack-ets in 8.7 ns in-register ($\OT1/cmr/m/n/10 0\O
 ML/cmm/m/it/10 :\OT1/cmr/m/n/10 181 \OML/cmm/m/it/10 ^^V$\OT1/ppl/m/n/9.53561 (
 +20) s full-
  []
 
-[3 <./figures/fig1_architecture.pdf>] (./tables/tab3_prop1_hnsw.tex) [4]
-<figures/fig2_prop1_same_quantile95.pdf, id=368, 522.34926pt x 203.91417pt>
-File: figures/fig2_prop1_same_quantile95.pdf Graphic file (type pdf)
-<use figures/fig2_prop1_same_quantile95.pdf>
-Package pdftex.def Info: figures/fig2_prop1_same_quantile95.pdf  used on input 
-line 159.
-(pdftex.def)             Requested size: 252.94499pt x 98.74268pt.
-<figures/fig3_pg18_hnsw_million_and_concurrency.pdf, id=369, 525.10246pt x 204.
-17479pt>
-File: figures/fig3_pg18_hnsw_million_and_concurrency.pdf Graphic file (type pdf
-)
-<use figures/fig3_pg18_hnsw_million_and_concurrency.pdf>
-Package pdftex.def Info: figures/fig3_pg18_hnsw_million_and_concurrency.pdf  us
-ed on input line 166.
-(pdftex.def)             Requested size: 252.94499pt x 98.35172pt.
-
-(./tables/tab4_ckks.tex) [5 <./figures/fig2_prop1_same_quantile95.pdf> <./figur
-es/fig3_pg18_hnsw_million_and_concurrency.pdf>]
-<figures/fig4_ckks_1ct_scaling_and_crossover.pdf, id=439, 525.31517pt x 208.591
+[4] (./tables/tab3_prop1_hnsw.tex) (./tables/tab4_ckks.tex)
+<figures/fig4_ckks_1ct_scaling_and_crossover.pdf, id=381, 525.31517pt x 208.591
 3pt>
 File: figures/fig4_ckks_1ct_scaling_and_crossover.pdf Graphic file (type pdf)
 <use figures/fig4_ckks_1ct_scaling_and_crossover.pdf>
 Package pdftex.def Info: figures/fig4_ckks_1ct_scaling_and_crossover.pdf  used 
-on input line 185.
+on input line 173.
 (pdftex.def)             Requested size: 252.94499pt x 100.43777pt.
- [6 <./figures/fig4_ckks_1ct_scaling_and_crossover.pdf>]
+ [5] [6 <./figures/fig4_ckks_1ct_scaling_and_crossover.pdf>]
 LaTeX Font Info:    Font shape `OT1/pcr/m/it' in size <9.53561> not available
-(Font)              Font shape `OT1/pcr/m/sl' tried instead on input line 211.
- (./tables/tab10_v8_tdsc_security_dependability.tex
-Overfull \vbox (1.00731pt too high) detected at line 26
+(Font)              Font shape `OT1/pcr/m/sl' tried instead on input line 199.
+
+(./tables/tab10_v8_tdsc_security_dependability.tex
+Overfull \vbox (1.8203pt too high) detected at line 27
  []
 
 ) [7]
-<figures/fig9_v8_tdsc_laa_and_dependability.pdf, id=490, 532.74086pt x 201.2992
+<figures/fig9_v8_tdsc_laa_and_dependability.pdf, id=447, 532.74086pt x 201.2992
 1pt>
 File: figures/fig9_v8_tdsc_laa_and_dependability.pdf Graphic file (type pdf)
 <use figures/fig9_v8_tdsc_laa_and_dependability.pdf>
 Package pdftex.def Info: figures/fig9_v8_tdsc_laa_and_dependability.pdf  used o
-n input line 234.
+n input line 222.
 (pdftex.def)             Requested size: 507.57408pt x 191.79524pt.
 
-Underfull \hbox (badness 10000) in paragraph at lines 245--246
+Underfull \hbox (badness 10000) in paragraph at lines 233--234
 \OT1/ppl/m/n/9.53561 (+20) (\TS1/ppl/m/n/9.53561 (+20) $$\OT1/cmr/m/n/10 0\OML/
 cmm/m/it/10 :\OT1/cmr/m/n/10 2264$\OT1/ppl/m/n/9.53561 (+20) /\TS1/ppl/m/n/9.53
 561 (+20) $$\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 2216$\OT1/ppl/m/
@@ -739,7 +724,7 @@ n/9.53561 (+20) /\TS1/ppl/m/n/9.53561 (+20) $$\OT1/cmr/m/n/10 0\OML/cmm/m/it/10
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 245--246
+Underfull \hbox (badness 10000) in paragraph at lines 233--234
 \TS1/ppl/m/n/9.53561 (+20) $$\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10
  12$\OT1/ppl/m/n/9.53561 (+20) /\TS1/ppl/m/n/9.53561 (+20) $$\OT1/cmr/m/n/10 0\
 OML/cmm/m/it/10 :\OT1/cmr/m/n/10 12$\OT1/ppl/m/n/9.53561 (+20) /\TS1/ppl/m/n/9.
@@ -748,12 +733,12 @@ m/n/9.53561 (+20) per GiB egress in
  []
 
 
-Underfull \hbox (badness 4181) in paragraph at lines 245--246
+Underfull \hbox (badness 4181) in paragraph at lines 233--234
 \OT1/ppl/m/n/9.53561 (+20) queries, whereas 1-CT slot ag-gre-ga-tion cuts
  []
 
 
-Underfull \hbox (badness 3525) in paragraph at lines 245--246
+Underfull \hbox (badness 3525) in paragraph at lines 233--234
 \OT1/ppl/m/n/9.53561 (+20) con-fi-den-tial queries con-sti-tute $\OT1/cmr/m/n/1
 0 25%$ \OT1/ppl/m/n/9.53561 (+20) along-side
  []
@@ -765,16 +750,16 @@ LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 06874E0EC075FC70A5886CC6305512EF;6700.
+(rerunfilecheck)             Checksum: E3CE0FADC991043D8C8C2CED5330EE7D;6729.
  ) 
 Here is how much of TeX's memory you used:
- 15195 strings out of 469438
- 240775 string characters out of 5468409
- 727885 words of memory out of 5000000
- 42900 multiletter control sequences out of 15000+600000
- 723112 words of font info for 583 fonts, out of 8000000 for 9000
+ 15190 strings out of 469438
+ 240252 string characters out of 5468409
+ 739577 words of memory out of 5000000
+ 42888 multiletter control sequences out of 15000+600000
+ 723454 words of font info for 586 fonts, out of 8000000 for 9000
  59 hyphenation exceptions out of 8191
- 75i,16n,79p,2113b,738s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,16n,79p,2255b,738s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></us
 r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx7.pfb></usr/share
 /texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx8.pfb></usr/share/texliv
@@ -806,10 +791,10 @@ a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/palatino/uplbi8a.pfb></usr
 /share/texlive/texmf-dist/fonts/type1/urw/palatino/uplr8a.pfb></usr/share/texli
 ve/texmf-dist/fonts/type1/urw/palatino/uplri8a.pfb></usr/share/texlive/texmf-di
 st/fonts/type1/urw/zapfding/uzdr.pfb>
-Output written on main.pdf (10 pages, 638935 bytes).
+Output written on main.pdf (10 pages, 601149 bytes).
 PDF statistics:
- 800 PDF objects out of 1000 (max. 8388607)
- 477 compressed objects within 5 object streams
- 100 named destinations out of 1000 (max. 500000)
- 142018 words of extra memory for PDF output out of 154059 (max. 10000000)
+ 757 PDF objects out of 1000 (max. 8388607)
+ 453 compressed objects within 5 object streams
+ 99 named destinations out of 1000 (max. 500000)
+ 142008 words of extra memory for PDF output out of 154059 (max. 10000000)
 

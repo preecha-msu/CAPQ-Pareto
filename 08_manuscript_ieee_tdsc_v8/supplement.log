@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.11.24)  14 DEC 2026 05:22
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.11.24)  14 DEC 2026 15:29
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -599,13 +599,13 @@ LaTeX Font Info:    Trying to load font information for OT1+pcr on input line 4
 File: ot1pcr.fd 2001/06/04 font definitions for OT1/pcr.
 )
 LaTeX Font Info:    Calculating math sizes for size <8.03> on input line 47.
-<figures/fig_s1_ckks_stage_and_wire.pdf, id=43, 524.97754pt x 199.46317pt>
+<figures/fig_s1_ckks_stage_and_wire.pdf, id=47, 524.97754pt x 199.46317pt>
 File: figures/fig_s1_ckks_stage_and_wire.pdf Graphic file (type pdf)
 <use figures/fig_s1_ckks_stage_and_wire.pdf>
 Package pdftex.def Info: figures/fig_s1_ckks_stage_and_wire.pdf  used on input 
 line 89.
 (pdftex.def)             Requested size: 455.78532pt x 173.17543pt.
-<figures/fig_s2_netns_socket_profiles.pdf, id=44, 526.5372pt x 203.71721pt>
+<figures/fig_s2_netns_socket_profiles.pdf, id=48, 526.5372pt x 203.71721pt>
 File: figures/fig_s2_netns_socket_profiles.pdf Graphic file (type pdf)
 <use figures/fig_s2_netns_socket_profiles.pdf>
 Package pdftex.def Info: figures/fig_s2_netns_socket_profiles.pdf  used on inpu
@@ -616,13 +616,13 @@ t line 95.
 
 
 ]
-<figures/fig_s3_heavy_omp_rapl_gum.pdf, id=76, 524.43114pt x 202.87794pt>
+<figures/fig_s3_heavy_omp_rapl_gum.pdf, id=80, 524.43114pt x 202.87794pt>
 File: figures/fig_s3_heavy_omp_rapl_gum.pdf Graphic file (type pdf)
 <use figures/fig_s3_heavy_omp_rapl_gum.pdf>
 Package pdftex.def Info: figures/fig_s3_heavy_omp_rapl_gum.pdf  used on input l
 ine 102.
 (pdftex.def)             Requested size: 455.78532pt x 176.32901pt.
-<figures/fig_s4_bandit_three_campaigns_sla.pdf, id=77, 524.7649pt x 206.69016pt
+<figures/fig_s4_bandit_three_campaigns_sla.pdf, id=81, 524.7649pt x 206.69016pt
 >
 File: figures/fig_s4_bandit_three_campaigns_sla.pdf Graphic file (type pdf)
 <use figures/fig_s4_bandit_three_campaigns_sla.pdf>
@@ -632,14 +632,14 @@ Package pdftex.def Info: figures/fig_s4_bandit_three_campaigns_sla.pdf  used on
  [2 <./figures/fig_s1_ckks_stage_and_wire.pdf> <./figures/fig_s2_netns_socket_p
 rofiles.pdf>] [3 <./figures/fig_s3_heavy_omp_rapl_gum.pdf> <./figures/fig_s4_ba
 ndit_three_campaigns_sla.pdf>]
-<figures/fig_s5_live_gcp_mbb_and_conf_sla.pdf, id=140, 526.3569pt x 203.52411pt
+<figures/fig_s5_live_gcp_mbb_and_conf_sla.pdf, id=144, 526.3569pt x 203.52411pt
 >
 File: figures/fig_s5_live_gcp_mbb_and_conf_sla.pdf Graphic file (type pdf)
 <use figures/fig_s5_live_gcp_mbb_and_conf_sla.pdf>
 Package pdftex.def Info: figures/fig_s5_live_gcp_mbb_and_conf_sla.pdf  used on 
 input line 115.
 (pdftex.def)             Requested size: 455.78532pt x 176.23846pt.
-<figures/fig_s6_factorial_10_interactions.pdf, id=141, 513.40244pt x 188.26712p
+<figures/fig_s6_factorial_10_interactions.pdf, id=145, 513.40244pt x 188.26712p
 t>
 File: figures/fig_s6_factorial_10_interactions.pdf Graphic file (type pdf)
 <use figures/fig_s6_factorial_10_interactions.pdf>
@@ -656,7 +656,7 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `math shift' on input line 128.
 
-<figures/fig_s7_v8_dummy_1ct_and_skew_kl.pdf, id=184, 511.78159pt x 184.78049pt
+<figures/fig_s7_v8_dummy_1ct_and_skew_kl.pdf, id=188, 511.78159pt x 184.78049pt
 >
 File: figures/fig_s7_v8_dummy_1ct_and_skew_kl.pdf Graphic file (type pdf)
 <use figures/fig_s7_v8_dummy_1ct_and_skew_kl.pdf>
@@ -683,7 +683,7 @@ LaTeX Font Info:    Calculating math sizes for size <7.02625> on input line 33.
 
 
  <./figures/fig_s7_v8_dummy_1ct_and_skew_kl.pdf>])
-<figures/fig5_bandit_rfc9308_and_rapl_energy.pdf, id=307, 525.14131pt x 210.094
+<figures/fig5_bandit_rfc9308_and_rapl_energy.pdf, id=311, 525.14131pt x 210.094
 76pt>
 File: figures/fig5_bandit_rfc9308_and_rapl_energy.pdf Graphic file (type pdf)
 <use figures/fig5_bandit_rfc9308_and_rapl_energy.pdf>
@@ -693,20 +693,20 @@ on input line 249.
 
 [6] (./tables/tab6_rapl.tex) [7 <./figures/fig5_bandit_rfc9308_and_rapl_energy.
 pdf>] (./tables/tab7_factorial.tex)
-<figures/fig6_factorial_and_leakage_audit.pdf, id=361, 523.00833pt x 206.48125p
+<figures/fig6_factorial_and_leakage_audit.pdf, id=365, 523.00833pt x 206.48125p
 t>
 File: figures/fig6_factorial_and_leakage_audit.pdf Graphic file (type pdf)
 <use figures/fig6_factorial_and_leakage_audit.pdf>
 Package pdftex.def Info: figures/fig6_factorial_and_leakage_audit.pdf  used on 
 input line 271.
 (pdftex.def)             Requested size: 517.935pt x 204.48007pt.
-<figures/fig7_dual_track_wan_latency.pdf, id=362, 525.00137pt x 210.40207pt>
+<figures/fig7_dual_track_wan_latency.pdf, id=366, 525.00137pt x 210.40207pt>
 File: figures/fig7_dual_track_wan_latency.pdf Graphic file (type pdf)
 <use figures/fig7_dual_track_wan_latency.pdf>
 Package pdftex.def Info: figures/fig7_dual_track_wan_latency.pdf  used on input
  line 278.
 (pdftex.def)             Requested size: 517.935pt x 207.5699pt.
-<figures/fig8_unified_cost_and_per_class_sla.pdf, id=363, 526.13574pt x 211.640
+<figures/fig8_unified_cost_and_per_class_sla.pdf, id=367, 526.13574pt x 211.640
 78pt>
 File: figures/fig8_unified_cost_and_per_class_sla.pdf Graphic file (type pdf)
 <use figures/fig8_unified_cost_and_per_class_sla.pdf>
@@ -721,23 +721,45 @@ LaTeX Font Info:    Trying to load font information for TS1+ppl on input line 5
 
 (/usr/share/texlive/texmf-dist/tex/latex/psnfss/ts1ppl.fd
 File: ts1ppl.fd 2001/06/04 font definitions for TS1/ppl.
-)) (./supplement.bbl)
-[8 <./figures/fig6_factorial_and_leakage_audit.pdf>] [9 <./figures/fig7_dual_tr
-ack_wan_latency.pdf> <./figures/fig8_unified_cost_and_per_class_sla.pdf>]
-[10] [11] [12] (./supplement.aux)
+))
+<figures/fig2_prop1_same_quantile95.pdf, id=392, 522.34926pt x 203.91417pt>
+File: figures/fig2_prop1_same_quantile95.pdf Graphic file (type pdf)
+<use figures/fig2_prop1_same_quantile95.pdf>
+Package pdftex.def Info: figures/fig2_prop1_same_quantile95.pdf  used on input 
+line 298.
+(pdftex.def)             Requested size: 476.49924pt x 186.01645pt.
+
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+<figures/fig3_pg18_hnsw_million_and_concurrency.pdf, id=393, 525.10246pt x 204.
+17479pt>
+File: figures/fig3_pg18_hnsw_million_and_concurrency.pdf Graphic file (type pdf
+)
+<use figures/fig3_pg18_hnsw_million_and_concurrency.pdf>
+Package pdftex.def Info: figures/fig3_pg18_hnsw_million_and_concurrency.pdf  us
+ed on input line 305.
+(pdftex.def)             Requested size: 476.49924pt x 185.27905pt.
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+(./supplement.bbl [8 <./figures/fig6_factorial_and_leakage_audit.pdf>])
+[9 <./figures/fig7_dual_track_wan_latency.pdf> <./figures/fig8_unified_cost_and
+_per_class_sla.pdf>] [10 <./figures/fig2_prop1_same_quantile95.pdf>] [11 <./fig
+ures/fig3_pg18_hnsw_million_and_concurrency.pdf>] [12] [13] (./supplement.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
 Package rerunfilecheck Info: File `supplement.out' has not changed.
-(rerunfilecheck)             Checksum: D6528E2143C6440B414E7882ABDAD8A8;3512.
+(rerunfilecheck)             Checksum: 5A0DFA8DF679068C8DFA57D4C5D19AC8;4073.
  ) 
 Here is how much of TeX's memory you used:
- 14754 strings out of 469438
- 237308 string characters out of 5468409
- 744637 words of memory out of 5000000
- 42763 multiletter control sequences out of 15000+600000
- 708428 words of font info for 414 fonts, out of 8000000 for 9000
+ 14791 strings out of 469438
+ 238356 string characters out of 5468409
+ 748988 words of memory out of 5000000
+ 42785 multiletter control sequences out of 15000+600000
+ 709679 words of font info for 422 fonts, out of 8000000 for 9000
  59 hyphenation exceptions out of 8191
  75i,16n,79p,1870b,677s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></us
@@ -767,10 +789,10 @@ f-dist/fonts/type1/urw/helvetic/uhvro8a.pfb></usr/share/texlive/texmf-dist/font
 s/type1/urw/palatino/uplb8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/
 palatino/uplr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/palatino/upl
 ri8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/zapfding/uzdr.pfb>
-Output written on supplement.pdf (12 pages, 631993 bytes).
+Output written on supplement.pdf (13 pages, 683139 bytes).
 PDF statistics:
- 618 PDF objects out of 1000 (max. 8388607)
- 350 compressed objects within 4 object streams
- 52 named destinations out of 1000 (max. 500000)
- 120448 words of extra memory for PDF output out of 128383 (max. 10000000)
+ 676 PDF objects out of 1000 (max. 8388607)
+ 385 compressed objects within 4 object streams
+ 56 named destinations out of 1000 (max. 500000)
+ 124562 words of extra memory for PDF output out of 128383 (max. 10000000)
 

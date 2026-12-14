@@ -1,0 +1,5 @@
+scheme,description,max_real_slots_per_1ct,extra_wire_bytes_1536,extra_wire_bytes_3072,server_fhe_ms_1536,server_fhe_ms_3072,fhe_cost_ratio_vs_b0,client_verify_ms,leaks_top_ids,A1_Galois_Rot1_pct,A2_Uniform_Shift_pct,A3_Spread_64Slot_pct,A4_SingleBucket_64Slot_pct,A5_Targeted_Rank11_s1_pct,A6_Tail_Rank33_96_s64_pct,A7_Adaptive_CoTamper_s2_pct
+B0_CAPQ_Fast,Owner-Signed k=6 FP32 Anchors + 8 Zero-Slack (1-CT),3072,0,0,11.81,11.28,1.00,5.823,No,100.0,100.0,98.3,100.0,3.3,96.7,3.3
+B1_Top32_Fetch,Interactive Top-32 Plaintext Tuple Fetch (+16 KiB),3072,16384,16384,11.81,11.28,1.00,3.381,Yes_Top32_IDs,100.0,100.0,90.0,96.7,100.0,0.0,100.0
+B2_Dup_Only,Unkeyed 2x Slot Duplication Only (No FP32 Anchors),1536,0,132103,11.18,22.36,1.98,3.763,No,100.0,0.0,100.0,100.0,100.0,100.0,0.0
+B3_CAPQ_Hybrid,Owner-Signed k=6 Anchors + Secret-Scalar Dual-Half 2x Dup,1536,0,132103,11.11,22.22,1.97,3.763,No,100.0,100.0,100.0,100.0,100.0,100.0,95.0

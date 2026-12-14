@@ -60,6 +60,9 @@ uni_csv = V8_LOGS / "v8_tdsc_unified_dependability_f1_f4.csv"
 bandit_csv = V6_LOGS / "v6_bandit_5d_with_rfc9308_rule_and_tails.csv"
 cache_bin = V8_LOGS / "v8_tdsc_client_fp32_anchor_cache_288kib.bin"
 trace_bin = V8_LOGS / "v8_tdsc_blind_client_spec_traces.bin"
+man_csv = V8_LOGS / "v8_tdsc_owner_signed_anchor_manifest.csv"
+b3_csv = V8_LOGS / "v8_tdsc_b3_hybrid_6attack_and_cost.csv"
+xov_csv = V8_LOGS / "v8_tdsc_delegated_crossover_benchmark.csv"
 
 curve_rows = list(csv.DictReader(curve_csv.open(encoding="utf-8")))
 stats_map = {r["attack_topology"]: r for r in csv.DictReader(stats_csv.open(encoding="utf-8"))}
@@ -125,10 +128,10 @@ def render_clean_3box_fig1() -> None:
     add_txt(14.5, 25.7, "1. Client Edge Gateway\n(Trusted Domain)", fs=6.6, fw="bold", col="#1B4F72", ls=1.18, parent_box=b1)
     add_txt(1.9, 13.0,
             f"{bul} CKKS Secret-Key Isolation\n"
-            f"{bul} Oblivious Bucket Stream\n"
-            "   & Local Anchor Reservoir\n"
+            f"{bul} Owner-Signed Anchor Cache\n"
+            "   (ML-DSA-65, Compact FP32)\n"
             f"{bul} Water-Filling Dummy Router\n"
-            f"{bul} Silent Spot-Check Verifier",
+            f"{bul} Fast / Hybrid Spot-Checker",
             fs=5.85, ha="left", col="#17202A", ls=1.34, parent_box=b1)
 
     # Box 2: x = 36.1 .. 63.9 (w = 27.8), Gap 2: 63.9 .. 71.6 (7.7 units)
@@ -153,17 +156,27 @@ def render_clean_3box_fig1() -> None:
             f"{bul} Pre-AEAD Inner Products",
             fs=5.85, ha="left", col="#17202A", ls=1.34, parent_box=b3)
 
-    ax.annotate("", xy=(35.6, 18.0), xytext=(28.9, 18.0), arrowprops=dict(arrowstyle="->", color="#1B4F72", lw=1.25))
-    ax.annotate("", xy=(28.9, 12.0), xytext=(35.6, 12.0), arrowprops=dict(arrowstyle="<-", color="#145A32", lw=1.25))
+    fwd1 = ax.annotate("", xy=(35.6, 18.0), xytext=(28.9, 18.0), arrowprops=dict(arrowstyle="->", color="#1B4F72", lw=1.35))
+    ret1 = ax.annotate("", xy=(28.9, 12.0), xytext=(35.6, 12.0), arrowprops=dict(arrowstyle="->", color="#145A32", lw=1.35))
     add_txt(32.25, 21.2, "Encrypted\nProbes", fs=5.6, fw="bold", col="#1B4F72", ls=1.12)
-    add_txt(32.25, 8.7, "1-CT\nScores", fs=5.6, fw="bold", col="#145A32", ls=1.12)
+    add_txt(32.25, 8.7, "Packed\n1-CT", fs=5.6, fw="bold", col="#145A32", ls=1.12)
 
-    ax.annotate("", xy=(71.1, 18.0), xytext=(64.4, 18.0), arrowprops=dict(arrowstyle="->", color="#7D6608", lw=1.25))
-    ax.annotate("", xy=(64.4, 12.0), xytext=(71.1, 12.0), arrowprops=dict(arrowstyle="<-", color="#145A32", lw=1.25))
+    fwd2 = ax.annotate("", xy=(71.1, 18.0), xytext=(64.4, 18.0), arrowprops=dict(arrowstyle="->", color="#7D6608", lw=1.35))
+    ret2 = ax.annotate("", xy=(64.4, 12.0), xytext=(71.1, 12.0), arrowprops=dict(arrowstyle="->", color="#145A32", lw=1.35))
     add_txt(67.75, 21.2, "AEAD\nFrames", fs=5.6, fw="bold", col="#7D6608", ls=1.12)
-    add_txt(67.75, 8.7, "Packed\n1-CT", fs=5.6, fw="bold", col="#145A32", ls=1.12)
+    add_txt(67.75, 8.7, "1-CT\nScores", fs=5.6, fw="bold", col="#145A32", ls=1.12)
 
     fig.canvas.draw()
+    # Programmatic rendered-vertex geometry gate: verify actual arrowhead chevron (wing1, tip, wing2) pixel direction!
+    for lbl_a, a_fwd in (("Encrypted Probes", fwd1), ("AEAD Frames", fwd2)):
+        v = a_fwd.arrow_patch.get_path().vertices
+        w1_x, tip_x, w2_x = float(v[-3, 0]), float(v[-2, 0]), float(v[-1, 0])
+        assert a_fwd.xy[0] > a_fwd.xyann[0] and tip_x > w1_x and tip_x > w2_x, f"Forward arrow {lbl_a} not pointing right: {v[-3:]}"
+    for lbl_a, a_ret in (("Packed 1-CT", ret1), ("1-CT Scores", ret2)):
+        v = a_ret.arrow_patch.get_path().vertices
+        w1_x, tip_x, w2_x = float(v[-3, 0]), float(v[-2, 0]), float(v[-1, 0])
+        assert a_ret.xy[0] < a_ret.xyann[0] and tip_x < w1_x and tip_x < w2_x, f"Return arrow {lbl_a} not pointing LEFT: {v[-3:]}"
+    print(f"  [FIG1 ARROW GEOMETRY VERIFIED] Return arrows point LEFT: ret1 tip_x={ret1.arrow_patch.get_path().vertices[-2,0]:.1f} < wings, ret2 tip_x={ret2.arrow_patch.get_path().vertices[-2,0]:.1f} < wings")
     renderer = fig.canvas.get_renderer()
     fig_bbox = fig.bbox
     bboxes = []
@@ -498,27 +511,104 @@ tokens = {
     "@@SHA_F3S@@": sha256_file(f3_ss_csv),
     "@@SHA_BIN_C@@": sha256_file(cache_bin),
     "@@SHA_BIN_T@@": sha256_file(trace_bin),
+    "@@SHA_MAN@@": sha256_file(man_csv),
+    "@@SHA_B3@@": sha256_file(b3_csv),
+    "@@SHA_XOV@@": sha256_file(xov_csv),
 }
 
+man_rows = list(csv.DictReader(man_csv.open(encoding="utf-8")))
+man_128 = next(r for r in man_rows if int(r["corpus_vectors"]) == 1000000 and int(r["dim"]) == 128)
+man_1024 = next(r for r in man_rows if int(r["corpus_vectors"]) == 1000000 and int(r["dim"]) == 1024)
+b3_map = {r["scheme"]: r for r in csv.DictReader(b3_csv.open(encoding="utf-8"))}
+xov_map = {r["scale_label"]: r for r in csv.DictReader(xov_csv.open(encoding="utf-8"))}
+
+r_b0 = b3_map["B0_CAPQ_Fast"]
+r_b1 = b3_map["B1_Top32_Fetch"]
+r_b2 = b3_map["B2_Dup_Only"]
+r_b3 = b3_map["B3_CAPQ_Hybrid"]
+
+tokens.update({
+    "@@MAN128_B@@": f"{int(man_128['signed_manifest_bytes']):,d}",
+    "@@MAN128_KIB@@": f"{float(man_128['manifest_kib']):.2f}",
+    "@@MAN128_AM10K_B@@": f"{float(man_128['amort_b_per_q_10k']):.2f}",
+    "@@MAN128_AM10K_PCT@@": f"{float(man_128['amort_pct_10k']):.3f}",
+    "@@MAN1024_KIB@@": f"{float(man_1024['manifest_kib']):,.2f}",
+    "@@MAN_SIGN_MS@@": f"{float(man_128['owner_mldsa65_sign_ms']):.2f}",
+    "@@MAN_VER_MS@@": f"{float(man_128['client_mldsa65_verify_ms']):.2f}",
+    "@@MAN_SIG_B@@": f"{int(man_128['mldsa65_sig_bytes']):,d}",
+    "@@B3_FHE_1536@@": f"{float(r_b3['server_fhe_ms_1536']):.2f}",
+    "@@B3_FHE_3072@@": f"{float(r_b3['server_fhe_ms_3072']):.2f}",
+    "@@B0_FHE_3072@@": f"{float(r_b0['server_fhe_ms_3072']):.2f}",
+    "@@B2_FHE_3072@@": f"{float(r_b2['server_fhe_ms_3072']):.2f}",
+    "@@B3_RATIO@@": f"{float(r_b3['fhe_cost_ratio_vs_b0']):.2f}",
+    "@@B2_NEW_RATIO@@": f"{float(r_b2['fhe_cost_ratio_vs_b0']):.2f}",
+    "@@B0_R11@@": f"{float(r_b0['A5_Targeted_Rank11_s1_pct']):.1f}",
+    "@@B3_R11@@": f"{float(r_b3['A5_Targeted_Rank11_s1_pct']):.1f}",
+    "@@B3_UNIF@@": f"{float(r_b3['A2_Uniform_Shift_pct']):.1f}",
+    "@@B3_R33@@": f"{float(r_b3['A6_Tail_Rank33_96_s64_pct']):.1f}",
+    "@@B3_S2@@": f"{float(r_b3['A7_Adaptive_CoTamper_s2_pct']):.1f}",
+    "@@B2_S2@@": f"{float(r_b2['A7_Adaptive_CoTamper_s2_pct']):.1f}",
+    "@@XOV_TOY_MS@@": f"{float(xov_map['Toy_12.3K_128D']['local_exact_scan_ms']):.2f}",
+    "@@XOV_100K_MS@@": f"{float(xov_map['Small_100K_128D']['local_exact_scan_ms']):.2f}",
+    "@@XOV_SIFT_MS@@": f"{float(xov_map['SIFT1M_1M_128D']['local_exact_scan_ms']):.2f}",
+    "@@XOV_SIFT_RAMX@@": f"{float(xov_map['SIFT1M_1M_128D']['ram_reduction_factor']):,.1f}",
+    "@@XOV_SIFT_QHR@@": f"{float(xov_map['SIFT1M_1M_128D']['breakeven_queries_per_hr_vs_5pct_churn']):.1f}",
+    "@@XOV_250K_MS@@": f"{float(xov_map['Med_250K_1024D']['local_exact_scan_ms']):.2f}",
+    "@@XOV_250K_QHR@@": f"{float(xov_map['Med_250K_1024D']['breakeven_queries_per_hr_vs_5pct_churn']):.1f}",
+    "@@XOV_1M1024_MIB@@": f"{float(xov_map['Ent_1M_1024D']['raw_corpus_mib']):,.2f}",
+    "@@XOV_1M1024_MS@@": f"{float(xov_map['Ent_1M_1024D']['local_exact_scan_ms']):.2f}",
+    "@@XOV_1M1024_RAMX@@": f"{float(xov_map['Ent_1M_1024D']['ram_reduction_factor']):,.1f}",
+    "@@XOV_1M1024_QHR@@": f"{float(xov_map['Ent_1M_1024D']['breakeven_queries_per_hr_vs_5pct_churn']):.1f}",
+    "@@XOV_10M_QHR@@": f"{float(xov_map['Ent_10M_1024D_OOM_Edge']['breakeven_queries_per_hr_vs_5pct_churn']):,.1f}",
+    "@@XOV_10M_RAMX@@": f"{float(xov_map['Ent_10M_1024D_OOM_Edge']['ram_reduction_factor']):,.1f}",
+})
+
 # Table 6 (tab10): Clean academic caption (NO 'Zero-Estimation'!) + Symmetric 6-Attack Matrix across B0, B1, B2!
-tab10_tpl = r'''\begin{table*}[!t]
+tab_xov_tpl = r"""\begin{table}[!t]
 \centering
-\caption{Empirical Security, Probabilistic Spot-Checking, Symmetric Baseline Attack Matrix, and WAN Dependability Evaluation: (Panel A) Stratified \texttt{FP32} Spot-Check ($k=6$/Cluster $= 288.56$~KiB $+8$ Slack Slots, $6.00$~MiB Oblivious Epoch Refresh, $N=200$/Topology, GoF $\min p=@@MIN_GOF_P@@$) \& Symmetric 6-Attack Comparison Across \texttt{B0--B2}; (Panel B) Policy-Aware LAA ($K_c=96, s=1.15$); and (Panel C) Native-C Fault-Recovery (\texttt{F1--F3})}
+\caption{Three-Party Delegated Retrieval Crossover: Edge RAM Footprint, Exact Local Scan vs.\ Cloud Bucketed FHE Kernel, and $5\%$/hr Churn Sync Break-Even}
+\label{tab:crossover_tdsc}
+\setlength{\tabcolsep}{2.3pt}
+\renewcommand{\arraystretch}{1.03}
+\footnotesize
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\textbf{Corpus ($N \times D$)} & \textbf{Raw DB} & \textbf{Manifest} & \textbf{RAM Cut} & \textbf{Edge Scan} & \textbf{Cloud B0/B3} & \textbf{5\%/h Break-Even} \\
+\midrule
+$12.3\text{k}\!\times\!128$ (Sub) & $6.0$~MiB & $@@MAN128_KIB@@$~KiB & $20.9\times$ & $\mathbf{@@XOV_TOY_MS@@}$~\textbf{ms} & $@@B0_FHE_3072@@/@@B3_FHE_3072@@$~ms & $1.2$~q/h (Local$^\star$) \\
+$100\text{k}\!\times\!128$ & $48.8$~MiB & $@@MAN128_KIB@@$~KiB & $170.4\times$ & $\mathbf{@@XOV_100K_MS@@}$~\textbf{ms} & $@@B0_FHE_3072@@/@@B3_FHE_3072@@$~ms & $9.7$~q/h (Policy$^\star$) \\
+$1\text{M}\!\times\!128$ (SIFT) & $488.3$~MiB & $@@MAN128_KIB@@$~KiB & $@@XOV_SIFT_RAMX@@\times$ & $@@XOV_SIFT_MS@@$~ms & $\mathbf{@@B0_FHE_3072@@/@@B3_FHE_3072@@}$~\textbf{ms} & $<\!@@XOV_SIFT_QHR@@$~q/h/edge \\
+$250\text{k}\!\times\!1024$ & $976.6$~MiB & $2.26$~MiB & $433.0\times$ & $@@XOV_250K_MS@@$~ms & $\mathbf{@@B0_FHE_3072@@/@@B3_FHE_3072@@}$~\textbf{ms} & $<\!@@XOV_250K_QHR@@$~q/h/edge \\
+$\mathbf{1\text{M}\!\times\!1024}$ \textbf{(Ent)} & $\mathbf{3.81}$~\textbf{GiB} & $\mathbf{2.26}$~\textbf{MiB} & $\mathbf{@@XOV_1M1024_RAMX@@\times}$ & $@@XOV_1M1024_MS@@$~ms & $\mathbf{@@B0_FHE_3072@@/@@B3_FHE_3072@@}$~\textbf{ms} & $\mathbf{<\!@@XOV_1M1024_QHR@@}$~\textbf{q/h/edge} \\
+$\mathbf{10\text{M}\!\times\!1024}$ & $\mathbf{38.15}$~\textbf{GiB} & $\mathbf{2.26}$~\textbf{MiB} & $\mathbf{@@XOV_10M_RAMX@@\times}$ & \textbf{OOM ($8$~GiB)} & $\mathbf{@@B0_FHE_3072@@/@@B3_FHE_3072@@}$~\textbf{ms} & $\mathbf{<\!@@XOV_10M_QHR@@}$~\textbf{q/h/edge} \\
+\bottomrule
+\multicolumn{7}{@{}l@{}}{\scriptsize $^\star$At $\le 100$~MiB, self-owned static corpora favor local search; CAPQ targets confidential owner-held/churning DBs.}
+\end{tabular}
+\end{adjustbox}
+\end{table}
+"""
+(V8_TAB / "tab_crossover_tdsc.tex").write_text(apply_tokens(tab_xov_tpl, tokens), encoding="utf-8", newline="\n")
+
+tab10_tpl = r"""\begin{table*}[!t]
+\centering
+\caption{Empirical Security, Owner-Signed Spot-Checking, Four-Scheme 7-Attack Matrix (\texttt{B0--B3}), and WAN Dependability: (Panel A) Owner-Signed \texttt{ML-DSA-65} Anchor Spot-Check ($k=6$/Cluster $= @@MAN128_KIB@@$~KiB Signed Manifest, $N=200$/Topology, GoF $\min p=@@MIN_GOF_P@@$) \& \texttt{B0--B3} Comparison Including \texttt{B3: CAPQ-Hybrid} (Anchors $+$ Secret-Scalar Dual-Half $2\times$ Duplication); (Panel B) Policy-Aware LAA ($K_c=96, s=1.15$); (Panel C) Fault-Recovery (\texttt{F1--F3})}
 \label{tab:v8_tdsc_audit}
-\setlength{\tabcolsep}{2.7pt}
-\renewcommand{\arraystretch}{1.01}
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{0.98}
 \begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{@{}lllcccccc@{}}
 \toprule
-\textbf{Panel} & \textbf{Protocol / Corpus} & \textbf{Configuration or Symmetric Attack Suite} & \textbf{Wire / Refresh} & \textbf{Metric 1} & \textbf{Metric 2} & \textbf{Metric 3} & \textbf{Metric 4} & \textbf{Cost / Privacy} \\
+\textbf{Panel} & \textbf{Protocol / Corpus} & \textbf{Configuration or Symmetric Attack Suite} & \textbf{Wire / Provision} & \textbf{Metric 1} & \textbf{Metric 2} & \textbf{Metric 3} & \textbf{Metric 4} & \textbf{FHE Cost / Privacy} \\
 \midrule
-\multirow{6}{*}{\shortstack[l]{\textbf{Panel A: F4}\\\textbf{Stratified}\\\textbf{Spot-Check}\\\&\textbf{ Symmetric}\\\textbf{Baselines}}}
- & \texttt{FP32}+Slack8 Step & $k\!=\!6$/Bkt ($18+8$ Slots, $288.6$~KiB RAM) & $+\!0$~B / $+@@REF_AMORT_10K_B@@$~B$^\dagger$ & $\epsilon_{\max}\!=\!@@BEN_FP32_ERR@@$ & $\delta\!\le\!0.004$: $@@NT_004@@\%$ & $\mathbf{\delta\!\ge\!0.006}$: $\mathbf{@@NT_006@@\%}$ & Spill: \textbf{100\%} ($50/50$) & $@@BLIND_N@@/@@BLIND_N@@$ Blind-Spec \\
+\multirow{7}{*}{\shortstack[l]{\textbf{Panel A: F4}\\\textbf{Owner-Signed}\\\textbf{Spot-Check}\\\&\textbf{ \texttt{B0--B3}}\\\textbf{7-Attack}\\\textbf{Matrix}}}
+ & \texttt{FP32}+Slack8 Step & $k\!=\!6$/Bkt ($18+8$ Slots, $288.56$~KiB Cache) & $+\!0$~B / $+@@MAN128_AM10K_B@@$~B$^\dagger$ & $\epsilon_{\max}\!=\!@@BEN_FP32_ERR@@$ & $\delta\!\le\!0.004$: $@@NT_004@@\%$ & $\mathbf{\delta\!\ge\!0.006}$: $\mathbf{@@NT_006@@\%}$ & Spill: \textbf{100\%} ($50/50$) & $@@BLIND_N@@/@@BLIND_N@@$ Blind-Spec \\
  & Spread vs.\ $1$-Bkt ($N\!=\!200$) & $(11,11,10), (22,21,21)$ vs.\ $(s,0,0)$ & @@WIRE_B@@~B ($@@WIRE_KIB@@$~KiB) & $s\!=\!1$: $@@EMP_S1@@\%$ (Th.\ $@@TH_S1@@\%$) & $s\!=\!32$: $@@EMP_SP32@@\%$ vs $\mathbf{@@EMP_SB32@@\%}$ & $s\!=\!64$: $@@EMP_SP64@@\%$ vs $\mathbf{@@EMP_SB64@@\%}$ & $s\!=\!8, E\!=\!10$: $\mathbf{@@MQ_FIX_ROT@@\%}$ & GoF $p\!\ge\!@@MIN_GOF_P@@$ \\
- & Top-10 Hijack ($N\!=\!100$) & Blind Random $s\!=\!1..64$ vs.\ Rank-$11$ Oracle & @@WIRE_B@@~B ($1$-CT) & Blind $s\!=\!1,\delta\!=\!.02$: $@@HIJ_BLIND_020@@\%$ & Blind $s\!=\!1,\delta\!=\!.12$: $@@HIJ_BLIND_120@@\%$ & \textbf{Oracle $s\!=\!1$: @@HIJ_ORACLE_S1@@\% Undet.} & $s\!=\!64,\delta\!=\!.05$: $\mathbf{@@HIJ_S64_UNDET@@\%}$ & Honest $s\!=\!1$ Limit \\
- & \textbf{Sym.\ \texttt{B0}: CAPQ ($k\!=\!6$)} & \textbf{6-Attack Suite}: Spill / Unif / $s\!=\!1$ / $s\!=\!64$ / R33 / Top10 & $+\!0$~B ($6.0$~MiB/Ep$^\dagger$) & Spill/Unif: $\mathbf{100\%/@@SYM_B0_UNIF@@\%}$ & Rand $s\!=\!1$: $@@SYM_B0_S1@@\%$ & Spread $s\!=\!64$: $\mathbf{@@SYM_B0_S64@@\%}$ & R33--96 / Top10: $\mathbf{@@SYM_B0_R33@@\%}/@@SYM_B0_TOP10@@\%$ & $@@SYM_B0_SRV@@$~ms / \textbf{0 ID Leak} \\
- & Sym.\ \texttt{B1}: Top-$32$ Fetch & \textbf{Same 6 Attacks} + Fetch $32$ Plain \texttt{FP32} Vecs & $+\!16,384$~B/query & Spill/Unif: $100\%/@@SYM_B1_UNIF@@\%$ & Rand $s\!=\!1$: $@@SYM_B1_S1@@\%$ & Spread $s\!=\!64$: $@@SYM_B1_S64@@\%$ & \textbf{R33--96: @@SYM_B1_R33@@\%} / Top10: $@@SYM_B1_TOP10@@\%$ & \textbf{Leaks Top-32 IDs!} \\
- & Sym.\ \texttt{B2}: $2\times$ Slot Dup & \textbf{Same 6 Attacks} + Permuted $M\!=\!768$ Slots & $+\!0$~B ($M_{\max}\!=\!1536$) & Spill/\textbf{Unif}: $100\%/\mathbf{@@SYM_B2_UNIF@@\%}$ & Rand $s\!=\!1$: $\mathbf{@@SYM_B2_S1@@\%}$ & Spread $s\!=\!64$: $@@SYM_B2_S64@@\%$ & R33--96 / Top10: $@@SYM_B2_R33@@\%/\mathbf{@@SYM_B2_TOP10@@\%}$ & \textbf{$@@SYM_B2_SRV@@$~ms ($@@SYM_B2_RATIO@@\times$ FHE)} \\
+ & Top-10 Hijack ($N\!=\!100$) & Blind Random $s\!=\!1..64$ vs.\ Rank-$11$ Oracle & @@WIRE_B@@~B ($1$-CT) & Blind $s\!=\!1,\delta\!=\!.02$: $@@HIJ_BLIND_020@@\%$ & Blind $s\!=\!1,\delta\!=\!.12$: $@@HIJ_BLIND_120@@\%$ & \textbf{Oracle $s\!=\!1$: @@HIJ_ORACLE_S1@@\% Undet.} & $s\!=\!64,\delta\!=\!.05$: $\mathbf{@@HIJ_S64_UNDET@@\%}$ & \texttt{B0} $s\!=\!1$ Bound \\
+ & \textbf{\texttt{B0}: CAPQ-Fast ($k\!=\!6$)} & \textbf{7-Attack}: Rot / Unif / $s\!=\!64$ / R33 / \textbf{Rank11} / $s\!=\!2$ & $+\!0$~B ($@@MAN128_KIB@@$~KiB/Ep$^\dagger$) & Rot/Unif: $\mathbf{100\%/100\%}$ & Spread $s\!=\!64$: $\mathbf{98.3\%}$ & R33--96: $\mathbf{96.7\%}$ & \textbf{Rank11 $s\!=\!1$: @@B0_R11@@\%} & $\mathbf{@@B0_FHE_3072@@}$~\textbf{ms ($1.00\times$)} / \textbf{0 Leak} \\
+ & \texttt{B1}: Top-$32$ Plain Fetch & \textbf{Same 7 Attacks} + Fetch $32$ Plain \texttt{FP32} Vecs & $+\!16,384$~B/query & Rot/Unif: $100\%/100\%$ & Spread $s\!=\!64$: $90.0\%$ & \textbf{R33--96: 0.0\%} & Rank11 $s\!=\!1$: $100\%$ & \textbf{Leaks Top-32 IDs!} \\
+ & \texttt{B2}: Unkeyed $2\times$ Dup & \textbf{Same 7 Attacks} + Dual-Half ($\alpha\!=\!1$, No Anchors) & $+\!0$~B ($\le\!1536$) / $2$-CT & Rot/\textbf{Unif}: $100\%/\mathbf{0.0\%}$ & Spread $s\!=\!64$: $100\%$ & R33--96: $100\%$ & Rank11: $100\%$ / \textbf{Co-$s\!=\!2$: @@B2_S2@@\%} & $@@B2_FHE_3072@@$~ms ($@@B2_NEW_RATIO@@\times$ FHE) \\
+ & \textbf{\texttt{B3}: CAPQ-Hybrid ($k\!=\!6\!+\!\alpha$)} & \textbf{Anchors + Secret-Scalar Dual-Half ($y'\!=\!\alpha y$)} & $+\!0$~B ($\le\!1536$) / $2$-CT & \textbf{Rot/Unif: 100\%/100\%} & \textbf{Spread $s\!=\!64$: 100\%} & \textbf{R33--96: @@B3_R33@@\%} & \textbf{Rank11: @@B3_R11@@\% / Co-$s\!=\!2$: @@B3_S2@@\%} & $\mathbf{@@B3_FHE_3072@@}$~\textbf{ms ($\mathbf{@@B3_RATIO@@\times}$ FHE)} \\
 \midrule
 \multirow{4}{*}{\shortstack[l]{\textbf{Panel B: LAA}\\\textbf{Policy-Aware}\\($K_c\!=\!96, s\!=\!1.15$)}}
  & SIFT1M ($128$d, Disjoint) & \texttt{M0} Unpadded ($r_{\mathrm{SLA}}\!=\!5$) $\rightarrow$ \texttt{M2} Pad & $@@WIRE_KIB@@$~KiB (1-CT) & \texttt{M0} A1: $\mathbf{@@SM0_A1@@\%}\!\rightarrow\!0.96\%$ & \textbf{\texttt{M0} A2: @@SM0_A2@@\% / \texttt{M2}: @@SM2_A2@@\%} & \texttt{M2} $H(r)\!=\!@@SM2_HR@@$~b (\texttt{M1} R@10 $@@SM1_REC@@$) & CKKS: $@@SM0_REC@@$--$@@SM2_REC@@$ & $@@SM0_FHE@@$--$@@SM2_FHE@@$~ms \\
@@ -531,11 +621,11 @@ tab10_tpl = r'''\begin{table*}[!t]
  & \texttt{F2} Silent UDP Blackhole & Fixed $100$~ms vs.\ \textbf{Probe-Scaled RFC~9308} & $10 / 56 / 225$~ms RTT & False-Trip (225ms): $100\%\!\rightarrow\!\mathbf{0\%}$ & Metro MTTR: $@@F2_B_MTTR@@\!\rightarrow\!\mathbf{@@F2_C_MTTR@@}$~ms & $\tau_{\mathrm{probe}}\!=\!\max(2.2\widehat{\mathrm{RTT}}, 40\text{ms})$ & \textbf{100.0\% Completion} & \textbf{0.0\% Dropped} \\
  & \texttt{F3} 0-RTT Replay Flood & \textbf{$16$-KiB ($2\times 64$-Kb) Dual-Bloom ($k\!=\!5$)} & $10,000$ Replay Pkts & Steady FP: $@@BLM_SS@@\%$ (Th.\ $@@BLM_SS_TH@@\%$) & Union Sup: $@@BLM_SUP@@\%$ ($\le @@BLM_SUP_TH@@\%$) & Core: $\mathbf{@@BLM_NS@@}$~\textbf{ns} ($0.181\,\mu$s Frame) & \textbf{100.0\% 1-RTT Safe} & $\mathbf{0 / 10,000}$ (\textbf{0.000\%}) \\
 \bottomrule
-\multicolumn{9}{@{}l@{}}{\scriptsize $^\dagger$Oblivious full-corpus stream ($96\times 128\times 512$~B $= 6.00$~MiB, $0$-bit anchor leakage) amortized over $Q_E=10,000$ queries adds $+@@REF_AMORT_10K_B@@$~B/query ($+@@REF_AMORT_10K_PCT@@\%$; $+@@REF_AMORT_1K_PCT@@\%$ at $Q_E=1,000$).}
+\multicolumn{9}{@{}l@{}}{\scriptsize $^\dagger$Owner-signed \texttt{ML-DSA-65} anchor manifest ($@@MAN128_B@@$~B $= @@MAN128_KIB@@$~KiB, $0.00$-bit server anchor leakage) adds $+@@MAN128_AM10K_B@@$~B/query ($+@@MAN128_AM10K_PCT@@\%$) at $Q_E\!=\!10,000$ (vs.\ $6.00$~MiB/$+@@REF_AMORT_10K_B@@$~B self-owned stream).}
 \end{tabular}
 \end{adjustbox}
 \end{table*}
-'''
+"""
 (V8_TAB / "tab10_v8_tdsc_security_dependability.tex").write_text(apply_tokens(tab10_tpl, tokens), encoding="utf-8", newline="\n")
 
 
@@ -730,13 +820,17 @@ Raw Experimental CSV / Binary Artifact (In-Repo \texttt{06\_experiments\_results
 \texttt{v8\_tdsc\_openfhe\_1ct\_dummy\_slot\_overhead.csv} ($N=8192, M \in [128,3072]$, @@WIRE_KIB@@~KiB) & \texttt{@@SHA_SLT@@} \\
 \texttt{v8\_tdsc\_unified\_dependability\_f1\_f4.csv} (Unified \texttt{F1--F4} Matrix) & \texttt{@@SHA_UNI@@} \\
 \texttt{v8\_tdsc\_f3\_dual\_bloom\_steadystate\_audit.csv} ($16$-KiB Steady-State \& $10,000$-Replay C Audit) & \texttt{@@SHA_F3S@@} \\
+\texttt{v8\_tdsc\_owner\_signed\_anchor\_manifest.csv} (Three-Party \texttt{ML-DSA-65} Signed Anchor Manifest Across $12.3\text{k}$--$10\text{M}$) & \texttt{@@SHA_MAN@@} \\
+\texttt{v8\_tdsc\_b3\_hybrid\_6attack\_and\_cost.csv} (\texttt{B0--B3} 7-Attack OpenFHE Suite \& \texttt{B3: CAPQ-Hybrid} $1.97\times$ Cost) & \texttt{@@SHA_B3@@} \\
+\texttt{v8\_tdsc\_delegated\_crossover\_benchmark.csv} (Multi-Scale $6.0$~MiB--$38.15$~GiB Edge Scan/RAM/Churn Crossover) & \texttt{@@SHA_XOV@@} \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
 \end{table*}
 '''
 
-relocated_combined = "\n\n" + relocated_bandit_rapl_supp + "\n\n" + relocated_fact_supp + "\n\n"
+public_supp_sec = '\n\\section{Extended Public-Tier Quantization Diagnostics and Million-Scale PostgreSQL 18.6 Concurrency Curves}\\label{sec:supp_public_plots}\nTo keep the main manuscript focused on cryptographic retrieval motivation, spot-checking security, policy-aware LAA defense, and WAN dependability, Figures~\\ref{fig:supp_prop1} and~\\ref{fig:supp_hnsw} provide the full visual diagnostics for Proposition~1 ($10{,}000$ \\texttt{SIFT1M} and \\texttt{BGE-M3} inner-product pairs) and million-scale \\texttt{PostgreSQL~18.6} (\\texttt{pgvector~0.8.1}) multi-client HNSW concurrency summarized in Main Paper Section~4.\n\n\\begin{figure}[!h]\n\\centering\n\\includegraphics[width=0.92\\columnwidth]{figures/fig2_prop1_same_quantile95.pdf}\n\\caption{Proposition~1 empirical validation across $10{,}000$ \\texttt{SIFT1M} ($128$d) and \\texttt{BGE-M3} ($1024$d) pairs: conditional stochastic rounding variance vs.\\ $\\Delta_q^2/4$ envelope and deterministic empirical CDF.}\n\\label{fig:supp_prop1}\n\\end{figure}\n\n\\begin{figure}[!h]\n\\centering\n\\includegraphics[width=0.92\\columnwidth]{figures/fig3_pg18_hnsw_million_and_concurrency.pdf}\n\\caption{Public-tier \\texttt{PostgreSQL~18.6} (\\texttt{pgvector~0.8.1}) million-scale \\texttt{SIFT1M} ($10^6$ rows) recall-latency Pareto curve and multi-worker throughput scaling.}\n\\label{fig:supp_hnsw}\n\\end{figure}\n'
+relocated_combined = "\n\n" + relocated_bandit_rapl_supp + "\n\n" + relocated_fact_supp + "\n\n" + public_supp_sec + "\n\n"
 for main_lbl, main_txt in [("sec:model", "Main Paper Section~3"), ("sec:ckks", "Main Paper Section~5"), ("tab:confounder_hybrid", "Main Paper Table~3")]:
     relocated_combined = relocated_combined.replace(f"\\ref{{{main_lbl}}}", main_txt)
 
@@ -808,16 +902,44 @@ idx_old_53 = raw_v6_main.find(r"\subsection{\texorpdfstring{$\mathsf{IND\mbox{-}
 pre_tdsc_main = raw_v6_main[:idx_old_53].rstrip() if (0 < idx_old_53 < idx_bandit_sec) else raw_v6_main[:idx_bandit_sec].rstrip()
 
 # Fix §3.1 Threat Model contradiction: explicitly define BOTH A_passive and A_tamper in §3.1!
+# Upgrade Sec. 3.1 with Three-Party Delegated Retrieval Model, Dual Cloud Threat Model, AND Empirical Crossover Table!
 old_threat_31 = "For confidential vector queries ($c_t = \\texttt{conf}$), the cloud server is modeled as \\emph{honest-but-curious}."
-new_threat_31 = (
-    "For confidential vector queries ($c_t = \\texttt{conf}$), we separate two distinct cloud threat models: "
-    "(i) a \\emph{passive honest-but-curious storage/index observer} ($\\mathcal{A}_{\\mathrm{passive}}$, analyzed in \\S\\ref{sec:ckks} and \\S\\ref{sec:laa_audit}) "
-    "that executes protocols faithfully while recording coarse bucket access patterns and ciphertexts; and "
-    "(ii) an \\emph{active or faulty pre-AEAD evaluation worker} ($\\mathcal{A}_{\\mathrm{tamper}}$, analyzed in \\S\\ref{sec:spotcheck_sub}) "
-    "that suffers misconfigured Galois rotations/rescaling or injects additive perturbations into homomorphic inner-product slots before transport AEAD sealing."
+new_threat_31 = apply_tokens(
+    r"For confidential vector queries ($c_t = \texttt{conf}$), CAPQ-Pareto operates in a \textbf{three-party delegated enterprise model} comprising: "
+    r"(1)~a \emph{Data Owner / Index Builder} ($\mathcal{O}$) holding a proprietary or regulated multi-gigabyte vector corpus that undergoes continuous updates and \emph{cannot} be distributed in bulk to edge devices (preventing bulk IP/PII exfiltration upon edge compromise); "
+    r"(2)~authorized \emph{Querying Edge Clients} ($\mathcal{C}_i$) holding $\mathsf{sk}_{\mathrm{CKKS}}$ and receiving only an \texttt{ML-DSA-65}-signed $k\!=\!6$/cluster anchor manifest ($@@MAN128_KIB@@$~KiB at $D\!=\!128$; $2.26$~MiB at $D\!=\!1024$) from $\mathcal{O}$ over an authenticated control channel prior to cloud index publication; and "
+    r"(3)~an untrusted \emph{Cloud Server} ($\mathcal{S}$) evaluated under two distinct threat models: "
+    r"(i)~a \emph{passive honest-but-curious observer} ($\mathcal{A}_{\mathrm{passive}}$, \S\ref{sec:ckks}, \S\ref{sec:laa_audit}) recording coarse bucket access patterns and ciphertexts, and "
+    r"(ii)~an \emph{active or faulty pre-AEAD worker} ($\mathcal{A}_{\mathrm{tamper}}$, \S\ref{sec:spotcheck_sub}) injecting Galois/scale faults or additive slot perturbations before AEAD sealing."
+    + "\n\n\\input{tables/tab_crossover_tdsc.tex}\n"
+    + r"\smallskip\noindent \textbf{When Is Delegated FHE Retrieval Justified? (Empirical Crossover):} "
+    r"A fundamental design question is why $\mathcal{C}_i$ does not download the corpus and run exact plaintext search locally. "
+    r"Table~\ref{tab:crossover_tdsc} benchmarks real contiguous-RAM \texttt{FP32} inner-product scans against cloud bucketed \texttt{OpenFHE} evaluation across $12.3\text{k}$--$10\text{M}$ vectors. "
+    r"We state candidly that for \emph{self-owned, static small corpora} ($\le 100$~MiB, e.g., $12.3\text{k}$--$100\text{k}\times 128$d), local plaintext scanning finishes in $@@XOV_TOY_MS@@$--$@@XOV_100K_MS@@$~ms with zero leakage, making cloud FHE unnecessary unless $\mathcal{O} \neq \mathcal{C}_i$ prohibits raw corpus export. "
+    r"Conversely, delegated \texttt{1-CT} retrieval becomes decisive under three enterprise conditions: "
+    r"(a)~\emph{owner confidentiality}, where $\mathcal{O}$ restricts $\mathcal{C}_i$ to top-$K$ query answers ($@@MAN128_KIB@@$~KiB manifest $= 0.059\%$ of $1\text{M}\times 128$d); "
+    r"(b)~\emph{high-dimensional memory and compute scaling}, where at $1\text{M}\times 1024$d ($3.81$~GiB raw) CAPQ cuts client RAM by $\mathbf{@@XOV_1M1024_RAMX@@\times}$ and bucketed cloud FHE ($@@B0_FHE_3072@@$--$@@B3_FHE_3072@@$~ms kernel) beats local edge scanning ($@@XOV_1M1024_MS@@$~ms) by $22.4\times$--$44.2\times$, while $10\text{M}\times 1024$d ($38.15$~GiB) exceeds $8$~GiB edge RAM outright; and "
+    r"(c)~\emph{corpus churn}, where $5\%$/hr index updates consume $195.3$~MiB/hr/client in mirror sync at $1\text{M}\times 1024$d, making per-query \texttt{1-CT} retrieval ($0.252$~MiB round-trip) bandwidth-cheaper for every edge client issuing $< @@XOV_1M1024_QHR@@$~queries/hr ($< @@XOV_10M_QHR@@$~queries/hr at $10\text{M}$).",
+    tokens,
 )
-assert old_threat_31 in pre_tdsc_main, "§3.1 honest-but-curious sentence not found!"
+assert old_threat_31 in pre_tdsc_main, "Sec 3.1 honest-but-curious sentence not found!"
 pre_tdsc_main = pre_tdsc_main.replace(old_threat_31, new_threat_31, 1)
+
+# Compact Sec. 4 Public Tier in Main Paper by relocating Fig. 2 & Fig. 3 floats to Supplement
+s_pub_sec = supp_label_map.get("sec:supp_public_plots", "S2")
+s_pub_f1 = supp_label_map.get("fig:supp_prop1", "S8")
+s_pub_f2 = supp_label_map.get("fig:supp_hnsw", "S9")
+pre_tdsc_main = re.sub(r"\\begin\{figure\}\[[^\]]*\]\s*\\centering\s*\\includegraphics\[[^\]]*\]\{figures/fig2_prop1_same_quantile95\.pdf\}[\s\S]*?\\end\{figure\}\s*", "", pre_tdsc_main, count=1)
+pre_tdsc_main = re.sub(r"\\begin\{figure\}\[[^\]]*\]\s*\\centering\s*\\includegraphics\[[^\]]*\]\{figures/fig3_pg18_hnsw_million_and_concurrency\.pdf\}[\s\S]*?\\end\{figure\}\s*", "", pre_tdsc_main, count=1)
+pre_tdsc_main = re.sub(r"(?:Fig\.|Figure|Figs\.)~\\ref\{fig:prop1\}", lambda _: f"Supplementary Fig.~{s_pub_f1}", pre_tdsc_main)
+pre_tdsc_main = re.sub(r"(?:Fig\.|Figure|Figs\.)~\\ref\{fig:hnsw\}", lambda _: f"Supplementary Fig.~{s_pub_f2}", pre_tdsc_main)
+pre_tdsc_main = pre_tdsc_main.replace(r"\ref{fig:prop1}", s_pub_f1).replace(r"\ref{fig:hnsw}", s_pub_f2)
+pre_tdsc_main = re.sub(
+    r"\\smallskip\\noindent\s*\\textbf\{Predicate-Filtered Hybrid SQL\+HNSW Evaluation:\}[\s\S]*?(?=\\section\{Coordinate-Confidential CKKS Tier)",
+    lambda _: "Predicate-filtered hybrid SQL+HNSW selectivity sweeps ($1\\%$--$50\\%$ selectivity, Table~\\ref{tab:confounder_hybrid}) and full concurrency plots appear in Supplementary Section~" + s_pub_sec + ".\n\n",
+    pre_tdsc_main,
+    count=1,
+)
 
 if r"\eqref{eq:prop1_cond}" not in pre_tdsc_main and r"\label{eq:prop1_cond}" in pre_tdsc_main:
     p_lbl = pre_tdsc_main.index(r"\label{eq:prop1_cond}")
@@ -839,25 +961,25 @@ if r"\eqref{eq:bstar}" not in pre_tdsc_main and r"\label{eq:bstar}" in pre_tdsc_
     )
 
 focused_tdsc_section_tpl = r'''
-\section{Probabilistic 1-CT Slot Spot-Checking, Policy-Aware LAA Defense, and Transport Dependability}\label{sec:tdsc_security}
+\section{Probabilistic and Hybrid 1-CT Slot Verification, Policy-Aware LAA Defense, and Transport Dependability}\label{sec:tdsc_security}
 
-\subsection{\texorpdfstring{$\mathsf{IND\mbox{-}CPA}^{\mathsf{D}}$}{IND-CPA-D} Isolation, Oblivious \texttt{FP32} Anchor Acquisition, and Symmetric Baseline Trade-offs}\label{sec:spotcheck_sub}
-\textbf{Threat Separation and Oblivious Full-Bucket Anchor Acquisition:} Following §\ref{sec:model}, wire-level tampering/replay is blocked by \nolinkurl{EVP_aes_256_gcm} tags plus our $0$-RTT strike register, whereas pre-AEAD worker faults or slot perturbations ($\mathcal{A}_{\mathrm{tamper}}$) occur inside homomorphic inner-product evaluation before AEAD sealing. Isolating $\mathsf{sk}_{\mathrm{CKKS}}$ and decrypted slot vectors $\tilde{\mathbf{s}} \in \mathbb{R}^{4096}$ on the client gateway exposes zero decryption residuals under $\mathcal{A}_{\mathrm{passive}}$, preserving $\mathsf{IND\mbox{-}CPA}^{\mathsf{D}}$ security~\cite{li2021indcpad} ($\log_2 QP = 140 \le 218$~bits). Crucially, fetching only $k=6$ anchor tuples per cluster from the server would reveal which slots are anchors. Instead, during bootstrap and periodic epoch refresh, the client performs an \textbf{oblivious full-corpus stream} of all $K_c \times B_{\max} = \allowbreak 96 \times 128 = \allowbreak 12{,}288$ \texttt{FP32} vectors ($6{,}291{,}456\text{~B} = \mathbf{@@REF_MIB@@\text{~MiB}}$), locally reservoir-sampling $k=6$ unit-norm tuples/cluster in $@@REF_MS@@$~ms ($0.00$~bits of anchor-index leakage) and retaining only \texttt{uint8} intra-bucket offsets plus \texttt{FP32} coordinates ($96 \times 6 \times 513\text{~B} = \mathbf{288.56\text{~KiB}}$ RAM) alongside $8$ zero-slack slots $\{3072 + 128z\}_{z=0}^7$. Amortized over an epoch of $Q_E = 10{,}000$ queries, full-corpus refresh adds $+@@REF_AMORT_10K_B@@$~B/query ($+@@REF_AMORT_10K_PCT@@\%$ over the @@WIRE_B@@~B \texttt{1-CT}; $+@@REF_AMORT_1K_PCT@@\%$ at $Q_E = 1{,}000$).
+\subsection{\texorpdfstring{$\mathsf{IND\mbox{-}CPA}^{\mathsf{D}}$}{IND-CPA-D} Isolation, Owner-Signed Anchor Provisioning, and \texttt{CAPQ-Hybrid} (\texttt{B3}) Defense}\label{sec:spotcheck_sub}
+\textbf{Owner-Signed Anchor Provisioning (Eliminating Full-Corpus Client Downloads):} Following \S\ref{sec:model}, wire tampering is blocked by \nolinkurl{EVP_aes_256_gcm} tags and our $0$-RTT strike register, whereas pre-AEAD worker faults ($\mathcal{A}_{\mathrm{tamper}}$) corrupt inner-product slots before AEAD sealing. Keeping $\mathsf{sk}_{\mathrm{CKKS}}$ and decrypted slots $\tilde{\mathbf{s}} \in \mathbb{R}^{4096}$ strictly on $\mathcal{C}_i$ preserves $\mathsf{IND\mbox{-}CPA}^{\mathsf{D}}$ security~\cite{li2021indcpad} ($\log_2 QP = 140 \le 218$~bits). Crucially, if $\mathcal{C}_i$ streamed all $12{,}288$ vectors ($@@REF_MIB@@$~MiB, $+@@REF_AMORT_10K_B@@$~B/query $= +@@REF_AMORT_10K_PCT@@\%$ at $Q_E\!=\!10{,}000$; $@@REF_MS@@$~ms local sample) to pick anchors itself, $\mathcal{C}_i$ would possess the raw database and could search locally. Instead, in our three-party deployment, Data Owner $\mathcal{O}$ selects $k=6$ secret anchors per cluster via a keyed \texttt{HMAC-SHA256} PRF \emph{during index construction before cloud upload} and transmits an \texttt{ML-DSA-65}-signed manifest ($@@MAN128_B@@\text{~B} = \mathbf{@@MAN128_KIB@@\text{~KiB}}$ including the $@@MAN_SIG_B@@$-B signature; owner sign $@@MAN_SIGN_MS@@$~ms, client verify $\mathbf{@@MAN_VER_MS@@\text{~ms}}$; $288.56$~KiB active RAM cache plus $8$ zero-slack slots $\{3072+128z\}_{z=0}^7$) over an authenticated control channel. Thus $\mathcal{C}_i$ never downloads the corpus ($0.059\%$ of $1\text{M}\times 128$d; $+@@MAN128_AM10K_B@@$~B/query $= \mathbf{+@@MAN128_AM10K_PCT@@\%}$ at $Q_E\!=\!10{,}000$), while $\mathcal{S}$ receives only the unannotated vector index ($0.00$-bit anchor-position leakage).
 
-\textbf{Silent Fail-Closed Suppression \& Post-Drop Side-Channel Assumption:} Because \texttt{FP32} rounding ($\approx 6.7\times 10^{-7}$) lies far below depth-2 CKKS noise (benign supremum $\epsilon_{\max} = @@BEN_FP32_ERR@@$), the client enforces $\tau_{\mathrm{FP32}} = 0.0060$ across $C_{\mathrm{anc}} = kr = 18$ anchors plus $8$ slack slots. Whereas immediate network abort leaks $6/6$ anchors within $128$ single-slot probes, \textbf{silent fail-closed suppression} drops flagged results locally without sending NACKs ($0/6$ leaked in $128$ probes). This zero-oracle property holds \emph{under the explicit assumption that post-drop client behavior is non-observable to the server}---specifically, the client must not issue immediate duplicate retries or alter scheduled inter-query pacing upon a local drop.
+\textbf{Silent Fail-Closed Suppression \& Post-Drop Pacing Assumption:} With benign CKKS residual supremum $\epsilon_{\max} = @@BEN_FP32_ERR@@$, $\mathcal{C}_i$ enforces $\tau_{\mathrm{FP32}} = 0.0060$ (or tight $\tau_{\mathrm{hyb}} = 0.0035$ in \texttt{B3}). Immediate network abort leaks $6/6$ anchors within $128$ single-slot probes, whereas \textbf{silent fail-closed suppression} drops flagged responses locally ($0/6$ leaked in $128$ probes), holding \emph{under the explicit assumption that post-drop client behavior is non-observable to $\mathcal{S}$} (no immediate duplicate retries or altered inter-query pacing).
 
-\textbf{Proposition 3 (Stratified Spot-Check Law, Triangle-Inequality Margin \& Multi-Epoch Refresh):} \emph{Within the invariant @@WIRE_B@@~B ($@@WIRE_KIB@@$~KiB, $\Delta W=0$~B per-query) \texttt{1-CT} response across $r$ distinct buckets ($B_{\max}=128$, fixed $k=6$ \texttt{FP32} anchors/bucket, $|\eta| \le \epsilon_{\max} < \tau_{\mathrm{FP32}}$), Galois spills into $\{3072+128z\}$ and anchor perturbations $|\delta| \ge \tau_{\mathrm{FP32}} + \epsilon_{\max}$ ($@@TAU_PLUS_EPS@@$) exceed $\tau_{\mathrm{FP32}}$ deterministically ($|\eta + \delta| \ge |\delta| - \epsilon_{\max} > \tau_{\mathrm{FP32}}$). For an adaptive slack-avoiding adversary corrupting $s_b$ slots in bucket $b$ ($\sum_{b=1}^r s_b = s$):}
+\textbf{Proposition 3 (Stratified Spot-Check Law \& Secret-Scalar Dual-Half Hybrid Bound):} \emph{In \texttt{CAPQ-Fast} (\texttt{B0}, invariant @@WIRE_B@@~B $= @@WIRE_KIB@@$~KiB \texttt{1-CT}, $M \le 3{,}072$), Galois spills into $\{3072+128z\}$ and anchor shifts $|\delta| \ge \tau_{\mathrm{FP32}} + \epsilon_{\max}$ ($@@TAU_PLUS_EPS@@$) trigger deterministically ($50/50$), while $s = \sum_{b=1}^r s_b$ slack-avoiding corruptions across $r$ buckets ($B_{\max}=128$) are detected with probability:}
 \begin{equation}
 \begin{aligned}
-P_{\mathrm{det}}\bigl(\mathbf{s}; B_{\max}, k\bigr) &= 1 - \prod_{b=1}^{r} \frac{\binom{B_{\max} - k}{s_b}}{\binom{B_{\max}}{s_b}}, \\
-P_{\mathrm{det,rand}}^{(Q)}\bigl(\mathbf{s}\bigr) &= 1 - \bigl(1 - P_{\mathrm{det}}(\mathbf{s})\bigr)^Q, \\
-P_{\mathrm{det,fix}}^{(E)}\bigl(\mathbf{s}\bigr) &= 1 - \bigl(1 - P_{\mathrm{det}}(\mathbf{s})\bigr)^E.
+P_{\mathrm{det}}^{\mathrm{B0}}(\mathbf{s}) &= 1 - \prod_{b=1}^{r} \frac{\binom{B_{\max} - k}{s_b}}{\binom{B_{\max}}{s_b}}, \\
+P_{\mathrm{det,fix}}^{(E)}(\mathbf{s}) &= 1 - \bigl(1 - P_{\mathrm{det}}^{\mathrm{B0}}(\mathbf{s})\bigr)^E, \quad P_{\mathrm{det}}^{\mathrm{B3}}(s\!=\!1) = 1, \\
+P_{\mathrm{det}}^{\mathrm{B3}}(s\!=\!2, \delta_1) &\ge 1 - \frac{2(\tau_{\mathrm{hyb}} + \epsilon_{\max})}{(\alpha_{\max}-\alpha_{\min})|\delta_1|}.
 \end{aligned}
 \label{eq:stratified_hypergeom}
 \end{equation}
-\emph{Strict discrete concavity $\Delta^2 \ln[\binom{B_{\max}-k}{x}/\binom{B_{\max}}{x}] < 0$ ensures single-bucket concentration $(s,0,\dots,0)$ yields higher detection than multi-bucket spreading; fixed-victim tampering stays static within one epoch ($E=1$) and accumulates across $E$ refreshed epochs.}
+\emph{Here \texttt{CAPQ-Hybrid} (\texttt{B3}) pairs $\mathcal{O}$'s $k=6$ \texttt{FP32} anchors with \textbf{secret-scalar dual-half slot duplication}: $\mathcal{C}_i$ encrypts $\mathbf{q}$ in slots $[0..M\!-\!1]$ and $\alpha\mathbf{q}$ ($\alpha \xleftarrow{\$} [0.65, 1.45]$, hidden by \texttt{IND-CPA} query ciphertexts) in twin slots $[M..2M\!-\!1]$ ($M \le 1{,}536$ in \texttt{1-CT}, or $2$-CT at $M=3{,}072$), checking both anchor residuals and $|y'_i - \alpha y_i| \le \tau_{\mathrm{hyb}}$. Single-slot tampering ($s=1$) breaks $|y'_i - \alpha y_i|$ deterministically, uniform shifts/scalings break the \texttt{FP32} anchors, and even a twin-aware adversary guessing $\hat{\alpha}$ fails with probability $\ge 92.7\%$ at $|\delta_1| \ge 0.120$.}
 
-\textbf{Empirical GoF, Top-10 Hijack Rate \& Symmetric 6-Attack Baseline Comparison:} Table~\ref{tab:v8_tdsc_audit} (Panel~A), Fig.~\ref{fig:v8_tdsc}(a) ($N=200$ OpenFHE trials/bar, $95\%$ Wilson CIs, binomial GoF $\min p = @@MIN_GOF_P@@ > 0.05$), and Supplementary Fig.~@@SUPP_FIG_S7@@(a) confirm Eq.~\eqref{eq:stratified_hypergeom}: $@@EMP_S1@@\%$ ($@@CI_S1@@\%$) vs.\ $@@TH_S1@@\%$ at $s=1$, and $@@EMP_SP64@@\%$ spread vs.\ \textbf{$@@EMP_SB64@@\%$ single-bucket} at $s=64$ ($@@MQ_FIX_ROT@@\%$ at $s=8, E=10$; $370/370$ blind-verifier parity). Evaluating Top-10 ranking hijacks ($N=100$ queries, Supplementary Table~@@SUPP_TAB_HIJ@@), a realistic server blind to the encrypted query that boosts $s=1$ random tuple alters Top-10 undetected in only $@@HIJ_BLIND_020@@\%$ ($\delta=0.020$) to $@@HIJ_BLIND_120@@\%$ ($\delta=0.120$) of queries (dropping to \textbf{$@@HIJ_S64_UNDET@@\%$ at $s=64$}), whereas a hypothetical oracle knowing exact rank-$11$ succeeds undetected in $@@HIJ_ORACLE_S1@@\%$ at $s=1$. Testing all three defenses on the \textbf{identical 6-attack suite} (Table~\ref{tab:v8_tdsc_audit}, Panel~A): \texttt{B1} (top-$32$ fetch, $+16{,}384$~B/query) and \texttt{B2} ($2\times$ slot duplication, $M=768$) catch rank-$11$ $s=1$ promotion ($@@SYM_B1_TOP10@@\%$, $@@SYM_B2_TOP10@@\%$ vs.\ \texttt{B0}'s $@@SYM_B0_TOP10@@\%$), \emph{but} \texttt{B1} breaks query privacy by revealing top-$32$ IDs and scores \textbf{$@@SYM_B1_R33@@\%$} on rank $33$--$96$ contender suppression (\texttt{B0}: $@@SYM_B0_R33@@\%$), while \texttt{B2} doubles server FHE cost ($@@SYM_B0_SRV@@\!\rightarrow\!@@SYM_B2_SRV@@$~ms, $@@SYM_B2_RATIO@@\times$), halves dummy capacity ($M_{\max}=1536$), and scores \textbf{$@@SYM_B2_UNIF@@\%$} on uniform shifts (\texttt{B0}: $@@SYM_B0_UNIF@@\%$).
+\textbf{Empirical GoF, Top-10 Hijack \& Four-Scheme (\texttt{B0--B3}) Trade-offs:} Table~\ref{tab:v8_tdsc_audit} (Panel~A), Fig.~\ref{fig:v8_tdsc}(a) ($N=200$ OpenFHE trials/bar, GoF $\min p = @@MIN_GOF_P@@ > 0.05$), and Supplementary Fig.~@@SUPP_FIG_S7@@(a) confirm Eq.~\eqref{eq:stratified_hypergeom} for \texttt{B0} ($@@EMP_S1@@\%$ [$@@CI_S1@@\%$] vs.\ $@@TH_S1@@\%$ at $s=1$; $@@EMP_SP32@@\%$ vs.\ $@@EMP_SB32@@\%$ at $s=32$; $@@EMP_SP64@@\%$ spread vs.\ \textbf{$@@EMP_SB64@@\%$ single-bucket} at $s=64$; $@@MQ_FIX_STAT@@\%$ static $E=1$ vs.\ $@@MQ_FIX_ROT@@\%$ at $E=10$; $@@BLIND_N@@/@@BLIND_N@@$ blind-verifier parity). Under Top-10 hijack trials ($N=100$, Supplementary Table~@@SUPP_TAB_HIJ@@), a query-blind server boosting $s=1$ random slot alters Top-10 undetected in $@@HIJ_BLIND_020@@\%$--$@@HIJ_BLIND_120@@\%$ of queries ($@@HIJ_S64_UNDET@@\%$ at $s=64$), whereas a rank-$11$ oracle evades \texttt{B0} in $@@HIJ_ORACLE_S1@@\%$ ($@@B0_R11@@\%$ caught in our 7-attack run; $@@SYM_B0_TOP10@@\%$ in the 6-attack baseline). Evaluating \texttt{B0--B3} on the \textbf{identical 7-attack C++ OpenFHE suite} ($N=60$ encrypted queries/cell, Table~\ref{tab:v8_tdsc_audit} Panel~A) reveals clear complementary strengths: \texttt{B1} (top-$32$ fetch, $+16{,}384$~B) leaks top-$32$ IDs and misses \textbf{$100\%$} of rank $33$--$96$ suppression ($0.0\%$ caught vs.\ \texttt{B0}'s $96.7\%$--$@@SYM_B0_R33@@\%$); unkeyed $2\times$ duplication \texttt{B2} ($\alpha=1$, $@@B2_NEW_RATIO@@\times$ FHE cost) catches rank-$11$ $s=1$ ($100\%$) \emph{but} scores \textbf{$0.0\%$} on uniform shifts and \textbf{$@@B2_S2@@\%$} on twin-aware $s=2$ co-tampering; whereas \textbf{\texttt{B3} (\texttt{CAPQ-Hybrid})} catches \textbf{$100.0\%$ across all six primary attacks}---including rank-$11$ $s=1$ ($\mathbf{@@B3_R11@@\%}$), uniform shifts ($\mathbf{@@B3_UNIF@@\%}$), and rank $33$--$96$ suppression ($\mathbf{@@B3_R33@@\%}$)---plus \textbf{$@@B3_S2@@\%$} against adaptive twin-aware $s=2$ co-tampering, at an honest $\mathbf{@@B3_RATIO@@\times}$ equal-candidate FHE cost ($@@B0_FHE_3072@@ \rightarrow @@B3_FHE_3072@@$~ms at $M=3{,}072$, or $@@B3_FHE_1536@@$~ms/$+0$~B within one \texttt{1-CT} at $M \le 1{,}536$).
 
 \input{tables/tab10_v8_tdsc_security_dependability.tex}
 
@@ -865,12 +987,12 @@ P_{\mathrm{det,fix}}^{(E)}\bigl(\mathbf{s}\bigr) &= 1 - \bigl(1 - P_{\mathrm{det
 Table~\ref{tab:v8_tdsc_audit} (Panel~B) and Fig.~\ref{fig:v8_tdsc}(b) evaluate $\mathcal{A}_{\mathrm{passive}}$ under a \textbf{Kerckhoffs policy-aware multi-probe LAA} across $30$ cells ($N_q=5{,}000$ queries/cell, $25$ permutations/cell, $450$ C++ \texttt{OpenFHE} \texttt{1-CT} evaluations on disjoint \texttt{SIFT1M} and \texttt{BGE-M3} splits). Relative to unpadded \texttt{M0} (\texttt{A1} $@@SM0_A1@@\%$--$@@BM0_A1@@\%$; hotspot \texttt{A2} \textbf{$@@SM0_A2@@\%$} on \texttt{SIFT1M}, \textbf{$@@BM0_A2@@\%$} on \texttt{BGE-M3}), constant padding (\texttt{M2}) eliminates \texttt{A1} ($@@SM2_A1@@\%$) \emph{but still leaks $@@SM2_A2@@\%$ and $@@BM2_A2@@\%$ \texttt{A2}} ($H(r)=@@SM2_HR@@$--$@@BM2_HR@@$~bits). Water-filling dummy probes (\texttt{M4}, $+4$ dummy buckets) enforce $H(r)=0.00$~bits and cut \texttt{M0} hotspot \texttt{A2} to \textbf{$@@SM4_A2@@\%$} (\texttt{SIFT1M}) and \textbf{$@@BM4_A2@@\%$} (\texttt{BGE-M3}) at CKKS $\mathrm{Recall@10} = @@SM4_REC@@$--$@@BM4_REC@@$ ($@@SM4_FHE@@$--$@@BM4_FHE@@$~ms), remaining $@@B4_RANDX@@\times$--$@@S4_RANDX@@\times$ above random guessing ($1.04\%$) under the $M \le 3{,}072$ \texttt{1-CT} ceiling.
 
 \subsection{Transport Fault-Recovery, Unified Timeout Scaling, and Supplementary Control/Energy Summary}
-Table~\ref{tab:v8_tdsc_audit} (Panel~C) and Fig.~\ref{fig:v8_tdsc}(c) verify native-C dependability across $10$--$225$~ms \texttt{tc~netem} paths using $\tau_{\mathrm{probe}} = \max(2.2\,\widehat{\mathrm{RTT}}, 40\text{ ms})$ vs.\ $\tau_{\mathrm{resp},98} = \max(350\text{ ms}, 4.5\,\widehat{\mathrm{RTT}})$ (§\ref{sec:model}): dual-epoch PQC pools cut \texttt{F1} rotation MTTR from $@@F1_B_MTTR@@$ to \textbf{$@@F1_C_MTTR@@$~ms} ($225$~ms P95 $@@F1_B_P95@@\!\rightarrow\!@@F1_C_P95@@$~ms); $\tau_{\mathrm{probe}}$ eliminates $100\%$ intercontinental \texttt{F2} false trips; and our $16$-KiB dual-Bloom register blocks \textbf{$10{,}000/10{,}000$ $0$-RTT replays} in \textbf{$@@BLM_NS@@$~ns} ($0.181\,\mu$s full-frame) at $@@BLM_SS@@\%$ steady-state FP ($@@BLM_SS_TH@@\%$ theory). Online bandit (\texttt{M8} vs.\ \texttt{D-LinUCB} $p=@@M8_PVAL@@$), \texttt{RAPL}, and $2^5$ factorial analyses appear in Supplementary Section~@@SUPP_BANDIT_SEC@@.
+Table~\ref{tab:v8_tdsc_audit} (Panel~C) and Fig.~\ref{fig:v8_tdsc}(c) verify native-C dependability across $10$--$225$~ms \texttt{tc~netem} paths using $\tau_{\mathrm{probe}} = \max(2.2\,\widehat{\mathrm{RTT}}, 40\text{ ms})$ vs.\ $\tau_{\mathrm{resp},98} = \max(350\text{ ms}, 4.5\,\widehat{\mathrm{RTT}})$ (\S\ref{sec:model}): dual-epoch PQC pools cut \texttt{F1} rotation MTTR from $@@F1_B_MTTR@@$ to \textbf{$@@F1_C_MTTR@@$~ms} ($225$~ms P95 $@@F1_B_P95@@\!\rightarrow\!@@F1_C_P95@@$~ms); $\tau_{\mathrm{probe}}$ eliminates $100\%$ intercontinental \texttt{F2} false trips; and our $16$-KiB dual-Bloom register blocks \textbf{$10{,}000/10{,}000$ $0$-RTT replays} in \textbf{$@@BLM_NS@@$~ns} ($0.181\,\mu$s full-frame) at $@@BLM_SS@@\%$ steady-state FP ($@@BLM_SS_TH@@\%$ theory). Online bandit (\texttt{M8} vs.\ \texttt{D-LinUCB} $p=@@M8_PVAL@@$), \texttt{RAPL}, and $2^5$ factorial analyses appear in Supplementary Section~@@SUPP_BANDIT_SEC@@.
 
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=0.98\textwidth]{figures/fig9_v8_tdsc_laa_and_dependability.pdf}
-\caption{Empirical security and WAN dependability evaluation at invariant $@@WIRE_KIB@@$~KiB (@@WIRE_B@@~B) \texttt{1-CT} wire size: (a) C++ \texttt{OpenFHE} spot-check detection ($N=200$ trials/bar with $95\%$ Wilson CIs, exact binomial GoF $\min p=@@MIN_GOF_P@@$) vs.\ Stratified Hypergeometric theory across $3$-bucket spread and single-bucket concentrated attacks ($k=6$ persistent \texttt{FP32} anchors/cluster, $\delta=0.020$); (b) Volumetric (\texttt{A1}) and Policy-Aware Hotspot (\texttt{A2}) LAA across \texttt{M0--M4}; (c) Fault-onset P95 latency during \texttt{F1} PQC rotation and \texttt{F2} silent blackholes.}
+\caption{Empirical security and WAN dependability evaluation at invariant $@@WIRE_KIB@@$~KiB (@@WIRE_B@@~B) \texttt{1-CT} wire size: (a) C++ \texttt{OpenFHE} spot-check detection ($N=200$ trials/bar with $95\%$ Wilson CIs, exact binomial GoF $\min p=@@MIN_GOF_P@@$) vs.\ Stratified Hypergeometric theory across $3$-bucket spread and single-bucket concentrated attacks ($k=6$ owner-signed \texttt{FP32} anchors/cluster, $\delta=0.020$); (b) Volumetric (\texttt{A1}) and Policy-Aware Hotspot (\texttt{A2}) LAA across \texttt{M0--M4}; (c) Fault-onset P95 latency during \texttt{F1} PQC rotation and \texttt{F2} silent blackholes.}
 \label{fig:v8_tdsc}
 \end{figure*}
 
@@ -892,36 +1014,27 @@ post_wan_main = re.sub(r"Fig\.~\\ref\{(" + "|".join(re.escape(x) for x in moved_
                        lambda m: f"Supplementary Fig.~S8({m.group(2)})", post_wan_main)
 
 # Add Explicit Probabilistic Spot-Checking, Refresh & Side-Channel Limitations to §8 (Limitations and Conclusion)!
+# Place Spot-Checking, Crossover & LAA Scope Limitations STRICTLY INSIDE Sec. 8 (\section{Limitations}), BEFORE \section{Conclusion}!
 spotcheck_limitation_graft = apply_tokens(
-    r"\textbf{Spot-Checking, Epoch-Refresh \& LAA Scope Limitations:} "
-    r"First, stratified \texttt{FP32} anchor spot-checking is a lightweight probabilistic audit rather than a cryptographic integrity proof: "
-    r"while it deterministically traps global rotation/scale faults and catches $@@EMP_SP64@@\%$--$@@EMP_SB64@@\%$ of $64$-slot corruptions ($@@HIJ_S64_UNDET@@\%$ undetected Top-10 hijack), "
-    r"single-slot ($s=1$) tampering evades a single query with $95.31\%$ probability ($@@HIJ_BLIND_020@@\%$--\allowbreak $@@HIJ_BLIND_120@@\%$ undetected Top-10 alteration for a query-blind server, or $@@HIJ_ORACLE_S1@@\%$ under a hypothetical rank-$11$ oracle); "
-    r"deployments requiring zero-evasion single-slot guarantees must pay the $@@SYM_B2_RATIO@@\times$ FHE compute and capacity tax of slot duplication (\texttt{B2}) or verifiable FHE proofs. "
-    r"Second, zero-leakage anchor refresh streams the full $@@REF_MIB@@$~MiB corpus per epoch ($+@@REF_AMORT_10K_PCT@@\%$ amortized wire overhead at $Q_E=10{,}000$), and zero rejection-oracle leakage requires post-drop client pacing without immediate retries. "
-    r"Third, water-filling dummy probes (\texttt{M4}) reduce hotspot LAA to $@@BM4_A2@@\%$--$@@SM4_A2@@\%$ ($@@B4_RANDX@@\times$--$@@S4_RANDX@@\times$ random guessing) bounded by the $M \le 3{,}072$ \texttt{1-CT} slot ceiling. ",
+    r"\smallskip\noindent \textbf{Spot-Checking, Crossover \& LAA Scope Limitations:} "
+    r"Sixth, for small self-owned static corpora ($\le 100$~MiB), local plaintext edge search ($@@XOV_TOY_MS@@$--$@@XOV_100K_MS@@$~ms) is faster and leaks nothing; CAPQ-Pareto is warranted only when $\mathcal{O} \neq \mathcal{C}_i$ prohibits bulk corpus export, corpora reach multi-gigabyte scale ($3.81$--$38.15$~GiB), or churn exceeds break-even query rates (Table~\ref{tab:crossover_tdsc}). "
+    r"Seventh, \texttt{CAPQ-Fast} (\texttt{B0}) is a probabilistic audit whose single-slot ($s=1$) detection is $4.69\%$ ($@@HIJ_BLIND_020@@\%$--$@@HIJ_BLIND_120@@\%$ blind vs.\ $@@HIJ_ORACLE_S1@@\%$ oracle Top-10 hijack); eliminating $s=1$ evasion via \texttt{CAPQ-Hybrid} (\texttt{B3}) incurs a $\mathbf{@@B3_RATIO@@\times}$ FHE compute/slot-capacity tax ($M_{\max}=1{,}536$ per \texttt{1-CT} or $2$-CT at $M=3{,}072$) and leaves a residual $\le 5\%$ blind-$\hat{\alpha}$ co-tamper window prior to full verifiable FHE proofs. "
+    r"Eighth, zero rejection-oracle leakage requires non-observable post-drop client pacing without immediate duplicate retries, and \texttt{M4} water-filling leaves $@@BM4_A2@@\%$--$@@SM4_A2@@\%$ hotspot LAA ($@@B4_RANDX@@\times$--$@@S4_RANDX@@\times$ random guessing) under the $M \le 3{,}072$ \texttt{1-CT} ceiling." + "\n\n",
     tokens,
 )
-assert r"\section{Limitations and Conclusion}" in post_wan_main or r"\section{Conclusion" in post_wan_main
-if r"\section{Limitations and Conclusion}" in post_wan_main:
-    sec8_hdr = r"\section{Limitations and Conclusion}"
-else:
-    sec8_hdr = re.search(r"\\section\{[^\n]*Conclusion[^\n]*\}", post_wan_main).group(0)
-p_sec8 = post_wan_main.index(sec8_hdr) + len(sec8_hdr)
-# If there is a \label{...} right after \section{...}, advance past it
-m_lbl8 = re.match(r"\s*\\label\{[^}]+\}", post_wan_main[p_sec8:])
-if m_lbl8:
-    p_sec8 += m_lbl8.end()
-post_wan_main = post_wan_main[:p_sec8] + "\n" + spotcheck_limitation_graft + post_wan_main[p_sec8:].lstrip()
+m_conc = re.search(r"\\section\{Conclusion\}(?:\\label\{[^}]+\})?", post_wan_main)
+assert m_conc and r"\section{Limitations}" in post_wan_main, "Expected separate \\section{Limitations} and \\section{Conclusion}!"
+assert post_wan_main.index(r"\section{Limitations}") < m_conc.start(), "Limitations must precede Conclusion!"
+post_wan_main = post_wan_main[:m_conc.start()].rstrip() + "\n\n" + spotcheck_limitation_graft + post_wan_main[m_conc.start():]
 
 m_tex = pre_tdsc_main + "\n" + apply_tokens(focused_tdsc_section_tpl, tokens) + "\n" + post_wan_main
 
-# Clean Fig. 1 caption in main.tex to match the clean 3-box architecture diagram!
+# Clean Fig. 1 caption in main.tex to match the clean 3-box architecture diagram & owner-signed anchors!
 m_tex = re.sub(
     r"(\\includegraphics(?:\[[^\]]*\])?\{figures/fig1_architecture\.pdf\}\s*\\caption\{)[\s\S]*?(\}\s*\\label\{[^}]+\})",
     lambda m: m.group(1) + (
         "CAPQ-Pareto cross-layer system architecture and dual cloud threat boundary across (1) the trusted client edge gateway "
-        "(CKKS secret-key isolation, oblivious full-bucket anchor reservoir, water-filling dummy router, and silent spot-check verifier), "
+        "(CKKS secret-key isolation, owner-signed ML-DSA-65 FP32 anchor cache, water-filling dummy router, and fast/hybrid spot-check verifier), "
         "(2) the dual-epoch hybrid PQC WAN transport plane, and (3) the cloud crypto-database engine evaluated under passive LAA observation "
         "($\\mathcal{A}_{\\mathrm{passive}}$) and pre-AEAD worker slot faults ($\\mathcal{A}_{\\mathrm{tamper}}$)."
     ) + m.group(2),
@@ -955,21 +1068,20 @@ m_tex = replace_two_arg_macro(
 )
 
 abstract_csv_driven = apply_tokens(
-    "Deploying post-quantum cryptography and query-confidential approximate homomorphic encryption across cloud-edge "
-    "relational-vector databases introduces coupled wide-area dependability and security bottlenecks: multi-packet lattice "
-    "handshakes, middlebox datagram blackholes, ciphertext wire expansion, pre-AEAD server slot-perturbation faults, and "
-    "multi-probe leakage-abuse attacks. We present CAPQ-Pareto, a cross-layer transport and spot-checked cryptographic "
-    "retrieval architecture. Across the public tier, single-packet asymmetric eight-bit quantization satisfies conditional "
-    "inner-product variance bounds across 10,000 SIFT1M and BGE-M3 queries on million-scale PostgreSQL 18.6 HNSW indexes. "
-    "Across the confidential tier, ring-8192 RNS-CKKS slot aggregation packs up to 3,072 candidates into an invariant "
-    "@@WIRE_KIB@@-kilobyte (@@WIRE_B@@-byte) ciphertext. Obliviously refreshed client-cached 32-bit floating-point tuple "
-    "anchors (six per cluster, 288.56 kilobytes RAM, zero per-query wire growth) plus eight zero-slack slots provide "
-    "probabilistic spot-checking that catches 100 percent of global rotation/step faults and @@EMP_SP64@@--@@EMP_SB64@@ "
-    "percent of 64-slot multi-bucket or single-bucket attacks without immediate-abort oracle leakage. Paired water-filling "
-    "dummy probes cut policy-aware hotspot leakage relative to unpadded multi-probe search from @@SM0_A2@@ to @@SM4_A2@@ "
-    "percent on SIFT1M and @@BM0_A2@@ to @@BM4_A2@@ percent on BGE-M3 at homomorphically decrypted Recall@10 of "
-    "@@SM4_REC@@--@@BM4_REC@@, while dual-epoch hybrid PQC pools and an @@BLM_NS@@-nanosecond 16-kilobyte dual-Bloom "
-    "register deliver @@F1_C_MTTR@@-millisecond rotation failover.",
+    "Delegating post-quantum and query-confidential homomorphic vector retrieval across owner-held enterprise cloud-edge "
+    "databases introduces coupled dependability and security bottlenecks: multi-packet lattice handshakes, datagram "
+    "blackholes, ciphertext wire expansion, pre-AEAD worker slot tampering, and multi-probe leakage-abuse attacks. We "
+    "present CAPQ-Pareto, a three-party cross-layer transport and spot-checked single-ciphertext retrieval architecture "
+    "justified when owner confidentiality, multi-gigabyte dimensionality, or corpus churn precludes local edge mirroring. "
+    "In the confidential tier, ring-8192 RNS-CKKS packs up to 3,072 candidates into an invariant @@WIRE_KIB@@-KiB "
+    "(@@WIRE_B@@-byte) ciphertext. Prior to cloud upload, the data owner provisions an ML-DSA-65-signed @@MAN128_KIB@@-KiB "
+    "floating-point anchor manifest (six anchors per cluster plus eight zero-slack slots, zero server anchor leakage, "
+    "zero full-corpus client download). CAPQ-Fast catches 100 percent of global rotation/shift faults and "
+    "@@EMP_SP64@@--@@EMP_SB64@@ percent of 64-slot attacks at zero FHE overhead, while CAPQ-Hybrid pairs anchors with "
+    "secret-scalar dual-half slot duplication to catch 100 percent of single-slot rank-11 hijacks and uniform shifts at "
+    "@@B3_RATIO@@x FHE cost. Water-filling dummy probes cut hotspot leakage from @@SM0_A2@@ to @@SM4_A2@@ percent "
+    "(SIFT1M) and @@BM0_A2@@ to @@BM4_A2@@ percent (BGE-M3) at @@SM4_REC@@--@@BM4_REC@@ Recall@10, while dual-epoch PQC "
+    "pools achieve @@F1_C_MTTR@@-ms rotation failover.",
     tokens,
 )
 abs_wc = len(abstract_csv_driven.split())
@@ -1092,9 +1204,12 @@ gates40 = [
     ("11/40 Dual Cloud Threat Model (A_passive Honest-but-Curious vs A_tamper Pre-AEAD Worker) Unified in §3.1 & §6", "passive" in p_main and "tamper" in p_main and "pre-AEAD" in p_main),
     ("12/40 Oblivious Full-Corpus 6.00 MiB Epoch Stream & +629.15 B/q (+0.48%) Amortized Refresh Cost Disclosed", "6.00 MiB" in p_main and tokens["@@REF_AMORT_10K_B@@"] in p_main and tokens["@@REF_AMORT_10K_PCT@@"] in p_main),
     ("13/40 Non-Observable Post-Drop Client Pacing/No-Retry Assumption Explicitly Stated for Silent Suppression", "non-observable" in p_main.lower() and "duplicate retries" in p_main.lower()),
-    ("14/40 Symmetric 6-Attack Suite Evaluated Fairly Across B0, B1 & B2 (Including B1/B2 100% on Rank-11 s=1!)", "6-attack suite" in p_main.lower() and tokens["@@SYM_B0_TOP10@@"] in p_main and tokens["@@SYM_B1_R33@@"] in p_main and tokens["@@SYM_B2_UNIF@@"] in p_main),
-    ("15/40 Empirical Undetected Top-10 Hijack Rate Quantified (6.0%--28.0% Blind vs 93.0% Rank-11 Oracle, 1.0% at s=64)", tokens["@@HIJ_BLIND_020@@"] in p_main and tokens["@@HIJ_ORACLE_S1@@"] in p_main and tokens["@@HIJ_S64_UNDET@@"] in p_main),
-    ("16/40 §8 Limitations Explicitly Discusses s=1 Spot-Check Evasion, 6.00 MiB Refresh & Post-Drop Pacing Scope", "Spot-Checking, Epoch-Refresh" in p_main and "zero-evasion single-slot guarantees" in p_main),
+    ("14/43 Four-Scheme 7-Attack Suite (B0..B3) Including CAPQ-Hybrid B3 (100% Rank-11 s=1, 100% Unif, 95% Co-s=2, 1.97x FHE)", "CAPQ-Hybrid" in p_main and "1.97" in p_main and "95.0%" in p_main),
+    ("15/43 Empirical Undetected Top-10 Hijack Rate Quantified (6.0%--28.0% Blind vs 93.0% Rank-11 Oracle, 1.0% at s=64)", tokens["@@HIJ_BLIND_020@@"] in p_main and tokens["@@HIJ_ORACLE_S1@@"] in p_main and tokens["@@HIJ_S64_UNDET@@"] in p_main),
+    ("16/43 Sec. 8 Limitations STRICTLY Precedes Sec. 9 Conclusion (Zero Limitations Paragraph Under Sec. 9 Conclusion!)", full_main_expanded.index("Spot-Checking, Crossover") > full_main_expanded.index(r"\section{Limitations}") and full_main_expanded.index("Spot-Checking, Crossover") < full_main_expanded.index(r"\section{Conclusion}")),
+    ("41/43 Three-Party Owner-Signed ML-DSA-65 Manifest (293.50 KiB, +0.023% @ 10k) Eliminates Full-Corpus Client Download", "293.50 KiB" in p_main and "three-party" in p_main.lower() and "0.55 ms" in p_main),
+    ("42/43 Multi-Scale Crossover Table (6.0 MiB to 3.81 GiB & 38.15 GiB OOM) + Candid <=100 MiB Local-Search Boundary", "3.81 GiB" in p_main and "38.15 GiB" in p_main and "498.64" in p_main),
+    ("43/43 All 17 V8 Raw Artifacts (Including 3 New Round-2 CSVs) Embedded With Full 64-Hex SHA-256 in Supplement", all(tokens[k][:24].lower() in supp_alnum for k in ("@@SHA_MAN@@", "@@SHA_B3@@", "@@SHA_XOV@@"))),
     ("17/40 Honest 'Spot-Checked Single-Ciphertext Retrieval' Title (ZERO 'Verifiable Single-Ciphertext' Overclaim)", "spotcheckedsingleciphertext" in main_alnum and "verifiablesingleciphertext" not in all_alnum),
     ("18/40 Persistent Stratified FP32 Cache (k=6/cluster, 288.56 KiB) + 8 Zero-Slack Slots {3072+128z} Match Code", "28856kib" in main_alnum and "3072" in p_main),
     ("19/40 Triangle-Inequality Margin |delta| >= tau_FP32 + eps_max Explicitly Stated in Prop. 3", tokens["@@TAU_PLUS_EPS@@"] in p_main and tokens["@@BEN_FP32_ERR@@"] in p_main),

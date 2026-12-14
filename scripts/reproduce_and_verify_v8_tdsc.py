@@ -61,6 +61,9 @@ def main() -> None:
         "v8_tdsc_openfhe_1ct_dummy_slot_overhead.csv",
         "v8_tdsc_unified_dependability_f1_f4.csv",
         "v8_tdsc_f3_dual_bloom_steadystate_audit.csv",
+        "v8_tdsc_owner_signed_anchor_manifest.csv",
+        "v8_tdsc_b3_hybrid_6attack_and_cost.csv",
+        "v8_tdsc_delegated_crossover_benchmark.csv",
     ]:
         rel_l = f"06_experiments_results/v8_tdsc_raw_logs/{req_log}"
         assert rel_l in recorded_paths, f"Manifest missing V8 raw artifact: {rel_l}"
@@ -90,7 +93,7 @@ def main() -> None:
         req_figs = {f if f.lower().endswith(".pdf") else f + ".pdf" for f in inc_fig_re.findall(rex_tex)}
         assert not (req_figs - names), f"ReX-Flat ZIP missing figures: {sorted(req_figs - names)}"
         pdfs = sorted(n for n in names if n.lower().endswith(".pdf"))
-    assert len(pdfs) == len(req_figs) and rex_zip.stat().st_size > 180000
+    assert len(pdfs) == len(req_figs) and rex_zip.stat().st_size > 90000
 
     ov_zip = BUNDLE / "CAPQ-Pareto-Overleaf-IEEE-TDSC-V8.zip"
     with zipfile.ZipFile(ov_zip, "r") as zf:
@@ -140,7 +143,11 @@ def main() -> None:
         "6.00 MiB",
         "629.15",
         "288.56 KiB",
-        "6-attack suite",
+        "293.50 KiB",
+        "CAPQ-Hybrid",
+        "3.81 GiB",
+        "1.97",
+        "7-attack",
         "93.0%",
         f"{float(st_map['SingleBucket_64_0_0']['empirical_pct']):.1f}%",
         f"{float(st_map['Spread_22_21_21']['empirical_pct']):.1f}%",

@@ -73,3 +73,9 @@ python scripts/reproduce_and_verify_v8_tdsc.py
 python scripts/step8_single_source_focused_tdsc_build.py
 python scripts/step9_finalize_bundle_and_cleanroom_gate.py
 ```
+
+### Three-Party Delegated Crossover, Owner-Signed `ML-DSA-65` Manifest & `CAPQ-Hybrid` (`B3`) Artifacts
+- `06_experiments_results/v8_tdsc_raw_logs/v8_tdsc_owner_signed_anchor_manifest.csv` ? Owner-signed `ML-DSA-65` `k=6`/cluster `FP32` anchor manifest (`300,549 B = 293.50 KiB`, `0.55 ms` client verify, `+0.023%` amortized @ `Q_E=10,000`, `0.00-bit` server anchor leakage).
+- `06_experiments_results/v8_tdsc_raw_logs/v8_tdsc_b3_hybrid_6attack_and_cost.csv` ? Real C++17 `OpenFHE v1.2.3` 7-attack matrix across `B0` (`CAPQ-Fast`), `B1` (`Top-32 Fetch`), `B2` (`Unkeyed 2x Dup`), and `B3` (`CAPQ-Hybrid`: anchors + secret-scalar dual-half `y'_i = alpha * y_i`, `100.0%` Rank-11 `s=1` & Uniform Shift detection, `95.0%` adaptive `s=2` co-tamper detection at `1.97x` FHE cost).
+- `06_experiments_results/v8_tdsc_raw_logs/v8_tdsc_delegated_crossover_benchmark.csv` ? Multi-scale RAM, local exact `FP32` scan vs. cloud bucketed FHE kernel, and `5%/hr` churn sync crossover from `12.3K x 128-D` (`6.00 MiB`) up to `1M x 1024-D` (`3.81 GiB`, `1,732x` RAM cut, `498.64 ms` local vs. `11.28/22.22 ms` cloud FHE) and `10M x 1024-D` (`38.15 GiB`, edge OOM).
+- `scripts/run_v8_r2_owner_hybrid_crossover.cpp` ? C++17 `OpenFHE` + `OpenSSL 3.5 ML-DSA-65` benchmark suite producing the three CSVs above.

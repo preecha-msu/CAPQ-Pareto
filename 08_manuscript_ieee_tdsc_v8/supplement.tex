@@ -289,6 +289,25 @@ Table~\ref{tab:factorial} and Fig.~\ref{fig:fact_leak}(a) analyze the $2^5 \time
 
 \input{tables/tab8_wan.tex}
 
+
+\section{Extended Public-Tier Quantization Diagnostics and Million-Scale PostgreSQL 18.6 Concurrency Curves}\label{sec:supp_public_plots}
+To keep the main manuscript focused on cryptographic retrieval motivation, spot-checking security, policy-aware LAA defense, and WAN dependability, Figures~\ref{fig:supp_prop1} and~\ref{fig:supp_hnsw} provide the full visual diagnostics for Proposition~1 ($10{,}000$ \texttt{SIFT1M} and \texttt{BGE-M3} inner-product pairs) and million-scale \texttt{PostgreSQL~18.6} (\texttt{pgvector~0.8.1}) multi-client HNSW concurrency summarized in Main Paper Section~4.
+
+\begin{figure}[!h]
+\centering
+\includegraphics[width=0.92\columnwidth]{figures/fig2_prop1_same_quantile95.pdf}
+\caption{Proposition~1 empirical validation across $10{,}000$ \texttt{SIFT1M} ($128$d) and \texttt{BGE-M3} ($1024$d) pairs: conditional stochastic rounding variance vs.\ $\Delta_q^2/4$ envelope and deterministic empirical CDF.}
+\label{fig:supp_prop1}
+\end{figure}
+
+\begin{figure}[!h]
+\centering
+\includegraphics[width=0.92\columnwidth]{figures/fig3_pg18_hnsw_million_and_concurrency.pdf}
+\caption{Public-tier \texttt{PostgreSQL~18.6} (\texttt{pgvector~0.8.1}) million-scale \texttt{SIFT1M} ($10^6$ rows) recall-latency Pareto curve and multi-worker throughput scaling.}
+\label{fig:supp_hnsw}
+\end{figure}
+
+
 \section{Full 64-Character SHA-256 Provenance Manifest}
 Every digest below is programmatically verified to contain all \textbf{64 hexadecimal characters} (no truncation) and matches \nolinkurl{SHA256SUMS_V6.txt} in \url{https://github.com/preecha-msu/CAPQ-Pareto/tree/v8-tdsc}.
 
@@ -370,6 +389,9 @@ Raw Experimental CSV / Binary Artifact (In-Repo \texttt{06\_experiments\_results
 \texttt{v8\_tdsc\_openfhe\_1ct\_dummy\_slot\_overhead.csv} ($N=8192, M \in [128,3072]$, 129.01~KiB) & \texttt{802879b5a31fa4f6cfa5a0562f41267c070b47e1efa652398cc831d572bd1179} \\
 \texttt{v8\_tdsc\_unified\_dependability\_f1\_f4.csv} (Unified \texttt{F1--F4} Matrix) & \texttt{2168d28b57f946d676f7595bd164b4a1cd1a327e10236d006e8cb0d47beb7ed8} \\
 \texttt{v8\_tdsc\_f3\_dual\_bloom\_steadystate\_audit.csv} ($16$-KiB Steady-State \& $10,000$-Replay C Audit) & \texttt{ebe1c2af771df0d301c2bc0168780509675f4aa0bd819bd0c454da98bd9c411b} \\
+\texttt{v8\_tdsc\_owner\_signed\_anchor\_manifest.csv} (Three-Party \texttt{ML-DSA-65} Signed Anchor Manifest Across $12.3\text{k}$--$10\text{M}$) & \texttt{4ddbe9c44bba589bc363a4755a560db31579870e25493a87748b34478341bc8a} \\
+\texttt{v8\_tdsc\_b3\_hybrid\_6attack\_and\_cost.csv} (\texttt{B0--B3} 7-Attack OpenFHE Suite \& \texttt{B3: CAPQ-Hybrid} $1.97\times$ Cost) & \texttt{53e61c4cbc8cceef847a2c6956ce08751afad849d108a8f063a7f81e79ae00e9} \\
+\texttt{v8\_tdsc\_delegated\_crossover\_benchmark.csv} (Multi-Scale $6.0$~MiB--$38.15$~GiB Edge Scan/RAM/Churn Crossover) & \texttt{8726694bd19f5840a4af54d3ef4416df0e52f4df5e03bd58395a891046d26045} \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
