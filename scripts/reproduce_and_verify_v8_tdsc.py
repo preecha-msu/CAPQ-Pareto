@@ -82,10 +82,15 @@ def main() -> None:
         rex_tex_bytes = zf.read("main.tex")
         assert b"\r" not in rex_tex_bytes, "Lone CR byte found inside ReX-Flat main.tex!"
         rex_tex = rex_tex_bytes.decode("utf-8")
+        assert [n for n in names if n.endswith(".tex")] == ["main.tex"], "ReX ZIP must have exactly ONE .tex file!"
+        assert not [n for n in names if n.endswith(".bib") or n.endswith(".bst")], "ReX single-file ZIP must NOT depend on .bib/.bst!"
+        assert "\\input{" not in rex_tex and "\\bibliography{" not in rex_tex and "\\begin{thebibliography}" in rex_tex, "main.tex is not self-contained!"
+        single_bundle_tex = (BUNDLE / "CAPQ-Pareto-Main-SingleFile-IEEE-TDSC-V8.tex").read_bytes()
+        assert single_bundle_tex == rex_tex_bytes, "Standalone SingleFile .tex must match ReX main.tex byte-for-byte!"
         req_figs = {f if f.lower().endswith(".pdf") else f + ".pdf" for f in inc_fig_re.findall(rex_tex)}
         assert not (req_figs - names), f"ReX-Flat ZIP missing figures: {sorted(req_figs - names)}"
         pdfs = sorted(n for n in names if n.lower().endswith(".pdf"))
-    assert len(pdfs) == len(req_figs) and rex_zip.stat().st_size > 200000
+    assert len(pdfs) == len(req_figs) and rex_zip.stat().st_size > 180000
 
     ov_zip = BUNDLE / "CAPQ-Pareto-Overleaf-IEEE-TDSC-V8.zip"
     with zipfile.ZipFile(ov_zip, "r") as zf:

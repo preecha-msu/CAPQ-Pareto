@@ -59,18 +59,36 @@ for raw_name, expected_sha in prov_pairs:
     copied_foundation += 1
 print(f"[STEP 9.1 IN-REPO PROVENANCE COMPLETE] {copied_foundation}/{len(prov_pairs)} foundation V2/V5/V6 raw logs copied & SHA-256 matched 100%!")
 
-# 2. [A3] Build Bug-Free `CAPQ-Pareto-ReX-Flat-IEEE-TDSC-V8.zip` (Preserving ALL Vector Figure PDFs!)
+# 2. [A3] Build Single Self-Contained `.tex` File & Pure-pdflatex `CAPQ-Pareto-ReX-Flat-IEEE-TDSC-V8.zip`
 for old_f in V8_REX_FLAT.glob("*"):
     if old_f.is_file():
         old_f.unlink()
 
-flat_main = (V8_MS / "main.tex").read_text(encoding="utf-8")
-flat_main = re.sub(
-    r"\\input\{([^}]+)\}",
-    lambda m: (V8_MS / (m.group(1) if m.group(1).endswith(".tex") else m.group(1) + ".tex")).read_text(encoding="utf-8"),
-    flat_main,
-)
-fig_refs = re.findall(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}", flat_main)
+def build_single_self_contained_tex(tex_name: str, bbl_name: str, flatten_fig_dir: bool) -> str:
+    txt = (V8_MS / tex_name).read_text(encoding="utf-8")
+    # Recursively inline any \input{...} tables/sections
+    while re.search(r"\\input\{([^}]+)\}", txt):
+        txt = re.sub(
+            r"\\input\{([^}]+)\}",
+            lambda m: (V8_MS / (m.group(1) if m.group(1).endswith(".tex") else m.group(1) + ".tex")).read_text(encoding="utf-8"),
+            txt,
+        )
+    # Inline compiled .bbl directly so NO .bib, NO .bst, and NO bibtex pass is ever needed
+    bbl_txt = (V8_MS / bbl_name).read_text(encoding="utf-8").strip()
+    assert "\\begin{thebibliography}" in bbl_txt or "\begin{thebibliography}" in bbl_txt, f"Invalid BBL: {bbl_name}"
+    txt = re.sub(r"^\s*\\bibliographystyle\{[^}]+\}\s*$", "", txt, flags=re.MULTILINE)
+    assert re.search(r"\\bibliography\{[^}]+\}", txt), f"Missing \\bibliography in {tex_name}"
+    txt = re.sub(r"\\bibliography\{[^}]+\}", lambda _: bbl_txt, txt, count=1)
+    if flatten_fig_dir:
+        txt = re.sub(r"(\\includegraphics(?:\[[^\]]*\])?\{)figures/([^}]+\})", r"\1\2", txt)
+    txt = txt.replace("\r\n", "\n").replace("\r", "")
+    assert "\input{" not in txt and "\include{" not in txt and "\bibliography{" not in txt
+    return txt
+
+flat_main = build_single_self_contained_tex("main.tex", "main.bbl", flatten_fig_dir=True)
+flat_supp = build_single_self_contained_tex("supplement.tex", "supplement.bbl", flatten_fig_dir=True)
+
+fig_refs = re.findall(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}", (V8_MS / "main.tex").read_text(encoding="utf-8"))
 unique_fig_pdfs = []
 for fr in fig_refs:
     src_fig = V8_MS / (fr if fr.lower().endswith(".pdf") else fr + ".pdf")
@@ -79,13 +97,15 @@ for fr in fig_refs:
     if src_fig.name not in unique_fig_pdfs:
         unique_fig_pdfs.append(src_fig.name)
 
-flat_main = re.sub(r"(\\includegraphics(?:\[[^\]]*\])?\{)figures/([^}]+\})", r"\1\2", flat_main)
+# Write single self-contained main.tex inside ReX folder AND directly in 09_submission_bundle_ieee_tdsc_v8/
 (V8_REX_FLAT / "main.tex").write_text(flat_main, encoding="utf-8", newline="\n")
-for fn in ["references.bib", "IEEEtran.cls", "IEEEtran.bst"]:
-    assert (V8_MS / fn).is_file(), f"Missing {fn}"
-    shutil.copy2(V8_MS / fn, V8_REX_FLAT / fn)
+shutil.copy2(V8_MS / "IEEEtran.cls", V8_REX_FLAT / "IEEEtran.cls")
 
-# Delete ONLY main.<ext> build files (NEVER delete figure *.pdf files!)
+single_main_tex = V8_BUNDLE / "CAPQ-Pareto-Main-SingleFile-IEEE-TDSC-V8.tex"
+single_supp_tex = V8_BUNDLE / "CAPQ-Pareto-Supplement-SingleFile-IEEE-TDSC-V8.tex"
+single_main_tex.write_text(flat_main, encoding="utf-8", newline="\n")
+single_supp_tex.write_text(flat_supp, encoding="utf-8", newline="\n")
+
 for ext in ["aux", "bbl", "blg", "log", "out", "pdf"]:
     (V8_REX_FLAT / f"main.{ext}").unlink(missing_ok=True)
 
@@ -95,27 +115,32 @@ with zipfile.ZipFile(rex_zip, "w", compression=zipfile.ZIP_DEFLATED) as zf:
         if fp.is_file():
             zf.write(fp, arcname=fp.name)
 
-# Clean-room test: unpack `CAPQ-Pareto-ReX-Flat-IEEE-TDSC-V8.zip` in `/tmp/v8_rex_cleanroom` and compile from scratch
+# Clean-room test: unpack `CAPQ-Pareto-ReX-Flat-IEEE-TDSC-V8.zip` in `/tmp/v8_rex_cleanroom` and compile with PURE pdflatex ONLY (NO bibtex!)
 s_zip = str(rex_zip.resolve()).replace("\\", "/")
 w_zip = f"/mnt/{s_zip[0].lower()}{s_zip[2:]}"
 cleanroom_cmd = (
     'set -e; rm -rf /tmp/v8_rex_cleanroom && mkdir -p /tmp/v8_rex_cleanroom; '
     f'python3 -c "import zipfile; zipfile.ZipFile(\'{w_zip}\').extractall(\'/tmp/v8_rex_cleanroom\')"; '
     'cd /tmp/v8_rex_cleanroom; '
+    'test ! -f references.bib && test ! -f IEEEtran.bst; '
     'pdflatex -interaction=nonstopmode -halt-on-error main.tex >/dev/null; '
-    'bibtex main >/dev/null; '
     'pdflatex -interaction=nonstopmode -halt-on-error main.tex >/dev/null; '
-    'pdflatex -interaction=nonstopmode -halt-on-error main.tex >/dev/null; '
-    'grep "Output written on main.pdf" main.log'
+    '! grep -E "LaTeX Warning: (Citation|Reference).*undefined" main.log; '
+    '! grep "Overfull \\hbox" main.log; '
+    'grep "Output written on main.pdf (10 pages" main.log'
 )
 cr_proc = subprocess.run(
     ["wsl", "-u", "root", "-e", "bash", "-lc", cleanroom_cmd],
     capture_output=True, text=True, encoding="latin-1", check=True,
 )
 with zipfile.ZipFile(rex_zip, "r") as zf:
-    zipped_pdfs = sorted([n for n in zf.namelist() if n.lower().endswith(".pdf")])
-assert len(zipped_pdfs) == len(unique_fig_pdfs) and rex_zip.stat().st_size > 200000
-print(f"[STEP 9.2 CLEAN-ROOM REX-FLAT VERIFIED] {rex_zip.name} = {rex_zip.stat().st_size:,d} B ({len(zipped_pdfs)}/{len(unique_fig_pdfs)} vector PDFs) -> {cr_proc.stdout.strip()}")
+    rex_all = sorted(zf.namelist())
+    zipped_pdfs = sorted([n for n in rex_all if n.lower().endswith(".pdf")])
+    zipped_texs = [n for n in rex_all if n.lower().endswith(".tex")]
+assert zipped_texs == ["main.tex"], f"Expected single main.tex inside ReX ZIP, got {zipped_texs}"
+assert "references.bib" not in rex_all and "IEEEtran.bst" not in rex_all
+assert len(zipped_pdfs) == len(unique_fig_pdfs) and rex_zip.stat().st_size > 180000
+print(f"[STEP 9.2 SINGLE-FILE .TEX & CLEAN-ROOM REX VERIFIED] {single_main_tex.name} = {single_main_tex.stat().st_size:,d} B | {rex_zip.name} = {rex_zip.stat().st_size:,d} B (1 .tex + {len(zipped_pdfs)} PDFs, 0 .bib) -> {cr_proc.stdout.strip()}")
 
 # 3. [A3] Overwrite ALL Final Upload PDFs & Modular Overleaf ZIP in `09_submission_bundle_ieee_tdsc_v8`
 bundle_main = V8_BUNDLE / "CAPQ-Pareto-Main-IEEE-TDSC-V8.pdf"
@@ -215,7 +240,9 @@ readme_lines = [
     "| `CAPQ-Pareto-Main-IEEE-TDSC-V8.pdf` | Main *IEEE TDSC* Regular Paper (**10 pages**, `0.00pt` overfull, `184`-word abstract, clean 3-box `Fig. 1`, symmetric 6-attack `Table 6`, `0` BibTeX warnings) |",
     "| `CAPQ-Pareto-Supplement-IEEE-TDSC-V8.pdf` | Electronic Supplementary Material (**12 pages**, `0.00pt` overfull, `S1..S11` numbering, Proposition 1--3 proofs, `N=200` binomial GoF, Top-10 hijack `Table S4`, `Table S9` WAN reconciliation & 64-hex SHA-256 manifest) |",
     "| `CAPQ-Pareto-Cover-Letter-IEEE-TDSC-V8.pdf` | Submission Cover Letter (**1 page**, `0.00pt` overfull) |",
-    "| `CAPQ-Pareto-ReX-Flat-IEEE-TDSC-V8.zip` | Flattened root-level LaTeX archive (`5/5` vector PDFs) verified in clean-room `pdflatex + bibtex` for IEEE ReX portal upload |",
+    "| `CAPQ-Pareto-Main-SingleFile-IEEE-TDSC-V8.tex` | **Single Self-Contained Main LaTeX File** (all tables + `.bbl` bibliography inlined into one `.tex` file; zero `\\input` or `.bib` dependencies) |",
+    "| `CAPQ-Pareto-Supplement-SingleFile-IEEE-TDSC-V8.tex` | **Single Self-Contained Supplement LaTeX File** (all tables + `.bbl` bibliography inlined into one `.tex` file) |",
+    "| `CAPQ-Pareto-ReX-Flat-IEEE-TDSC-V8.zip` | Flattened IEEE ReX archive containing the single self-contained `main.tex`, `IEEEtran.cls`, and `5/5` root-level vector PDFs (pure `pdflatex`, `0` `.bib`) |",
     "| `CAPQ-Pareto-Overleaf-IEEE-TDSC-V8.zip` | Structured Overleaf project archive compiling both `main.tex` and `supplement.tex` cleanly |",
     "| `SHA256SUMS_V8_TDSC.txt` | Complete 64-character SHA-256 manifest verified 100% by `scripts/reproduce_and_verify_v8_tdsc.py` |",
     "",
@@ -276,6 +303,19 @@ sha_manifest.write_text("\n".join(sha_lines) + "\n", encoding="utf-8", newline="
 
 
 # 6. Write & Run Standalone Upload-Bundle Verifier `scripts/reproduce_and_verify_v8_tdsc.py`
+# Register ALL bundle deliverables (including SingleFile .tex) in SHA256SUMS_V8_TDSC.txt before running verifier
+_sha_p = V8_BUNDLE / 'SHA256SUMS_V8_TDSC.txt'
+_sha_map = {}
+for _ln in _sha_p.read_text(encoding='utf-8').splitlines():
+    if '  ' in _ln:
+        _h, _rp = _ln.strip().split('  ', 1)
+        if (V8_ROOT / _rp).is_file():
+            _sha_map[_rp] = sha256_file(V8_ROOT / _rp)
+for _bf in sorted(V8_BUNDLE.glob('*')):
+    if _bf.is_file() and _bf.name != 'SHA256SUMS_V8_TDSC.txt':
+        _rp = _bf.relative_to(V8_ROOT).as_posix()
+        _sha_map[_rp] = sha256_file(_bf)
+_sha_p.write_text('\n'.join(f'{_sha_map[k]}  {k}' for k in sorted(_sha_map)) + '\n', encoding='utf-8', newline='\n')
 ver_res = subprocess.run(["python", str(V8_ROOT / "scripts" / "reproduce_and_verify_v8_tdsc.py")], capture_output=True, text=True)
 if ver_res.returncode != 0:
     print("[VERIFIER STDERR]\n" + ver_res.stderr)

@@ -28,7 +28,9 @@ CAPQ-Pareto separates two cloud adversary models across a unified post-quantum W
 | `CAPQ-Pareto-Main-IEEE-TDSC-V8.pdf` | Main *IEEE TDSC* Regular Paper (**10 pages**, `0.00pt` overfull, `184`-word abstract, clean 3-box `Fig. 1`, symmetric 6-attack `Table 6`, `0` BibTeX warnings) |
 | `CAPQ-Pareto-Supplement-IEEE-TDSC-V8.pdf` | Electronic Supplementary Material (**12 pages**, `0.00pt` overfull, `S1..S11` numbering, Proposition 1--3 proofs, `N=200` binomial GoF, Top-10 hijack `Table S4`, `Table S9` WAN reconciliation & 64-hex SHA-256 manifest) |
 | `CAPQ-Pareto-Cover-Letter-IEEE-TDSC-V8.pdf` | Submission Cover Letter (**1 page**, `0.00pt` overfull) |
-| `CAPQ-Pareto-ReX-Flat-IEEE-TDSC-V8.zip` | Flattened root-level LaTeX archive (`5/5` vector PDFs) verified in clean-room `pdflatex + bibtex` for IEEE ReX portal upload |
+| `CAPQ-Pareto-Main-SingleFile-IEEE-TDSC-V8.tex` | **Single Self-Contained Main LaTeX File** (all tables + `.bbl` bibliography inlined into one `.tex` file; zero `\input` or `.bib` dependencies) |
+| `CAPQ-Pareto-Supplement-SingleFile-IEEE-TDSC-V8.tex` | **Single Self-Contained Supplement LaTeX File** (all tables + `.bbl` bibliography inlined into one `.tex` file) |
+| `CAPQ-Pareto-ReX-Flat-IEEE-TDSC-V8.zip` | Flattened IEEE ReX archive containing the single self-contained `main.tex`, `IEEEtran.cls`, and `5/5` root-level vector PDFs (pure `pdflatex`, `0` `.bib`) |
 | `CAPQ-Pareto-Overleaf-IEEE-TDSC-V8.zip` | Structured Overleaf project archive compiling both `main.tex` and `supplement.tex` cleanly |
 | `SHA256SUMS_V8_TDSC.txt` | Complete 64-character SHA-256 manifest verified 100% by `scripts/reproduce_and_verify_v8_tdsc.py` |
 
