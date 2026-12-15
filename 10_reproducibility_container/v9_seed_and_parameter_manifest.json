@@ -1,0 +1,33 @@
+{
+  "manuscript_edition": "CAPQ-Pareto-V9-TDSC",
+  "target_journal": "IEEE Transactions on Dependable and Secure Computing (TDSC)",
+  "rns_ckks_ring_dim_N": 8192,
+  "rns_ckks_log2_QP_bits": 140,
+  "modulus_chain_bits": [
+    50,
+    30,
+    30,
+    30
+  ],
+  "calibrated_thresholds": {
+    "tau_FP32": 0.0001,
+    "tau_hyb": 0.00015,
+    "empirical_max_fp32_err": 1.04e-05,
+    "empirical_max_dual_err": 1.75e-05
+  },
+  "pareto_anchor_knee_k": 6,
+  "signed_manifest_bytes": 300549,
+  "ephemeral_dual_scalar_domain": [
+    0.65,
+    1.45
+  ],
+  "deterministic_seeds": {
+    "openfhe_trace_seed": 20260901,
+    "casb1_seed": 91001,
+    "casb2_seed": 92002,
+    "casb3_seed": 93003,
+    "soak_seed": 94004
+  },
+  "cleanroom_trace_file": "06_experiments_results/v9_tdsc_raw_logs/v9_openfhe_1000x384_real_traces.bin",
+  "cleanroom_trace_sha256": "3bbcaccf86654f3516b6e2ce2191731f739344de41bb3feef071dced95746f57"
+}

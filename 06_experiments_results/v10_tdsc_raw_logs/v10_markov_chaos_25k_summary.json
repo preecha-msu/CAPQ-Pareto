@@ -1,0 +1,18 @@
+{
+  "total_chaos_queries": 25008,
+  "concurrent_clients": 16,
+  "wall_time_sec": 0.889,
+  "legit_queries_total": 24241,
+  "legit_queries_succeeded": 24241,
+  "epoch_rotations_executed": 12,
+  "replays_injected": 1263,
+  "replays_blocked": 1263,
+  "wire_corruptions_injected": 783,
+  "wire_corruptions_recovered": 777,
+  "byzantine_tampers_injected": 767,
+  "byzantine_tampers_detected": 767,
+  "blackhole_failovers_succeeded": 226,
+  "p50_ms": 0.035,
+  "p95_ms": 8.110,
+  "p99_ms": 8.171
+}

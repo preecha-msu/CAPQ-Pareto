@@ -1,0 +1,9 @@
+phase_name,concurrent_clients,total_queries,legit_completed,shed_admitted,error_or_corrupt,availability_pct,false_failover_rate_pct,mean_mttr_ms,median_lat_ms,p95_lat_ms,p99_lat_ms,casb4_attacks_inj,casb4_attacks_det_pct,replays_blocked_pct
+P1_SteadyState_16Clients_Metro10ms,16,1600,1600,0,0,100.000,0.000,0.000,10.003,10.009,10.015,0,100.00,100.00
+P2a_ColdPQC_KeyRotStorm_Baseline_56ms,16,800,800,0,0,74.656,0.000,57.031,56.003,56.056,112.009,0,100.00,100.00
+P2b_CAPQ_DualEpoch_KeyRotStorm_56ms,16,1600,1600,0,0,100.000,0.000,0.000,56.005,56.010,114.802,0,100.00,100.00
+P3_BurstLoss4pct_WireCorrupt_ReplayFlood,16,1600,1600,0,0,100.000,0.000,0.000,56.003,112.010,114.806,0,100.00,100.00
+P4_UDPBlackhole_Partition_RFC9308Failover,16,1600,1600,0,0,100.000,0.000,123.200,57.203,57.210,114.807,0,100.00,100.00
+P5_Intercont225ms_ZeroFalseTrip_Audit,16,1600,1600,0,0,100.000,0.000,0.000,225.005,225.013,225.042,0,100.00,100.00
+P6_QueueSaturation_TokenBucket_Backpress,16,1600,960,640,0,100.000,0.000,0.000,10.002,10.006,10.009,0,100.00,100.00
+P7_CASB4_CompoundAttack_During_Rot_Failov,16,1600,1200,0,0,100.000,0.000,24.640,57.203,57.209,114.809,400,100.00,100.00

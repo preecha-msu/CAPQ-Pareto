@@ -1,0 +1,69 @@
+{
+  "project": "CAPQ-Pareto V10 (IEEE TDSC Focused Revision)",
+  "release_tag": "tdsc-submission-v10",
+  "main_pages": 13,
+  "supplement_pages": 12,
+  "manifest_total_entries": 140,
+  "deliverables": {
+    "08_manuscript_ieee_tdsc_v10/main.tex": {
+      "bytes": 66393,
+      "sha256": "9447d920ded317fbbdc7cd065d323be903ab977f68b257ad206d9c5657b0b68a"
+    },
+    "08_manuscript_ieee_tdsc_v10/main.pdf": {
+      "bytes": 701714,
+      "sha256": "ac75b14808431adb2b9e337d59b7a23efcd74b6d247d98a74bdb2f5d52ea2f01"
+    },
+    "08_manuscript_ieee_tdsc_v10/supplement.tex": {
+      "bytes": 37941,
+      "sha256": "a426d463faef9942fd3749eb6a4ea85680adab45965d7665c0fda9274da52b2c"
+    },
+    "08_manuscript_ieee_tdsc_v10/supplement.pdf": {
+      "bytes": 723738,
+      "sha256": "d2f85156a0ca253f72ed21120086728abe7792fe93baaff2308b9dc7b434007e"
+    },
+    "08_manuscript_ieee_tdsc_v10/cover_letter_tdsc.tex": {
+      "bytes": 3779,
+      "sha256": "cd7f07a735d0a3feac1458c2de6cf9e268604e8d52f6e73dda86724d91162560"
+    },
+    "08_manuscript_ieee_tdsc_v10/cover_letter_tdsc.pdf": {
+      "bytes": 111468,
+      "sha256": "22849602f0d809ad232d7e062d6b14d141965057d37d49da3ef8fee864c7564c"
+    },
+    "08_manuscript_ieee_tdsc_v10/CAPQ_V10_TDSC_Master_Revision_Blueprint.docx": {
+      "bytes": 37933,
+      "sha256": "66f40f544391fed2aec4532b86dd2a415d086c8e1533dca04d053dd39083a761"
+    },
+    "08_manuscript_ieee_tdsc_v10/tables/tab_v10_sla_reconciliation.tex": {
+      "bytes": 2660,
+      "sha256": "a5df9cb8f8c2073afd77b88d100d7e570fba32e3121f47b347d72d947effc083"
+    },
+    "08_manuscript_ieee_tdsc_v10/tables/tab_v10_multiepoch_and_timing.tex": {
+      "bytes": 3343,
+      "sha256": "f482eaa4405b84479e714f310b4df4c538fad160e823e6e84e92ef393cfa2043"
+    },
+    "08_manuscript_ieee_tdsc_v10/tables/tab_v10_provenance_mapping.tex": {
+      "bytes": 3688,
+      "sha256": "9037606561a0812734b4824d29c40a822510786f9ee90a26101f78be6c5ad902"
+    },
+    "08_manuscript_ieee_tdsc_v10/tables/tab_v9_casb_security.tex": {
+      "bytes": 6283,
+      "sha256": "bacf29b67af7b9cfe2173e520f1c39858fd0d944d2efc4ba95ff6a159b2ca748"
+    },
+    "08_manuscript_ieee_tdsc_v10/tables/tab_v9_transport_and_soak.tex": {
+      "bytes": 8228,
+      "sha256": "9ccdd9c58445226f03a87a3dc71b652c4197a1c0e2e926a276ca875c7f0f5a16"
+    },
+    "08_manuscript_ieee_tdsc_v10/tables/tab_v10_long_horizon_leakage_pareto.tex": {
+      "bytes": 4684,
+      "sha256": "dd93b6dd4f50adaa57b42e75566116ccd812fcec8cf4c5c1a4b050c9942593d6"
+    },
+    "experiment_manifest.csv": {
+      "bytes": 28367,
+      "sha256": "54bd7d720d9ca48743650238d7becd8466284e0243b31fa2097f12cbbf2635c1"
+    },
+    "REPRODUCIBILITY.md": {
+      "bytes": 1677,
+      "sha256": "572a001bc7bea9c56c6f83e732c39d97e9393540a5aa7178d5441961535fe78d"
+    }
+  }
+}

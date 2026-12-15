@@ -1,0 +1,9 @@
+{
+  "phase": "V8-3_TDSC_E2_System_Dependability_and_FailClosed_Matrix",
+  "elapsed_sec": 161.59,
+  "f1_f3_csv_sha256": "9d528363c8c9d053535e0e30dc5aa782cccd223eb37f6cb1a190af668b82166f",
+  "f3_bloom_detail_csv_sha256": "e1165fac1a87c633bdacfee4f427efcd057e66179a6f9a60d36048507a8451e5",
+  "unified_f1_f4_csv_path": "/mnt/d/Research/CAPQ-Pareto-V8-TDSC/06_experiments_results/v8_tdsc_raw_logs/v8_tdsc_unified_dependability_f1_f4.csv",
+  "unified_f1_f4_csv_sha256": "290bb1ef2938a7d5aa022dd547e9e7b6491e9d05eef593e1d2df90476ef5d6e2",
+  "zero_touch_prior_files_verified": 36
+}

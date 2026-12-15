@@ -1,0 +1,11 @@
+corpus,mitigation_mode,epoch_rotation,horizon_Q,mean_buckets_per_real_q,mean_slots_per_real_q,mi_plugin_bits,mi_corr_bits,entropy_reduction_pct,kl_to_uniform_bits,top10_hotspot_acc_pct,cluster_reid_cross_horizon_pct,cluster_reid_within_epoch_pct,openfhe_e2e_ms_per_real_q,wire_kib_per_real_q
+SIFT1M_128d,M0_Unpadded_Variable,Static_E1,10000,4.81,615.4,2.3208,2.1804,43.94,0.2872,40.0,1.04,1.04,77.08,129.01
+SIFT1M_128d,M3_CAPQ_WaterFill_r7,Rotated_E2,10000,7.00,896.0,0.8255,0.7283,14.68,0.0709,30.0,1.04,0.00,98.10,129.01
+SIFT1M_128d,M4_CAPQ_WaterFill_r9,Rotated_E2,10000,9.00,1152.0,0.5220,0.4492,9.05,0.0360,30.0,1.04,1.04,145.47,129.01
+SIFT1M_128d,M5_ConstRateDummy50pct_WF9,Rotated_E2,10000,13.50,1728.0,0.2953,0.2500,4.34,0.0128,30.0,2.08,0.00,218.21,193.51
+SIFT1M_128d,M6_FullScan_FHE_PIR_96B,Rotated_E2,10000,96.00,12288.0,-0.0000,0.0000,0.00,0.0000,10.0,0.00,0.00,1980.60,516.03
+BGEM3_1024d,M0_Unpadded_Variable,Static_E1,10000,3.68,470.5,2.7831,2.6036,52.92,0.5502,40.0,4.17,4.17,70.33,129.01
+BGEM3_1024d,M3_CAPQ_WaterFill_r7,Rotated_E2,10000,7.00,896.0,0.7411,0.6433,13.08,0.0832,40.0,1.04,1.04,98.10,129.01
+BGEM3_1024d,M4_CAPQ_WaterFill_r9,Rotated_E2,10000,9.00,1152.0,0.4876,0.4141,8.42,0.0432,30.0,3.12,4.17,145.47,129.01
+BGEM3_1024d,M5_ConstRateDummy50pct_WF9,Rotated_E2,10000,13.50,1728.0,0.2900,0.2449,4.27,0.0151,40.0,1.04,4.17,218.21,193.51
+BGEM3_1024d,M6_FullScan_FHE_PIR_96B,Rotated_E2,10000,96.00,12288.0,0.0000,0.0000,0.00,0.0000,10.0,0.00,0.00,1980.60,516.03

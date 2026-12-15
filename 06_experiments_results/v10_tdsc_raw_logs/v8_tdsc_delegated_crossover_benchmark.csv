@@ -1,0 +1,7 @@
+scale_label,n_vectors,dim,raw_corpus_mib,capq_manifest_kib,ram_reduction_factor,local_exact_scan_ms,capq_b0_cloud_fhe_ms,capq_b3_cloud_fhe_ms,full_download_100mbps_s,hourly_5pct_churn_sync_mib,breakeven_queries_per_hr_vs_5pct_churn,exposes_proprietary_db_to_edge
+Toy_12.3K_128D,12288,128,6.00,293.50,20.9,0.585,11.28,22.22,0.50,0.30,1.2,Yes_Full_Corpus_Exposed
+Small_100K_128D,100000,128,48.83,293.50,170.4,5.174,11.28,22.22,4.10,2.44,9.7,Yes_Full_Corpus_Exposed
+SIFT1M_1M_128D,1000000,128,488.28,293.50,1703.5,49.049,11.28,22.22,40.96,24.41,96.9,Yes_Full_Corpus_Exposed
+Med_250K_1024D,250000,1024,976.56,2309.50,433.0,93.561,11.28,22.22,81.92,48.83,193.8,Yes_Full_Corpus_Exposed
+Ent_1M_1024D,1000000,1024,3906.25,2309.50,1732.0,498.638,11.28,22.22,327.68,195.31,775.2,Yes_Full_Corpus_Exposed
+Ent_10M_1024D_OOM_Edge,10000000,1024,39062.50,2309.50,17319.7,OOM_Exceeds_8GiB_Edge,11.28,22.22,3276.80,1953.12,7751.5,Yes_Infeasible_On_8GiB_Edge

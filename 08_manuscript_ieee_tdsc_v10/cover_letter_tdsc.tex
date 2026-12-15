@@ -1,0 +1,38 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.78in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parskip}{0.36em}
+\setlength{\parindent}{0pt}
+\emergencystretch=2em
+
+\begin{document}
+\pagestyle{empty}
+
+\begin{flushright}
+December 15, 2026
+\end{flushright}
+
+\textbf{To:} Editor-in-Chief, \textit{IEEE Transactions on Dependable and Secure Computing (TDSC)}\\
+\textbf{Subject:} Regular Paper Submission (\texttt{tdsc-submission-v10}) --- ``CAPQ-Pareto: Dual-Scalar Spot-Checked Confidential Retrieval, Leakage-Aware Multi-Probe Routing, and Dependable Post-Quantum WAN Execution''
+
+Dear Editor-in-Chief,
+
+I am pleased to submit our manuscript entitled \textbf{``CAPQ-Pareto: Dual-Scalar Spot-Checked Confidential Retrieval, Leakage-Aware Multi-Probe Routing, and Dependable Post-Quantum WAN Execution''} (13-page main manuscript accompanied by a 12-page Electronic Supplementary Material containing complete proofs, coupled-noise verification, multi-epoch adaptive/collusion and timing-correlation audits, and 64-character SHA-256 provenance manifests) for consideration as a Regular Paper in \textit{IEEE Transactions on Dependable and Secure Computing}.
+
+\textbf{Core Contributions \& V10 Verification Highlights:}
+\begin{enumerate}
+    \item \textbf{Coupled-Noise \texttt{CAPQ-DualScalar} (\texttt{B4}) Verification \& Explicit SLA Regimes:} We prove Theorem~1 via deterministic reverse-triangle set inclusion over coupled RNS-CKKS residuals ($r=+0.8886$, $\bar{\eta}_{\sup}=4.29\times 10^{-5}$) without assuming CKKS noise independence, strictly separating $\mathrm{FRR}$ ($0.00\%$, 95\% CI $[0.00, 0.37]\%$), $\mathrm{FAR}$, and $\mathrm{ASR}$ across adaptive, $C=16$ cross-client collusion ($0.00\%$ honest collateral $\mathrm{FRR}$), and OS-isolated SHA-256 committed Red-Team suites, while explicitly reconciling cohort vs.\ per-query $\mathrm{Recall@10}$ and $250$~ms latency SLAs across two operating regimes.
+    \item \textbf{Long-Horizon ($100{,}000$-Query) Multi-Epoch Leakage, Timing Audit \& PIR Pareto Frontier:} Across $E=20$ rotated epochs under Zipf drift on \texttt{SIFT1M} and \texttt{BGE-M3}, water-filling (\texttt{M3}) reduces $\hat{I}_{\mathrm{corr}}$ to $0.138$--$0.143$~bits ($98.10$~ms/q, $129.01$~KiB) and eliminates server FHE execution-time correlation ($r=-0.0074$), while quantifying inter-arrival burst leakage against constant-rate cover pacing (\texttt{M5}) and 96-bucket FHE-PIR (\texttt{M6}).
+    \item \textbf{Controlled 5-Stack C \texttt{OpenSSL~3.5.5} Transport, Fairness \& $37{,}488$-Query Chaos Dependability:} Under identical \texttt{132,103~B} payloads and \texttt{AES-256-GCM}, \texttt{CAPQ-UDP} cuts $36$~ms/$2\%$-loss WAN P99 latency by $2.92\times$ vs.\ native-C hybrid-PQC QUIC, achieves $\mathrm{BAF}=0.0000\times$ under $60\text{K}$/$64\text{K}$ DoS/exhaustion floods, $120/120$ completion under $25\%$ kernel packet reordering, Jain's $J=0.9050$ vs.\ \texttt{TCP Cubic}, and $100.00\%$ ($24{,}241/24{,}241$, 95\% CI $[99.98, 100.00]\%$) Markov chaos availability.
+\end{enumerate}
+
+\textbf{Reproducibility \& Declarations:} All C/C++/Python harnesses, clean-room verifiers, \texttt{experiment\_manifest.csv}, \texttt{REPRODUCIBILITY.md}, and raw execution logs with 64-hex SHA-256 digests are unified under release tag \url{https://github.com/preecha-msu/CAPQ-Pareto/tree/tdsc-submission-v10}. This manuscript is original and not under consideration elsewhere.
+
+Sincerely,\\[0.7em]
+\textbf{Preecha Noiumkar}, Member, IEEE\\
+Department of Information Technology, Faculty of Informatics, Mahasarakham University, Maha Sarakham 44150, Thailand\\
+E-mail: \texttt{preecha.n@msu.ac.th} \quad|\quad ORCID: \url{https://orcid.org/0009-0000-5964-4896}
+
+\end{document}

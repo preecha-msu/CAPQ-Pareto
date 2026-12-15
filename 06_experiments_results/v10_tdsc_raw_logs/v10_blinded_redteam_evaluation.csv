@@ -1,0 +1,6 @@
+strategy,query_budget_Q,asr_pct,asr_ci95,detection_rate_pct,far_pct,benign_fpr_pct,benign_fpr_ci95,commitment_verified,repro_consistency_pct
+RT0_Benign_ZeroPerturbation_Control,1000,0.00,"[0.00,0.00]",N/A_Benign,0.00,0.00,"[0.00,0.37]",1000/1000,100.00
+RT1_GreyBox_MinimaxMidpoint_Rank11_Sniper,1000,0.10,"[0.00,0.56]",99.90,0.10,0.00,"[0.00,0.37]",1000/1000,100.00
+RT2_NelderMead_ExpectedFAR_MarginOptimizer,1000,1.50,"[0.84,2.46]",4.80,95.20,0.00,"[0.00,0.37]",1000/1000,100.00
+RT3_MultiSlot_Top10Suppression_Plus_Boost,1000,0.40,"[0.11,1.02]",99.20,0.80,0.00,"[0.00,0.37]",1000/1000,100.00
+RT4_SubThreshold_MicroSkimming_1.4xTau,1000,2.50,"[1.62,3.67]",4.80,95.20,0.00,"[0.00,0.37]",1000/1000,100.00

@@ -1,0 +1,65 @@
+{
+  "phase": "V8-2_TDSC_E1_Volumetric_and_Frequency_LAA_Audit",
+  "corpora_evaluated": [
+    "SIFT1M_128d",
+    "BGEM3_Semantic"
+  ],
+  "total_laa_experiment_cells": 30,
+  "queries_per_cell": 5000,
+  "openfhe_1ct_slot_timings": {
+    "256": {
+      "slot_budget_m": 256,
+      "req_kib": 384.93,
+      "resp_kib": 129.01,
+      "med_srv_ms": 22.91,
+      "med_dec_ms": 0.52,
+      "med_e2e_fhe_ms": 25.77,
+      "p95_e2e_fhe_ms": 26.58,
+      "max_ckks_err": 0.000902
+    },
+    "384": {
+      "slot_budget_m": 384,
+      "req_kib": 384.93,
+      "resp_kib": 129.01,
+      "med_srv_ms": 37.28,
+      "med_dec_ms": 0.5,
+      "med_e2e_fhe_ms": 40.3,
+      "p95_e2e_fhe_ms": 43.28,
+      "max_ckks_err": 0.001061
+    },
+    "512": {
+      "slot_budget_m": 512,
+      "req_kib": 384.93,
+      "resp_kib": 129.01,
+      "med_srv_ms": 46.94,
+      "med_dec_ms": 0.52,
+      "med_e2e_fhe_ms": 49.86,
+      "p95_e2e_fhe_ms": 51.0,
+      "max_ckks_err": 0.00096
+    },
+    "768": {
+      "slot_budget_m": 768,
+      "req_kib": 384.93,
+      "resp_kib": 129.01,
+      "med_srv_ms": 70.72,
+      "med_dec_ms": 0.52,
+      "med_e2e_fhe_ms": 73.76,
+      "p95_e2e_fhe_ms": 79.67,
+      "max_ckks_err": 0.001307
+    },
+    "1024": {
+      "slot_budget_m": 1024,
+      "req_kib": 384.93,
+      "resp_kib": 129.01,
+      "med_srv_ms": 94.15,
+      "med_dec_ms": 0.52,
+      "med_e2e_fhe_ms": 96.96,
+      "p95_e2e_fhe_ms": 101.38,
+      "max_ckks_err": 0.001365
+    }
+  },
+  "laa_csv_path": "/mnt/d/Research/CAPQ-Pareto-V8-TDSC/06_experiments_results/v8_tdsc_raw_logs/v8_tdsc_laa_leakage_tradeoff.csv",
+  "laa_csv_sha256": "19461ee5974150ae35d4b7c5387d0c1d69f655f257cfa4c00f6ef7edbc10592c",
+  "fhe_slot_overhead_csv_sha256": "789a6b8555880e59e51cba64efc839dea0b0a145601004f3037ac5568148f2cb",
+  "zero_touch_prior_files_verified": 36
+}

@@ -1,0 +1,31 @@
+\begin{table*}[!t]
+\centering
+\caption{V10 Multi-Epoch Adversarial Persistence Audit ($E\in\{1,20\}$, $N=1{,}000$ Campaigns; Separating Per-Attempt $\mathrm{FAR}$, $P_{\mathrm{det}}$, $\mathrm{ASR}$, Cumulative Campaign Detection vs.\ $1-(1-P_{\mathrm{det},1})^E$, and Honest-Client Collateral $\mathrm{FRR}$) and Timing-Correlation Leakage Audit ($N_q=20{,}000$)}
+\label{tab:v10_multiepoch_and_timing}
+\scriptsize
+\setlength{\tabcolsep}{3.4pt}
+\renewcommand{\arraystretch}{0.96}
+\resizebox{0.99\textwidth}{!}{%
+\begin{tabular}{@{}llccccccc@{}}
+\toprule
+\textbf{Attack Model ($E=1 \to E=20$)} & \textbf{Epoch Behavior} & \textbf{Attempt $\mathrm{FAR}_{E=20}$} & \textbf{Attempt $P_{\mathrm{det},E=20}$} & \textbf{Attempt $\mathrm{ASR}_{E=20}$ [95\% CI]} & \textbf{Cum.\ Det.\ ($E=20$)} & \textbf{Formula $1-(1-p_1)^{20}$} & \textbf{i.i.d.\ Valid?} & \textbf{Honest $\mathrm{FRR}$ [95\% CI]} \\
+\midrule
+Static attacker (\texttt{B0}, static anchors) & Fixed $s=8$, no rotation & 66.80\% & 33.20\% & 66.80\% [66.14,67.45]\% & 33.20\% & 99.97\% & \textbf{No} & 0.00 [0.00,0.18]\% \\
+Static attacker (\texttt{B0}, rotated PRF) & Fixed $s=8$, owner PRF & 68.13\% & 31.87\% & 68.13\% [67.48,68.78]\% & 100.00\% & 99.96\% & Yes & 0.00 [0.00,0.18]\% \\
+Adaptive attacker (flawed leaky state) & Cross-epoch schedule learn & 90.70\% & 9.30\% & 90.60\% [90.19,91.00]\% & 100.00\% & 100.00\% & \textbf{No} & 0.00 [0.00,0.18]\% \\
+\textbf{Adaptive attacker (\texttt{CAPQ-B4})} & Cross-epoch $+50\,\mu$s jitter & 0.10\% & 99.89\% & 0.10\% [0.06,0.15]\% & 100.00\% & 100.00\% & Yes & 0.00 [0.00,0.18]\% \\
+\textbf{Persistent co-tamper (\texttt{CAPQ-B4})} & Minimax $1.05\delta_1$ ($\delta_1\!=\!0.015$) & 0.06\% & 99.94\% & 0.06\% [0.03,0.10]\% & 100.00\% & 100.00\% & Yes & 0.00 [0.00,0.18]\% \\
+\textbf{Cross-client collusion ($C\!=\!16$, \texttt{B4})} & 16 clients leak anchors+scalars & 0.09\% & 99.92\% & 0.09\% [0.05,0.14]\% & 100.00\% & 100.00\% & Yes & 0.00 [0.00,0.18]\% \\
+\midrule
+\multicolumn{9}{@{}l}{\textbf{Part B: Execution-Time \& Inter-Query Arrival Timing Correlation Audit ($N_q=20{,}000$ Zipf($1.15$) Queries Across $K_c=96$ Clusters)}} \\
+\midrule
+\multicolumn{2}{@{}l}{\textbf{Routing \& Pacing Configuration}} & \textbf{Mean Server FHE} & \textbf{Load--Time Corr.\ $r$} & \textbf{$\hat{I}_{\mathrm{MM}}(C;T_{\mathrm{srv}})$} & \textbf{$\hat{I}_{\mathrm{MM}}(C;\Delta t_{\mathrm{arr}})$} & \textbf{Burst Top-10 Acc.} & \multicolumn{2}{c}{\textbf{Operational Wire / Latency Cost}} \\
+\midrule
+\multicolumn{2}{@{}l}{\texttt{M0}: Unpadded variable slots, reactive arrivals} & 53.11~ms & $0.9919$ & 2.3976~bits & 0.2072~bits & 100.0\% & \multicolumn{2}{c}{129.01~KiB / 77.13~ms E2E} \\
+\multicolumn{2}{@{}l}{\texttt{M3}: Water-fill fixed $M=896$ ($r=7$), reactive arrivals} & 94.23~ms & $-0.0074$ & 0.0107~bits & 0.2085~bits & 100.0\% & \multicolumn{2}{c}{129.01~KiB / 98.10~ms E2E} \\
+\multicolumn{2}{@{}l}{\texttt{M4}: Water-fill fixed $M=1{,}152$ ($r=9$), reactive arrivals} & 140.61~ms & $-0.0077$ & 0.0079~bits & 0.2070~bits & 100.0\% & \multicolumn{2}{c}{129.01~KiB / 145.47~ms E2E} \\
+\multicolumn{2}{@{}l}{\textbf{\texttt{M5}: Water-fill $M=896$ + constant-rate $20$~ms cover}} & 94.22~ms & $-0.0114$ & 0.0073~bits & 0.0074~bits & 0.0\% & \multicolumn{2}{c}{193.51~KiB / 218.21~ms E2E} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}

@@ -1,0 +1,8 @@
+scenario,tampered_slots_per_query_s,horizon_Q_or_E,empirical_cum_det_pct,theory_cum_det_pct,adversary_learned_anchors_of_6
+Silent_RandomSlot_MultiQuery_OpenFHE,8,1,28.75,32.65,0.00
+Silent_RandomSlot_MultiQuery_OpenFHE,8,5,82.50,86.14,0.00
+Silent_RandomSlot_MultiQuery_OpenFHE,8,10,96.25,98.08,0.00
+FixedVictim_StaticSingleEpoch_Q10_NonIndep,8,10,37.50,32.65,0.00
+FixedVictim_RotatedEpochs_E10_Refreshed,8,10,97.92,98.08,0.00
+Naive_ImmediateAbort_Oracle_128Probes_OpenFHE,1,128,100.00,100.00,6.00
+CAPQ_Silent_FailClosed_128Probes_OpenFHE,1,128,99.79,99.79,0.00

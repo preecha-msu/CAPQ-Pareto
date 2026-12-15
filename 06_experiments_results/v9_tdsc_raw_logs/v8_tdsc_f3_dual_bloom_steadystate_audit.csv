@@ -1,0 +1,8 @@
+metric,measured_value,exact_combinatorial_theory,status
+memory_bytes_dual_64kbit,16384,16384,EXACT_16KiB
+replay_accepted_out_of_10000,0,0,PASS_ZERO_FN
+cold_start_epoch1_fp_pct,0.0213,0.0234,PASS
+terminal_single_buffer_4k_fp_pct,0.1240,0.1258,PASS
+steady_state_epoch_avg_200k_fp_pct,0.1540,0.1492,PASS
+steady_state_dual_union_sup_fp_pct,0.2550,0.2514,PASS
+check_and_insert_latency_us_per_pkt,0.0087,0.2000,PASS

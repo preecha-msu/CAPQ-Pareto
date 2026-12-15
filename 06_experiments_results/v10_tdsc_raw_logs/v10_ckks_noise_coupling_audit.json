@@ -1,0 +1,17 @@
+{
+  "trace_sha256": "3bbcaccf86654f3516b6e2ce2191731f739344de41bb3feef071dced95746f57",
+  "queries_N": 1000,
+  "slots_per_slice_M": 384,
+  "total_active_fhe_slots": 1152000,
+  "alpha1_alpha2_empirical_pearson_r": -0.108662,
+  "raw_ckks_eps2_eps3_pearson_r": -0.00023,
+  "residual_eta2_eta3_coupled_pearson_r": 0.50696,
+  "eps1_max_abs": 1.037900763012356e-05,
+  "eps2_max_abs": 1.0479584038713963e-05,
+  "eps3_max_abs": 1.0737942018251845e-05,
+  "eps_sup_overall": 1.0737942018251845e-05,
+  "eta_coupled_empirical_max": 1.75180105999595e-05,
+  "eta_coupled_theorem_envelope_(1+alpha_max)*eps_sup": 2.630795794471702e-05,
+  "tau_hyb": 0.00015,
+  "safety_headroom_tau_over_eta_envelope": 5.702
+}

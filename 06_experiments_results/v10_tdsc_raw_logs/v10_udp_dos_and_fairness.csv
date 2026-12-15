@@ -1,0 +1,4 @@
+scenario,attack_or_bottleneck,unauth_pkts_sent,unauth_rx_bytes,unauth_tx_bytes,byte_amplification_factor,spoof_and_replay_dropped_pct,legit_queries_total,legit_completed,legit_p50_ms,legit_p99_ms,capq_goodput_mbps,tcp_cubic_goodput_mbps,jains_fairness_index
+UDP_Flood_AntiAmplification_DoS,60k_SpoofAmp_BadAEAD_0RTTReplay,60000,2560000,0,0.0000,100.00,120,120,0.350,0.511,0.00,0.00,1.0000
+CoBottleneck_UnpacedBurst_Baseline,50Mbps_TBF_10msRTT_vs_TCPCubic,0,0,0,0.0000,100.00,10,6,75.408,302.989,3.11,16.09,0.6861
+CoBottleneck_AIMD_MicroPaced_Proposed,50Mbps_TBF_10msRTT_vs_TCPCubic,0,0,0,0.0000,100.00,30,30,59.699,228.428,15.11,29.60,0.9050

@@ -1,0 +1,27 @@
+[
+  {
+    "rel_v9": "09_submission_package_v9_tdsc/CAPQ_Pareto_V9_TDSC_Main.pdf",
+    "size_bytes": 609083,
+    "sha256": "5b42f36b6b41a5cd84d1355aceb092e6a7e8047652f0124686fe86e568afb921"
+  },
+  {
+    "rel_v9": "09_submission_package_v9_tdsc/CAPQ_Pareto_V9_TDSC_Supplement.pdf",
+    "size_bytes": 708308,
+    "sha256": "daecfd0bb3e4a295f46fc7c1389bdfa84cf6ae4491c084d1f50e88c463392908"
+  },
+  {
+    "rel_v9": "09_submission_package_v9_tdsc/CAPQ_Pareto_V9_TDSC_CoverLetter.pdf",
+    "size_bytes": 112897,
+    "sha256": "35bf5ad2a10a2a97c574a448f951ab80ae8f9d97def27d0c092afeafc331c355"
+  },
+  {
+    "rel_v9": "09_submission_package_v9_tdsc/main_rex_singlefile.tex",
+    "size_bytes": 88249,
+    "sha256": "4aa75aa26122bcbba4efed04ecdb91a1c562b471545e3b89227d2ae51ed04f49"
+  },
+  {
+    "rel_v9": "V9_MASTER_SHA256_MANIFEST.json",
+    "size_bytes": 8643,
+    "sha256": "5081e4da36e95dd5db61d8606beeffe2b4f999d7d905fb74139e61f0afceb618"
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "phase": "V8-0_and_V8-1_Canary_AEAD_Integrity",
+  "elapsed_sec": 25.48,
+  "total_trials": 1000,
+  "wire_1ct_bytes": 132047,
+  "wire_1ct_kib": 128.95,
+  "wire_canary_overhead_bytes": 0,
+  "bloom_fp_exact_n4000_pct": 0.1258,
+  "benign_false_alarms_out_of_200": 0,
+  "fault_silent_corruptions_out_of_800": 0,
+  "benign_max_canary_homomorphic_err": 1e-07,
+  "tau_can_bound": 0.028255,
+  "csv_path": "D:\\Research\\CAPQ-Pareto-V8-TDSC\\06_experiments_results\\v8_tdsc_raw_logs\\v8_tdsc_canary_integrity_audit.csv",
+  "csv_sha256": "bca828a054fff28f04fdc98c03ebd00d0ba29cf4e346a05a1afe0b383822ac32",
+  "zero_touch_prior_files_verified": 36
+}

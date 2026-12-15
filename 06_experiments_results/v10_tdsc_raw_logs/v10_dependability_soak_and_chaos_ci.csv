@@ -1,0 +1,11 @@
+phase_or_campaign,unit_of_analysis,succeeded_k,total_N,observed_avail_pct,cp95_two_sided_ci_pct,cp95_one_sided_lower_pct,p50_ms,p95_ms,p99_ms,fault_and_security_notes
+P1_SteadyState_16Clients_Metro10ms,Independent_Client_Query,1600,1600,100.00,"[99.77,100.00]",99.81,10.00,10.01,10.02,"ReplayBlk=100.00%, AttackDet=100.00% (inj=0)"
+P2a_ColdPQC_KeyRotStorm_Baseline_56ms,Independent_Client_Query,800,1072,74.63,"[71.91,77.21]",72.35,56.00,56.06,112.01,Cold-Handshake Rotation Stall Baseline (74.66% duty-cycle)
+P2b_CAPQ_DualEpoch_KeyRotStorm_56ms,Independent_Client_Query,1600,1600,100.00,"[99.77,100.00]",99.81,56.01,56.01,114.80,"ReplayBlk=100.00%, AttackDet=100.00% (inj=0)"
+P3_BurstLoss4pct_WireCorrupt_ReplayFlood,Independent_Client_Query,1600,1600,100.00,"[99.77,100.00]",99.81,56.00,112.01,114.81,"ReplayBlk=100.00%, AttackDet=100.00% (inj=0)"
+P4_UDPBlackhole_Partition_RFC9308Failover,Independent_Client_Query,1600,1600,100.00,"[99.77,100.00]",99.81,57.20,57.21,114.81,"ReplayBlk=100.00%, AttackDet=100.00% (inj=0)"
+P5_Intercont225ms_ZeroFalseTrip_Audit,Independent_Client_Query,1600,1600,100.00,"[99.77,100.00]",99.81,225.00,225.01,225.04,"ReplayBlk=100.00%, AttackDet=100.00% (inj=0)"
+P6_QueueSaturation_TokenBucket_Backpress,Independent_Client_Query,960,960,100.00,"[99.62,100.00]",99.69,10.00,10.01,10.01,"Shed=640 (0 err), ReplayBlk=100.00%"
+P7_CASB4_CompoundAttack_During_Rot_Failov,Independent_Client_Query,1200,1200,100.00,"[99.69,100.00]",99.75,57.20,57.21,114.81,"ReplayBlk=100.00%, AttackDet=100.00% (inj=400)"
+P8_Live_PostgreSQL18_ActiveRestart,Transactional_SQL_Vector_Query,480,480,100.00,"[99.23,100.00]",99.38,80.05,112.65,272.72,Live systemctl restart postgresql during active pool traffic
+P9_V10_Continuous_MarkovChaos_25008Q,Concurrent_16Client_Chaos_Query,24241,24241,100.00,"[99.98,100.00]",99.99,0.04,8.11,8.17,"Rot=12, Replay=1263/1263 (100%), TamperDet=767/767 (100.00%), Failovers=226"

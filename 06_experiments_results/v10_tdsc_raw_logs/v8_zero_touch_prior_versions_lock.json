@@ -1,0 +1,182 @@
+[
+  {
+    "filename": "CAPQ-Pareto-Cover-Letter-IEEE-TCC-V3.pdf",
+    "size_bytes": 50536,
+    "sha256": "f9bf41decfbc2024e51a884d195a2f16acb77a6964d515d13fa7f515bae848ef"
+  },
+  {
+    "filename": "CAPQ-Pareto-Fig1-Preview-V3.png",
+    "size_bytes": 738274,
+    "sha256": "382a668eaed296f83a04e912e26718903c5beae75208c15a7e90834925f794dc"
+  },
+  {
+    "filename": "CAPQ-Pareto-Main-IEEE-TCC-V3.pdf",
+    "size_bytes": 695039,
+    "sha256": "668b416763643d3f8c7f9193f8c9dba09e63cf1a83ac943ff8ec901151a47aec"
+  },
+  {
+    "filename": "CAPQ-Pareto-Overleaf-IEEE-TCC-V3.zip",
+    "size_bytes": 431457,
+    "sha256": "af47882150d195fb598f32bf6c3e020ef62584a5e1157c0f5ddc3ca1c774388d"
+  },
+  {
+    "filename": "CAPQ-Pareto-Response-to-Reviewers-V3.pdf",
+    "size_bytes": 158494,
+    "sha256": "beeb2c5eb36ca6b7fd9e264c80502a8164ab962f5ba4daa94a53582f4cc6f8fa"
+  },
+  {
+    "filename": "CAPQ-Pareto-SHA256-Manifest-V3.txt",
+    "size_bytes": 6581,
+    "sha256": "49b7a6eaf60130aab9ef2363e18f72514da1e3c317038654e6a9a09e601bea96"
+  },
+  {
+    "filename": "CAPQ-Pareto-Supplement-IEEE-TCC-V3.pdf",
+    "size_bytes": 434533,
+    "sha256": "98ead5cd9cc06b3ad6965dd1c50ed9138f2ff119483408058127e829141fc7f5"
+  },
+  {
+    "filename": "CAPQ-Pareto-Cover-Letter-IEEE-TCC-V4.pdf",
+    "size_bytes": 128699,
+    "sha256": "911b67b5ba643ecfba3dc986b39ca9461d56516973f7482cf988fa82ba10d77c"
+  },
+  {
+    "filename": "CAPQ-Pareto-Fig1-Preview-V4.png",
+    "size_bytes": 681456,
+    "sha256": "b7c43918b4e3c728805477dea4882413d8af914d4c6c8638263295704eeffec8"
+  },
+  {
+    "filename": "CAPQ-Pareto-Main-IEEE-TCC-V4.pdf",
+    "size_bytes": 664084,
+    "sha256": "d06f3ac78fe4ac8267926e25a2a4042b19254247b14222d75018e0ad50b84ca9"
+  },
+  {
+    "filename": "CAPQ-Pareto-Overleaf-IEEE-TCC-V4.zip",
+    "size_bytes": 361767,
+    "sha256": "bafc8d8b97829fd2d1a942005b4901b73e22af38c0e0be84a0b27756261419ca"
+  },
+  {
+    "filename": "CAPQ-Pareto-Response-to-Reviewers-V4.pdf",
+    "size_bytes": 160181,
+    "sha256": "b3e25007f1a5300b46bfc2f432f15b428aa9f8d4f7c0ec02b46b5e8f80435902"
+  },
+  {
+    "filename": "CAPQ-Pareto-SHA256-Manifest-V4.txt",
+    "size_bytes": 8825,
+    "sha256": "605af4e14571efb0ee87eb378abc1ad9cdc21ee2ce3fd370a2b4003d26587975"
+  },
+  {
+    "filename": "CAPQ-Pareto-Supplement-IEEE-TCC-V4.pdf",
+    "size_bytes": 453775,
+    "sha256": "61c923a2984fd2bfa5d3be304a8e82307aa5f891ff0a81b3454473d715ba5668"
+  },
+  {
+    "filename": "CAPQ-Pareto-Cover-Letter-IEEE-TCC-V5.pdf",
+    "size_bytes": 39725,
+    "sha256": "b808aefb4141224b4883e15955bd290983c72dfd1879cc124ee91db2cd3ac8e1"
+  },
+  {
+    "filename": "CAPQ-Pareto-Fig1-Preview-V5.png",
+    "size_bytes": 479321,
+    "sha256": "18f5de06ce8af6cb660aedcce6e67d8fc1d07f2afb687c51a4a2c649b16e9efb"
+  },
+  {
+    "filename": "CAPQ-Pareto-Main-IEEE-TCC-V5.pdf",
+    "size_bytes": 656771,
+    "sha256": "7fc5dd4792e925e4a0df7d687c857b31df8610eda5af218776d14ed1a100965d"
+  },
+  {
+    "filename": "CAPQ-Pareto-Overleaf-IEEE-TCC-V5.zip",
+    "size_bytes": 345342,
+    "sha256": "5ae8be25ab8598366c878384a79ad899f7d9c1f34ee6c7bff474f69f6e9fcfc5"
+  },
+  {
+    "filename": "CAPQ-Pareto-Response-to-Reviewers-V5.pdf",
+    "size_bytes": 116829,
+    "sha256": "30326f6e776cdd95765c4464d3a77fee4a7b0883c03b9a5b9f398ebaea54bdd1"
+  },
+  {
+    "filename": "CAPQ-Pareto-SHA256-Manifest-V5.txt",
+    "size_bytes": 2245,
+    "sha256": "167bc20436d8a71496a94d43d0537e96a21e14c20451be804ef47d1932bace24"
+  },
+  {
+    "filename": "CAPQ-Pareto-Supplement-IEEE-TCC-V5.pdf",
+    "size_bytes": 351319,
+    "sha256": "b309df60b4f22ef401cbe68d0b1cf5b4aae7f4830ef60c042ee35bfca20db8ce"
+  },
+  {
+    "filename": "CAPQ-Pareto-Cover-Letter-IEEE-TCC-V6.pdf",
+    "size_bytes": 80852,
+    "sha256": "3c7e609369a739e992c38e390db64d29f975149f1f7457a025009da4413f6877"
+  },
+  {
+    "filename": "CAPQ-Pareto-Fig1-Preview-V6.png",
+    "size_bytes": 670753,
+    "sha256": "c282cbf601b3af92af9f79999ebbf69fd44acef3064fb203f9568e73066f7ed8"
+  },
+  {
+    "filename": "CAPQ-Pareto-Main-IEEE-TCC-V6.pdf",
+    "size_bytes": 678771,
+    "sha256": "74f113306453566df6c2d70a614f2b3a42c117d7f7591382331ca069b28f5406"
+  },
+  {
+    "filename": "CAPQ-Pareto-Overleaf-IEEE-TCC-V6.zip",
+    "size_bytes": 1046685,
+    "sha256": "ffffce4843d6da5f394ff67210790a88fb969dffb6a6ff3374498ca0fd5fb57f"
+  },
+  {
+    "filename": "CAPQ-Pareto-Response-to-Reviewers-V6.pdf",
+    "size_bytes": 194648,
+    "sha256": "dad0b1a08a29cd3f022bc94c76cd47b27574d2158035752beccc2916864a4b6c"
+  },
+  {
+    "filename": "CAPQ-Pareto-ReX-Main-LaTeX-V6.zip",
+    "size_bytes": 329534,
+    "sha256": "14fb5dfd0778fc2214a5e045618281223fc2a0fbd9e4dee1f4eed88bb55d7cba"
+  },
+  {
+    "filename": "CAPQ-Pareto-SHA256-Manifest-V6.txt",
+    "size_bytes": 710,
+    "sha256": "d565ff634c14a0d9b375d14506d1e0b7787c9b1a0f99e9a06ee00926f37b4e44"
+  },
+  {
+    "filename": "CAPQ-Pareto-Supplement-IEEE-TCC-V6.pdf",
+    "size_bytes": 378982,
+    "sha256": "04d2a0221e3b521ad66c13f6664c8ffaca317bf839e458c8f79582e5098209e3"
+  },
+  {
+    "filename": "CAPQ-Pareto-Cover-Letter-IEEE-TNSM-V7.pdf",
+    "size_bytes": 117781,
+    "sha256": "8357f7a90279bb1f857bf76bec886a95e111ba71531314fc66340eee67942545"
+  },
+  {
+    "filename": "CAPQ-Pareto-Fig1-Preview-IEEE-TNSM-V7.png",
+    "size_bytes": 576869,
+    "sha256": "dad182a5d507c27542850e5534fe6acee8f813c060308c8b96518fef5884a2f7"
+  },
+  {
+    "filename": "CAPQ-Pareto-Main-IEEE-TNSM-V7.pdf",
+    "size_bytes": 658352,
+    "sha256": "ca1f3e58f4d162576465a66903c91418a4354204cd748ad28a6785a8489149a3"
+  },
+  {
+    "filename": "CAPQ-Pareto-Overleaf-IEEE-TNSM-V7.zip",
+    "size_bytes": 393670,
+    "sha256": "2231e61253a238ce00c2b39fcc4e308f0164817006dc02971104aa78611891ac"
+  },
+  {
+    "filename": "CAPQ-Pareto-SHA256-Manifest-IEEE-TNSM-V7.txt",
+    "size_bytes": 625,
+    "sha256": "223abb264b8e26a0d375cb867783e1256960fb10b260b3caea0a0bcbce86c0c0"
+  },
+  {
+    "filename": "CAPQ-Pareto-Supplement-IEEE-TNSM-V7.pdf",
+    "size_bytes": 349180,
+    "sha256": "e489f56675e416f0ad896081082f24eba39dcd7b000da13b80bb80f90639c7b3"
+  },
+  {
+    "filename": "CAPQ-Pareto-Overleaf-IEEE-TCC.zip",
+    "size_bytes": 3341207,
+    "sha256": "04d57499805c77e6407f9f7b412df28562d944f78406a5bb7265582bf0ee276c"
+  }
+]

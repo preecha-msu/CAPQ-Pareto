@@ -1,0 +1,4 @@
+scheme,per_query_extra_wire_b,epoch_refresh_mib,amortized_wire_qe10k_b,client_ram_kib,srv_eval_ms,max_1ct_cand_cap,query_privacy_preserved,det_atk1_galois_spill_pct,det_atk2_uniform_shift_pct,det_atk3_random_s1_pct,det_atk4_spread_s64_pct,det_atk5_rank33_96_pct,det_atk6_promote_top10_s1_pct
+CAPQ_Stratified_FP32_SpotCheck_k6,0,6.00,629.15,288.56,51.55,3072,Yes_Zero_ID_Leak,100.0,100.0,6.7,98.3,98.3,5.0
+Baseline_B1_Top32_Plaintext_Fetch,16384,0.00,16384.00,0.00,51.55,3072,NO_Leaks_Top32_IDs,100.0,100.0,16.7,100.0,0.0,100.0
+Baseline_B2_2x_Permuted_Slot_Dup,0,0.00,0.00,1.50,100.73,1536,Yes_But_Halves_Dummy_Cap,100.0,0.0,100.0,100.0,100.0,100.0

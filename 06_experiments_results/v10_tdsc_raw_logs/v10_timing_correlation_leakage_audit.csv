@@ -1,0 +1,5 @@
+mode,queries_N,mean_srv_fhe_ms,corr_srv_time_vs_load_r,srv_exec_time_mi_mm_bits,inter_arrival_mi_mm_bits,timing_burst_top10_acc_pct
+M0_Unpadded_ReactiveArrival,20000,53.11,0.9919,2.3976,0.2072,100.0
+M3_WaterFill_FixedM896_ReactiveArrival,20000,94.23,-0.0074,0.0107,0.2085,100.0
+M4_WaterFill_FixedM1152_ReactiveArrival,20000,140.61,-0.0077,0.0079,0.2070,100.0
+M5_WaterFill_FixedM896_ConstantRateCover20ms,20000,94.22,-0.0114,0.0073,0.0074,0.0

@@ -1,0 +1,29 @@
+{
+  "edition": "CAPQ-Pareto-V9-TDSC",
+  "execution_policy": "Zero-Estimation / 100% Real Hardware & Cryptographic Execution",
+  "fixed_seeds": {
+    "db_corpus_seed": 20260901,
+    "query_base_seed": 20261000,
+    "epoch_anchor_seed": 20260808,
+    "soak_seed": 20260909
+  },
+  "ckks_ring": {
+    "N": 8192,
+    "slots": 4096,
+    "active_1ct_max": 3072,
+    "modulus_chain_bits": [
+      50,
+      30,
+      30,
+      30
+    ],
+    "log2_QP": 140
+  },
+  "calibrated_thresholds": {
+    "tau_fp32": 0.0001,
+    "tau_b3_1dof": 0.00015,
+    "tau_b4_2dof": 0.00015
+  },
+  "casb_trials_per_cell": 1000,
+  "compound_soak_queries": 12000
+}

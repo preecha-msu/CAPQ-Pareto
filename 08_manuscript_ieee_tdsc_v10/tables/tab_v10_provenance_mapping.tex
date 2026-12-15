@@ -1,0 +1,30 @@
+\begin{table*}[!t]
+\centering
+\caption{V10 Focused-Revision Raw Artifacts, Generator Scripts, Target Manuscript Tables/Figures, and 64-Hex SHA-256 Digests (Complementing Locked Historical \texttt{v6/v8/v9} Baselines in Table~\ref{tab:v9_sha256_all})}
+\label{tab:v10_provenance_mapping}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{0.95}
+\resizebox{0.99\textwidth}{!}{%
+\begin{tabular}{@{}lllr@{}}
+\toprule
+\textbf{V10 Raw Artifact (\texttt{v10\_tdsc\_raw\_logs/})} & \textbf{Generator Script (\texttt{scripts/})} & \textbf{Target Table / Figure} & \textbf{64-Hex SHA-256 Digest} \\
+\midrule
+\texttt{v10\_ckks\_noise\_coupling\_audit.json} & \texttt{run\_v10\_e10a\_security\_proofs\_and\_collusion.py} & Main Theorem~1 (coupled $\bar{\eta}_{\sup}$) & \texttt{f27884e630a5b4af4de8df4368894a3f36deb684c6be6a0fe980d4a264010a3e} \\
+\texttt{v10\_b4\_coupled\_proof\_and\_ablation.csv} & \texttt{run\_v10\_e10a\_security\_proofs\_and\_collusion.py} & Main Table~6(a), Fig.~3(a) & \texttt{4252623694200815c82b89440c6ee891c970723cf6a18cb58b9e7025472191e0} \\
+\texttt{v10\_b4\_adaptive\_partial\_feedback.csv} & \texttt{run\_v10\_e10a\_security\_proofs\_and\_collusion.py} & Main Fig.~3(b) & \texttt{22683ebdef4f18e9c68f5889137bb24d957c30ea74fbf140f8f9eaab91941133} \\
+\texttt{v10\_multiclient\_byzantine\_collusion.csv} & \texttt{run\_v10\_e10a\_security\_proofs\_and\_collusion.py} & Main Table~6(b), Fig.~3(c) & \texttt{b8ab83e6a6854b601efd548460e5f74964e4f0d6d74176ca07e907e136f39db8} \\
+\texttt{v10\_blinded\_redteam\_evaluation.csv} & \texttt{build\_v10\_dependability\_ci\_table.py} & Main Table~6(c), Fig.~3(d) & \texttt{534917a399fbabe1d6ed45f67e34f5e3214f5b8ba9e384defbda6a65fb5f802e} \\
+\texttt{v10\_multiepoch\_4models\_and\_collusion.csv} & \texttt{run\_v10\_multiepoch\_adaptive\_and\_timing\_audit.py} & Main \S5.2, Supp.\ Table~S12(a) & \texttt{9f114acfb1c8dfb9a853b44f2c6310f1ead406beba4e3b5e0b6652705cde1050} \\
+\texttt{v10\_controlled\_5stack\_transport.csv} & \texttt{run\_v10\_e10b\_5stack\_dos\_fairness.c} & Main Table~8(a), Fig.~5(a) & \texttt{0100e4462474112c03b860dd306ee5616a7c65dac419c147be9962868784bef0} \\
+\texttt{v10\_udp\_dos\_and\_fairness.csv} & \texttt{run\_v10\_e10b\_5stack\_dos\_fairness.c} & Main Table~8(b), Fig.~5(b) & \texttt{7eb43e1cb789bbd7435e152d64ef3399a21d8ca2e0ca48537a23a32cbf1f15c2} \\
+\texttt{v10\_reordering\_and\_exhaustion\_audit.csv} & \texttt{run\_v10\_reordering\_and\_exhaustion.c} & Main Table~8(b), \S6 & \texttt{a19ae2ca12645f308407a3957b10f868a014d9e19125f6ef491bb80a6a357e00} \\
+\texttt{v10\_markov\_chaos\_25k\_summary.json} & \texttt{run\_v10\_e10d\_markov\_chaos\_25k.c} & Main Table~8(c), \S6 & \texttt{b9266cef3747fb517b4354faabf3f859a90bd49c3b08391f69ad26687bea03b2} \\
+\texttt{v10\_dependability\_soak\_and\_chaos\_ci.csv} & \texttt{build\_v10\_dependability\_ci\_table.py} & Main Table~8(c) & \texttt{50bbf1dbae84992bd6ef6eafa2d6da91291dcb6bc39f5633b87149854608cd27} \\
+\texttt{v10\_long\_horizon\_leakage\_100k.csv} & \texttt{run\_v10\_e10c\_long\_horizon\_leakage\_and\_pir\_pareto.py} & Main Table~7(a), Fig.~5(c) & \texttt{cf472c4fb0826a9962e3d1301c47bce3ce923144a279b3f0aa8ff2de2b371da3} \\
+\texttt{v10\_leakage\_pir\_pareto\_frontier.csv} & \texttt{run\_v10\_e10c\_long\_horizon\_leakage\_and\_pir\_pareto.py} & Main Table~7(b), Fig.~5(d) & \texttt{ba728f9eff20ba8439f89d255c698a274f3ae7a89fe6e37db1d965519282967a} \\
+\texttt{v10\_timing\_correlation\_leakage\_audit.csv} & \texttt{run\_v10\_multiepoch\_adaptive\_and\_timing\_audit.py} & Main \S5.3, Supp.\ Table~S12(b) & \texttt{a09c3fc3ccf8f5bbc356106c111678dc4dab787bc29663f02d132ba4b1e6a82a} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}

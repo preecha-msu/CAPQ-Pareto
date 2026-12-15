@@ -1,0 +1,3 @@
+audit_component,trials_or_queries,direct_success,auto_recovered,unrecovered_failures,availability_or_parity_pct,mttr_ms,median_ms,p95_ms,p99_ms,artifact_sha256
+PostgreSQL18_ActiveInstanceRestart_8Workers,480,472,8,0,100.00,2486.75,80.05,112.65,272.72,LIVE_PG5432_SERVICE_RESTART
+CleanRoom_IndependentSpecVerifier_384kSlots,4000,4000,0,0,100.00,0.00,0.00,0.00,0.00,3bbcaccf86654f3516b6e2ce2191731f739344de41bb3feef071dced95746f57

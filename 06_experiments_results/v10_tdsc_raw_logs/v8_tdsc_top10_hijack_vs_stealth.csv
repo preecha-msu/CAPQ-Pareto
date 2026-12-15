@@ -1,0 +1,10 @@
+attack_mode,tampered_slots_s,boost_delta,trials_N,top10_changed_pct,spotcheck_detected_pct,undetected_top10_hijack_pct
+RandomNonTop10_Promotion,1,0.020,100,6.0,3.0,6.0
+RandomNonTop10_Promotion,1,0.050,100,9.0,7.0,8.0
+RandomNonTop10_Promotion,1,0.120,100,29.0,5.0,28.0
+OracleRank11_SurgicalBoost,1,0.020,100,100.0,7.0,93.0
+OracleRank11_SurgicalBoost,1,0.080,100,100.0,7.0,93.0
+BlindSubtleBoost_s8,8,0.050,100,41.0,32.0,28.0
+BlindSubtleBoost_s16,16,0.050,100,64.0,51.0,29.0
+BlindSubtleBoost_s32,32,0.050,100,89.0,86.0,13.0
+BlindSubtleBoost_s64,64,0.050,100,100.0,99.0,1.0

@@ -1,0 +1,27 @@
+\begin{table*}[!t]
+\centering
+\caption{Explicit Reconciliation of Cohort-Mean vs.\ Per-Query Recall@10, End-to-End / FHE Latency, Verification Slot Ceiling, and SLA Compliance Across Operating Regimes ($\tau_R = 0.92$, Confidential $\tau_L = 250$~ms)}
+\label{tab:v10_sla_reconciliation}
+\scriptsize
+\setlength{\tabcolsep}{3.8pt}
+\renewcommand{\arraystretch}{0.98}
+\resizebox{0.99\textwidth}{!}{%
+\begin{tabular}{@{}llllll@{}}
+\toprule
+\textbf{Operating Regime \& Workload} & \textbf{Config ($M$, Verifier)} & \textbf{Cohort Recall@10} & \textbf{Per-Query $\ge 0.92$} & \textbf{Measured Latency} & \textbf{Joint SLA Verdict \& Bottleneck} \\
+\midrule
+Public Tier: $1\text{M}$ \texttt{SIFT1M} (\texttt{pgvector} HNSW) & INT8 $\to$ FP32 rerank & $0.9915$ (mean) & Passes target & $7.02$~ms P95 & \textbf{Pass} (Latency \& Recall SLAs met) \\
+\midrule
+\textbf{Regime 1 (High-Throughput Confidential Screening):} & & & & & \\
+\quad Track~2 Multi-Region WAN ($5\text{K}$ vecs, $K_c=96$, \texttt{M8} 1-CT UDP) & $M=224$ ($r=2$), \texttt{B0} & $0.7852\text{--}0.7856$ & $0.0\%$ (mode-level) & $26.37$ / $92.04$ / $311.28$~ms$^{\dagger}$ & \textbf{Fails Recall SLA} (BKK 100\%, SIN 79.2\%, USC 0\% $\le 250$~ms) \\
+\quad LAA Water-Filling Benchmark ($12.3\text{K}$ vecs, $K_c=96$, \texttt{M3}) & $M=896$ ($r=7$), \texttt{1-CT} & $0.9733$ (CKKS dec.) & Cohort-evaluated & $96.61$~ms mean E2E FHE & \textbf{Pass (Regional $\le 12\text{K}$)} (Fits \texttt{B4} $M\le 1{,}024$ 1-CT ceiling) \\
+\quad Single-CT \texttt{B4} 2-DOF Max-Slot Envelope ($3\times 1{,}024$ slots) & $M=1{,}024$ ($r=8$), \texttt{B4} & Corpus-dependent & Corpus-dependent & $115.01$~ms med / $122.34$~ms P95 & \textbf{Pass FHE Latency SLA} ($\le 250$~ms; max 1-CT \texttt{B4} capacity) \\
+\midrule
+\textbf{Regime 2 (High-Accuracy Confidential Retrieval):} & & & & & \\
+\quad Scaled Confidential Corpus ($100\text{K}$ vecs, $K_c=1{,}280$) & $M=2{,}048$ ($r=16$), \texttt{B0} & $0.9218$ PT / $0.9067$ CKKS$^{\ddagger}$ & High-accuracy tier & $283.74$~ms med / $301.12$~ms P95 & \textbf{Fails $250$~ms Latency SLA} (Exceeds 1-CT \texttt{B4} $M\le 1{,}024$ cap) \\
+\quad Dummy-Padded 1-CT Full-Slot Sweep ($M=2{,}048$ SIMD slots) & $M=2{,}048$, \texttt{B0} 1-CT & N/A (slot microbench) & N/A & $362.86$~ms med / $367.75$~ms P95 & \textbf{Fails $250$~ms Latency SLA} (Single-node CPU FHE bound) \\
+\bottomrule
+\multicolumn{6}{@{}l}{\tiny $^{\dagger}$Track~2 \texttt{M8} mean confidential latencies across Bangkok ($26.37$~ms, $100.0\%\le 250$~ms), Singapore ($92.04$~ms, $79.2\%\le 250$~ms), and US-Central ($311.28$~ms mean, $229.68$~ms med due to $225.5$~ms physical RTT).}
+\end{tabular}%
+}
+\end{table*}

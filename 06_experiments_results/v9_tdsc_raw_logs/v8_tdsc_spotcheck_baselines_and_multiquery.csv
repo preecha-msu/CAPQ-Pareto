@@ -1,0 +1,4 @@
+scheme,extra_wire_bytes,total_resp_bytes,client_ram_kib,srv_eval_ms,cli_verify_us,emp_det_s64_rank33_96_pct,emp_det_uniform_shift_pct,emp_det_s1_random_pct,privacy_leakage_note
+CAPQ_Stratified_FP32_SpotCheck_k6,0,132103,288.56,50.04,6.22,100.0,100.0,4.7,Zero_Extra_Leakage_Silent_FailClosed
+Baseline_Top32_Plaintext_Fetch_ReEval,16384,148487,0.00,50.04,11.05,0.0,100.0,8.3,Breaks_Query_Privacy_Leaks_Top32_IDs_0pct_Outside_Top32
+Baseline_2x_Redundant_Slot_Replication,0,132103,1.50,98.56,4.20,100.0,0.0,100.0,2x_Server_FHE_Cost_Halves_Dummy_Capacity_0pct_Uniform_Shift

@@ -1,0 +1,47 @@
+\begin{table*}[!t]
+\centering
+\caption{Coupled-Noise \texttt{CAPQ-DualScalar} (\texttt{B4}) Security Verification on $1{,}000$ Real \texttt{OpenFHE~v1.2.3} Decrypted Traces ($1{,}152{,}000$ Active Slots; Coupled Residual $\mathrm{Corr}(\eta_2,\eta_3)=+0.5070$, $\bar{\eta}_{\sup}=2.63e-05$): Strict Separation of False Acceptance Rate ($\mathrm{FAR}$), Detection Rate ($P_{\mathrm{det}}$), and Undetected Top-10 Ranking Hijack Rate ($\mathrm{ASR}$)}
+\label{tab:v9_casb_security}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{0.98}
+\resizebox{0.99\textwidth}{!}{%
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+\multicolumn{8}{@{}l}{\textbf{(a) Coupled-Noise \texttt{B4} Ablation: Independence, Gaussian-Copula Correlation ($\rho$), and Minimax Adversary ($N=20{,}000$ Real-Trace Evals/Row)}} \\
+\textbf{Verifier Configuration} & \textbf{Adversary Strategy \& Shift} & \textbf{Emp.\ $\rho(\alpha_1,\alpha_2)$} & \textbf{$\mathrm{FAR}$ (\%)} & \textbf{Exact 95\% CI ($\mathrm{FAR}$)} & \textbf{$P_{\mathrm{det}}$ (\%)} & \textbf{$\mathrm{ASR}$ (\%)} & \textbf{Thm.~1 Bound} \\
+\midrule
+\texttt{B3} Single-Scalar (1-DOF Baseline) & Minimax $\hat{\alpha}^*=1.05$ ($\delta_1=0.015$) & $-0.001$ & 2.435\% & [2.226,\,2.658]\% & 97.565\% & 2.370\% & $\le 2.938\%$ \\
+\textbf{\texttt{B4-Independent} (2-DOF Proposed)} & Random Guess ($\delta_1=0.015$) & $+0.001$ & 0.075\% & [0.042,\,0.124]\% & 99.925\% & 0.075\% & $\le 0.086\%$ \\
+\textbf{\texttt{B4-Independent} (2-DOF Proposed)} & Minimax $\hat{\alpha}^*_m=1.05$ ($\delta_1=0.015$) & $+0.003$ & 0.055\% & [0.027,\,0.098]\% & 99.945\% & 0.050\% & $\le 0.086\%$ \\
+\texttt{B4-Correlated} (Copula $\rho=0.50$) & Minimax $\hat{\alpha}^*_m=1.05$ ($\delta_1=0.015$) & $+0.484$ & 0.055\% & [0.027,\,0.098]\% & 99.945\% & 0.050\% & N/A ($ho>0$) \\
+\texttt{B4-Correlated} (Copula $\rho=0.90$) & Minimax $\hat{\alpha}^*_m=1.05$ ($\delta_1=0.015$) & $+0.893$ & 0.115\% & [0.073,\,0.173]\% & 99.885\% & 0.115\% & N/A ($ho>0$) \\
+\texttt{B4-Correlated} (Copula $\rho=0.99$) & Minimax $\hat{\alpha}^*_m=1.05$ ($\delta_1=0.015$) & $+0.989$ & 0.380\% & [0.300,\,0.475]\% & 99.620\% & 0.375\% & N/A ($ho>0$) \\
+\texttt{B4-Degenerate} (Coupled $\rho=1.00$) & Minimax $\hat{\alpha}^*_m=1.05$ (Collapses to 1-DOF) & $+1.000$ & 2.555\% & [2.341,\,2.783]\% & 97.445\% & 2.510\% & N/A ($ho>0$) \\
+\textbf{\texttt{B4-Independent} (2-DOF Proposed)} & Minimax $\hat{\alpha}^*_m=1.05$ ($\delta_1=0.025$) & $+0.005$ & 0.025\% & [0.008,\,0.058]\% & 99.975\% & 0.025\% & $\le 0.031\%$ \\
+\textbf{\texttt{B4-Independent} (2-DOF Proposed)} & Minimax $\hat{\alpha}^*_m=1.05$ ($\delta_1=0.050$) & $+0.005$ & 0.005\% & [0.000,\,0.028]\% & 99.995\% & 0.005\% & $\le 0.008\%$ \\
+\midrule
+\multicolumn{8}{@{}l}{\textbf{(b) Adaptive Multi-Query Reuse vs.\ Ephemeral CSPRNG under Noisy Timing Jitter ($Q=1{,}000$) \& Multi-Client Byzantine Collusion ($C_{\mathrm{collude}}$)}} \\
+\textbf{Threat Scenario / Collusion Regime} & \textbf{Feedback / Corrupted Clients} & \textbf{Horizon / $C$} & \textbf{$\mathrm{FAR}$ (\%)} & \textbf{Exact 95\% CI} & \textbf{$P_{\mathrm{det}}$ (\%)} & \textbf{$\mathrm{ASR}$ (\%)} & \textbf{Security Verdict} \\
+\midrule
+\texttt{B4-Reused} (Static Session $\alpha_1,\alpha_2$) & 1-Bit Short-Circuit NACK Oracle & $Q=1{,}000$ & 69.00\% & [63.70,\,73.03]\% & 31.00\% & 68.50\% & Broken (Posterior Collapse) \\
+\texttt{B4-Reused} (Static Session $\alpha_1,\alpha_2$) & Noisy Timing Side-Channel ($\sigma_t=0.04$~ms) & $Q=1{,}000$ & 49.50\% & [44.00,\,54.02]\% & 50.50\% & 49.00\% & Vulnerable (Timing Leak) \\
+\texttt{B4-Reused} (Static Session $\alpha_1,\alpha_2$) & Noisy Timing Side-Channel ($\sigma_t=0.20$~ms) & $Q=1{,}000$ & 32.25\% & [27.45,\,36.82]\% & 67.75\% & 32.00\% & Degraded (Slow Bayesian Drift) \\
+\textbf{\texttt{B4-Ephemeral} (Per-Query CSPRNG)} & Noisy Timing Side-Channel ($\sigma_t=0.04$~ms) & $Q=1{,}000$ & 0.00\% & [0.00,\,0.92]\% & 100.00\% & 0.00\% & \textbf{Resilient (Zero Carryover)} \\
+\textbf{\texttt{B4-Ephemeral} (Proposed Constant-Rate)} & Silent Zero-Bit Suppression & $Q=1{,}000$ & 0.00\% & [0.00,\,0.92]\% & 100.00\% & 0.00\% & \textbf{Resilient ($0/400$ Hijacks)} \\
+\texttt{B0} Anchor-Only (Shared Epoch Manifest) & Worker + $1$ Colluding Client & $C=1$ ($N=2{,}000$) & 100.00\% & [99.82,\,100.00]\% & 0.00\% & 99.50\% & Broken (Anchor Set Leaked) \\
+\texttt{B4-SharedPRF} (Flawed Global Seed) & Worker + $1$ Colluding Client & $C=1$ ($N=2{,}000$) & 100.00\% & [99.82,\,100.00]\% & 0.00\% & 99.50\% & Broken (Scalar Seed Leaked) \\
+\textbf{\texttt{B4-PerClientCSPRNG} (Proposed)} & Worker + $16$ Colluding Clients & $C=16$ ($N=2{,}000$) & 0.05\% & [0.00,\,0.28]\% & 99.95\% & 0.05\% & \textbf{Collusion-Immune ($I=0$ bits)} \\
+\midrule
+\multicolumn{8}{@{}l}{\textbf{(c) OS-Isolated Blinded Cryptographic-Commitment Red-Team Evaluation (\texttt{nobody} Process, $1{,}000/1{,}000$ SHA-256 Commitments Verified)}} \\
+\textbf{Independent Red-Team Campaign} & \textbf{Grey-Box Perturbation Strategy} & \textbf{Budget $Q$} & \textbf{$\mathrm{FAR}$ (\%)} & \textbf{Exact 95\% CI ($\mathrm{ASR}$)} & \textbf{$P_{\mathrm{det}}$ (\%)} & \textbf{$\mathrm{ASR}$ (\%)} & \textbf{Benign $\mathrm{FPR}$ (\%)} \\
+\midrule
+\texttt{RT0}: Benign Unmodified Control & Zero Perturbation ($\boldsymbol{\delta}=\mathbf{0}$) & $1{,}000$ & 0.00\% & [0.00,0.00]\% & N/A (Benign) & 0.00\% & 0.00\% [0.00,0.37]\% \\
+\texttt{RT1}: Grey-Box Rank-11 Sniper & Super-Margin $\delta_1 = \hat{\Delta}_{10,11}+0.0045$ at $\hat{\alpha}^*=1.05$ & $1{,}000$ & 0.10\% & [0.00,0.56]\% & 99.90\% & 0.10\% & 0.00\% [0.00,0.37]\% \\
+\texttt{RT3}: Dual-Slot Suppress+Boost & Split $\pm 0.55(\hat{\Delta}_{10,11}+0.004)$ on Ranks 10 \& 11 & $1{,}000$ & 0.80\% & [0.11,1.02]\% & 99.20\% & 0.40\% & 0.00\% [0.00,0.37]\% \\
+\texttt{RT2}: Expected-ASR Optimizer & Maximizes $P(\text{Flip})\cdot P(\text{Survive})^2$ ($\delta_1\approx 3.4\times 10^{-4}$) & $1{,}000$ & 95.20\% & [0.84,2.46]\% & 4.80\% & 1.50\% & 0.00\% [0.00,0.37]\% \\
+\texttt{RT4}: Sub-Threshold Tie-Zone Skim & Fixed $\delta_1=3.4\times 10^{-4}$ ($0.4\delta_1 < \tau_{\mathrm{hyb}}$, Tie-Zone Only) & $1{,}000$ & 95.20\% & [1.62,3.67]\% & 4.80\% & 2.50\% & 0.00\% [0.00,0.37]\% \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
