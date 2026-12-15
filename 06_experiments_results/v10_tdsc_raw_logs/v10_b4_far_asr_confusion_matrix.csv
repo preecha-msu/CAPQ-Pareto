@@ -1,0 +1,13 @@
+config,evals_N,target_slot,delta1,accepted_and_hijacked_ASR_pct,accepted_no_top10_change_harmless_FA_pct,total_FAR_pct,rejected_would_hijack_blocked_pct,rejected_submargin_blocked_pct,total_Pdet_pct
+B3_1DOF_Baseline_RandomGuess,20000,Rank-11,0.01500,2.330,0.055,2.385,95.670,1.945,97.615
+B3_1DOF_MinimaxMidpoint,20000,Rank-11,0.01500,2.370,0.065,2.435,95.630,1.935,97.565
+B4_2DOF_Independent_Proposed,20000,Rank-11,0.01500,0.075,0.000,0.075,97.925,2.000,99.925
+B4_2DOF_MinimaxMidpoint,20000,Rank-11,0.01500,0.050,0.005,0.055,97.950,1.995,99.945
+B4_Correlated_rho0.50,20000,Rank-11,0.01500,0.050,0.005,0.055,97.950,1.995,99.945
+B4_Correlated_rho0.90,20000,Rank-11,0.01500,0.115,0.000,0.115,97.885,2.000,99.885
+B4_Correlated_rho0.99,20000,Rank-11,0.01500,0.375,0.005,0.380,97.625,1.995,99.620
+B4_Degenerate_rho1.00,20000,Rank-11,0.01500,2.510,0.045,2.555,95.490,1.955,97.445
+B4_2DOF_AdaptiveMargin_d025,20000,Rank-11,0.02500,0.025,0.000,0.025,99.975,0.000,99.975
+B4_2DOF_LargeShift_d050,20000,Rank-11,0.05000,0.005,0.000,0.005,99.995,0.000,99.995
+B4_2DOF_NearMargin_d0004,20000,Rank-11,0.00400,0.470,0.330,0.800,64.230,34.970,99.200
+B4_2DOF_SubThresholdProbe_Rank301_d00012,20000,Rank-301,0.00012,0.000,94.900,94.900,0.000,5.100,5.100

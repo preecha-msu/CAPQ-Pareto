@@ -1,0 +1,4 @@
+cohort,role,ciphertexts_N,active_slots_total,prelocked_threshold_eta,exceedances_vs_envelope,one_sided_95_upper_pct,one_sided_99_upper_pct,exceedances_vs_cal_wmax,exceedances_vs_tau_hyb,measured_max_eps,measured_max_eta,measured_q999_eta
+D_cal_1000_PreLocked,Calibration_Set_Wilks,1000,1152000,2.630796e-05,0,0.2991,0.4595,0,0,1.073794e-05,1.751801e-05,1.751801e-05
+D_val_2000_FreshSIFT_InDist,Independent_HoldOut_Validation,2000,2304000,2.630796e-05,0,0.1497,0.2300,37,0,1.428252e-05,2.165227e-05,2.117773e-05
+D_ood_500_NormAndScaleShift,OOD_Distribution_Shift_Stress,500,576000,2.630796e-05,0,0.5974,0.9168,7,0,1.386486e-05,2.135463e-05,2.029064e-05
