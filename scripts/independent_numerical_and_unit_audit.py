@@ -20,21 +20,31 @@ def sha256_file(p: Path) -> str:
             h.update(chunk)
     return h.hexdigest()
 
-def normalize_variants(raw: str) -> tuple[str, str]:
-    for lig, rep in (("\ufb00", "ff"), ("\ufb01", "fi"), ("\ufb02", "fl"), ("\ufb03", "ffi"), ("\ufb04", "ffl")):
-        raw = raw.replace(lig, rep)
-    keep_hyph  = re.sub(r"\s+", " ", re.sub(r"-\s*\n\s*", "-", raw))
-    strip_hyph = re.sub(r"\s+", " ", re.sub(r"-\s*\n\s*", "", raw))
-    return keep_hyph, strip_hyph
+def normalize_variants(raw_layout: str, raw_stream: str) -> tuple[str, ...]:
+    outs = []
+    for src in (raw_layout, raw_stream):
+        for lig, rep in (("\ufb00", "ff"), ("\ufb01", "fi"), ("\ufb02", "fl"), ("\ufb03", "ffi"), ("\ufb04", "ffl")):
+            src = src.replace(lig, rep)
+        # Also prepare a page-header-stripped copy for phrases split across a page boundary
+        no_hdr_lines = [
+            ln for ln in src.replace("\f", "\n").splitlines()
+            if not re.match(r"^\s*(\d+|IEEE TRANSACTIONS ON .*|CAPQ-PARETO:.*)\s*$", ln)
+        ]
+        for cand in (src, "\n".join(no_hdr_lines)):
+            outs.append(re.sub(r"\s+", " ", re.sub(r"-\s*\n\s*", "-", cand)))
+            outs.append(re.sub(r"\s+", " ", re.sub(r"-\s*\n\s*", "", cand)))
+    return tuple(outs)
 
-def pdf_contains(variants: tuple[str, str], needle: str) -> bool:
-    return (needle in variants[0]) or (needle in variants[1])
+def pdf_contains(variants: tuple[str, ...], needle: str) -> bool:
+    return any(needle in v for v in variants)
 
 sha_expected = sys.argv[1]
 raw_m = Path("/tmp/v10_main_verify.txt").read_text(encoding="utf-8")
 raw_s = Path("/tmp/v10_supp_verify.txt").read_text(encoding="utf-8")
-m_var = normalize_variants(raw_m)
-s_var = normalize_variants(raw_s)
+raw_m_stream = Path("/tmp/v10_main_raw.txt").read_text(encoding="utf-8")
+raw_s_stream = Path("/tmp/v10_supp_raw.txt").read_text(encoding="utf-8")
+m_var = normalize_variants(raw_m, raw_m_stream)
+s_var = normalize_variants(raw_s, raw_s_stream)
 
 # [Gate 1] Unified Repository Tag & Frozen Artifact Commit Parity
 assert pdf_contains(m_var, "tdsc-submission-v10") and pdf_contains(s_var, "tdsc-submission-v10"), "Missing tdsc-submission-v10!"
