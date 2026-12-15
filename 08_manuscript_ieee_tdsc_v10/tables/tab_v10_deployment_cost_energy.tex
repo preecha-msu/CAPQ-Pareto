@@ -1,22 +1,22 @@
 \begin{table*}[!t]
 \centering
-\caption{Operational Resource, Intel RAPL Energy, Memory, and Network Egress Audit Normalized per Query and per $10^6$ Queries Across CAPQ-Pareto Subsystems (100\% Grounded in Measured Hardware \& Kernel Logs)}
+\caption{Operational Resource, Intel RAPL Gross/Net Energy ($\pm U_{95}$ GUM Uncertainty), Memory, and Network Egress Audit Across $1$, $10^3$, $10^6$, and $10^9$ Queries (Verified Directly From \texttt{v5\_steady\_rapl\_omp\_energy\_gum\_u95.csv}; $1\text{~kWh}=3.6\times 10^6\text{~J}=3.6\times 10^9\text{~mJ}$)}
 \label{tab:v10_deployment_cost_energy}
 \scriptsize
-\setlength{\tabcolsep}{4.0pt}
+\setlength{\tabcolsep}{3.1pt}
 \renewcommand{\arraystretch}{0.98}
 \resizebox{0.99\textwidth}{!}{%
 \begin{tabular}{@{}llllll@{}}
 \toprule
-\textbf{Subsystem / Operating Mode} & \textbf{Measured CPU / Time} & \textbf{Memory / State Footprint} & \textbf{Measured RAPL Energy / Query} & \textbf{Wire Payload / Query} & \textbf{Per-$10^6$-Query Egress \& Energy} \\
+\textbf{Subsystem / Operating Mode} & \textbf{CPU / Latency ($P_{\mathrm{act}}$)} & \textbf{Memory / State} & \textbf{RAPL Energy / Query} & \textbf{Energy at $10^3$ \& $10^6$ Queries} & \textbf{Energy at $10^9$ Queries \& Egress/$10^6$q} \\
 \midrule
-Multi-CT CKKS Baseline ($N=4096$, 14 CTs, $M=224$) & $15.99$~ms FHE+dec & $128.81$~KiB req state & Baseline unaggregated ref. & $909.33$~KiB ($931{,}154$~B) resp & $867.21$~GiB downlink egress / $10^6$~q \\
-\textbf{CAPQ True \texttt{1-CT} (\texttt{B0}, $M=224$, \texttt{OMP=4})} & $43.9$~ms med ($32.94$~W pkg) & \texttt{VmRSS} $\le 7.51$~MiB transport & $1{,}487 \pm 153$~mJ gross ($1{,}181$~mJ net) & \textbf{$129.01$~KiB (\texttt{132,103~B})} resp & \textbf{$123.03$~GiB} ($-744.18$~GiB saved), $413.1$~kWh \\
-\textbf{CAPQ True \texttt{1-CT} (\texttt{B0}, $M=224$, \texttt{OMP=8})} & $34.8$~ms med ($29.57$~W pkg) & $293.50$~KiB client anchor cache & $1{,}207 \pm 190$~mJ gross ($956$~mJ net) & \textbf{$129.01$~KiB (\texttt{132,103~B})} resp & \textbf{$123.03$~GiB} downlink, $335.3$~kWh pkg energy \\
-\textbf{Regime~1 Water-Fill + \texttt{B4} ($M\in[896,1024]$)} & $96.61$--$115.01$~ms med FHE & $+0$~B server anchor state; $16$~KiB Bloom & $\approx 2.83 \pm 0.12$~J (Heavy 12-blk \texttt{OMP=8}) & $384.93$~KiB req / $129.01$~KiB resp & $123.03$~GiB downlink ($7.05\times$ reduction vs.\ Multi-CT) \\
-\textbf{\texttt{CAPQ-UDP} Transport Plane (per \texttt{1-CT} query)} & $0.097$--$0.149$~ms transport CPU & Fixed 64-slot ring ($\le 7.51$~MiB under 64K flood) & $<0.01$~J transport CPU overhead & $98$ UDP frags ($\le 1{,}360$~B MTU) & $0$~B reflected under DoS; $+2.7\%$ hdr overhead \\
+Multi-CT CKKS ($N=4096$, 14 CTs, $M=224$) & $15.99$~ms FHE+dec & $128.81$~KiB req & Unaggregated baseline & --- & $867.21$~GiB downlink / $10^6$~q \\
+\textbf{CAPQ \texttt{1-CT} (\texttt{B0}, $M=224$, \texttt{OMP=4})} & $43.85$~ms med ($32.94$~W) & \texttt{VmRSS} $\le 7.51$~MiB & Gross $1.487\pm0.153$~J (Net $1.181\pm0.155$~J) & $10^3$q: $1.49$~kJ ($0.413$~Wh); $10^6$q: \textbf{$0.4130\pm0.0426$~kWh} (Net $0.3280\pm0.0432$~kWh) & $10^9$q: $413.03\pm42.62$~kWh (Net $327.96\pm43.17$~kWh); \textbf{$123.03$~GiB/$10^6$q} \\
+\textbf{CAPQ \texttt{1-CT} (\texttt{B0}, $M=224$, \texttt{OMP=8})} & $34.82$~ms med ($29.57$~W) & $293.50$~KiB anchors & Gross $1.207\pm0.190$~J (Net $0.956\pm0.195$~J) & $10^3$q: $1.21$~kJ ($0.335$~Wh); $10^6$q: \textbf{$0.3353\pm0.0529$~kWh} (Net $0.2656\pm0.0543$~kWh) & $10^9$q: $335.33\pm52.88$~kWh (Net $265.58\pm54.27$~kWh); \textbf{$123.03$~GiB/$10^6$q} \\
+\textbf{Heavy Enclave \texttt{1-CT} ($M=512+$, \texttt{OMP=8})} & $68.00$~ms med ($41.29$~W) & $16$~KiB Dual-Bloom & Gross $2.829\pm0.124$~J (Net $2.336\pm0.215$~J) & $10^3$q: $2.83$~kJ ($0.786$~Wh); $10^6$q: \textbf{$0.7859\pm0.0345$~kWh} (Net $0.6488\pm0.0597$~kWh) & $10^9$q: $785.90\pm34.54$~kWh (Net $648.76\pm59.74$~kWh); \textbf{$123.03$~GiB/$10^6$q} \\
+\textbf{\texttt{CAPQ-UDP} Framing Plane (per \texttt{1-CT} q)} & $0.097$--$0.149$~ms CPU & Fixed 64-slot ring & $<0.005$~J transport CPU & $10^6$q: $<0.0014$~kWh ($<5$~Wh) & $0$~B reflected DoS; $-744.18$~GiB/$10^6$q saved \\
 \bottomrule
-\multicolumn{6}{@{}l}{\tiny Sources: \texttt{v5\_steady\_rapl\_omp\_energy\_gum\_u95.csv} (Table~\ref{tab:rapl}), \texttt{v10\_controlled\_5stack\_transport.csv}, \texttt{v10\_reordering\_and\_exhaustion\_audit.csv}, and \texttt{tab4\_ckks.tex} ($\Delta W_{\mathrm{resp}} = 799{,}051$~B/q $= 744.18$~GiB saved per $10^6$ queries; at typical $\$0.08$--$\$0.09$/GiB cloud WAN egress, \texttt{1-CT} saves $\approx \$59.5$--$\$67.0$ per $10^6$ queries in egress fees alone).}
+\multicolumn{6}{@{}p{0.98\textwidth}}{\tiny \textbf{Unit Conversion \& Cost Verification:} For \texttt{1-CT OMP=4}, $e_{\mathrm{gross}}=1{,}486.91\pm 153.43$~mJ/q $=1.48691$~J/q, yielding $1.487\times 10^6\text{~J} / (3.6\times 10^6\text{~J/kWh}) = 0.4130\pm 0.0426$~kWh ($413.03\pm 42.62$~Wh) per $10^6$ queries and $413.03\pm 42.62$~kWh per $10^9$ queries (\texttt{OMP=8}: $0.3353\pm 0.0529$~kWh per $10^6$ queries, $335.33\pm 52.88$~kWh per $10^9$ queries). True \texttt{1-CT} (\texttt{132,103~B} vs.\ $931{,}154$~B Multi-CT) saves $799{,}051$~B/q $=744.18$~GiB downlink egress per $10^6$ queries ($\approx\$59.5$--$\$67.0$/$10^6$q at $\$0.08$--$\$0.09$/GiB WAN egress).}
 \end{tabular}%
 }
 \end{table*}

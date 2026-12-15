@@ -14,13 +14,13 @@ Public Tier: $1\text{M}$ \texttt{SIFT1M} (\texttt{pgvector} HNSW) & INT8 $\to$ F
 \midrule
 \textbf{Regime 1 (High-Throughput Confidential Screening):} & & & & & \\
 \quad Track~2 Multi-Region WAN ($5\text{K}$ vecs, $K_c=96$, \texttt{M8} UDP) & $M=224$ ($r=2$), \texttt{B0} & $0.7826$ PT / $0.7852$ CKKS & $0.0\%$ (mode-level) & $26.37$ / $92.04$ / $311.28$~ms$^{\dagger}$ & \textbf{Fails Recall SLA} (BKK 100\%, SIN 79.2\%, USC 0\% $\le 250$~ms) \\
-\quad Borderline $5\text{K}$ Provisioned Point ($K_c=96$) & $M=512$ ($r=4$), \texttt{1-CT} & $0.9218$ PT / $0.9216$ ($500$q); $0.9100$ ($30$q) & Borderline ($<0.92$ on $30$q) & $90.29$~ms med / $102.55$~ms P95 & \textbf{Borderline Recall} ($r=6, M=768$ reaches $0.9610$ PT $\ge 0.92$) \\
+\quad Borderline $5\text{K}$ Provisioned Point ($K_c=96$) & $M=512$ ($r=4$), \texttt{1-CT} & $0.9218$ $[0.911,0.932]$ PT; $0.9100$ ($30$q CKKS) & Borderline ($<0.92$ on $30$q) & $90.29$~ms med / $102.55$~ms P95 & \textbf{Borderline Recall} ($r=6, M=768$ reaches $0.9610$ PT $\ge 0.92$) \\
 \quad LAA Water-Filling Benchmark ($12.3\text{K}$ vecs, $K_c=96$, \texttt{M3}) & $M=896$ ($r=7$), \texttt{1-CT} & $0.9598$ PT / $0.9733$ CKKS & Cohort-evaluated & $96.61$~ms mean E2E FHE & \textbf{Pass (Regional $\le 12\text{K}$)} (Fits \texttt{B4} $M\le 1{,}024$ 1-CT ceiling) \\
 \quad Single-CT \texttt{B4} 2-DOF Max-Slot Envelope ($3\times 1{,}024$) & $M=1{,}024$ ($r=8$), \texttt{B4} & Corpus-dependent & Corpus-dependent & $115.01$~ms med / $122.34$~ms P95 & \textbf{Pass FHE Latency SLA} ($\le 250$~ms P95; max 1-CT \texttt{B4} capacity) \\
 \midrule
 \textbf{Regime 2 (High-Accuracy Confidential Retrieval):} & & & & & \\
-\quad Mid-Scale Provisioned Corpus ($25\text{K}$ vecs, $K_c=384$) & $M=1{,}536$ ($r=12$), \texttt{B0} & $0.9522$ PT / $0.9633$ ($30$q CKKS) & Passes cohort $\ge 0.92$ & $224.22$~ms med / $309.56$~ms P95 & \textbf{Pass Median / Fails P95 Latency SLA} ($>250$~ms P95; $>1$-CT \texttt{B4}) \\
-\quad Scaled Confidential Corpus ($100\text{K}$ vecs, $K_c=1{,}280$) & $M=2{,}048$ ($r=16$), \texttt{B0} & $0.9218$ PT / $0.9067$ ($30$q CKKS)$^{\ddagger}$ & Fails CKKS $0.92$ on $30$q & $283.74$~ms med / $301.12$~ms P95 & \textbf{Fails Both SLAs at $M=2{,}048$} ($r=20, M=2{,}560 \to 0.9402$ PT) \\
+\quad Mid-Scale Provisioned Corpus ($25\text{K}$ vecs, $K_c=384$) & $M=1{,}536$ ($r=12$), \texttt{B0} & $0.9522$ $[0.945,0.960]$ PT / $0.9633$ ($30$q CKKS) & Passes cohort $\ge 0.92$ & $224.22$~ms med / $309.56$~ms P95 & \textbf{Pass Median / Fails P95 Latency SLA} ($>250$~ms P95; $>1$-CT \texttt{B4}) \\
+\quad Scaled Confidential Corpus ($100\text{K}$ vecs, $K_c=1{,}280$) & $M=2{,}048$ ($r=16$), \texttt{B0} & $0.9218$ $[0.913,0.931]$ PT / $0.9067$ ($30$q CKKS)$^{\ddagger}$ & Fails CKKS $0.92$ on $30$q & $283.74$~ms med / $301.12$~ms P95 & \textbf{Fails Both SLAs at $M=2{,}048$} ($r=20, M=2{,}560 \to 0.9402$ PT) \\
 \bottomrule
 \multicolumn{6}{@{}l}{\tiny $^{\dagger}$Track~2 \texttt{M8} mean latencies: Bangkok $26.37$~ms ($100\%\le 250$~ms), Singapore $92.04$~ms ($79.2\%\le 250$~ms), US-Central $311.28$~ms ($229.68$~ms med, $225.5$~ms RTT). $^{\ddagger}$At $100\text{K}$, $r=16$ barely crosses $0.92$ in $500$q FP64 ($0.9218$) and dips to $0.9067$ on the $30$q C++ CKKS subsample.}
 \end{tabular}%

@@ -13,5 +13,13 @@
   "eta_coupled_empirical_max": 1.75180105999595e-05,
   "eta_coupled_theorem_envelope_(1+alpha_max)*eps_sup": 2.630795794471702e-05,
   "tau_hyb": 0.00015,
-  "safety_headroom_tau_over_eta_envelope": 5.702
+  "safety_headroom_tau_over_eta_envelope": 5.702,
+  "coupled_residual_sigma_eta": 2.7530414764852858e-06,
+  "envelope_in_sigma_units": 9.556,
+  "tau_hyb_in_sigma_units": 54.485,
+  "split_sample_500train_envelope": 2.567498089484921e-05,
+  "split_sample_500heldout_exceedances": 0,
+  "split_sample_heldout_one_sided_cp95_pct": 0.5974,
+  "wilks_distribution_free_zeta_95conf_pct": 0.2991,
+  "wilks_distribution_free_zeta_99conf_pct": 0.4595
 }

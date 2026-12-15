@@ -1,0 +1,12 @@
+distribution_family,uniform_marginals_A1,adversary_guess,empirical_pearson_rho,evals_N,far_pct,far_ci95_pct,asr_pct,gaussian_copula_mid_ref_pct,exceeds_gaussian_mid_ref,universal_frechet_hoeffding_pct
+StudentT_nu2_rho0.50,Yes,Midpoint (1.05),0.4581,20000,0.055,"[0.027,0.098]",0.055,0.097,No,2.938
+StudentT_nu2_rho0.50,Yes,Corner-Tail (0.662),0.4581,20000,0.805,"[0.686,0.939]",0.800,0.097,YES,2.938
+StudentT_nu2_rho0.90,Yes,Midpoint (1.05),0.8705,20000,0.220,"[0.160,0.295]",0.220,0.175,No,2.938
+StudentT_nu2_rho0.90,Yes,Corner-Tail (0.662),0.8705,20000,1.535,"[1.369,1.715]",1.480,0.175,YES,2.938
+Clayton_LowerTail_theta2.0,Yes,Midpoint (1.05),0.6753,20000,0.070,"[0.038,0.117]",0.070,0.117,No,2.938
+Clayton_LowerTail_theta2.0,Yes,Lower-Corner (0.662),0.6753,20000,1.680,"[1.506,1.868]",1.645,0.117,YES,2.938
+Clayton_LowerTail_theta6.0,Yes,Midpoint (1.05),0.9114,20000,0.140,"[0.093,0.202]",0.140,0.209,No,2.938
+Clayton_LowerTail_theta6.0,Yes,Lower-Corner (0.662),0.9114,20000,2.180,"[1.982,2.392]",2.140,0.209,YES,2.938
+Adversarial_ComonotonicMix_rho0.50,Yes,Midpoint (1.05),0.5125,20000,1.195,"[1.049,1.355]",1.190,0.101,YES,2.938
+Skewed_Beta2_5_Indep,NO (Violates A1),Naive Midpoint (1.05),0.0012,20000,0.050,"[0.024,0.092]",0.050,0.086,No,N/A (non-uniform)
+Skewed_Beta2_5_Indep,NO (Violates A1),Mode-Aware (0.810),0.0012,20000,0.420,"[0.335,0.520]",0.420,0.086,YES,N/A (non-uniform)

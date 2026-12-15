@@ -1,0 +1,5 @@
+mode,total_queries,completed_queries,p50_ms,p95_ms,p99_ms,capq_4flow_mbps,tcp_4flow_mbps,jains_8flow_index,jains_2class_index,unauth_drops
+ablation_unpaced_4v4,40,0,0.00,0.00,0.00,3.35,32.92,0.5036,0.6009,0
+ablation_overaggressive_static_4v4,40,0,0.00,0.00,0.00,4.25,35.95,0.6105,0.6166,0
+aimd_4v4_proposed,40,40,159.23,190.84,190.94,26.21,22.02,0.9608,0.9925,0
+aimd_4v4_plus_32k_malicious_flood,40,40,161.91,192.94,193.04,25.83,22.39,0.9083,0.9949,8952

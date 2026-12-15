@@ -1,0 +1,31 @@
+\begin{table*}[!t]
+\centering
+\caption{Controlled 5-Stack Native-C Transport Configuration Matrix (\texttt{OpenSSL~3.5.5}, Identical \texttt{132,103~B} \texttt{AES-256-GCM} Payloads) and Dual-Namespace \texttt{veth} ($1{,}500$~B MTU, \texttt{TSO/GSO} Off) 8-Flow Concurrent Competing Fairness \& Pacing Ablation ($4$ \texttt{CAPQ-UDP} Flows vs.\ $4$ \texttt{TCP Cubic} Flows Over Shared $50$~Mbps TBF, $10$~ms RTT)}
+\label{tab:v10_5stack_config_and_8flow_fairness}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{0.97}
+\resizebox{0.99\textwidth}{!}{%
+\begin{tabular}{@{}lllllll@{}}
+\toprule
+\multicolumn{7}{@{}l}{\textbf{Part A: Controlled Implementation \& Network Parameters Across All Five C17 Transport Stacks (Main Table~8a)}} \\
+\textbf{Transport Stack} & \textbf{Handshake \& AEAD} & \textbf{Congestion Control} & \textbf{Retransmission / HoL} & \textbf{Framing / MTU} & \textbf{CPU Affinity} & \textbf{RFC~9000 Scope} \\
+\midrule
+Test~A: C TLS~1.3 TCP (Classical) & \texttt{X25519} + \texttt{AES-256-GCM} & Kernel \texttt{TCP Cubic} & Byte-stream ARQ (HoL) & Kernel MSS ($\le 1{,}500$~B) & Pinned 2 cores & Standard TLS/TCP \\
+Test~B: C TLS~1.3 TCP (Hybrid-PQC) & \texttt{X25519+ML-KEM-768} + \texttt{AES-GCM} & Kernel \texttt{TCP Cubic} & Byte-stream ARQ (HoL) & Kernel MSS ($\le 1{,}500$~B) & Pinned 2 cores & Standard PQC-TLS/TCP \\
+Test~C: Native-C QUIC (Classical) & \texttt{OpenSSL~3.5.5} QUIC \texttt{X25519} & RFC~9002 NewReno/Pacing & QUIC stream ARQ + ACK & $\le 1{,}360$~B UDP datagrams & Pinned 2 cores & Full IETF RFC~9000 \\
+Test~D: Native-C QUIC (Hybrid-PQC) & \texttt{OpenSSL~3.5.5} QUIC \texttt{ML-KEM-768} & RFC~9002 NewReno/Pacing & QUIC stream ARQ + ACK & $\le 1{,}360$~B UDP datagrams & Pinned 2 cores & Full IETF RFC~9000 \\
+\textbf{Test~E: \texttt{CAPQ-UDP} (Proposed)} & Dual-epoch \texttt{ML-KEM-768} + \texttt{AES-GCM} & \textbf{Delay+Loss Hybrid AIMD} & \textbf{128-bit Bitmap + \texttt{RFC~9308} TCP} & $98\times \le 1{,}360$~B frags ($+2.7\%$) & Pinned 2 cores & \textbf{Domain-specific UDP framing} \\
+\midrule
+\multicolumn{7}{@{}l}{\textbf{Part B: 8-Flow Concurrent Bottleneck Contention \& Pacing Ablation ($4\times$\texttt{CAPQ-UDP} + $4\times$\texttt{TCP Cubic} on $50$~Mbps \texttt{veth}, $128$~KiB TBF)}} \\
+\textbf{Pacing / Contention Configuration} & \textbf{Completed Queries} & \textbf{Query P50 / P99} & \textbf{4-Flow \texttt{CAPQ} Goodput} & \textbf{4-Flow \texttt{TCP Cubic} Goodput} & \textbf{8-Flow Jain's $J_8$} & \textbf{2-Class Jain / Flood Drops} \\
+\midrule
+Ablation 1: Unpaced 98-frag burst ($0\,\mu$s, no AIMD) & 0/40 & N/A (0/40 TBF tail-drop) & 3.35~Mbps & 32.92~Mbps & \textbf{0.5036} & $J_2=0.6009$ (Drops: 0) \\
+Ablation 2: Over-aggressive static ($260\,\mu$s, no AIMD) & 0/40 & N/A (0/40 TBF tail-drop) & 4.25~Mbps & 35.95~Mbps & \textbf{0.6105} & $J_2=0.6166$ (Drops: 0) \\
+\textbf{Proposed: Delay+Loss Hybrid AIMD Micro-Paced (4v4)} & 40/40 & 159.23 / 190.94~ms & 26.21~Mbps & 22.02~Mbps & \textbf{0.9608} & $J_2=0.9925$ (Drops: 0) \\
+\textbf{Proposed AIMD (4v4) + Concurrent Malicious UDP Flood} & 40/40 & 161.91 / 193.04~ms & 25.83~Mbps & 22.39~Mbps & \textbf{0.9083} & $J_2=0.9949$ (Drops: 8,952) \\
+\bottomrule
+\multicolumn{7}{@{}p{0.98\textwidth}}{\tiny \textbf{Architectural \& Statistical Scope:} \texttt{CAPQ-UDP} is a purpose-built user-space datagram framing plane for single-ciphertext (\texttt{132,103~B}) request--response retrieval (omitting general-purpose RFC~9000 multi-stream prioritization, flow-control frames, and connection migration). Without AIMD micro-pacing, $4$ concurrent $98$-fragment bursts ($548$~KB) overflow the $128$~KiB bottleneck TBF queue ($0/40$ completion, $J_8=0.5036$). Delay+loss AIMD achieves $40/40$ completion, $26.21$~Mbps vs.\ $22.02$~Mbps aggregate goodput ($48.22$~Mbps total on $50$~Mbps wire, $J_8=0.9608$), and isolates honest flows under active unauthenticated flood contention ($8{,}952$ in-window drops, $0$~B reflected, $40/40$ done, $J_8=0.9083$).}
+\end{tabular}%
+}
+\end{table*}
