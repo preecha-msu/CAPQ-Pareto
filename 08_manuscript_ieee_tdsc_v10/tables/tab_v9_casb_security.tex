@@ -1,23 +1,23 @@
 \begin{table*}[!t]
 \centering
-\caption{Coupled-Noise \texttt{CAPQ-DualScalar} (\texttt{B4}) Security Verification on $1{,}000$ Real \texttt{OpenFHE~v1.2.3} Decrypted Traces ($1{,}152{,}000$ Active Slots; Coupled Residual $\mathrm{Corr}(\eta_2,\eta_3)=+0.5070$, $\bar{\eta}_{\sup}=2.63e-05$): Strict Separation of False Acceptance Rate ($\mathrm{FAR}$), Detection Rate ($P_{\mathrm{det}}$), and Undetected Top-10 Ranking Hijack Rate ($\mathrm{ASR}$)}
+\caption{Coupled-Noise \texttt{CAPQ-DualScalar} (\texttt{B4}) Security Verification on $1{,}000$ Real \texttt{OpenFHE~v1.2.3} Decrypted Traces ($1{,}152{,}000$ Active Slots; Slice $\epsilon_{\sup}=1.07e-05$, Raw $r(\epsilon_2,\epsilon_3)=-0.0002$, Coupled Residual $r(\eta_2,\eta_3)=+0.5070$, $|\eta|_{\max}=1.75e-05$, Envelope $\bar{\eta}_{\sup}=(1+\alpha_{\max})\epsilon_{\sup}=2.63e-05$): Strict Separation of $\mathrm{FAR}$, $P_{\mathrm{det}}$, and $\mathrm{ASR}$ Linked to Theorem~1 Gaussian-Copula Bounds $B_{\mathrm{cop}}(\delta_1;\rho)$}
 \label{tab:v9_casb_security}
 \scriptsize
-\setlength{\tabcolsep}{3.5pt}
-\renewcommand{\arraystretch}{0.98}
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{0.97}
 \resizebox{0.99\textwidth}{!}{%
 \begin{tabular}{@{}llcccccc@{}}
 \toprule
-\multicolumn{8}{@{}l}{\textbf{(a) Coupled-Noise \texttt{B4} Ablation: Independence, Gaussian-Copula Correlation ($\rho$), and Minimax Adversary ($N=20{,}000$ Real-Trace Evals/Row)}} \\
-\textbf{Verifier Configuration} & \textbf{Adversary Strategy \& Shift} & \textbf{Emp.\ $\rho(\alpha_1,\alpha_2)$} & \textbf{$\mathrm{FAR}$ (\%)} & \textbf{Exact 95\% CI ($\mathrm{FAR}$)} & \textbf{$P_{\mathrm{det}}$ (\%)} & \textbf{$\mathrm{ASR}$ (\%)} & \textbf{Thm.~1 Bound} \\
+\multicolumn{8}{@{}l}{\textbf{(a) Coupled-Noise \texttt{B4} Ablation: Independence, Gaussian-Copula Correlation ($\rho\in[0,1]$), and Minimax Adversary ($N=20{,}000$ Real-Trace Evals/Row)}} \\
+\textbf{Verifier Configuration} & \textbf{Adversary Strategy \& Shift} & \textbf{Emp.\ $\rho(\alpha_1,\alpha_2)$} & \textbf{$\mathrm{FAR}$ (\%)} & \textbf{Exact 95\% CI ($\mathrm{FAR}$)} & \textbf{$P_{\mathrm{det}}$ (\%)} & \textbf{$\mathrm{ASR}$ (\%)} & \textbf{Thm.~1 Bound $B_{\mathrm{cop}}(\rho)$} \\
 \midrule
 \texttt{B3} Single-Scalar (1-DOF Baseline) & Minimax $\hat{\alpha}^*=1.05$ ($\delta_1=0.015$) & $-0.001$ & 2.435\% & [2.226,\,2.658]\% & 97.565\% & 2.370\% & $\le 2.938\%$ \\
 \textbf{\texttt{B4-Independent} (2-DOF Proposed)} & Random Guess ($\delta_1=0.015$) & $+0.001$ & 0.075\% & [0.042,\,0.124]\% & 99.925\% & 0.075\% & $\le 0.086\%$ \\
 \textbf{\texttt{B4-Independent} (2-DOF Proposed)} & Minimax $\hat{\alpha}^*_m=1.05$ ($\delta_1=0.015$) & $+0.003$ & 0.055\% & [0.027,\,0.098]\% & 99.945\% & 0.050\% & $\le 0.086\%$ \\
-\texttt{B4-Correlated} (Copula $\rho=0.50$) & Minimax $\hat{\alpha}^*_m=1.05$ ($\delta_1=0.015$) & $+0.484$ & 0.055\% & [0.027,\,0.098]\% & 99.945\% & 0.050\% & N/A ($ho>0$) \\
-\texttt{B4-Correlated} (Copula $\rho=0.90$) & Minimax $\hat{\alpha}^*_m=1.05$ ($\delta_1=0.015$) & $+0.893$ & 0.115\% & [0.073,\,0.173]\% & 99.885\% & 0.115\% & N/A ($ho>0$) \\
-\texttt{B4-Correlated} (Copula $\rho=0.99$) & Minimax $\hat{\alpha}^*_m=1.05$ ($\delta_1=0.015$) & $+0.989$ & 0.380\% & [0.300,\,0.475]\% & 99.620\% & 0.375\% & N/A ($ho>0$) \\
-\texttt{B4-Degenerate} (Coupled $\rho=1.00$) & Minimax $\hat{\alpha}^*_m=1.05$ (Collapses to 1-DOF) & $+1.000$ & 2.555\% & [2.341,\,2.783]\% & 97.445\% & 2.510\% & N/A ($ho>0$) \\
+\texttt{B4-Correlated} (Copula $\rho=0.50$) & Minimax $\hat{\alpha}^*_m=1.05$ ($\delta_1=0.015$) & $+0.484$ & 0.055\% & [0.027,\,0.098]\% & 99.945\% & 0.050\% & $\le 0.100\%$ (sup $0.579\%$) \\
+\texttt{B4-Correlated} (Copula $\rho=0.90$) & Minimax $\hat{\alpha}^*_m=1.05$ ($\delta_1=0.015$) & $+0.893$ & 0.115\% & [0.073,\,0.173]\% & 99.885\% & 0.115\% & $\le 0.198\%$ (sup $1.771\%$) \\
+\texttt{B4-Correlated} (Copula $\rho=0.99$) & Minimax $\hat{\alpha}^*_m=1.05$ ($\delta_1=0.015$) & $+0.989$ & 0.380\% & [0.300,\,0.475]\% & 99.620\% & 0.375\% & $\le 0.599\%$ (sup $2.562\%$) \\
+\texttt{B4-Degenerate} (Coupled $\rho=1.00$) & Minimax $\hat{\alpha}^*_m=1.05$ (Collapses to 1-DOF) & $+1.000$ & 2.555\% & [2.341,\,2.783]\% & 97.445\% & 2.510\% & $\le 2.938\%$ \\
 \textbf{\texttt{B4-Independent} (2-DOF Proposed)} & Minimax $\hat{\alpha}^*_m=1.05$ ($\delta_1=0.025$) & $+0.005$ & 0.025\% & [0.008,\,0.058]\% & 99.975\% & 0.025\% & $\le 0.031\%$ \\
 \textbf{\texttt{B4-Independent} (2-DOF Proposed)} & Minimax $\hat{\alpha}^*_m=1.05$ ($\delta_1=0.050$) & $+0.005$ & 0.005\% & [0.000,\,0.028]\% & 99.995\% & 0.005\% & $\le 0.008\%$ \\
 \midrule

@@ -1,0 +1,22 @@
+\begin{table*}[!t]
+\centering
+\caption{Operational Resource, Intel RAPL Energy, Memory, and Network Egress Audit Normalized per Query and per $10^6$ Queries Across CAPQ-Pareto Subsystems (100\% Grounded in Measured Hardware \& Kernel Logs)}
+\label{tab:v10_deployment_cost_energy}
+\scriptsize
+\setlength{\tabcolsep}{4.0pt}
+\renewcommand{\arraystretch}{0.98}
+\resizebox{0.99\textwidth}{!}{%
+\begin{tabular}{@{}llllll@{}}
+\toprule
+\textbf{Subsystem / Operating Mode} & \textbf{Measured CPU / Time} & \textbf{Memory / State Footprint} & \textbf{Measured RAPL Energy / Query} & \textbf{Wire Payload / Query} & \textbf{Per-$10^6$-Query Egress \& Energy} \\
+\midrule
+Multi-CT CKKS Baseline ($N=4096$, 14 CTs, $M=224$) & $15.99$~ms FHE+dec & $128.81$~KiB req state & Baseline unaggregated ref. & $909.33$~KiB ($931{,}154$~B) resp & $867.21$~GiB downlink egress / $10^6$~q \\
+\textbf{CAPQ True \texttt{1-CT} (\texttt{B0}, $M=224$, \texttt{OMP=4})} & $43.9$~ms med ($32.94$~W pkg) & \texttt{VmRSS} $\le 7.51$~MiB transport & $1{,}487 \pm 153$~mJ gross ($1{,}181$~mJ net) & \textbf{$129.01$~KiB (\texttt{132,103~B})} resp & \textbf{$123.03$~GiB} ($-744.18$~GiB saved), $413.1$~kWh \\
+\textbf{CAPQ True \texttt{1-CT} (\texttt{B0}, $M=224$, \texttt{OMP=8})} & $34.8$~ms med ($29.57$~W pkg) & $293.50$~KiB client anchor cache & $1{,}207 \pm 190$~mJ gross ($956$~mJ net) & \textbf{$129.01$~KiB (\texttt{132,103~B})} resp & \textbf{$123.03$~GiB} downlink, $335.3$~kWh pkg energy \\
+\textbf{Regime~1 Water-Fill + \texttt{B4} ($M\in[896,1024]$)} & $96.61$--$115.01$~ms med FHE & $+0$~B server anchor state; $16$~KiB Bloom & $\approx 2.83 \pm 0.12$~J (Heavy 12-blk \texttt{OMP=8}) & $384.93$~KiB req / $129.01$~KiB resp & $123.03$~GiB downlink ($7.05\times$ reduction vs.\ Multi-CT) \\
+\textbf{\texttt{CAPQ-UDP} Transport Plane (per \texttt{1-CT} query)} & $0.097$--$0.149$~ms transport CPU & Fixed 64-slot ring ($\le 7.51$~MiB under 64K flood) & $<0.01$~J transport CPU overhead & $98$ UDP frags ($\le 1{,}360$~B MTU) & $0$~B reflected under DoS; $+2.7\%$ hdr overhead \\
+\bottomrule
+\multicolumn{6}{@{}l}{\tiny Sources: \texttt{v5\_steady\_rapl\_omp\_energy\_gum\_u95.csv} (Table~\ref{tab:rapl}), \texttt{v10\_controlled\_5stack\_transport.csv}, \texttt{v10\_reordering\_and\_exhaustion\_audit.csv}, and \texttt{tab4\_ckks.tex} ($\Delta W_{\mathrm{resp}} = 799{,}051$~B/q $= 744.18$~GiB saved per $10^6$ queries; at typical $\$0.08$--$\$0.09$/GiB cloud WAN egress, \texttt{1-CT} saves $\approx \$59.5$--$\$67.0$ per $10^6$ queries in egress fees alone).}
+\end{tabular}%
+}
+\end{table*}

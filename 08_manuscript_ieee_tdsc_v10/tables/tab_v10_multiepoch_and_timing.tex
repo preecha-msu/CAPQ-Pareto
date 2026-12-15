@@ -1,21 +1,21 @@
 \begin{table*}[!t]
 \centering
-\caption{V10 Multi-Epoch Adversarial Persistence Audit ($E\in\{1,20\}$, $N=1{,}000$ Campaigns; Separating Per-Attempt $\mathrm{FAR}$, $P_{\mathrm{det}}$, $\mathrm{ASR}$, Cumulative Campaign Detection vs.\ $1-(1-P_{\mathrm{det},1})^E$, and Honest-Client Collateral $\mathrm{FRR}$) and Timing-Correlation Leakage Audit ($N_q=20{,}000$)}
+\caption{V10 Multi-Epoch Adversarial Persistence Audit ($N_{\mathrm{camp}}=1{,}000$ Independent $20$-Epoch Campaigns; Reconciling Epoch-1 $P_{\mathrm{det},1}$, Mean Per-Attempt $\overline{P}_{\mathrm{det},1..20}$, Observed Campaign Detection $\widehat{P}_{\mathrm{camp}}(20)$, Stationary i.i.d.\ Formula $1-(1-\overline{P}_{\mathrm{det},1..20})^{20}$, and Honest Collateral $\mathrm{FRR}$) and Timing-Correlation Audit ($N_q=20{,}000$)}
 \label{tab:v10_multiepoch_and_timing}
 \scriptsize
-\setlength{\tabcolsep}{3.4pt}
+\setlength{\tabcolsep}{2.9pt}
 \renewcommand{\arraystretch}{0.96}
 \resizebox{0.99\textwidth}{!}{%
-\begin{tabular}{@{}llccccccc@{}}
+\begin{tabular}{@{}lcccccccc@{}}
 \toprule
-\textbf{Attack Model ($E=1 \to E=20$)} & \textbf{Epoch Behavior} & \textbf{Attempt $\mathrm{FAR}_{E=20}$} & \textbf{Attempt $P_{\mathrm{det},E=20}$} & \textbf{Attempt $\mathrm{ASR}_{E=20}$ [95\% CI]} & \textbf{Cum.\ Det.\ ($E=20$)} & \textbf{Formula $1-(1-p_1)^{20}$} & \textbf{i.i.d.\ Valid?} & \textbf{Honest $\mathrm{FRR}$ [95\% CI]} \\
+\textbf{Attack Model ($E=20$, $N_{\mathrm{camp}}=1{,}000$)} & \textbf{Epoch-1 $P_{\mathrm{det},1}$} & \textbf{Mean Attempt $\overline{P}_{\mathrm{det},1..20}$} & \textbf{Mean Attempt $\mathrm{FAR}_{1..20}$} & \textbf{Mean Attempt $\mathrm{ASR}_{1..20}$} & \textbf{Observed $\widehat{P}_{\mathrm{camp}}(20)$ [95\% CI]} & \textbf{i.i.d.\ $1-(1-\bar{p})^{20}$} & \textbf{i.i.d.\ Valid? (Mechanism)} & \textbf{Honest $\mathrm{FRR}$ [95\% CI]} \\
 \midrule
-Static attacker (\texttt{B0}, static anchors) & Fixed $s=8$, no rotation & 66.80\% & 33.20\% & 66.80\% [66.14,67.45]\% & 33.20\% & 99.97\% & \textbf{No} & 0.00 [0.00,0.18]\% \\
-Static attacker (\texttt{B0}, rotated PRF) & Fixed $s=8$, owner PRF & 68.13\% & 31.87\% & 68.13\% [67.48,68.78]\% & 100.00\% & 99.96\% & Yes & 0.00 [0.00,0.18]\% \\
-Adaptive attacker (flawed leaky state) & Cross-epoch schedule learn & 90.70\% & 9.30\% & 90.60\% [90.19,91.00]\% & 100.00\% & 100.00\% & \textbf{No} & 0.00 [0.00,0.18]\% \\
-\textbf{Adaptive attacker (\texttt{CAPQ-B4})} & Cross-epoch $+50\,\mu$s jitter & 0.10\% & 99.89\% & 0.10\% [0.06,0.15]\% & 100.00\% & 100.00\% & Yes & 0.00 [0.00,0.18]\% \\
-\textbf{Persistent co-tamper (\texttt{CAPQ-B4})} & Minimax $1.05\delta_1$ ($\delta_1\!=\!0.015$) & 0.06\% & 99.94\% & 0.06\% [0.03,0.10]\% & 100.00\% & 100.00\% & Yes & 0.00 [0.00,0.18]\% \\
-\textbf{Cross-client collusion ($C\!=\!16$, \texttt{B4})} & 16 clients leak anchors+scalars & 0.09\% & 99.92\% & 0.09\% [0.05,0.14]\% & 100.00\% & 100.00\% & Yes & 0.00 [0.00,0.18]\% \\
+Static (\texttt{B0}, static anchors) & 33.20\% & 33.20\% & 66.80\% & 66.80\% & 33.20\% [30.28,36.22]\% & 99.97\% & No ($r_{\mathrm{epoch}}\!=\!1$ static mask) & 0.00 [0.00,0.18]\% \\
+Static (\texttt{B0}, rotated PRF) & 32.60\% & 31.87\% & 68.13\% & 68.13\% & 100.00\% [99.63,100.00]\% & 99.95\% & Yes (i.i.d.\ owner PRF) & 0.00 [0.00,0.18]\% \\
+Adaptive (flawed leaky state) & 100.00\% & 9.30\% & 90.70\% & 90.60\% & 100.00\% [99.63,100.00]\% & 85.80\% & No ($p_1\!=\!100\%\!\to\!p_{\ge 2}\!=\!4.53\%$) & 0.00 [0.00,0.18]\% \\
+\textbf{Adaptive (\texttt{CAPQ-B4})} & 99.70\% & 99.89\% & 0.10\% & 0.10\% & 100.00\% [99.63,100.00]\% & 100.00\% & Yes (fresh CSPRNG + silent) & 0.00 [0.00,0.18]\% \\
+\textbf{Persistent co-tamper (\texttt{B4})} & 99.90\% & 99.94\% & 0.06\% & 0.06\% & 100.00\% [99.63,100.00]\% & 100.00\% & Yes (per-query CSPRNG) & 0.00 [0.00,0.18]\% \\
+\textbf{Collusion ($C\!=\!16$, \texttt{B4})} & 100.00\% & 99.92\% & 0.09\% & 0.09\% & 100.00\% [99.63,100.00]\% & 100.00\% & Yes (per-client CSPRNG) & 0.00 [0.00,0.18]\% \\
 \midrule
 \multicolumn{9}{@{}l}{\textbf{Part B: Execution-Time \& Inter-Query Arrival Timing Correlation Audit ($N_q=20{,}000$ Zipf($1.15$) Queries Across $K_c=96$ Clusters)}} \\
 \midrule
@@ -26,6 +26,7 @@ Adaptive attacker (flawed leaky state) & Cross-epoch schedule learn & 90.70\% & 
 \multicolumn{2}{@{}l}{\texttt{M4}: Water-fill fixed $M=1{,}152$ ($r=9$), reactive arrivals} & 140.61~ms & $-0.0077$ & 0.0079~bits & 0.2070~bits & 100.0\% & \multicolumn{2}{c}{129.01~KiB / 145.47~ms E2E} \\
 \multicolumn{2}{@{}l}{\textbf{\texttt{M5}: Water-fill $M=896$ + constant-rate $20$~ms cover}} & 94.22~ms & $-0.0114$ & 0.0073~bits & 0.0074~bits & 0.0\% & \multicolumn{2}{c}{193.51~KiB / 218.21~ms E2E} \\
 \bottomrule
+\multicolumn{9}{@{}p{0.98\textwidth}}{\tiny \textbf{Statistical Unit \& Formula Reconciliation:} Campaign metrics ($\widehat{P}_{\mathrm{camp}}(20)$ and 95\% Clopper--Pearson CIs) use $N_{\mathrm{camp}}=1{,}000$ independent $20$-epoch campaigns as the primary experimental unit; per-attempt means average over $20{,}000$ campaign-clustered queries. Under \emph{Adaptive (flawed leaky state)}, the attacker is caught at $e=1$ ($P_{\mathrm{det},1}=100.00\%$, making observed $\widehat{P}_{\mathrm{camp}}(20)=100.00\%$), learns the leaked schedule, and lowers detection in $e\in[2,20]$ to $4.53\%$ ($\overline{P}_{\mathrm{det},1..20}=9.30\%$, $\mathrm{ASR}_{1..20}=90.60\%$), where plugging $\bar{p}=0.093$ into stationary $1-(1-\bar{p})^{20}$ yields $85.80\%$---confirming why i.i.d.\ accumulation is invalid under cross-epoch adaptation.} \\
 \end{tabular}%
 }
 \end{table*}

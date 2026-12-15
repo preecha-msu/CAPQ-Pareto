@@ -1,4 +1,5 @@
 * text=auto eol=lf
 *.bin binary
 *.pdf binary
+*.png binary
 *.docx binary
