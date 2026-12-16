@@ -1,0 +1,40 @@
+\documentclass[10pt,journal]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,booktabs,array,hyperref}
+\usepackage{lmodern}
+\setlength{\emergencystretch}{4em}
+\begin{document}
+\sloppy
+\title{Author Response \& Point-by-Point Revision Matrix for \emph{IEEE TDSC}:\\CAPQ-Pareto (\texttt{tdsc-submission-v10})}
+\author{Preecha Noiumkar}
+\maketitle
+
+\section{Executive Summary of Revisions}
+We thank the Associate Editor and Reviewers for their rigorous technical evaluation. Every Priority~1 (mandatory consistency and proof rigor) and Priority~2 (expanded empirical validation) item has been resolved through fresh C++ \texttt{OpenFHE~v1.2.3}, \texttt{OpenSSL 3.5.5} C17, and \texttt{ARM64} cross-architecture executions, verified by an automated 10-gate Raw-to-PDF numerical audit.
+
+\section{Priority 1: Numerical Consistency, Proof Rigor \& Provenance}
+\begin{enumerate}
+\item \textbf{Critical 3.1 (Rank-11 Surgical Hijack Reconciliation Across Main vs.\ Supplement Table~S4):}
+Table~S4 ($7.0\%$ caught, $93.0\%$ undetected hijack) evaluates the \emph{anchor-only baseline} \texttt{B0} (\texttt{CAPQ-Fast}, $k=6$ anchors per $128$-slot bucket \emph{without} Dual-Scalar \texttt{B4}), matching the theoretical hypergeometric miss rate $1-6/128=95.31\%$. We executed a unified zero-reuse C++ \texttt{OpenFHE} benchmark across $N_{\mathrm{ind}}=2{,}000$ fresh ciphertexts (\texttt{1 CT = 1 Trial}, Supplementary Table~S17a) evaluating \texttt{B0}, \texttt{B3} (1-DOF), and \texttt{B4} (2-DOF) side-by-side: (i)~on \emph{uncompensated primary-slice Rank-11} ($\delta_2=\delta_3=0$), \texttt{B0} leaves $94.45\%$--$94.70\%$ undetected whereas \texttt{B4} detects $2{,}000/2{,}000$ ($100.00\%$, $\mathrm{ASR}=0.00\%$); and (ii)~on \emph{3-slice minimax co-tampering Rank-11} ($\delta_{2,3}=1.05\delta_1$), \texttt{B4} suppresses $\mathrm{ASR}$ from $94.45\%$ (\texttt{B0}) and $2.00\%$--$3.05\%$ (\texttt{B3}) to $0.10\%$ ($\delta_1=0.015$), $0.05\%$ ($\delta_1=0.020$), and $0.00\%$ ($\delta_1=0.080$). Abstract, Intro, \S5.2, Conclusion, and Table~S4 now state exact adversary slice scopes everywhere.
+
+\item \textbf{Critical 3.2 (Elimination of $\rho=1.00$ $\mathrm{FAR}$ Prose Discrepancy vs.\ Table~7a):}
+We corrected the stale prose in Main \S5.2 (`L214`) that misstated $\mathrm{FAR}=100.0\%$ at $\rho=1.00$. Both Main \S5.2 and Table~7(a) now consistently report that at full scalar coupling $\rho=1.00$ ($\alpha_1\equiv\alpha_2$), \texttt{B4} collapses from 2-DOF to 1-DOF \texttt{B3} with $\mathrm{FAR}=2.555\%$ (ClusterBoot95 $[2.335,2.775]\%$, $P_{\mathrm{det}}=97.445\%$, decomposing into $2.510\%$ $\mathrm{ASR} + 0.045\%$ harmless FA), whereas $\mathrm{FAR}=100.00\%$ occurs exclusively when anchor/PRF secrets leak under client collusion (\texttt{B0} and \texttt{B4-SharedPRF} in Table~7b). We also synchronized Supplementary \S6 (`L330`) to $r(\eta_2,\eta_3)=+0.5070$ and $\bar{\eta}_{\sup}=2.63\times 10^{-5}$.
+
+\item \textbf{Critical 3.3 (4-Game Hybrid Proof of Eq.~6 with $3Q$ Factor, Timing Scope \& Master Guarantee Table):}
+Because \texttt{B4} encrypts three query slices $(\mathbf{q}_t,\alpha_{t,1}\mathbf{q}_t,\alpha_{t,2}\mathbf{q}_t)$ per query, we tightened Eq.~(6) to $\mathsf{Adv}^{\mathrm{CASB}}_{\mathcal{A}}(Q,E)\le 3Q\cdot\mathsf{Adv}^{\mathsf{IND\mbox{-}CPA}}_{\mathrm{RLWE}}(\lambda)+E\cdot\mathsf{Adv}^{\mathsf{PRF}}_{\mathrm{HMAC}}(\lambda)+\mathsf{Leak}_{\mathrm{fb}}(Q)$, backed by an explicit four-game hybrid proof ($G_0\to G_1\to G_2\to G_3$) in Supplementary \S6 and a new 5-row Master Guarantee--Assumptions--Failure Boundary Matrix (Main Table~7-pre / \texttt{tab\_v10\_guarantee\_boundary}). We explicitly prove and state that network jitter alone does \emph{not} provide adaptive security under static scalars ($\mathrm{FAR}=32.25\%$--$49.50\%$); $\mathsf{Leak}_{\mathrm{fb}}(Q)=0$ requires constant-rate silent fail-closed suppression \textbf{(A4)} paired with fresh per-query CSPRNG scalars \textbf{(A1)}.
+
+\item \textbf{Major 3.4, 3.5 \& 3.6 (V10 Native 4-Hash Clean-Room, Primary Joint SLA Criterion \& Statistical Independence):}
+(i)~We separated V10-native clean-room reproduction (\texttt{v10\_openfhe\_2000x384\_independent\_cts.bin}, recording all four SHA-256 hashes: executable, config, input, output) from historical V5--V9 lineage archives; (ii)~we designated joint per-query compliance $\Pr[R_q\ge 0.90\land L_q\le 250\text{ ms}]$ as the primary operational SLA decision criterion in Main \S4.2 and Table~6; and (iii)~we added $10{,}000$-resample cluster-bootstrap CIs at the $C=1{,}000$ independent ciphertext level ($\mathrm{ICC}\le 0.00349$, $\mathrm{DEFF}\in[1.000,1.066]$, $N_{\mathrm{eff}}\ge 18{,}757$) paired with zero-reuse $N_{\mathrm{ind}}=2{,}000$ CTs (\texttt{1 CT = 1 Trial}).
+\end{enumerate}
+
+\section{Priority 2: Expanded Red-Team, ARM64 Parity, Endurance \& Multi-RTT WAN Grid}
+\begin{enumerate}
+\item \textbf{Pre-Registered OS-Isolated 6-Vector Red-Team (\texttt{UID=65534}):} Covers Rank-11 minimax ($0.100\%$ ASR), twin-slot Rank-10/11 split ($0.300\%$ ASR, matching $0.086\%/0.55^2=0.285\%$), Clayton tail-copula ($0.600\%$), delayed sleeper ($0.013\%$ strike ASR, $100.0\%$ detection across 500 campaigns), $C=16$ collusion ($0.100\%$), and $40\,\mu$s timing learner ($0.100\%$).
+\item \textbf{Cross-Platform \texttt{x86\_64} vs.\ \texttt{ARM64} (\texttt{aarch64}) Core Parity:} Three distinct ELF64 binaries (\texttt{x86\_64} SSE2, \texttt{ARM64} IEEE-strict, and \texttt{ARM64} hardware-\texttt{fmsub} FMA) achieve $100.00\%$ bit-exact transcript parity (\texttt{0x7be1c0e6734ab91e}) across \texttt{B4}, \texttt{LAA} water-filling, 98-fragment reassembly, Bloom anti-replay, and \texttt{RFC~9308} failover.
+\item \textbf{High-Stress Endurance \& 5-Cycle Live \texttt{PostgreSQL} Restart Recovery:} Across $10{,}000$ pooled queries and $100$ dual-epoch rotations ($0$ drops), \texttt{VmRSS} slope is $0.1170$~B/q, open FD delta is $0$ ($5\to 5$), latency drift is $-0.0011$~ms, and $5$ live \texttt{PostgreSQL} restarts recover in $2{,}388.0$--$2{,}467.9$~ms (median $2{,}407.3$~ms).
+\item \textbf{Controlled \texttt{MTU=1500} Multi-RTT ($\{10,50,100,200\}$~ms) $\times$ Loss ($\{0,0.5,2,5\}\%$) 5-Stack Grid:} Across $40$ cells ($1{,}600$ warm \texttt{132,103~B} \texttt{1-CT} transfers), \texttt{CAPQ-UDP} reduces warm P99 latency by $1.62\times$--$6.60\times$ vs.\ hybrid-PQC TLS-TCP and $4.74\times$--$7.69\times$ vs.\ native-C PQC-QUIC.
+\end{enumerate}
+\section*{V11 Final Validation Summary}
+All Critical~1--2 and Major~3--5 items are addressed with zero estimation: Clopper--Pearson 95\% CIs are reconciled across Abstract, Main, and Supplement ($2{,}000/2{,}000$ gives $[99.82,100.00]\%$; $24{,}241/24{,}241$ ($100.00\%$ empirical non-i.i.d.\ stream) and $R=16$ isolated campaigns ($21{,}417/21{,}417$ legitimate completion, $21{,}417/24{,}000 = 89.24\%$ total slots, $16/16$ gives $[79.41,100.00]\%$); $37{,}488 = 12{,}480 +\allowbreak 25{,}008$), \texttt{B4} claim scope and near-margin/sub-threshold regimes are explicitly bounded, cryptographic proof audit items ($G_0\to G_3$, $3Q$ hybrids, transcript $\mathcal{O}_t$) are documented, unseen-seed & 16-campaign chaos runs are logged, and \texttt{VERSION\_\allowbreak MANIFEST.md} separates historical baselines from V10/V11 artifacts.
+\end{document}

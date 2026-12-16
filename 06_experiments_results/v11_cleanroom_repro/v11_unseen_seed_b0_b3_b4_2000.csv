@@ -1,0 +1,4 @@
+verifier,trials_N,detected_k,detection_pct,cp95_succ_lo_pct,seed_tag
+B0_AnchorOnly,2000,98,4.90,96.31,UNSEEN_SEED_2026121601
+B3_SingleScalar_1DOF,2000,1902,95.10,99.81,UNSEEN_SEED_2026121601
+B4_DualScalar_2DOF,2000,1994,99.70,99.82,UNSEEN_SEED_2026121601

@@ -1,0 +1,31 @@
+{
+  "zero_reuse_2000_detection_ci95_pct": [
+    99.82,
+    100.0
+  ],
+  "zero_reuse_2000_failure_ci95_pct": [
+    0.0,
+    0.18
+  ],
+  "cluster_1000_detection_ci95_pct": [
+    99.63,
+    100.0
+  ],
+  "cluster_1000_failure_ci95_pct": [
+    0.0,
+    0.37
+  ],
+  "chaos_24241_legit_avail_ci95_pct": [
+    99.98,
+    100.0
+  ],
+  "chaos_767_tamper_det_ci95_pct": [
+    99.52,
+    100.0
+  ],
+  "rho_1_00_far_decomposition_pct": {
+    "far_total": 2.555,
+    "asr": 2.51,
+    "harmless_fa": 0.045
+  }
+}

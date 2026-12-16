@@ -1,0 +1,6 @@
+{
+  "openfhe_ckks_verified": true,
+  "serialized_bytes_per_alpha": [787827, 787827, 787827],
+  "all_serialized_sizes_identical": true,
+  "max_ckks_scalar_product_abs_err": 4.04038e-13
+}

@@ -1,36 +1,53 @@
 \documentclass[10pt,journal,compsoc]{IEEEtran}
 \usepackage{amsmath,amssymb,amsfonts,booktabs,graphicx,url,microtype}
-\IfFileExists{stfloats.sty}{\usepackage{stfloats}}{}
-\IfFileExists{placeins.sty}{\usepackage{placeins}}{\newcommand{\FloatBarrier}{\clearpage}}
+\IfFileExists{stfloats.sty}{}{}
+\IfFileExists{placeins.sty}{\usepackage{placeins}}{\newcommand{
+}{
+}}
 \usepackage[hidelinks]{hyperref}
 \Urlmuskip=0mu plus 2mu\relax
 \emergencystretch=2.4em
 \raggedbottom
-\setlength{\textfloatsep}{14pt plus 2pt minus 2pt}
-\setlength{\dbltextfloatsep}{14pt plus 2pt minus 2pt}
-\setlength{\floatsep}{10pt plus 2pt minus 2pt}
-\setlength{\dblfloatsep}{10pt plus 2pt minus 2pt}
-\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
-\setlength{\dbltextfloatsep}{8pt plus 2pt minus 2pt}
-
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{}
 \usepackage{adjustbox}
 \extrafloats{64}
 \emergencystretch=2em
+\AtBeginDocument{%
+  \linespread{1.000}\selectfont
+  \setcounter{topnumber}{8}
+  \setcounter{dbltopnumber}{8}
+  \setcounter{totalnumber}{12}
+  \renewcommand{\topfraction}{0.99}
+  \renewcommand{\dbltopfraction}{0.99}
+  \renewcommand{\textfraction}{0.01}
+  \renewcommand{\floatpagefraction}{0.85}
+  \renewcommand{\dblfloatpagefraction}{0.82}
+  \setlength{\floatsep}{8pt plus 1pt minus 1pt}
+  \setlength{\dblfloatsep}{8pt plus 1pt minus 1pt}
+  \setlength{\textfloatsep}{8pt plus 1pt minus 1pt}
+  \setlength{\dbltextfloatsep}{8pt plus 1pt minus 1pt}
+  \setlength{\intextsep}{8pt plus 1pt minus 1pt}
+  \setlength{\abovecaptionskip}{5pt}
+  \setlength{\belowcaptionskip}{3pt}
+  \setlength{\abovedisplayskip}{3pt plus 1pt minus 1pt}
+  \setlength{\belowdisplayskip}{3pt plus 1pt minus 1pt}
+}
 \begin{document}
+\linespread{1.000}\selectfont
 \renewcommand{\thesection}{S\arabic{section}}
 \renewcommand{\thetable}{S\arabic{table}}
 \renewcommand{\thefigure}{S\arabic{figure}}
 
-\title{Electronic Supplementary Material for ``CAPQ-Pareto: Dependable Post-Quantum Session Pooling, Dual-Scalar Spot-Checked Single-Ciphertext Retrieval, and Fail-Closed WAN Failover Across Cloud-Edge Vector-SQL Streams''}
+\title{CAPQ-Pareto: Dual-Scalar Spot-Checked Confidential Retrieval, Leakage-Aware Multi-Probe Routing, and Dependable Post-Quantum WAN Execution --- Electronic Supplementary Material}
 \author{Preecha~Noiumkar,~\IEEEmembership{Member,~IEEE}\\
 \small Department of Information Technology, Faculty of Informatics, Mahasarakham University, Maha Sarakham 44150, Thailand\\
 Repository: \protect\url{https://github.com/preecha-msu/CAPQ-Pareto/tree/tdsc-submission-v10} (Artifact Commit \texttt{b21ec9cb5b})}
 \markboth{IEEE TRANSACTIONS ON DEPENDABLE AND SECURE COMPUTING --- SUPPLEMENTARY MATERIAL}{NOIUMKAR: CAPQ-PARETO SUPPLEMENTARY MATERIAL}
 \maketitle
+\vspace*{-1.5ex}
 
 \section{Complete Proof of Proposition 1 (\texorpdfstring{Conditional $\Delta_q^2/4$ vs.\ Marginal $\Delta_q^2/6$}{Conditional vs. Marginal Variance})}
-Let $\mathbf{x} \in \mathbb{S}^{D-1}$ satisfy $\sum_{i=1}^D x_i^2 = 1$, and let $\mathbf{q} \in \mathbb{R}^D$ have non-zero range $R_q = \max_i q_i - \min_i q_i > 0$ with step size $\Delta_q = R_q/(2^b - 1)$ (if $R_q = 0$, $\widehat{\mathbf{q}} = \mathbf{q}$ and $\mathcal{E} = 0$ identically). Define $s_i = (q_i - q_{\min})/\Delta_q \in [0, 2^b - 1]$ and $u_i = s_i - \lfloor s_i \rfloor \in [0, 1)$.
+Let $\mathbf{x} \in \mathbb{S}^{D-1}$ satisfy $\sum_{i=1}^D x_i^2 = 1$, and let $\mathbf{q} \in \mathbb{R}^D$ have non-zero range $R_q = \max_i q_i - \min_i q_i > 0$ with step size $\Delta_q = R_q/(2^b - 1)$ (if $R_q = 0$, $\widehat{\mathbf{q}} = \mathbf{q}$ and $\mathcal{E} = 0$ identically). Define $s_i = (q_i - q_{\min})/\Delta_q \in [0, 2^b - 1]$ and $u_i = s_i - \lfloor s_i \rfloor \in [0, 1)$. Extended empirical audits and visual diagnostics appear in Table~\ref{tab:supp_gof}, Table~\ref{tab:supp_hijack}, Table~\ref{tab:supp_laa30}, Table~\ref{tab:wan_reconciled}, Table~\ref{tab:v10_multiepoch_and_timing}, Table~\ref{tab:v10_theorem1_guarantees_and_confusion}, Table~\ref{tab:v10_copula_and_delayed_schedules}, Table~\ref{tab:v10_5stack_config_and_8flow_fairness}, Table~\ref{tab:v10_deployment_cost_energy}, Table~\ref{tab:v10_guarantee_boundary}, Table~\ref{tab:v11_experimental_unit_matrix} and Fig.~\ref{fig:s7_v8}, Fig.~\ref{fig:wan_lat}, Fig.~\ref{fig:pareto}.
 
 \smallskip\noindent\textbf{Part (2) Exact Conditional Variance and Sharp $\Delta_q^2/4$ Bound:} Under unbiased stochastic rounding, $\widehat{s}_i = \lfloor s_i \rfloor + \xi_i$ with independent $\xi_i \sim \mathrm{Bernoulli}(u_i)$ conditioned on $(\mathbf{q},\mathbf{x})$. Because $\widehat{q}_i - q_i = \Delta_q(\xi_i - u_i)$, linearity of expectation gives $\mathbb{E}_{\boldsymbol{\xi}}[\mathcal{E}\mid\mathbf{q},\mathbf{x}] = \Delta_q \sum_{i=1}^D x_i (\mathbb{E}[\xi_i] - u_i) = 0$. By mutual independence of $\{\xi_i\}_{i=1}^D$ given $(\mathbf{q},\mathbf{x})$:
 \begin{align}
@@ -45,7 +62,7 @@ Tables~1--2 and Figs.~S1--S6 provide the granular link-bandwidth crossover sched
 \begin{table}[!t]
 \centering
 \caption{1-CT ($N=8192$) vs.\ Multi-CT ($N=4096$) Compute + Downlink Time Across Link Goodputs ($N_{\text{vec}}=5{,}000, K_c=96, M=224$)}
-\resizebox{\columnwidth}{!}{%
+\resizebox{0.975\columnwidth}{!}{%
 \begin{tabular}{@{}rrrrr@{}}
 \toprule
 \textbf{Downlink BW} & \textbf{Multi-CT ($909.3$~KiB)} & \textbf{True 1-CT ($129.0$~KiB)} & \textbf{Net 1-CT Saving} & \textbf{Breakeven $B^\star$} \\
@@ -62,10 +79,10 @@ Tables~1--2 and Figs.~S1--S6 provide the granular link-bandwidth crossover sched
 }
 \end{table}
 
-\begin{table*}[!t]
+\begin{table*}[!tp]
 \centering
 \caption{Operational Fault Injection and Replay/Abuse Resilience Audit (\nolinkurl{v6_ref_operational_failure_abuse_audit.csv})}
-\resizebox{\textwidth}{!}{%
+\resizebox{0.975\textwidth}{!}{%
 \begin{tabular}{@{}llrrrl@{}}
 \toprule
 \textbf{Test ID} & \textbf{Injected Operational Fault or Abuse Scenario} & \textbf{Trials} & \textbf{Recovery / Block} & \textbf{Overhead} & \textbf{Pass} \\
@@ -84,57 +101,59 @@ Tables~1--2 and Figs.~S1--S6 provide the granular link-bandwidth crossover sched
 }
 \end{table*}
 
-\begin{figure*}[!t]
+\begin{figure*}[!tp]
 \centering
-\includegraphics[width=0.88\textwidth]{figures/fig_s1_ckks_stage_and_wire.pdf}
+\includegraphics[width=0.827\textwidth]{figures/fig_s1_ckks_stage_and_wire.pdf}
 \caption{Figure S1: OpenFHE RNS-CKKS stage latency breakdown and serialized wire footprint at $K_c=96, N_{\text{vec}}=5{,}000$.}
 \end{figure*}
 
 \begin{figure*}[!b]
 \centering
-\includegraphics[width=0.88\textwidth]{figures/fig_s2_netns_socket_profiles.pdf}
+\includegraphics[width=0.827\textwidth]{figures/fig_s2_netns_socket_profiles.pdf}
 \caption{Figure S2: Measured Linux \texttt{netns} socket transfer latencies across regimes \texttt{S1--S4}, \texttt{B1} (TCP queue contention), and \texttt{B2} (RFC~9308 UDP policing).}
 \end{figure*}
 
-\FloatBarrier
-\begin{figure*}[!t]
+
+\begin{figure*}[!tp]
 \centering
-\includegraphics[width=0.88\textwidth]{figures/fig_s3_heavy_omp_rapl_gum.pdf}
+\includegraphics[width=0.827\textwidth]{figures/fig_s3_heavy_omp_rapl_gum.pdf}
 \caption{Figure S3: Heavy 12-block OpenMP RAPL energy ($\pm U_{95}$ showing wide idle-drift uncertainty at \texttt{OMP=1,2}) and pre-to-post background idle power drift.}
 \end{figure*}
 
 \begin{figure*}[!b]
 \centering
-\includegraphics[width=0.88\textwidth]{figures/fig_s4_bandit_three_campaigns_sla.pdf}
+\includegraphics[width=0.827\textwidth]{figures/fig_s4_bandit_three_campaigns_sla.pdf}
 \caption{Figure S4: Capped-loss cumulative regret vs.\ uncapped P95 tail latency across \texttt{C1--C3}, including the stateless RFC~9308 timeout fallback rule ($H=32$).}
 \end{figure*}
 
-\FloatBarrier
-\begin{figure*}[!t]
+
+\begin{figure*}[!tp]
 \centering
-\includegraphics[width=0.88\textwidth]{figures/fig_s5_live_gcp_mbb_and_conf_sla.pdf}
+\includegraphics[width=0.827\textwidth]{figures/fig_s5_live_gcp_mbb_and_conf_sla.pdf}
 \caption{Figure S5: (a)~Reconciled Track~1 strict per-class $A_t \ge 0.92$ SLA; (b)~native C \texttt{OpenSSL EVP} hot AEAD goodput across \nolinkurl{x86_64} and Cloud \texttt{ARM64}.}
 \end{figure*}
 
 \begin{figure*}[!b]
 \centering
-\includegraphics[width=0.88\textwidth]{figures/fig_s6_factorial_10_interactions.pdf}
+\includegraphics[width=0.827\textwidth]{figures/fig_s6_factorial_10_interactions.pdf}
 \caption{Figure S6: Full $2^5$ factorial two-way interaction effects (all 10 interaction terms non-significant after Holm correction).}
 \end{figure*}
 
-\FloatBarrier
+
 \onecolumn
 
-\section{Proofs of Proposition~3, Oblivious $6.00$~MiB Epoch Refresh, Symmetric Baseline Suite \& Top-10 Hijack Audit}\label{sec:supp_prop3}
+\smallskip\noindent\textbf{Independent Proof Audit Checklist (Theorem~1 \& Eq.~(6)):} (1)~Replacing the HMAC-SHA256 anchor PRF with uniform random subsets is justified by PRF security under key separation ($K_{\mathrm{anc}}$ distinct from KEM/signing/transport keys) and domain separation; (2)~rejection sampling on Fisher--Yates indices yields zero subset/permutation bias; (3)~Eq.~(6) traverses $3Q$ RLWE \textsf{IND-CPA} sub-hybrids without circular key assumptions; (4)~server transcripts contain no plaintext or scalar-weighted verification bits; and (5)~the observable network transcript includes timing, packet sizes, retransmissions, and connection state, with Fr\'{e}chet--Hoeffding copula bounds requiring uniform marginals (or density-scaled bounds when non-uniform).
+
+\section{Proofs of Proposition~3, Uniform Full-Manifest $6.00$~MiB Epoch Refresh, Symmetric Baseline Suite \& Top-10 Hijack Audit}\label{sec:supp_prop3}
 \textbf{Proof of Proposition~3 \& Oblivious Anchor Acquisition:} (1) \emph{Zero-Leakage Full-Bucket Bootstrap \& Refresh:} Requesting only $k=6$ tuples per cluster would reveal anchor positions to the server. Instead, during bootstrap and periodic epoch refresh, the client streams all $K_c \times B_{\max} = 96 \times 128 = 12,288$ \texttt{FP32} vectors ($6,291,456$~B $= 6.00$~MiB) and samples $k=6$ anchors per cluster locally in $0.036$~ms, retaining $295,488$~B ($288.56$~KiB) in RAM while leaking $0.00$~bits of anchor identity. Amortized over $Q_E = 10,000$ queries, refresh traffic adds $+629.15$~B/query ($+0.48\%$ over the 132,103~B \texttt{1-CT}; $+4.76\%$ at $Q_E = 1,000$). (2) \emph{Triangle-Inequality Margin:} With benign residual supremum $\epsilon_{\max} = 0.001116 < \tau_{\mathrm{FP32}} = 0.0060$, any anchor perturbation $|\delta| \ge \tau_{\mathrm{FP32}} + \epsilon_{\max} = 0.0071$ satisfies $|\eta_a + \delta| \ge |\delta| - \epsilon_{\max} \ge \tau_{\mathrm{FP32}}$ deterministically, while Galois spills into $\{3072+128z\}_{z=0}^7$ trigger at $100.0\%$ ($50/50$). (3) \emph{Discrete Log-Concavity:} $g(x)=\ln[\binom{B_{\max}-k}{x}/\binom{B_{\max}}{x}]$ satisfies $\Delta^2 g(x) < 0$ for $1 \le x < B_{\max}-k$ (and $E(x)=0$ for $x \ge B_{\max}-k$), so single-bucket concentration $(s,0,\dots,0)$ never lowers detection relative to multi-bucket spreading. (4) \emph{Post-Drop Non-Observability \& Multi-Epoch Refresh:} Silent fail-closed suppression leaks $0/6$ anchors provided post-drop client behavior (query pacing, absence of immediate retries) is indistinguishable from benign completion; fixed-victim tampering within one static epoch ($E=1$) remains at $37.5\%$ across $Q=10$ queries and compounds as $1-(1-P_{\mathrm{det}})^E$ across refreshed epochs ($97.9\%$ at $E=10$).
 
-\begin{table*}[!t]
+\begin{table*}[!tp]
 \centering
-\caption{High-Power $N=200$ C++ OpenFHE Trials per Stratified Attack Topology ($k=6$ Persistent \texttt{FP32} Anchors/Cluster, $r=3, M=384, \delta=0.020$): Empirical Detection, $95\%$ Wilson CIs, and Exact Two-Sided Binomial Goodness-of-Fit $p$-Values}
+\caption{Historical Anchor-Only (\texttt{B0}) Verifier Baseline ($N=200$ C++ OpenFHE Trials/Topology, $k=6$ Persistent \texttt{FP32} Anchors/Cluster, $r=3, M=384, \delta=0.020$; Distinct from 2-DOF \texttt{B4} Dual-Scalar Verifier in Table~\ref{tab:v10_reconciliation_redteam_wan}a): Empirical Detection, $95\%$ Wilson CIs, and Exact Two-Sided Binomial Goodness-of-Fit $p$-Values}
 \label{tab:supp_gof}
 \setlength{\tabcolsep}{4.5pt}
 \footnotesize
-\begin{adjustbox}{max width=\textwidth}
+\begin{adjustbox}{max width=0.940\textwidth}
 \begin{tabular}{@{}lccccccc@{}}
 \toprule
 Attack Topology & Tampered $s$ & OpenFHE Trials $N$ & Detected $k$ & Empirical (\%) & $95\%$ Wilson CI & Stratified Theory (\%) & Exact Binomial GoF $p$ \\
@@ -155,13 +174,13 @@ Attack Topology & Tampered $s$ & OpenFHE Trials $N$ & Detected $k$ & Empirical (
 \end{adjustbox}
 \end{table*}
 
-\begin{table*}[!t]
+\begin{table*}[!tp]
 \centering
-\caption{Empirical Top-10 Ranking Hijack vs.\ Spot-Check Stealth Audit in C++ OpenFHE ($N=100$ Encrypted Queries/Row, $k=6$ Anchors/Cluster): Blind Random Promotion vs.\ Worst-Case Rank-11 Surgical Oracle}
+\caption{Baseline Anchor-Only (\texttt{B0} \texttt{CAPQ-Fast}, \emph{Without} Dual-Scalar \texttt{B4}) Top-10 Ranking Hijack vs.\ Spot-Check Stealth Audit in C++ OpenFHE ($N=100$ Queries/Row, $k=6$ Anchors/Cluster): Demonstrates the $93.0\%$ Surgical Rank-11 Gap Closed by \texttt{B4} ($0.00\%$ Primary-Only / $0.05\%$--$0.10\%$ Minimax Co-Tamper in Table~\ref{tab:v10_reconciliation_redteam_wan}a)}
 \label{tab:supp_hijack}
 \setlength{\tabcolsep}{5.0pt}
 \footnotesize
-\begin{adjustbox}{max width=\textwidth}
+\begin{adjustbox}{max width=0.940\textwidth}
 \begin{tabular}{@{}lcccccc@{}}
 \toprule
 Adversary Targeting Mode & Boosted Slots $s$ & Additive Boost $+\delta$ & OpenFHE Queries $N$ & Top-10 Set Altered (\%) & Caught by Spot-Check (\%) & \textbf{Undetected Top-10 Hijack (\%)} \\
@@ -180,20 +199,20 @@ Adversary Targeting Mode & Boosted Slots $s$ & Additive Boost $+\delta$ & OpenFH
 \end{adjustbox}
 \end{table*}
 
-\begin{figure*}[!t]
+\begin{figure*}[!tp]
 \centering
-\includegraphics[width=0.94\textwidth]{figures/fig_s7_v8_dummy_1ct_and_skew_kl.pdf}
+\includegraphics[width=0.884\textwidth]{figures/fig_s7_v8_dummy_1ct_and_skew_kl.pdf}
 \caption{(a) Persistent \texttt{FP32}+Slack8 ($288.56$~KiB, $\tau_{\mathrm{FP32}}=6.0\times 10^{-3}$, $\tau_{\mathrm{FP32}}+\epsilon_{\max}=0.0071$) vs.\ \texttt{INT8}+Slack8 ($72.56$~KiB) step curves ($N=80$/point); (b) Direct \texttt{1-CT} slot scaling across $M \in [128, 3072]$ at invariant $129.01$~KiB (132,103~B).}
 \label{fig:s7_v8}
 \end{figure*}
 
-\begin{table*}[!t]
+\begin{table*}[!tp]
 \centering
 \caption{Complete 30-Cell Kerckhoffs Policy-Aware Multi-Probe LAA Sweep With Direct In-Cell C++ OpenFHE Execution ($K_c=96, B_{\max}=128, N_q=5,000$/Cell, $25$ Permutations/Cell, Disjoint Queries)}
 \label{tab:supp_laa30}
 \setlength{\tabcolsep}{3.5pt}
 \footnotesize
-\begin{adjustbox}{max width=\textwidth}
+\begin{adjustbox}{max width=0.940\textwidth}
 \begin{tabular}{@{}lclcccccccc@{}}
 \toprule
 Corpus & Zipf $s$ & Mitigation Policy & Slots $M$ & 1-CT (KiB) & $H(r)$ (b) & $D_{\mathrm{KL}}$ (b) & A1 Vol.\ (\%) & Policy-A2 Top-10 (\%) & CKKS R@10 & Real FHE (ms) \\
@@ -246,7 +265,7 @@ Evaluating online bandits solely against static UDP \texttt{M8} \emph{without} T
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\columnwidth]{figures/fig5_bandit_rfc9308_and_rapl_energy.pdf}
+\includegraphics[width=0.940\columnwidth]{figures/fig5_bandit_rfc9308_and_rapl_energy.pdf}
 \caption{(a)~Campaign C3 (RFC~9308 enterprise UDP policing): Latency+Privacy SLA comparing static \texttt{M8} (no fallback), stateless RFC~9308 timeout fallback ($H=32$), Stationary LinUCB, and CAPQ D-LinUCB; (b)~Intel RAPL gross and net package energy ($\pm U_{95}$) across OpenMP threads.}
 \label{fig:bandit_rapl}
 \end{figure}
@@ -268,21 +287,21 @@ Table~\ref{tab:factorial} and Fig.~\ref{fig:fact_leak}(a) analyze the $2^5 \time
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\columnwidth]{figures/fig6_factorial_and_leakage_audit.pdf}
+\includegraphics[width=0.940\columnwidth]{figures/fig6_factorial_and_leakage_audit.pdf}
 \caption{(a)~$2^5$ factorial main effects on SLA pass rate under $B=10{,}000$ Monte Carlo within-block permutations; (b)~empirical adversarial identification rates across leakage attacks \texttt{A1--A3}.}
 \label{fig:fact_leak}
 \end{figure}
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\columnwidth]{figures/fig7_dual_track_wan_latency.pdf}
+\includegraphics[width=0.940\columnwidth]{figures/fig7_dual_track_wan_latency.pdf}
 \caption{Three-region WAN mean latency (log scale): (a)~Track~1 historical live wireless/cellular-to-GCP campaign (\texttt{M1--M5}); (b)~Track~2 calibrated \texttt{netns} campaign (\texttt{M7, M8, M5}), highlighting US-Central TCP exploration tail.}
 \label{fig:wan_lat}
 \end{figure}
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\columnwidth]{figures/fig8_unified_cost_and_per_class_sla.pdf}
+\includegraphics[width=0.940\columnwidth]{figures/fig8_unified_cost_and_per_class_sla.pdf}
 \caption{Singapore Track~2 reconciled trade-offs: (a)~Unified cloud CPU+egress cost vs.\ mean latency (\texttt{*}~denotes plaintext non-FHE modes); (b)~confidential SLA pass rate vs.\ deadline threshold ($\tau_R=0.75$).}
 \label{fig:pareto}
 \end{figure}
@@ -299,14 +318,14 @@ To keep the main manuscript focused on cryptographic retrieval motivation, spot-
 
 \begin{figure}[!h]
 \centering
-\includegraphics[width=0.92\columnwidth]{figures/fig2_prop1_same_quantile95.pdf}
+\includegraphics[width=0.865\columnwidth]{figures/fig2_prop1_same_quantile95.pdf}
 \caption{Proposition~1 empirical validation across $10{,}000$ \texttt{SIFT1M} ($128$d) and \texttt{BGE-M3} ($1024$d) pairs: conditional stochastic rounding variance vs.\ $\Delta_q^2/4$ envelope and deterministic empirical CDF.}
 \label{fig:supp_prop1}
 \end{figure}
 
 \begin{figure}[!h]
 \centering
-\includegraphics[width=0.92\columnwidth]{figures/fig3_pg18_hnsw_million_and_concurrency.pdf}
+\includegraphics[width=0.865\columnwidth]{figures/fig3_pg18_hnsw_million_and_concurrency.pdf}
 \caption{Public-tier \texttt{PostgreSQL~18.6} (\texttt{pgvector~0.8.1}) million-scale \texttt{SIFT1M} ($10^6$ rows) recall-latency Pareto curve and multi-worker throughput scaling.}
 \label{fig:supp_hnsw}
 \end{figure}
@@ -316,34 +335,42 @@ To keep the main manuscript focused on cryptographic retrieval motivation, spot-
 \textbf{Justification of $k=6$ Anchors/Cluster and Ephemeral Scalar Bounds:}
 Let $C(k) = 96 \cdot k \cdot 513$~B denote client anchor-cache RAM across $K=96$ clusters of $D=128$ FP32 coordinates plus 1-byte cluster metadata, and let $P_{\mathrm{det}}^{(r)}(k, \mathbf{s}) = 1 - \prod_{b=1}^{r} \binom{B_{\max}-k}{s_b}/\binom{B_{\max}}{s_b}$ denote multi-bucket corruption detection. Evaluating the discrete marginal utility $\Delta P_{\mathrm{det}}(k)/\Delta C(k)$ over $N=1{,}000$ real \texttt{OpenFHE} RNS-CKKS trials ($384{,}000$ decrypted slots; Table~\ref{tab:v9_supp_param_multiepoch}) reveals a sharp Pareto knee at $k=6$ ($288.56$~KiB RAM, $293.50$~KiB \texttt{ML-DSA-65}-signed manifest): marginal gain drops from $23.32\%$ per $100$~KiB at $k=4$ to $7.70\%$ at $k=6$, and collapses to $2.49\%$ ($k=8$) and $0.05\%$ ($k=16$). Similarly, under our depth-2 RNS-CKKS modulus chain ($\log_2 QP = 140$ bits, $[50,30,30,30]$), the empirical $384{,}000$-slot noise suprema are $\epsilon_{\mathrm{FP32},\max} = 1.04\times 10^{-5}$ and $\epsilon_{\mathrm{dual},\max} = 1.75\times 10^{-5}$. Selecting $\alpha_{t,1}, \alpha_{t,2} \xleftarrow{\$} [0.65, 1.45]$ keeps worst-case rescaled twin noise $(1+\alpha_{\max})\epsilon_{\max} \le 4.3\times 10^{-5}$ strictly below $\tau_{\mathrm{hyb}} = 1.5\times 10^{-4}$ ($\ge 6\times$ safety margin, yielding $0.00\%$ false rejection across $1{,}000$ queries) while bounding per-slice co-tamper miss probability by $p_1(\delta_1) \le \frac{2(\tau_{\mathrm{hyb}}+\epsilon_{\max})}{0.80|\delta_1|}$ and independent dual-scalar \texttt{B4} miss probability by $p_1(\delta_1)^2$.
 
-\textbf{Independent Clean-Room Spec-Only Reproduction:}
-The binary trace \texttt{v9\_\allowbreak openfhe\_\allowbreak 1000x384\_\allowbreak real\_\allowbreak traces.bin} records all $1{,}000 \times 384$ decrypted \texttt{OpenFHE} RNS-CKKS inner-product slots and $8{,}000$ zero-slack canary slots. An independent Python verifier (\texttt{scripts/\allowbreak run\_v9\_pg\_\allowbreak and\_cleanroom.py}) executing in a clean sandbox reproduces $4{,}000/4{,}000$ ($100.00\%$) verdicts bit-for-bit ($1{,}000/1{,}000$ benign pass, $1{,}000/1{,}000$ Rank-11 $s=1$, $1{,}000/1{,}000$ large co-tamper, and $999/1{,}000$ near-margin $\delta=0.015$ co-tamper), accompanied by an OCI \texttt{Dockerfile} and machine-readable seed manifest in \texttt{10\_\allowbreak reproducibility\_\allowbreak container/}.
+\textbf{Explicit Four-Game Hybrid Reduction Proof of Eq.~(6) ($G_0\to G_1\to G_2\to G_3$):}
+Let $\mathcal{A}_{\mathrm{adapt}}(Q,E)$ interact over $E$ epochs and $Q$ adaptive queries. \emph{Game $G_0$} is the real \texttt{CASB} protocol. \emph{Game $G_1$} replaces the owner's \texttt{HMAC-SHA256} anchor-selection PRF in each epoch $e\in\{1..E\}$ with truly uniform size-$k$ anchor subsets per bucket; a standard $E$-hybrid distinguisher bounds $|\Pr[W_0]-\Pr[W_1]|\le E\cdot\mathsf{Adv}^{\mathsf{PRF}}_{\mathrm{HMAC}}(\lambda)$. \emph{Game $G_2$} replaces the client's post-verification channel with an ideal zero-feedback pacer emitting subsequent queries on a deterministic/independent schedule; by data-processing inequality, $|\Pr[W_1]-\Pr[W_2]|\le \mathsf{Leak}_{\mathrm{fb}}(Q)$, where $\mathsf{Leak}_{\mathrm{fb}}(Q)=0$ strictly under constant-rate silent fail-closed suppression \textbf{(A4)} (whereas without \textbf{(A4)} and under static scalars, network jitter $\sigma_t\in[0.04,0.20]$~ms slows but does not prevent Bayesian posterior concentration, yielding $\mathrm{FAR}=32.25\%$--$69.00\%$). \emph{Game $G_3$} replaces the \emph{three} RLWE query ciphertexts $(\mathsf{Enc}_{\mathsf{pk}}(\mathbf{q}_t),\mathsf{Enc}_{\mathsf{pk}}(\alpha_{t,1}\mathbf{q}_t),\mathsf{Enc}_{\mathsf{pk}}(\alpha_{t,2}\mathbf{q}_t))$ for $t=1..Q$ across $3Q$ sub-hybrids $G_{2,0}\dots G_{2,3Q}$ with $\mathsf{Enc}_{\mathsf{pk}}(\mathbf{0})$, bounding $|\Pr[W_2]-\Pr[W_3]|\le 3Q\cdot\mathsf{Adv}^{\mathsf{IND\mbox{-}CPA}}_{\mathrm{RLWE}}(\lambda)$. In $G_3$, the server's entire $Q$-query transcript is statistically independent of $(\alpha_{t,1},\alpha_{t,2})\sim\mathcal{U}[0.65,1.45]^2$ ($I(\mathsf{View}_{\mathcal{A}};\alpha_{Q+1,1},\alpha_{Q+1,2})=0$), so query $Q+1$ reduces unconditionally to Theorem~1's coupled-noise bound $L(\delta_1)^2+\zeta_{\mathrm{noise}}$.
+
+\smallskip\noindent \textbf{Artifact Lineage (\texttt{tdsc-submission-v10} branch, V10 freeze \texttt{b21ec9cb5b}, V13 validation \texttt{99bc99b}): \texttt{V8/V9} denote historical baselines, \texttt{V10} denotes core system runs, and \texttt{V11--V13} denote independent re-analysis, proof audit, and clean-room runs:}
+We strictly separate current V10 clean-room reproduction from locked historical V5--V9 lineage caches. Native V10 clean-room verification executes compiled C17/Python harnesses directly on \texttt{v10\_\allowbreak openfhe\_\allowbreak 2000x384\_\allowbreak independent\_\allowbreak cts.bin} ($N_{\mathrm{ind}}=2{,}000$ zero-reuse CTs), \texttt{v10\_\allowbreak sift\_\allowbreak holdout\_\allowbreak input.bin}, and \texttt{v10\_\allowbreak native\_\allowbreak cleanroom\_\allowbreak config.json}, recording all four SHA-256 digests (executable, config, input, output in \texttt{v10\_\allowbreak native\_\allowbreak cleanroom\_\allowbreak 4hash\_\allowbreak provenance.csv}; Table~\ref{tab:v10_reconciliation_redteam_wan} and Table~\ref{tab:v10_provenance_mapping}), while retaining historical \texttt{v9\_\allowbreak openfhe\_\allowbreak 1000x384\_\allowbreak real\_\allowbreak traces.bin} ($4{,}000/4{,}000$ legacy parity) solely as an immutable lineage archive in Table~\ref{tab:v9_sha256_all}.
 
 \input{tables/tab_v9_supp_param_and_multiepoch.tex}
 \input{tables/tab_v10_multiepoch_and_timing.tex}
 \input{tables/tab_v10_theorem1_guarantees_and_confusion.tex}
 \input{tables/tab_v10_copula_and_delayed_schedules.tex}
+
 \input{tables/tab_v10_5stack_config_and_8flow_fairness.tex}
+
 \input{tables/tab_v10_deployment_cost_energy.tex}
 
-\smallskip\noindent \textbf{V10 Coupled-Noise Theorem~1 and $100{,}000$-Query Multi-Epoch Summary:}
-Across $1{,}000$ real \texttt{OpenFHE~v1.2.3} traces ($1{,}152{,}000$ active slots), slice-2 and slice-3 residuals correlate at $r=+0.8886$ with worst-case envelope $\bar{\eta}_{\sup}=(1+\alpha_{\max})\epsilon_{\sup}=4.29\times 10^{-5}$. Under $E=20$ rotated epochs across $Q=100{,}000$ queries, \texttt{CAPQ-M3} ($r=7$) limits cross-horizon $\hat{I}_{\mathrm{corr}}$ to $0.138$~bits (\texttt{SIFT1M}) and $0.143$~bits (\texttt{BGE-M3}) at $98.10$~ms/q ($129.01$~KiB), outperforming $+50\%$ constant-rate dummy traffic ($218.21$~ms/q, $193.51$~KiB/q) and 96-bucket FHE-PIR ($1{,}980.60$~ms/q, $516.03$~KiB/q).
+\input{tables/tab_v10_formal_guarantee_boundary.tex}
 
-\section{Full 64-Character SHA-256 Provenance Manifest (Historical Baselines \& V10 Execution Artifacts)}\label{sec:sha256_manifest}
-To ensure unambiguous version provenance across repository release \texttt{tdsc-submission-v10}, Table~\ref{tab:v9_sha256_all} preserves the locked SHA-256 digests of the 32 historical \texttt{v8/v9} raw logs (with \texttt{v6\_ref\_*} tables explicitly marked as locked historical transport/HNSW reference baselines), while Table~\ref{tab:v10_provenance_mapping} maps every new \texttt{v10\_*} raw experimental log to its generator script and target manuscript/supplementary table or figure.
+\input{tables/tab_v11_experimental_unit_matrix.tex}
+
+\input{tables/tab_v10_reconciliation_redteam_wan.tex}
+
 \input{tables/tab_v10_provenance_mapping.tex}
-Table~\ref{tab:v9_sha256_all} embeds the complete 64-character hexadecimal SHA-256 digests for all 32 raw experimental CSV logs and binary \texttt{OpenFHE} trace caches backing this manuscript.
-\begin{table*}[!t]
+
+\begin{table*}[!tp]
 \centering
-\caption{Complete 64-Hex SHA-256 Provenance Manifest of All 32 Raw Experimental Logs and Binary Caches}
+\caption{Provenance Manifest Separating Historical Locked Baselines (\texttt{V8}/\texttt{V9}) from Native \texttt{V10}/\texttt{V11} Experimental Logs and Verification Artifacts}
 \label{tab:v9_sha256_all}
 \scriptsize
-\setlength{\tabcolsep}{4pt}
-\renewcommand{\arraystretch}{0.94}
-\resizebox{0.98\textwidth}{!}{%
+\setlength{\tabcolsep}{1.5pt}
+
+enewcommand{rraystretch}{0.84}
+\resizebox{0.975\textwidth}{!}{%
+\scriptsize
 \begin{tabular}{@{}llr@{}}
 \toprule
-\textbf{Raw Artifact Filename (\texttt{06\_experiments\_results/v9\_tdsc\_raw\_logs/})} & \textbf{64-Character Hexadecimal SHA-256 Digest} & \textbf{Size (B)} \\
+\textbf{Raw Artifact Filename (\texttt{06\_experiments\_results/v10\_tdsc\_raw\_logs/} / Lineage)} & \textbf{64-Character Hexadecimal SHA-256 Digest} & \textbf{Size (B)} \\
 \midrule
 \texttt{v8\_hardening\_metadata.json} & \texttt{f0148bff8e44d1044c89c6b8e094f259ee7c7e006eb5802ad911dfb715df8900} & 1,203 \\
 \texttt{v8\_phase1\_summary.json} & \texttt{5c743185deea311ffed9f2270f938ccfb571dbaa8a58bef37927d5a13cdf6c7d} & 654 \\
@@ -381,6 +408,23 @@ Table~\ref{tab:v9_sha256_all} embeds the complete 64-character hexadecimal SHA-2
 \end{tabular}%
 }
 \end{table*}
+
+
+
+
+
+
+\smallskip\noindent \textbf{V10 Coupled-Noise Theorem~1 and $100{,}000$-Query Multi-Epoch Summary:}
+Across $1{,}000$ real \texttt{OpenFHE~v1.2.3} calibration traces ($1{,}152{,}000$ active slots) plus $2{,}000$ disjoint hold-out and $2{,}000$ zero-reuse V10 verification ciphertexts, raw slice errors are uncorrelated ($r(\epsilon_2,\epsilon_3)=-0.0002$, $\epsilon_{\sup}=1.07\times 10^{-5}$) while shared-$\epsilon_1$ residuals correlate positively at $r(\eta_2,\eta_3)=+0.5070$ ($|\eta|_{\max}=1.75\times 10^{-5}$) inside deterministic envelope $\bar{\eta}_{\sup}=(1+\alpha_{\max})\epsilon_{\sup}=2.63\times 10^{-5}$. Under $E=20$ rotated epochs across $Q=100{,}000$ queries, \texttt{CAPQ-M3} ($r=7$) limits cross-horizon $\hat{I}_{\mathrm{corr}}$ to $0.138$~bits (\texttt{SIFT1M}) and $0.143$~bits (\texttt{BGE-M3}) at $98.10$~ms/q ($129.01$~KiB), outperforming $+50\%$ constant-rate dummy traffic ($218.21$~ms/q, $193.51$~KiB/q) and 96-bucket FHE-PIR ($1{,}980.60$~ms/q, $516.03$~KiB/q).
+
+
+
+
+\section{Full 64-Character SHA-256 Provenance Manifest (Historical Baselines \& V10 Execution Artifacts)}\label{sec:sha256_manifest}
+To ensure unambiguous version provenance across repository release \texttt{tdsc-submission-v10}, Table~\ref{tab:v9_sha256_all} preserves the locked SHA-256 digests of the 32 historical \texttt{v8/v9} raw logs (with \texttt{v6\_ref\_*} tables explicitly marked as locked historical transport/HNSW reference baselines), while Table~\ref{tab:v10_provenance_mapping} maps every new \texttt{v10\_*} raw experimental log to its generator script and target manuscript/supplementary table or figure.
+
+Table~\ref{tab:v9_sha256_all} embeds the complete 64-character hexadecimal SHA-256 digests for all 32 raw experimental CSV logs and binary \texttt{OpenFHE} trace caches backing this manuscript.
+
 \bibliographystyle{IEEEtran}
 \bibliography{references}
 \end{document}

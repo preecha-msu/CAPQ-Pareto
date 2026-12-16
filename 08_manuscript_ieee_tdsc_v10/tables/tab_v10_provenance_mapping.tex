@@ -4,8 +4,10 @@
 \label{tab:v10_provenance_mapping}
 \scriptsize
 \setlength{\tabcolsep}{3.0pt}
-\renewcommand{\arraystretch}{0.92}
-\resizebox{0.99\textwidth}{!}{%
+
+enewcommand{rraystretch}{0.84}
+\resizebox{0.975\textwidth}{!}{%
+\scriptsize
 \begin{tabular}{@{}lllr@{}}
 \toprule
 \textbf{V10 Raw Artifact (\texttt{v10\_tdsc\_raw\_logs/})} & \textbf{Generator / Source} & \textbf{Target Table / Section} & \textbf{64-Hex SHA-256 Digest} \\
@@ -32,6 +34,15 @@
 \texttt{v10\_leakage\_pir\_pareto\_frontier.csv} & \texttt{run\_v10\_e10c\_long\_horizon\_leakage\_and\_pir\_pareto.py} & Main Table~8(b), Fig.~5(d) & \texttt{ba728f9eff20ba8439f89d255c698a274f3ae7a89fe6e37db1d965519282967a} \\
 \texttt{v10\_timing\_correlation\_leakage\_audit.csv} & \texttt{run\_v10\_multiepoch\_adaptive\_and\_timing\_audit.py} & Main \S5.3, Supp.\ Timing Table & \texttt{a09c3fc3ccf8f5bbc356106c111678dc4dab787bc29663f02d132ba4b1e6a82a} \\
 \texttt{v10\_energy\_and\_egress\_unit\_audit.csv} & \texttt{v5\_steady\_rapl\_omp\_energy\_gum\_u95.csv} & Supp.\ RAPL Energy \& Egress Table & \texttt{5c2d3fba4e4e4aac65905267d711862ed95065876d7bc6de18bc7a5eae0521fa} \\
+% --- V10-FINAL-RECONCILIATION-ARTIFACTS ---
+\texttt{v10\_openfhe\_2000x384\_independent\_cts.bin} & \texttt{run\_v10\_independent\_2000ct\_b0\_b3\_b4\_audit.cpp} & Main \S5.2, Supp.\ Table(a) 2,000 CTs & \texttt{f5bb53fe8cc6e442a34eb55e4d78efebdc974bc45bb70c9490e50d4d1c92522b} \\
+\texttt{v10\_rank11\_b0\_b3\_b4\_reconciliation\_2000ind.csv} & \texttt{run\_v10\_independent\_2000ct\_b0\_b3\_b4\_audit.cpp} & Main \S5.2, Supp.\ Table(a) B0/B3/B4 & \texttt{e54a238192e5c396c148a91f23d9410228b66c7270b0ee3b4d4b7a4cecfeb0df} \\
+\texttt{v10\_table7\_cluster\_robust\_independence\_audit.csv} & \texttt{run\_v10\_statistical\_independence\_and\_deff\_audit.py} & Main \S5.2, Supp.\ DEFF/ClusterBoot95 & \texttt{5d9c037faca0c2d7248a6a827e109f369577283cb9c666a6757f732c58bdf670} \\
+\texttt{v10\_preregistered\_6vector\_redteam\_2000ind.csv} & \texttt{run\_v10\_preregistered\_6vector\_redteam.py} & Main \S5.2, Supp.\ Table(b) 6-Vec Red-Team & \texttt{ddc045c2a5f5515233a55806e7f9caebaa8c740dc0c2b070adc6226252dbc9c5} \\
+\texttt{v10\_cross\_isa\_x86\_arm64\_core\_parity.csv} & \texttt{run\_v10\_cross\_isa\_core\_system\_audit.c} & Main \S7, Supp.\ Table(d) x86/ARM64 & \texttt{a23bdcf8d27e6ee2c2593430a026ba1a56cd840ee508c51e7fd82f32f5b980f2} \\
+\texttt{v10\_endurance\_resource\_and\_pg\_recovery.csv} & \texttt{run\_v10\_endurance\_resource\_audit.c} & Main \S6, Supp.\ Table(d) Endurance/PG & \texttt{f14db2666543ad5a92f807cde7de8353166c044c1ea7f271a016ba60556bbab4} \\
+\texttt{v10\_multirtt\_loss\_5stack\_grid.csv} & \texttt{run\_v10\_multirtt\_5stack\_grid.c} & Main \S6, Supp.\ Table(c) Multi-RTT Grid & \texttt{9bc307e1eceb626db16500eb71c67dded919e96d90131338399548f9c07d99e7} \\
+\texttt{v10\_native\_cleanroom\_4hash\_provenance.csv} & \texttt{v10\_native\_cleanroom\_config.json} & Supp.\ \S7 4-Hash Clean-Room Matrix & \texttt{6d2976ac578cbc18d30c360246a9e2bf99cc5db4c3c0033c9eea759f9ac46aa7} \\
 \bottomrule
 \end{tabular}%
 }

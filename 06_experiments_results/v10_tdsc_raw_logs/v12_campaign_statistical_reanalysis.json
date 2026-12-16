@@ -1,0 +1,44 @@
+{
+  "v10_25k_markov_chaos_query_level": {
+    "total_queries": 25008,
+    "legit_succeeded_of_total": "24241/24241",
+    "empirical_completion_pct": 100.0,
+    "nominal_iid_cp95_pct": [
+      99.98,
+      100.0
+    ],
+    "dependence_note": "Sequential queries within Markov chaos stream are non-i.i.d.; treat as descriptive empirical rate plus campaign-level inference."
+  },
+  "v12_unseen_16campaign_eq4_audit": {
+    "independent_campaigns_R": 16,
+    "queries_per_campaign": 1500,
+    "total_queries": 24000,
+    "total_fault_episodes": 709,
+    "legit_queries_ok_of_total": "21524/21854",
+    "campaigns_zero_avail_failure": "0/16",
+    "campaign_avail_cp95_pct": [
+      0.0,
+      100.0
+    ],
+    "uncompensated_tamper_det": "953/953",
+    "uncompensated_zero_escape_campaigns": "16/16",
+    "uncompensated_zero_escape_camp_cp95_pct": [
+      79.41,
+      100.0
+    ],
+    "minimax_3slice_tamper_det": "1188/1193",
+    "minimax_mean_det_pct": 99.58,
+    "minimax_cluster_boot95_pct": [
+      99.25,
+      99.85
+    ],
+    "minimax_zero_escape_campaigns": "11/16",
+    "minimax_icc": 0.0,
+    "minimax_deff": 1.0,
+    "minimax_zero_escape_camp_cp95_pct": [
+      0.0,
+      20.59
+    ]
+  },
+  "sha256_eq4_csv": "e3610be709ae7c9dff5f74801509df2e236ea4952ed51dd45dcca21079037cc4"
+}

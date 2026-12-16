@@ -1,0 +1,72 @@
+{
+  "R": 16,
+  "total_queries": 24000,
+  "accounting_check": "21417 legit + 1157 uncomp + 1426 minimax3 = 24000",
+  "fault_episodes": 748,
+  "recovery_episodes": 830,
+  "legit_query": {
+    "ok": 21417,
+    "total": 21417,
+    "drops": 0,
+    "false_rejections": 0,
+    "pct": 100.0,
+    "cluster_boot95_pct": [
+      100.0,
+      100.0
+    ]
+  },
+  "full_avail_campaigns": {
+    "k": 16,
+    "n": 16,
+    "pct": 100.0,
+    "cp95_pct": [
+      79.41,
+      100.0
+    ]
+  },
+  "replay_blocked_server_side": {
+    "ok": 1446,
+    "total": 1446,
+    "pct": 100.0
+  },
+  "uncomp_attempt": {
+    "det": 1157,
+    "inj": 1157,
+    "esc": 0,
+    "pct": 100.0,
+    "cluster_boot95_pct": [
+      100.0,
+      100.0
+    ]
+  },
+  "uncomp_zero_escape_campaigns": {
+    "k": 16,
+    "n": 16,
+    "pct": 100.0,
+    "cp95_pct": [
+      79.41,
+      100.0
+    ]
+  },
+  "minimax3_attempt": {
+    "det": 1420,
+    "inj": 1426,
+    "esc": 6,
+    "pct": 99.58,
+    "cluster_boot95_pct": [
+      99.3,
+      99.86
+    ]
+  },
+  "minimax3_zero_escape_campaigns": {
+    "k": 10,
+    "n": 16,
+    "pct": 62.5,
+    "cp95_pct": [
+      35.43,
+      84.8
+    ]
+  },
+  "openfhe_residual_bank_sha256": "a0f451fa164ac41d5f2cf0e932a61113341abbcb56ec3fe1a47ff1c3b36b5848",
+  "raw_csv_sha256": "5a5df7546a89d7553c1ee493f25011fa2ef435a3d5b5a02163fb2ed8ad086514"
+}

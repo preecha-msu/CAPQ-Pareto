@@ -1,0 +1,41 @@
+{
+  "point_1_rlwe_subhybrids": {
+    "subhybrids_per_query": 3,
+    "total_subhybrids_Q_queries": "3*Q",
+    "cpp_params": [
+      {
+        "file": "run_v10_disjoint_holdout_2000ct_openfhe.cpp",
+        "depth": 2,
+        "scale_bits": 30,
+        "first_bits": 50,
+        "chain_bits": 140
+      },
+      {
+        "file": "run_v10_independent_2000ct_b0_b3_b4_audit.cpp",
+        "depth": 2,
+        "scale_bits": 30,
+        "first_bits": 50,
+        "chain_bits": 140
+      },
+      {
+        "file": "run_v9_casb_1000trials.cpp",
+        "depth": 2,
+        "scale_bits": 30,
+        "first_bits": 50,
+        "chain_bits": 140
+      }
+    ]
+  },
+  "point_2_key_and_domain_separation": "Per-epoch KDF domain separation (epoch_id + role/direction tag); distinct keys from ML-DSA-65 & CKKS secret/eval keys.",
+  "point_3_rejection_sampling": "Exact rejection sampling on modular range yields zero total-variation drift (TVD = 0) over valid domain.",
+  "point_4_observable_transcript": "Transcript O_t includes (ct_1..3, bucket_r(q_t), tau_t, |req_t|, |resp_t|, retx_t, conn_state_t).",
+  "point_5_feedback_leakage_zero": {
+    "verified_empirical": {
+      "queries": 500,
+      "b4_rejects": 71,
+      "retransmissions": 0,
+      "pool_resets": 0
+    },
+    "condition": "Constant-rate silent pacing + fixed size + post-decryption abort with zero retx/pool reset."
+  }
+}

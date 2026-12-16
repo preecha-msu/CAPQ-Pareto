@@ -6,3 +6,12 @@
 *.bin
 *.npz
 __pycache__/
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+_fig_type3_backup/
+*.pyc
+.DS_Store

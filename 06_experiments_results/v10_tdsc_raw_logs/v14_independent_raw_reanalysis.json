@@ -1,0 +1,44 @@
+{
+  "p10_raw_file": "v14_p10_isolated_16campaigns_raw.csv",
+  "p10_raw_sha256": "5a5df7546a89d7553c1ee493f25011fa2ef435a3d5b5a02163fb2ed8ad086514",
+  "zero_reuse_raw": {
+    "file": "v10_rank11_b0_b3_b4_reconciliation_2000ind.csv",
+    "sha256": "e54a238192e5c396c148a91f23d9410228b66c7270b0ee3b4d4b7a4cecfeb0df",
+    "n_rows": 30
+  },
+  "p10_cluster_reanalysis": {
+    "legit_query": {
+      "pct": 100.0,
+      "cluster_boot95_pct": [
+        100.0,
+        100.0
+      ],
+      "icc": 0.0,
+      "deff": 1.0,
+      "full_camp_cp95": [
+        79.41,
+        100.0
+      ]
+    },
+    "uncomp_attack": {
+      "pct": 100.0,
+      "ze_camp_cp95": [
+        79.41,
+        100.0
+      ]
+    },
+    "minimax3_attack": {
+      "pct": 99.58,
+      "cluster_boot95_pct": [
+        99.3,
+        99.86
+      ],
+      "icc": 0.403003,
+      "deff": 36.5147,
+      "ze_camp_cp95": [
+        35.43,
+        84.8
+      ]
+    }
+  }
+}

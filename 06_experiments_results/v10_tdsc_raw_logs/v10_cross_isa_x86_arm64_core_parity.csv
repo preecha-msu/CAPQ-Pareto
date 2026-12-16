@@ -1,0 +1,4 @@
+platform_mode,elf_binary_sha256,benign_pass,primary_rank11_det,minimax_cotamper_det,laa_waterfill_hist_minmax,udp_98frag_reasm,bloom_replay_blocked,rfc9308_failovers,transcript_fnv64
+x86_64_Native_ELF64_SSE2,fa2527b121ac494f4c4a454751074f3befabbfda01a9231c104fbb3a73f31c75,2000/2000,2000/2000,1998/2000,662..3526,2000/2000,2000/2000,8,0x7be1c0e6734ab91e
+ARM64_aarch64_IEEE754_Strict,cf9e8e5ba421d4cdf2911bfc182917e364bf019076c3a3964db50c78e46ee8b8,2000/2000,2000/2000,1998/2000,662..3526,2000/2000,2000/2000,8,0x7be1c0e6734ab91e
+ARM64_aarch64_Hardware_FMA_Fast,f585e82fbcffb9af068fee4b9118038e8165e5f8051372ef2412302ebeda6e8d,2000/2000,2000/2000,1998/2000,662..3526,2000/2000,2000/2000,8,0x7be1c0e6734ab91e

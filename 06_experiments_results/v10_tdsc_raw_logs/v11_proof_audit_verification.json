@@ -1,0 +1,21 @@
+{
+  "theorem_1_audit": {
+    "delta1": 0.015,
+    "tau_b4": 0.00015,
+    "eta_sup": 0.0002,
+    "L_uniform_2dof": 0.155556,
+    "far_uniform_independent_2dof": 0.024198,
+    "far_uniform_rho1_1dof": 0.155556,
+    "L_nonuniform_2x_density": 0.093333
+  },
+  "eq_6_four_game_audit": {
+    "queries_Q": 1000,
+    "epochs_E": 20,
+    "rlwe_ind_cpa_hybrids_3Q": 3000,
+    "hmac_prf_evaluations_E": 20,
+    "key_domain_separation_checked": true,
+    "rejection_sampling_zero_modulo_bias": true,
+    "post_verification_causality_and_pacer_checked": true
+  },
+  "status": "VERIFIED"
+}

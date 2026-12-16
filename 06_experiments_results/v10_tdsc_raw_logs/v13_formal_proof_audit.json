@@ -1,0 +1,33 @@
+{
+  "status": "FORMALLY_VERIFIED_V12",
+  "key_domain_separation": true,
+  "rejection_sampling_zero_modulo_bias": true,
+  "accepted_draws": 128000,
+  "rejections_discarded": 0,
+  "expected_per_bin": 1000.0,
+  "relative_std_per_bin": 0.031499,
+  "max_bin_relative_deviation": 0.07,
+  "rlwe_ind_cpa_hybrids_3Q": 3000,
+  "hmac_prf_evaluations_E": 20,
+  "u_single_axis_bound": 0.155556,
+  "far_independent_2dof": 0.024198,
+  "far_frechet_hoeffding_1dof": 0.155556,
+  "observable_transcript_fields": [
+    "ct_t",
+    "arrival_tau_t",
+    "req_len_t",
+    "resp_len_t",
+    "nack_t",
+    "conn_state_t"
+  ],
+  "real_openfhe_ckks_invariance": {
+    "openfhe_ckks_verified": true,
+    "serialized_bytes_per_alpha": [
+      787827,
+      787827,
+      787827
+    ],
+    "all_serialized_sizes_identical": true,
+    "max_ckks_scalar_product_abs_err": 4.04038e-13
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "unseen_b0_b3_b4_2000": {
+    "B0": 98,
+    "B3": 1902,
+    "B4": 1994,
+    "B4_cp95_lo": 99.82
+  },
+  "multicampaign_chaos_16": {
+    "campaigns_total": 16,
+    "campaigns_zero_tamper_escape": 0,
+    "legit_ok_of_total": "21575/21575",
+    "tamper_det_of_inj": "1126/1233",
+    "tamper_det_pct": 91.32,
+    "replay_blk_of_inj": "1192/1192"
+  },
+  "sha256_csv": "f68eaec155effd539f610892ada14fadf1b2c46436584568ef3c20b33c42213e",
+  "sha256_unseen": "ee41ba134693fc25b848f4383ddbbcf1049999c6ec1b3561155d82a038b52863"
+}

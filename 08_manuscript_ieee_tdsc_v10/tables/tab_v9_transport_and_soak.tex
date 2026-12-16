@@ -1,11 +1,11 @@
 \begin{table*}[!t]
 \centering
-\caption{Controlled Five-Stack C Transport Benchmark (\texttt{OpenSSL~3.5.5}, \texttt{132,103~B} \texttt{1-CT}, \texttt{AES-256-GCM}), Anti-Amplification DoS \& \texttt{TCP Cubic} Co-Bottleneck Fairness, and $37{,}488$-Query Multi-Client Phased \& Continuous Markov Chaos Dependability Audit with Exact 95\% Clopper--Pearson Confidence Intervals}
+\caption{Controlled Five-Stack C Transport Benchmark (\texttt{OpenSSL~3.5.5}, \texttt{132,103~B} \texttt{1-CT}, \texttt{AES-256-GCM}), Anti-Amplification DoS \& \texttt{TCP Cubic} Co-Bottleneck Fairness, and $37{,}488$-Query Total Dependability Audit ($12{,}480$ Phased/Restart \texttt{P1--P8} $+$ $25{,}008$ Markov Chaos \texttt{P9}: $24{,}241$ Legit $+$ $767$ Tamper) with Unit-Aligned Exact Clopper--Pearson / Campaign-Cluster Bootstrap 95\% Confidence Intervals}
 \label{tab:v9_transport_and_soak}
 \scriptsize
-\setlength{\tabcolsep}{3.3pt}
-\renewcommand{\arraystretch}{0.96}
-\resizebox{0.99\textwidth}{!}{%
+\setlength{\tabcolsep}{1.8pt}
+\renewcommand{\arraystretch}{0.72}
+\resizebox{0.975\textwidth}{!}{%
 \begin{tabular}{@{}llccccccc@{}}
 \toprule
 \multicolumn{9}{@{}l}{\textbf{(a) Controlled Five-Stack C Benchmark (\texttt{Tests A--E}, Identical C17 Binary \& \texttt{AES-256-GCM}; Cold Handshake Clearly Separated from Pooled Warm \texttt{1-CT} Latency)}} \\
@@ -40,8 +40,8 @@ Co-Bottleneck Unpaced Burst (Baseline) & Shared 50~Mbps \texttt{tc tbf} (10~ms R
 Out-of-Order Packet Reordering & Kernel \texttt{tc netem} 10~ms RTT, 25\% Reorder (89.1\% HWM Inv.) & --- & --- & --- & --- & --- & --- & 120/120 (24.17~ms) \\
 Half-Open State Exhaustion Flood & $64{,}000$ Spoofed Frag-0 / Bad-MAC Pkts (Fixed 64-Slot Ring) & 4.88~MB & \textbf{0~B} & \textbf{0.0000$\times$} & \multicolumn{2}{c}{RSS $\le 7.51$~MiB ($+700$~KiB)} & --- & 120/120 (4.08~ms) \\
 \midrule
-\multicolumn{9}{@{}l}{\textbf{(c) Multi-Client Compound-Fault Soak ($12{,}480$~Q) \& Continuous Randomized Markov Chaos Campaign ($25{,}008$~Q) with Exact 95\% Clopper--Pearson Intervals}} \\
-\textbf{Dependability Phase / Chaos Campaign} & \textbf{Fault \& Adversarial Regime (Unit = Client Query)} & \textbf{Succ / Total} & \textbf{Avail.\ (\%)} & \textbf{Exact 95\% CI} & \textbf{P50} & \textbf{P95} & \textbf{P99} & \textbf{Audit Verification} \\
+\multicolumn{9}{@{}l}{\textbf{(c) Phased Fault/Restart ($12{,}480$~Q, \texttt{P1--P8}), Single-Stream Non-i.i.d.\ Markov Chaos ($25{,}008$~Q, \texttt{P9}), \& $16$-Campaign Unseen-Seed Audit ($24{,}000$~Q, \texttt{P10\_16Camp})}} \\
+\textbf{Dependability Phase / Chaos Campaign} & \textbf{Fault / Adversarial Regime \& Experimental Unit} & \textbf{Succ / Total} & \textbf{Avail.\ (\%)} & \textbf{Unit-Aligned 95\% CI} & \textbf{P50} & \textbf{P95} & \textbf{P99} & \textbf{Audit Verification} \\
 \midrule
 P1: Steady-State Baseline & 16 Concurrent Clients, Metro 10~ms & 1600/1600 & 100.00\% & [99.77,100.00]\% & 10.00~ms & 10.01~ms & 10.02~ms & ReplayBlk=100.00\%, AttackDet=100.00\% (inj=0) \\
 P2a: Cold PQC Reset Baseline & Epoch Key-Rotation Storm (56~ms WAN Stall) & 800/1072 & 74.63\% & [71.91,77.21]\% & 56.00~ms & 56.06~ms & 112.01~ms & Cold-Handshake Rotation Stall Baseline (74.66\% duty-cycle) \\
@@ -52,7 +52,12 @@ P5: Intercontinental 225~ms & High-RTT Zero False-Failover Audit & 1600/1600 & 1
 P6: Overload Backpressure & 1.67$\times$ Burst (960 Admitted + 640 Token-Shed) & 960/960 & 100.00\% & [99.62,100.00]\% & 10.00~ms & 10.01~ms & 10.01~ms & Shed=640 (0 err), ReplayBlk=100.00\% \\
 P7: Compound Fault + Attack & Key Rotation + Failover + 400 Live Attacks & 1200/1200 & 100.00\% & [99.69,100.00]\% & 57.20~ms & 57.21~ms & 114.81~ms & ReplayBlk=100.00\%, AttackDet=100.00\% (inj=400) \\
 P8: Live PostgreSQL~18 Restart & \texttt{systemctl restart postgresql} Under Load & 480/480 & 100.00\% & [99.23,100.00]\% & 80.05~ms & 112.65~ms & 272.72~ms & Live systemctl restart postgresql during active pool traffic \\
-\textbf{P9: Continuous Markov Chaos} & \textbf{16-Client Random Loss/Replay/Tamper/Rot} & 24241/24241 & 100.00\% & [99.98,100.00]\% & 0.04~ms & 8.11~ms & 8.17~ms & Rot=12, Replay=1263/1263 (100\%), TamperDet=767/767 (100.00\%), Failovers=226 \\
+\textbf{P9: Continuous Markov Chaos} & \textbf{16-Client Random Loss/Replay/Tamper/Rot} & 24241/24241 & 100.00\% & Non-i.i.d.\ stream & 0.04~ms & 8.11~ms & 8.17~ms & Rot=12, Replay=1263/1263 (100\%), TamperDet=767/767 (100.00\%), Failovers=226 \\
+\texttt{P10\_16Camp (Legit Q)} & $16$ Camp/$748$~Ep (Unit: Cluster Q) & 21417/21417 & 100.00\% & --- & --- & --- & --- & 0 drops, 0 FR; FullAvail Camp=16/16 CP95 [79.41,100.00]\% \\
+\texttt{P10\_16Camp (Uncomp Atk)} & $16$ Camp (Unit: Attack Attempt) & 1157/1157 & 100.00\% & --- & --- & --- & --- & Empirical rate ($\delta_1=0.015, \delta_2=\delta_3=0$; 0 escapes) \\
+\texttt{P10\_16Camp (Uncomp ZE)} & $16$ Camp (Unit: Indep.\ Campaign) & 16/16 & 100.00\% & [79.41,100.00]\% & --- & --- & --- & Exact campaign CP95 (zero uncomp.\ escapes in camp) \\
+\texttt{P10\_16Camp (Minimax-3 Atk)} & $16$ Camp (Unit: Cluster Attempt) & 1420/1426 & 99.58\% & [99.30,99.86]\% & --- & --- & --- & 10k Cluster-Boot 95\% CI (6 escapes / 1426 co-tampers) \\
+\texttt{P10\_16Camp (Minimax-3 ZE)} & $16$ Camp (Unit: Indep.\ Campaign) & 10/16 & 62.50\% & [35.43,84.80]\% & --- & --- & --- & Exact campaign CP95; Server ReplayBlk=1446/1446 \\
 \bottomrule
 \end{tabular}%
 }

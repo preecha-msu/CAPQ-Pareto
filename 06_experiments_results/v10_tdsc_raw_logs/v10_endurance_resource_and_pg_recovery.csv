@@ -1,0 +1,8 @@
+metric,measured_value,unit,verdict
+endurance_pooled_queries,10000/10000,queries,100.00% completed
+dual_epoch_key_rotations,100 (0 failures),rotations,Zero rotation stall/drop
+vmrss_start_to_end,6916->6920,KiB,Slope=0.1170 B/query (zero leak)
+open_fds_start_to_end,6->6,FDs,Delta=0 FDs (zero leak)
+latency_drift_10kq,-0.0015,ms,Stationary pooled latency
+false_rfc9308_failovers,0,events,0.00% false trip
+pg_restart_recovery_min_med_p95_max,2388.0/2407.3/2460.7/2467.9,ms,5/5 live PostgreSQL restarts recovered

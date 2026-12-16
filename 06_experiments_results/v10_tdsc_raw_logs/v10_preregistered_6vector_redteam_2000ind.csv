@@ -1,0 +1,7 @@
+vector_id,threat_description,preregistered_budget_Q,false_accepts,far_pct,far_ci95,pdet_pct,undetected_hijacks,asr_pct,asr_ci95,notes
+RT6_V1_Rank11_Surgical,Oracle Rank-11 3-slice minimax co-tamper,2000,2,0.100,"[0.01,0.36]",99.900,2,0.100,"[0.01,0.36]",Commit=335545fc1455
+RT6_V2_TwinSlot_CoTamper,Dual-slot Rank-10 suppress + Rank-11 boost,2000,6,0.300,"[0.11,0.65]",99.700,6,0.300,"[0.11,0.65]",6-slice conjunctive check
+RT6_V3_ClaytonTail_Corr,Clayton lower-tail copula (rho=0.942),2000,12,0.600,"[0.31,1.05]",99.400,12,0.600,"[0.31,1.05]",Below Frechet 2.938%
+RT6_V4_Delayed_Sleeper,"Dormant E1..E5, active surgical E6..E20",7500,1,0.013,"[0.00,0.07]",99.987,1,0.013,"[0.00,0.07]",CampDet=500/500 (100.0%)
+RT6_V5_Collusion_C16,Worker + 16 colluders leak anchors & 16 scalar streams,2000,2,0.100,"[0.01,0.36]",99.900,2,0.100,"[0.01,0.36]",I(colluders;victim)=0b
+RT6_V6_TimingFeedback_40us,Bayesian timing learner (40us) vs fresh CSPRNG+silent pacing,2000,2,0.100,"[0.01,0.36]",99.900,2,0.100,"[0.01,0.36]",PreReg=8e9794e3fea8

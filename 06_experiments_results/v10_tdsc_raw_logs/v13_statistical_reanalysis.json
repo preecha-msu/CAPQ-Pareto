@@ -1,0 +1,39 @@
+{
+  "v10_p9_25008q_stream": {
+    "total_queries": 25008,
+    "query_level_empirical": "24241/24241 (100.00%)",
+    "nominal_iid_query_cp95_pct": [
+      99.98,
+      100.0
+    ],
+    "non_iid_warning": "Single-run 16-thread Markov stream; sequential queries are non-i.i.d. (not independent Bernoulli trials)."
+  },
+  "v13_16_isolated_campaigns": {
+    "independent_campaigns_R": 16,
+    "total_queries": 24000,
+    "query_level_legit_empirical": "22006/22006 (100.00%)",
+    "campaign_level_pass": "16/16",
+    "campaign_level_pass_cp95_pct": [
+      79.41,
+      100.0
+    ],
+    "cluster_bootstrap_pass_degenerate_at_boundary": true,
+    "episode_level_fault_events": 980,
+    "episode_level_recovery_events": 985,
+    "replay_blocked": "1413/1413",
+    "attack_attempt_detection": "1994/1994 (100.00%)",
+    "attack_attempt_cluster_boot95_pct": [
+      100.0,
+      100.0
+    ],
+    "attack_attempt_escape_rate_pct": 0.0,
+    "campaigns_zero_escape": "16/16",
+    "campaigns_with_at_least_one_escape": "0/16",
+    "campaign_escape_rate_pct": 0.0,
+    "campaign_zero_escape_cp95_pct": [
+      79.41,
+      100.0
+    ]
+  },
+  "raw_csv_sha256": "d8ed24c3c41c2641499216c6cf367165ed81dac33dfc6aa4480dbd6842010a8a"
+}

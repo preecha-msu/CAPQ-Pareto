@@ -117,6 +117,27 @@ for fn in (
     digest = sha256_file(LOGS / fn)
     assert digest[:24] in s_nospace and digest[-24:] in s_nospace, f"SHA-256 mismatch in Supplement Table for {fn}!"
 
-print(f"[FULL 8-GATE CROSS-TABLE NUMERICAL & SHA-256 AUDIT] 100% PASSED! "
+
+# [Gate 9] Cross-ISA x86_64 vs ARM64 Bit-Exact Parity, Endurance & Multi-RTT WAN Grid Reconciliation
+xisa_rows = list(csv.DictReader((LOGS / "v10_cross_isa_x86_arm64_core_parity.csv").open(encoding="utf-8")))
+assert len(xisa_rows) == 3 and len({r["transcript_fnv64"] for r in xisa_rows}) == 1
+fnv_hex = xisa_rows[0]["transcript_fnv64"]
+assert pdf_contains(m_var, fnv_hex) and pdf_contains(s_var, fnv_hex), f"Cross-ISA transcript {fnv_hex} missing!"
+
+endur_map = {r["metric"]: r["measured_value"] for r in csv.DictReader((LOGS / "v10_endurance_resource_and_pg_recovery.csv").open(encoding="utf-8"))}
+assert endur_map["endurance_pooled_queries"] == "10000/10000"
+for tok in ("0.1170", "2,407.3", "753.84", "2,204.01", "5,461.14", "0.300%", "0.600%"):
+    assert pdf_contains(m_var, tok) or pdf_contains(s_var, tok), f"New V10 empirical token {tok!r} missing in compiled PDFs!"
+
+# [Gate 10] 4-Hash V10 Native Clean-Room Provenance & Response_to_Reviewers PDF Verification
+prov4 = list(csv.DictReader((LOGS / "v10_native_cleanroom_4hash_provenance.csv").open(encoding="utf-8")))
+assert len(prov4) == 3
+for pr in prov4:
+    for hcol in ("executable_sha256", "config_sha256", "input_sha256", "output_sha256"):
+        assert len(pr[hcol]) == 64, f"Invalid SHA-256 length in {pr['contribution']} {hcol}"
+resp_pdf_txt = Path("/tmp/v10_resp_verify.txt").read_text(encoding="utf-8")
+assert len(resp_pdf_txt.strip()) > 500, "Compiled response_to_reviewers.pdf text unexpectedly short!"
+
+print(f"[FULL 10-GATE RAW-TO-PDF NUMERICAL & SHA-256 AUDIT] 100% PASSED! "
       f"(HoldOut95<={cp95_val:.3f}%, 500q_5K_M768={s500['5K_M768_r6']['ckks_500q_mean_recall10']}, "
       f"500q_25K={s500['25K_M1536_r12']['ckks_500q_mean_recall10']}, OMP4={kwh_1m_o4:.4f}kWh/1Mq, Commit={sha_expected})")

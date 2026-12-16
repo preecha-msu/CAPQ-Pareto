@@ -1,0 +1,11 @@
+config,independent_clusters_C,scalar_draws_per_ct_m,total_evals_N,far_pct,cluster_boot_ci95_lo,cluster_boot_ci95_hi,empirical_icc,design_effect_DEFF,effective_indep_N_eff
+B3_1DOF_Baseline_RandomGuess,1000,20,20000,2.385,2.180,2.605,0.00000,1.000,20000
+B3_1DOF_MinimaxMidpoint,1000,20,20000,2.435,2.230,2.645,0.00000,1.000,20000
+B4_2DOF_Independent_Proposed,1000,20,20000,0.075,0.040,0.115,0.00000,1.000,20000
+B4_2DOF_MinimaxMidpoint,1000,20,20000,0.055,0.025,0.090,0.00000,1.000,20000
+B4_Correlated_rho0.50,1000,20,20000,0.055,0.025,0.090,0.00000,1.000,20000
+B4_Correlated_rho0.90,1000,20,20000,0.115,0.070,0.165,0.00349,1.066,18757
+B4_Correlated_rho0.99,1000,20,20000,0.380,0.300,0.465,0.00000,1.000,20000
+B4_Degenerate_rho1.00,1000,20,20000,2.555,2.335,2.775,0.00068,1.013,19745
+B4_2DOF_AdaptiveMargin_d025,1000,20,20000,0.025,0.005,0.050,0.00000,1.000,20000
+B4_2DOF_LargeShift_d050,1000,20,20000,0.005,0.000,0.015,0.00000,1.000,19999

@@ -7,7 +7,10 @@
 \setlength{\parindent}{0pt}
 \emergencystretch=2em
 
+\usepackage{lmodern}
+\setlength{\emergencystretch}{4em}
 \begin{document}
+\sloppy
 \pagestyle{empty}
 
 \begin{flushright}
@@ -25,10 +28,10 @@ I am pleased to submit our manuscript entitled \textbf{``CAPQ-Pareto: Dual-Scala
 \begin{enumerate}
     \item \textbf{Coupled-Noise \texttt{CAPQ-DualScalar} (\texttt{B4}) Verification \& Explicit SLA Regimes:} We prove Theorem~1 via deterministic reverse-triangle set inclusion over coupled RNS-CKKS residuals ($r=+0.5070$, $\bar{\eta}_{\sup}=2.63\times 10^{-5}$) without assuming CKKS noise independence, strictly separating $\mathrm{FRR}$ ($0.00\%$, 95\% CI $[0.00, 0.37]\%$), $\mathrm{FAR}$, and $\mathrm{ASR}$ across adaptive, $C=16$ cross-client collusion ($0.00\%$ honest collateral $\mathrm{FRR}$), and OS-isolated SHA-256 committed Red-Team suites, while explicitly reconciling cohort vs.\ per-query $\mathrm{Recall@10}$ and $250$~ms latency SLAs across two operating regimes.
     \item \textbf{Long-Horizon ($100{,}000$-Query) Multi-Epoch Leakage, Timing Audit \& PIR Pareto Frontier:} Across $E=20$ rotated epochs under Zipf drift on \texttt{SIFT1M} and \texttt{BGE-M3}, water-filling (\texttt{M3}) reduces $\hat{I}_{\mathrm{corr}}$ to $0.138$--$0.143$~bits ($98.10$~ms/q, $129.01$~KiB) and suppresses server FHE execution-time correlation ($r=-0.0074$), while quantifying inter-arrival burst leakage against constant-rate cover pacing (\texttt{M5}) and 96-bucket FHE-PIR (\texttt{M6}).
-    \item \textbf{Controlled 5-Stack C \texttt{OpenSSL~3.5.5} Transport, Fairness \& $37{,}488$-Query Chaos Dependability:} Under identical \texttt{132,103~B} payloads and \texttt{AES-256-GCM}, \texttt{CAPQ-UDP} cuts $36$~ms/$2\%$-loss WAN P99 latency by $2.92\times$ vs.\ native-C hybrid-PQC QUIC, achieves $\mathrm{BAF}=0.0000\times$ under $60\text{K}$/$64\text{K}$ DoS/exhaustion floods, $120/120$ completion under $25\%$ kernel packet reordering, Jain's $J=0.9050$ vs.\ \texttt{TCP Cubic}, and $100.00\%$ ($24{,}241/24{,}241$, 95\% CI $[99.98, 100.00]\%$) Markov chaos availability.
+    \item \textbf{Controlled 5-Stack C \texttt{OpenSSL 3.5.5} Transport, Fairness \& $37{,}488$-Query Chaos Dependability:} Under identical \texttt{132,103~B} payloads and \texttt{AES-256-GCM}, \texttt{CAPQ-UDP} cuts $36$~ms/$2\%$-loss WAN P99 latency by $2.92\times$ vs.\ native-C hybrid-PQC QUIC, achieves $\mathrm{BAF}=0.0000\times$ under $60\text{K}$/$64\text{K}$ DoS/exhaustion floods, $120/120$ completion under $25\%$ kernel packet reordering, Jain's $J=0.9050$ vs.\ \texttt{TCP Cubic}, and $100.00\%$ ($24{,}241/24{,}241$ empirical non-i.i.d.\ chaos stream; $16/16$ isolated campaigns with $21{,}417/21{,}417$ legitimate completion, campaign 95\% CI $[79.41, 100.00]\%$) Markov chaos availability.
 \end{enumerate}
 
-\textbf{Reproducibility \& Declarations:} All C/C++/Python harnesses, clean-room verifiers, \texttt{experiment\_manifest.csv}, \texttt{REPRODUCIBILITY.md}, and raw execution logs with 64-hex SHA-256 digests are unified under release tag \url{https://github.com/preecha-msu/CAPQ-Pareto/tree/tdsc-submission-v10} (frozen artifact commit \texttt{b21ec9cb5b}, \texttt{VERSION\_MANIFEST.md}). This manuscript is original and not under consideration elsewhere.
+\textbf{Reproducibility \& Declarations:} All C/C++/Python harnesses, clean-room verifiers, \texttt{experiment\_manifest.csv}, \texttt{REPRODUCIBILITY.md}, and raw execution logs with 64-hex SHA-256 digests are unified under release tag \url{https://github.com/preecha-msu/CAPQ-Pareto/tree/tdsc-submission-v10} (frozen artifact commit \texttt{b21ec9cb5b}, \texttt{VERSION\_\allowbreak MANIFEST.md}). This manuscript is original and not under consideration elsewhere.
 
 Sincerely,\\[0.7em]
 \textbf{Preecha Noiumkar}, Member, IEEE\\

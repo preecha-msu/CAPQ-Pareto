@@ -1,0 +1,46 @@
+{
+  "1_rlwe_subhybrids": {
+    "subhybrids_per_query": 3,
+    "total_hybrids": "3*Q",
+    "cpp_params": [
+      {
+        "file": "run_v10_disjoint_holdout_2000ct_openfhe.cpp",
+        "depth": 2,
+        "scale_bits": 30,
+        "first_bits": 50,
+        "chain_bits": 140
+      },
+      {
+        "file": "run_v10_independent_2000ct_b0_b3_b4_audit.cpp",
+        "depth": 2,
+        "scale_bits": 30,
+        "first_bits": 50,
+        "chain_bits": 140
+      },
+      {
+        "file": "run_v9_casb_1000trials.cpp",
+        "depth": 2,
+        "scale_bits": 30,
+        "first_bits": 50,
+        "chain_bits": 140
+      }
+    ]
+  },
+  "2_domain_separation": {
+    "scoped_cross_accept": false,
+    "counterexample_unscoped_cross_accept": false
+  },
+  "3_rejection_sampling": {
+    "chi2_rejection_sampling_df9": 5.1704,
+    "counterexample_modulo_bias_chi2_df9": 40.1564
+  },
+  "4_5_6_feedback_and_transcript": {
+    "Q": 400,
+    "silent_retx": 0,
+    "silent_pool_resets": 0,
+    "silent_leak_obs": 0,
+    "reactive_retx": 80,
+    "reactive_pool_resets": 80,
+    "reactive_leak_obs": 80
+  }
+}
