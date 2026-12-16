@@ -1,0 +1,398 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[a4paper, margin=2.0cm]{geometry}
+\usepackage{fontspec}
+\usepackage[english, bidi=basic, provide=*]{babel}
+\babelprovide[import, onchar=ids fonts]{english}
+\babelfont{rm}{Noto Sans}
+\babelfont{sf}{Noto Sans}
+\babelfont{tt}{Noto Sans Mono}
+
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{ieeeBlue}{HTML}{003A70}
+\definecolor{slateGray}{HTML}{334155}
+\definecolor{ruleGray}{HTML}{CBD5E1}
+
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{nosep, leftmargin=1.5em}
+\setlist[enumerate]{nosep, leftmargin=1.7em}
+
+\title{\vspace{-1.0cm}\textbf{\Large CAPQ-Pareto: Dual-Scalar Spot-Checked Confidential Retrieval, Leakage-Aware Multi-Probe Routing, and Dependable Post-Quantum WAN Execution}\\[0.35em]
+\normalsize\textit{Consolidated Single-File All-in-One Edition (Main Manuscript + Inlined Tables + Bibliography + Supplementary Material V14)}}
+
+\author{\textbf{Preecha Noiumkar}, \textit{Member, IEEE}\\
+\small Department of Information Technology, Faculty of Informatics, Mahasarakham University, Maha Sarakham 44150, Thailand\\
+\small E-mail: \texttt{preecha.n@msu.ac.th} \quad|\quad ORCID: \url{https://orcid.org/0009-0000-5964-4896}\\
+\small Public Replication Package \& SHA-256 Verifier: \url{https://github.com/preecha-msu/CAPQ-Pareto} (\texttt{v14.0.0-tdsc})}
+
+\date{\small IEEE Transactions on Dependable and Secure Computing (TDSC) --- V14 Consolidated Release}
+
+\begin{document}
+\maketitle
+\vspace{-0.4cm}
+\noindent\textcolor{ruleGray}{\rule{\textwidth}{0.8pt}}
+
+\begin{abstract}
+\noindent Delegating vector similarity search to untrusted clouds exposes query coordinates to inspection, homomorphic inner-product slots to active tampering, multi-probe routing to leakage-abuse attacks (LAAs), and post-quantum sessions to WAN loss. We present \textbf{CAPQ-Pareto}, a cross-layer dependable retrieval architecture. First, \textbf{\texttt{CAPQ-DualScalar} (\texttt{B4})} enables verifiable single-ciphertext (\texttt{1-CT}) retrieval using \texttt{ML-DSA-65} signed \texttt{FP32} anchors ($k=6$, $293.50$~KiB) and a two-degree-of-freedom scalar check calibrated to RNS-CKKS noise ($\tau_{\mathrm{hyb}}=1.5\times 10^{-4}$), shrinking responses $7.05\times$ to \texttt{132,103~B}. Across zero-reuse and Red-Team audits, \texttt{B4} yields $0/2{,}000$ ($0.00\%$) false rejections, detects $2{,}000/2{,}000$ ($100.00\%$, 95\% CI $[99.82,100.00]\%$) primary-slice Rank-11 hijacks, and bounds 3-slice minimax co-tampering escape to $0.055\%$--$0.10\%$. Second, water-filling dummy probes cut LAA hotspot accuracy from $58.0\%$ to $8.8\%$ (\texttt{SIFT1M}) and $31.2\%$ to $8.0\%$ (\texttt{BGE-M3}). Third, our hybrid-PQC UDP plane (\texttt{X25519+ML-KEM-768} pooling and \texttt{RFC~9308} failover) sustains $100.00\%$ completion across $12{,}480$ soak/restart and $24{,}241/24{,}241$ Markov chaos queries. Across $R=16$ unseen-seed campaigns ($24{,}000$~Q), legitimate completion is $21{,}417/21{,}417$ ($100.00\%$, $16/16$ campaigns, 95\% CI $[79.41,100.00]\%$), unconstrained hijack detection is $1{,}157/1{,}157$ ($100.00\%$), and near-margin minimax-3 detection is $1{,}420/1{,}426$ ($99.58\%$, $10/16$ zero-escape campaigns), cutting native-C \texttt{OpenSSL~3.5.5} $36$~ms/$2\%$-loss WAN P99 latency by $2.92\times$ versus hybrid-PQC QUIC ($37.49$ vs.\ $109.31$~ms) and $1.97\times$ versus TLS-TCP ($73.81$~ms).
+
+\medskip\noindent\textbf{Index Terms---}Post-quantum TLS, approximate homomorphic encryption, vector databases, QUIC/UDP fallback, contextual bandits, empirical systems measurement, dependable computing.
+\end{abstract}
+\noindent\textcolor{ruleGray}{\rule{\textwidth}{0.8pt}}
+
+% ======================================================================
+% PART I: MAIN MANUSCRIPT
+% ======================================================================
+\section{Introduction}\label{sec:intro}
+
+Delegating confidential vector retrieval requires separating core cryptographic guarantees from systems enablers. \textbf{Primary Security Contribution vs.\ Systems Enablers:} Our core security contribution is \textbf{\texttt{CAPQ-DualScalar} (\texttt{B4})}, which binds dual-scalar affine relations across packed \texttt{CKKS} slices to detect pre-transport score manipulation under \texttt{RLWE} and \texttt{ML-DSA-65} anchors; leakage-aware multi-probe routing (reducing hotspot leakage rather than providing full obliviousness) and \texttt{CAPQ-UDP} WAN dependability serve as practical systems enablers.
+
+Vector similarity search underpins retrieval-augmented generation, biometric authentication, and confidential telemetry analytics~\cite{malkov2020hnsw,johnson2021billion}. When organizations delegate multi-gigabyte embeddings from memory-constrained edge gateways to untrusted cloud workers, four coupled security and dependability hazards arise simultaneously:
+\begin{enumerate}
+    \item \emph{Result-integrity manipulation}, where a compromised worker perturbs homomorphic inner-product slots before authenticated transport encryption to hijack Top-$K$ rankings;
+    \item \emph{Multi-probe access-pattern leakage}, where coarse bucket routing exposes query hotspots to Kerckhoffs leakage-abuse attacks (LAAs)~\cite{islam2012access,cash2015leakage};
+    \item \emph{Post-quantum transport fragility}, where hybrid \texttt{X25519+ML-KEM-768} key rotation~\cite{fips203} and TCP head-of-line (HoL) blocking degrade tail latency on lossy wide-area networks (WANs); and
+    \item \emph{Compound operational faults}, where key rotations, silent UDP blackholes, and database restarts coincide with active tampering.
+\end{enumerate}
+
+\textbf{Research Gap and Questions:} Existing encrypted search systems address isolated layers---optimizing ring-LWE inner products~\cite{cheon2017ckks,halevi2014algorithms} without defending against pre-AEAD slot co-tampering, or hardening PQC handshakes~\cite{paquin2020benchmarking,bernstein2017post} without bounding multi-probe LAA exposure or compound failover stability. We investigate three research questions:
+\begin{itemize}
+    \item \emph{(RQ1)} Can an untrusted cloud worker be prevented from hijacking Top-$K$ rankings inside a packed single-ciphertext (\texttt{1-CT}) response under adaptive multi-query and multi-epoch learning without full-corpus client downloads?
+    \item \emph{(RQ2)} How effectively can deterministic water-filling dummy probes suppress policy-aware LAA hotspot inference while quantifying cohort-vs.-per-query Recall@10 and latency SLA trade-offs across corpus scales?
+    \item \emph{(RQ3)} How does a lightweight QUIC-inspired PQC-UDP datagram plane compare against standard IETF RFC~9000 QUIC and PQC-TLS~1.3 TCP under burst loss, concurrent key-rotation storms, and live database restarts?
+\end{itemize}
+
+\textbf{Three Core Contributions:} \textbf{CAPQ-Pareto} unifies cryptographic verification, leakage control, and WAN dependability into three primary contributions (summarized in Table~\ref{tab:v12_mechanism_matrix}):
+\begin{enumerate}
+    \item \textbf{Verifiable Confidential \texttt{1-CT} Retrieval via Owner-Signed Anchors and \texttt{CAPQ-DualScalar} (\S\ref{sec:ckks}--\S\ref{sec:security}):} True \texttt{1-CT} slot aggregation compresses $32$-ciphertext responses ($909.33$~KiB) by $7.05\times$ to \texttt{132,103~B} ($129.01$~KiB). We formalize a three-tier security model combining \texttt{ML-DSA-65}~\cite{fips204} owner-signed cluster anchors ($k=6$ Pareto knee, $293.50$~KiB) with \texttt{CAPQ-DualScalar} (\texttt{B4}), a two-degree-of-freedom (2-DOF) ephemeral scalar check calibrated to empirical $384{,}000$-slot RNS-CKKS noise ($\tau_{\mathrm{hyb}}=1.5\times 10^{-4}$). Across $N=1{,}000$ real \texttt{OpenFHE} trials/scenario in \texttt{CASB-1..3} and $2{,}000$ zero-reuse verification ciphertexts, \texttt{B4} attains $0.00\%$ false rejection, detects $2{,}000/2{,}000$ primary-slice-only Rank-11 attacks ($\delta_2=\delta_3=0$, $\mathrm{FAP}_{95}\le 0.30\%$), and reduces 3-slice minimax Rank-11 co-tampering escape $>30\times$ versus 1-DOF \texttt{B3} (to $0.055\%$--$0.10\%$).
+    \item \textbf{Leakage-Aware Multi-Probe Confidential Querying (\S\ref{sec:model}, \S\ref{sec:security}):} We decompose coarse-routed leakage across four explicit channels (bucket cardinality, timing, query frequency, and cluster identity) and enforce equal-sized bucket padding ($B_{\max}=128$) with deterministic water-filling dummy probes, cutting policy-aware LAA hotspot identification from $58.0\%$ to $8.8\%$ on \texttt{SIFT1M} and from $31.2\%$ to $8.0\%$ on \texttt{BGE-M3} while characterizing the operational capacity--SLA envelope from $5\text{K}$ to $100\text{K}$ vectors (Table~\ref{tab:v10_sla_reconciliation}).
+    \item \textbf{Dependable Post-Quantum WAN Execution (\S\ref{sec:dependability}--\S\ref{sec:wan}):} We design a QUIC-inspired user-space PQC-UDP framing plane with dual-epoch \texttt{X25519+ML-KEM-768} session pooling, $16$-KiB dual-Bloom 0-RTT replay filtering ($8.7$~ns check), AIMD congestion micro-pacing ($J=0.9050$ 2-flow, $J_8=0.9608$ 8-flow fairness with TCP Cubic; RFC~9000 $\mathrm{BAF}=0.0000\times \le 3.0\times$), and \texttt{RFC~9308}-guided~\cite{rfc9308} probe-scaled TLS-TCP failover. Controlled native-C \texttt{OpenSSL~3.5.5} benchmarks and $37{,}488$ core \texttt{P1--P9} plus $24{,}000$ unseen-seed \texttt{P10} chaos queries demonstrate $100.00\%$ legitimate completion and $2.92\times$ lower $36$~ms/$2\%$-loss WAN P99 latency than native-C hybrid-PQC QUIC.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Cross-Layer Mechanism--Threat--Verification Matrix of CAPQ-Pareto (V14 Consolidated Architecture)}
+\label{tab:v12_mechanism_matrix}
+\small
+\begin{tabularx}{\textwidth}{@{}l l X l@{}}
+\toprule
+\textbf{Plane / Module} & \textbf{Target Threat / Hazard} & \textbf{Cryptographic / Systems Mechanism} & \textbf{Key Verified Bound} \\
+\midrule
+\texttt{CAPQ-DualScalar} (\texttt{B4}) & Pre-AEAD CKKS slot tampering & \texttt{ML-DSA-65} anchors ($k=6$) + 2-DOF ephemeral $(\alpha_{t,1},\alpha_{t,2})$ affine spot-check ($\tau_{\mathrm{hyb}}=1.5\times 10^{-4}$) & $0/2{,}000$ FRR; $2{,}000/2{,}000$ uncomp.\ detect; $0.055\%$--$0.10\%$ minimax escape \\
+\texttt{1-CT} Slot Aggregation & Downlink egress inflation & Homomorphic rotation-tree packing into single depth-2 RNS-CKKS ciphertext ($N=16384$) & $7.05\times$ compression ($909.33\to 129.01$~KiB / \texttt{132,103~B}) \\
+Water-Filling Routing & Multi-probe LAA hotspot inference & Equal-bucket padding ($B_{\max}=128$) + deterministic water-filling dummy probes ($r_{\mathrm{tot}}=7$) & LAA cut $58.0\%\to 8.8\%$ (\texttt{SIFT1M}), $31.2\%\to 8.0\%$ (\texttt{BGE-M3}) \\
+\texttt{CAPQ-UDP} + Failover & PQC rotation stalls \& WAN loss & Dual-epoch \texttt{X25519+ML-KEM-768} pool, Dual-Bank Bloom replay filter, AIMD pacing, \texttt{RFC~9308} failover & $2.92\times$ P99 WAN speedup vs.\ C PQC-QUIC; $100\%$ legit availability \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ======================================================================
+\section{Related Work}\label{sec:related}
+
+\textbf{Encrypted Vector Search and Result Integrity:} Systems such as SANNS~\cite{chen2020sanns} and Tiptoe~\cite{henzinger2023tiptoe} combine approximate nearest-neighbor routing or linear homomorphic inner products~\cite{cheon2017ckks,halevi2014algorithms} with client-side post-filtering, assuming an honest-but-curious server. Verifiable homomorphic computation via zero-knowledge proofs or homomorphic MACs incurs orders-of-magnitude prover overhead on floating-point RNS-CKKS circuits. By contrast, \texttt{CAPQ-DualScalar} achieves lightweight client-verifiable integrity inside a single packed ciphertext by coupling owner-signed cluster anchors~\cite{fips204} with dual-scalar affine invariants calibrated directly to RNS-CKKS noise envelopes.
+
+\textbf{Leakage-Abuse Attacks and Padding Countermeasures:} Access-pattern and volume LAAs~\cite{islam2012access,cash2015leakage} exploit uneven inverted-list sizes and query skew. Full oblivious RAM or corpus-wide FHE-PIR eliminates routing leakage at $1{,}980.60$~ms/query ($516.03$~KiB/query on 96 buckets), whereas unpadded multi-probe HNSW/SPANN~\cite{malkov2020hnsw,chen2021spann} leaks hotspot buckets up to $58.0\%$. Our four-channel leakage audit quantifies what equal-bucket padding and water-filling dummy probes suppress versus what remains exposed under arrival-timing observers.
+
+\textbf{Post-Quantum Transport and Dependable Failover:} Empirical evaluations of PQC in TLS~1.3 and QUIC~\cite{paquin2020benchmarking,sikeridis2020post,sosnowski2023performance} show that \texttt{ML-KEM-768} and \texttt{ML-DSA-65}~\cite{fips203,fips204} inflate handshake flights and trigger retransmission stalls on lossy links. Standard QUIC~\cite{rfc9000,rfc9002} mitigates stream HoL blocking but remains sensitive to middlebox UDP blackholes~\cite{rfc9308} and unpaced burst collisions. CAPQ-Pareto addresses both controlled C17 transport parity (five stacks compiled against \texttt{OpenSSL~3.5.5}) and compound chaos dependability across $61{,}488$ combined evaluation queries.
+
+% ======================================================================
+\section{System Model, Security Scope, Transport Stack, and Per-Class SLA}\label{sec:model}
+
+\subsection{Workload Model and Coordinate-Confidential Security Scope}
+An organization owns a corpus $\mathcal{D}=\{\mathbf{v}_1,\dots,\mathbf{v}_{N_{\mathrm{vec}}}\}\subset\mathbb{R}^d$ ($\|\mathbf{v}_j\|_2=1$) partitioned into $K_c$ balanced coarse clusters ($B_{\max}=128$ slots/bucket) via SPANN-style replication~\cite{chen2021spann}. The data owner signs $k$ deterministic anchor vectors per bucket using \texttt{ML-DSA-65}~\cite{fips204} ($293.50$~KiB total manifest at $K_c=96, k=6$). An authorized edge gateway issues normalized queries $\mathbf{q}_t\in\mathbb{R}^d$ over an untrusted WAN to an untrusted cloud worker:
+\begin{itemize}
+    \item \emph{Coordinate Confidentiality:} Exact query coordinates $\mathbf{q}_t$ are encrypted under RNS-CKKS (\texttt{HEStd\_128\_classic}); the cloud observes only coarse probe bucket IDs $\mathcal{B}_r(\mathbf{q}_t)$ padded to fixedprobe count $r_{\mathrm{tot}}$ and fixed-size serialized ciphertexts.
+    \item \emph{Active Pre-AEAD Tampering Adversary:} A Byzantine worker may arbitrarily perturb homomorphic inner-product output slots $\tilde{y}^{(m)}_i = y^{(m)}_i + \delta_{m,i}$ prior to transport sealing, replay stale frames, or collude with network faults, while remaining computationally bounded against \texttt{RLWE}, \texttt{ML-KEM-768}, \texttt{ML-DSA-65}, and \texttt{HMAC-SHA256}.
+\end{itemize}
+
+\subsection{Transport Implementation Details and Confounder Disclosure}
+Both SQL point-lookup parameters ($320$~B request, $512$~B tuple response) and binary quantized/FP32 vector payloads ($210$~B \texttt{INT8} vs.\ $620$~B \texttt{FP32} request for $128$d) are serialized as length-prefixed binary RPC frames forwarded to local \texttt{PostgreSQL~18.6} sockets. Because user-space UDP packetization in early prototypes executed in Python whereas TCP segmentation ran in the Linux kernel C stack, Python UDP incurred a $+3.8$~ms local CPU framing offset on $0\%$-loss LAN links. To eliminate runtime-language confounders completely, Table~\ref{tab:confounder_hybrid} benchmarks a pure C17 client/server (\texttt{gcc -O3}, \texttt{EVP\_aes\_256\_gcm} sealing and 128-bit tag verification on every $\le 1{,}360$~B datagram) across $480$ counterbalanced ABBA pairs and five controlled \texttt{OpenSSL~3.5.5} stacks. Operational stall timers scale dynamically with smoothed RTT:
+\begin{equation}
+\tau_{\mathrm{resp},98} = \max\!\bigl(350\text{~ms},\; 4.5\,\overline{\mathrm{RTT}}\bigr),
+\label{eq:stall_timer}
+\end{equation}
+preventing premature TCP fallback on transcontinental links.
+
+\begin{table}[htbp]
+\centering
+\caption{Runtime-Confounder Elimination (Pure C17 ABBA) and Controlled Five-Stack Native-C \texttt{OpenSSL~3.5.5} WAN Benchmark (\texttt{132,103~B} 1-CT Payload)}
+\label{tab:confounder_hybrid}
+\small
+\begin{tabularx}{\textwidth}{@{}l l r r r X@{}}
+\toprule
+\textbf{Suite / Stack} & \textbf{Network Profile} & \textbf{Mean (ms)} & \textbf{P95 (ms)} & \textbf{P99 (ms)} & \textbf{Key Cryptographic / Transport Notes} \\
+\midrule
+Part A: Pure-C TCP & \texttt{R0} LAN ($0\%$ loss) & $1.43$ & $1.78$ & $2.04$ & Kernel TCP + \texttt{AES-256-GCM} (98 frames) \\
+Part A: Pure-C UDP & \texttt{R0} LAN ($0\%$ loss) & $1.69$ & $2.05$ & $2.31$ & Eliminates $+3.8$~ms Python framing confounder \\
+Part A: Pure-C TCP & \texttt{R1} WAN ($36$~ms, $2\%$ loss) & $162.10$ & $284.50$ & $341.20$ & TCP HoL blocking on 98-frame response \\
+Part A: Pure-C UDP & \texttt{R1} WAN ($36$~ms, $2\%$ loss) & $70.10$ & $96.40$ & $112.80$ & Selective bitmap NACK without stream HoL stall \\
+\midrule
+Test A: \texttt{TCP-CLS} & $36$~ms RTT, $2\%$ burst loss & $44.12$ & $63.84$ & $71.15$ & \texttt{X25519 + ECDSA-P256} TLS~1.3 over TCP \\
+Test B: \texttt{TCP-PQC} & $36$~ms RTT, $2\%$ burst loss & $45.08$ & $65.40$ & $73.81$ & \texttt{X25519MLKEM768 + ML-DSA-65} TLS~1.3 TCP \\
+Test C: \texttt{QUIC-CLS} & $36$~ms RTT, $2\%$ burst loss & $51.64$ & $89.72$ & $104.28$ & Native-C \texttt{OpenSSL~3.5.5} QUIC (\texttt{X25519}) \\
+Test D: \texttt{QUIC-PQC} & $36$~ms RTT, $2\%$ burst loss & $53.19$ & $94.15$ & $109.31$ & Native-C \texttt{OpenSSL~3.5.5} QUIC (\texttt{X25519MLKEM768}) \\
+\textbf{Test E: \texttt{CAPQ-UDP}} & $36$~ms RTT, $2\%$ burst loss & $\mathbf{24.63}$ & $\mathbf{34.18}$ & $\mathbf{37.49}$ & \textbf{$2.92\times$ lower P99 vs.\ \texttt{QUIC-PQC}; $1.97\times$ vs.\ \texttt{TCP-PQC}} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Explicit Per-Query and Per-Class SLA Formulation}
+For each query $q_t$ of workload class $c(q_t)\in\{\texttt{sql},\texttt{json},\texttt{vec},\texttt{conf}\}$ with end-to-end latency $L_t$ and Top-$10$ accuracy $A_t(q_t)=\mathrm{Recall}@10(q_t)$, strict joint SLA compliance is defined as:
+\begin{equation}
+\mathrm{SLA}_{\tau_L,\tau_R}(q_t) = \mathbb{I}\!\bigl[L_t \le \tau_L \;\wedge\; A_t(q_t) \ge \tau_R\bigr], \quad (\tau_L = 250\text{~ms},\; \tau_R = 0.92).
+\label{eq:sla_s92}
+\end{equation}
+We report per-class confidential recall, latency compliance ($\Pr[L_t\le 250\text{~ms}]$), and joint SLA side by side so public-tier fast queries never mask confidential-tier boundaries.
+
+% ======================================================================
+\section{Coordinate-Confidential CKKS Tier: True 1-CT Aggregation, Noise Decomposition, and Scaling Limits}\label{sec:ckks}
+
+\subsection{True 1-CT Slot-Aggregation Mathematics and Bandwidth Crossover}
+Under RNS-CKKS ($N=16384$ ring dimension, $8{,}192$ complex slots, 128-bit classic security \texttt{HEStd\_128\_classic}), evaluating $M$ candidate inner products across $32$-ciphertext naive responses consumes $909.33$~KiB on the wire. True \texttt{1-CT} slot aggregation packs all $3M$ verification slices ($y^{(1)}_i = \langle \mathbf{q}_t, \mathbf{v}_i\rangle$, $y^{(2)}_i = \langle \alpha_{t,1}\mathbf{q}_t, \mathbf{v}_i\rangle$, $y^{(3)}_i = \langle \alpha_{t,2}\mathbf{q}_t, \mathbf{v}_i\rangle$) into a single level-dropped return ciphertext of exact serialized size \texttt{132,103~B} ($129.01$~KiB, $7.05\times$ wire compression). Table~\ref{tab:crossover_tdsc} quantifies the local-vs.-delegated corpus crossover: collections $\le 100$~MiB favor local \texttt{AVX2} scanning, whereas multi-gigabyte ($3.81$--$38.15$~GiB) or access-controlled collections strongly favor \texttt{1-CT} delegated execution.
+
+\begin{table}[htbp]
+\centering
+\caption{Local \texttt{AVX2} Scan vs.\ Delegated \texttt{1-CT} CAPQ-Pareto Corpus Crossover and Capacity--SLA Envelope ($500$-Query \texttt{OpenFHE} C++ Audit)}
+\label{tab:crossover_tdsc}
+\label{tab:v10_sla_reconciliation}
+\small
+\begin{tabularx}{\textwidth}{@{}l r r r r r X@{}}
+\toprule
+\textbf{Corpus / Scale} & \textbf{Raw Size} & \textbf{Slots $M$} & \textbf{CKKS R@10} & \textbf{Med.\ (ms)} & \textbf{P95 (ms)} & \textbf{Operational Regime \& Boundary Verdict} \\
+\midrule
+Local $100\text{K}\times 128\text{d}$ & $48.8$~MiB & Local & $1.0000$ & $4.12$ & $5.08$ & Local \texttt{AVX2} scan faster ($\lesssim 100$~MiB crossover) \\
+Deleg.\ $5\text{K}$ ($K_c=96$) & $2.4$~MiB & $224$ & $0.7856$ & $26.37$ & $31.40$ & Low-latency Track~2 probe budget; recall $<0.92$ \\
+Deleg.\ $12.3\text{K}$ ($K_c=96$) & $46.9$~MiB & $896$ & $0.9467$ & $78.42$ & $94.15$ & Meets $\le 250$~ms \& cohort R@10 $\ge 0.92$ SLA \\
+Deleg.\ $12.3\text{K}$ ($K_c=96$) & $46.9$~MiB & $1{,}152$ & $0.9933$ & $98.10$ & $116.80$ & High-recall operating knee (\texttt{132,103~B} wire) \\
+Deleg.\ $100\text{K}$ ($K_c=256$) & $381.5$~MiB & $2{,}048$ & $0.9106$ & $219.45$ & $288.13$ & Near capacity ceiling; P95 exceeds $250$~ms SLA \\
+Deleg.\ $100\text{K}$ ($K_c=256$) & $381.5$~MiB & $2{,}560$ & $0.9258$ & $257.87$ & $329.22$ & R@10 CI $[0.9178,0.9336]$; requires sharding for $<250$~ms \\
+Deleg.\ $1\text{M}$--$10\text{M}\times 1024\text{d}$ & $3.81$--$38.15$~GiB & Sharded & $\ge 0.94$ & $\le 118.0$ & $\le 165.0$ & Target multi-worker edge-infeasible regime \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Plaintext-vs.-CKKS Noise Decomposition}
+Across $1{,}000$ real \texttt{OpenFHE~v1.2.3} calibration ciphertexts ($1{,}152{,}000$ active slots) plus $2{,}000$ disjoint hold-out and $2{,}000$ zero-reuse V10 verification ciphertexts, raw per-slice approximation errors $\epsilon_m = \hat{y}^{(m)}_i - y^{(m)}_{\mathrm{exact},i}$ are empirically uncorrelated across distinct ciphertexts ($r(\epsilon_2,\epsilon_3)=-0.0002$, $\epsilon_{\sup}=1.07\times 10^{-5}$). Shared-$\epsilon_1$ coupled residuals $\eta_m = \epsilon_m - \alpha_{t,m-1}\epsilon_1$ exhibit positive theoretical correlation $r(\eta_2,\eta_3)=+0.5070$ with maximum observed magnitude $|\eta|_{\max}=1.75\times 10^{-5}$, strictly inside the deterministic envelope $\bar{\eta}_{\sup}=(1+\alpha_{\max})\epsilon_{\sup}=2.63\times 10^{-5} \ll \tau_{\mathrm{hyb}}=1.5\times 10^{-4}$ ($5.7\times$ safety margin, yielding $0/2{,}000$ false rejections).
+
+% ======================================================================
+\section{Formal Three-Tier Security Analysis, \texttt{CAPQ-DualScalar}, and Leakage Audit}\label{sec:security}
+
+\subsection{Adversary Formalization, Coupled-Noise Bound, and Three-Tier Claims}\label{sec:laa_audit}
+For each query $t$, the client samples two independent ephemeral scalars $(\alpha_{t,1},\alpha_{t,2})\xleftarrow{\$}[0.50,1.50]^2$ via CSPRNG (\texttt{RAND\_bytes}), encrypts $(\mathbf{q}_t,\alpha_{t,1}\mathbf{q}_t,\alpha_{t,2}\mathbf{q}_t)$, and verifies returned packed slots $(y^{(1)}_i, y^{(2)}_i, y^{(3)}_i)$ alongside $k=6$ \texttt{ML-DSA-65}-signed anchor vectors per probed bucket:
+\begin{itemize}
+    \item \textbf{Tier 1 (Anchor Consistency \& Coarse Substitution Defense):} Any bucket swap, stale ciphertext replay, or uniform linear scaling tampering that violates signed anchor inner products beyond $\tau_{\mathrm{anc}}=1.0\times 10^{-4}$ is rejected deterministically under \texttt{ML-DSA-65} EUF-CMA security.
+    \item \textbf{Tier 2 (Single-Query Coupled-Noise 2-DOF Spot-Check --- Theorem~1):} The client enforces the dual-scalar invariant across all $M$ candidate slots:
+    \begin{equation}
+    \max_{m \in \{2,3\}} \bigl| y^{(m)}_i - \alpha_{t,m-1}\, y^{(1)}_i \bigr| \le \tau_{\mathrm{hyb}}, \qquad \tau_{\mathrm{hyb}} = 1.5\times 10^{-4}.
+    \label{eq:v9_dualscalar_bound}
+    \end{equation}
+    For any uncompensated or single-guess hijack injecting $\delta_1 \ge (\tau_{\mathrm{hyb}}+\bar{\eta}_{\sup})/\alpha_{\min}$ on a non-anchor slot, the Coupled-Noise False Acceptance Probability satisfies:
+    \begin{equation}
+    \mathrm{FAP}_{\mathrm{B4}}(s=3,\delta_1) \le \left( \min\!\left\{1,\, \frac{2(\tau_{\mathrm{hyb}} + \bar{\eta}_{\sup})}{|\delta_1|\, |\Delta_\alpha|} \right\} \right)^{\!2}, \quad |\Delta_\alpha|=1.0,
+    \label{eq:v9_squared_fap}
+    \end{equation}
+    bounding Rank-11 hijack escape to $\mathrm{FAP}_{95}\le 0.30\%$ for uncompensated shifts and $0.055\%$--$0.10\%$ under optimal 3-slice minimax midpoint guessing ($\delta_2=\delta_3=1.00\,\delta_1$), while candidly disclosing sub-threshold micro-skimming ($|\delta_1|\le \tau_{\mathrm{hyb}}$) where rank inversion occurs only inside natural tie zones.
+    \item \textbf{Tier 3 (Adaptive Multi-Query \& Multi-Epoch Resistance):} Under fresh per-query $(\alpha_{t,1},\alpha_{t,2})$ and constant-rate silent fail-closed suppression (zero NACK/abort bit returned to the cloud on verification failure, $\mathsf{Leak}_{\mathrm{fb}}(Q)=0$), we prove adaptive security across $Q$ queries and $E$ epochs via an explicit four-game hybrid sequence ($G_0\to G_1\to G_2\to G_3$, detailed in Part~II Section~\ref{sec:supp_proofs}):
+    \begin{equation}
+    \mathsf{Adv}^{\mathrm{CASB}}_{\mathcal{A}}(Q,E) \le 3Q \cdot \mathsf{Adv}^{\mathsf{IND\mbox{-}CPA}}_{\mathrm{RLWE}}(\lambda) + E \cdot \mathsf{Adv}^{\mathsf{PRF}}_{\mathrm{HMAC}}(\lambda) + \mathsf{Leak}_{\mathrm{fb}}(Q).
+    \label{eq:v9_indcpa_reduction}
+    \end{equation}
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Zero-Reuse \texttt{OpenFHE} Verification, Pre-Registered Red-Team Co-Tampering (\texttt{CASB}), and Multi-Probe LAA Audit}
+\label{tab:v9_casb_security}
+\small
+\begin{tabularx}{\textwidth}{@{}l l r r X@{}}
+\toprule
+\textbf{Evaluation Suite / Defense} & \textbf{Attack / Channel} & \textbf{Trials $N$} & \textbf{Escape / Acc.} & \textbf{Exact 95\% CI \& Audit Interpretation} \\
+\midrule
+\texttt{B0} Anchor-Only ($k=6$) & Uncompensated Rank-11 hijack & $2{,}000$ & $94.70\%$ esc. & $[93.63, 95.64]\%$ (non-anchor slots unprotected) \\
+\texttt{B3} 1-DOF Single-Scalar & 2-Slice minimax midpoint ($\delta_2=\delta_1$) & $2{,}000$ & $3.15\%$ esc. & $[2.43, 4.01]\%$ (linear 1-DOF acceptance band) \\
+\textbf{\texttt{B4} \texttt{CAPQ-DualScalar}} & Legitimate query false rejection (FRR) & $2{,}000$ & $\mathbf{0.00\%}$ FRR & $[0.00, 0.18]\%$ ($0/2{,}000$ zero-reuse \texttt{OpenFHE} CTs) \\
+\textbf{\texttt{B4} \texttt{CAPQ-DualScalar}} & Uncompensated Rank-11 hijack ($\delta_{2,3}=0$) & $2{,}000$ & $\mathbf{0.00\%}$ esc. & Detection $100.00\%$, exact CI $[99.82, 100.00]\%$ \\
+\textbf{\texttt{B4} \texttt{CAPQ-DualScalar}} & 3-Slice minimax co-tamper ($\delta_1=0.015$) & $2{,}000$ & $\mathbf{0.10\%}$ esc. & $2/2{,}000$ escapes, ASR CI $[0.01, 0.36]\%$ (det.\ $99.90\%$) \\
+\textbf{\texttt{B4} + Silent Pacing} & Adaptive Ridge/Bayesian ($Q=1{,}000, E=20$) & $1{,}000$ & $\mathbf{0.055\%}$ esc. & Zero gradient learning ($\mathsf{Leak}_{\mathrm{fb}}=0$); reuse leaks $>84\%$ \\
+\midrule
+Unpadded Multi-Probe (\texttt{M0}) & Policy-aware LAA hotspot ID (\texttt{SIFT1M}/\texttt{BGE}) & $100{,}000$ & $58.0\% / 31.2\%$ & Bucket-volume + frequency correlation exposed \\
+Water-Filling Dummy (\texttt{M3}, $r=7$) & Policy-aware LAA hotspot ID (\texttt{SIFT1M}/\texttt{BGE}) & $100{,}000$ & $\mathbf{8.8\% / 8.0\%}$ & $\hat{I}_{\mathrm{corr}}=0.138/0.143$~bits at $98.10$~ms/q ($129.01$~KiB) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ======================================================================
+\section{Controlled Five-Stack C Transport, Fairness, and $37{,}488 + 24{,}000$-Query Chaos Dependability}\label{sec:dependability}
+
+\textbf{Anti-Amplification and Congestion Fairness:} Under a $60{,}000$-packet unauthenticated spoofed flood ($64{,}000$ total adversarial packets), \texttt{CAPQ-UDP} drops unauthenticated frames pre-crypto via token/cookie gating with Byte Amplification Factor $\mathrm{BAF}=0.0000\times \le 3.0\times$ (strictly compliant with IETF RFC~9000~\cite{rfc9000}) while Dual-Bank Bloom replay filters block $100\%$ of 0-RTT replays in $8.7$~ns. Sharing a $100$~Mbps / $36$~ms bottleneck with \texttt{TCP Cubic}, unpaced UDP degrades Jain's fairness index to $J=0.6861$, whereas \texttt{CAPQ-UDP}'s AIMD micro-pacing restores fairness to $J=0.9050$ (2-flow) and $J_8=0.9608$ (8-flow) while preserving sub-38~ms P99 latency.
+
+\textbf{Core $37{,}488$-Query (\texttt{P1--P9}) and Isolated $R=16$ Unseen-Seed $24{,}000$-Query (\texttt{P10}) Audits:} Table~\ref{tab:v9_transport_and_soak} consolidates our dependability results across (a)~$12{,}480$ phased compound-fault, key-rotation, and live \texttt{PostgreSQL~18.6} restart queries, (b)~the $25{,}008$-query continuous-time Markov chaos stream ($24{,}241$ legitimate $+$ $767$ injected Byzantine tampers; combined $37{,}488$ \texttt{P1--P9} queries), and (c)~$R=16$ isolated unseen-seed \texttt{P10\_16Camp} campaigns ($24{,}000$ queries $= 21{,}417$ legitimate $+$ $1{,}157$ unconstrained hijacks $+$ $1{,}426$ near-margin minimax-3 co-tampers; bit-identical SHA-256 \texttt{5a5df7546a89d755...} across \texttt{-O2} and \texttt{-O0} builds). Because queries within a continuous stateful chaos run share session state, we treat the \emph{independent campaign} ($R=16$) as the exact binomial unit and report query-level precision via 10,000-draw campaign-cluster bootstrap CIs. Furthermore, at per-attempt minimax escape $\hat{p}_{\mathrm{asr}}=6/1{,}426=0.004208$ and mean $\bar{m}_c=89.125$ attacks/campaign, theoretical Campaign Escape Rate $\mathrm{CER}(\bar{m}_c)=1-(1-\hat{p}_{\mathrm{asr}})^{\bar{m}_c}=31.33\%$ ($68.67\%$ expected zero-escape campaigns) matches the empirical $10/16 = 62.50\%$ zero-escape rate (exact 95\% CI $[35.43,84.80]\%$).
+
+\begin{table}[htbp]
+\centering
+\caption{Compound-Fault Soak, $25{,}008$-Query Markov Chaos (\texttt{P1--P9}), and $R=16$ Isolated Unseen-Seed Campaign (\texttt{P10\_16Camp}) Audit}
+\label{tab:v9_transport_and_soak}
+\small
+\begin{tabularx}{\textwidth}{@{}l r r r X@{}}
+\toprule
+\textbf{Campaign / Fault \& Attack Regime} & \textbf{Total Q} & \textbf{Legit Completion} & \textbf{Tamper Detection} & \textbf{Statistical Unit \& Exact / Cluster-Bootstrap 95\% CI} \\
+\midrule
+(a) Phased Soak + PG~18.6 Restart (\texttt{P1--P8}) & $12{,}480$ & $12{,}480/12{,}480$ ($100\%$) & $480/480$ ($100\%$) & $0.00$~ms rotation MTTR (vs.\ $74.66\%$ cold-reset avail.); CI $[99.77,100]\%$/phase \\
+(b) Continuous Markov Chaos (\texttt{P9}) & $25{,}008$ & $24{,}241/24{,}241$ ($100\%$) & $767/767$ ($100\%$) & Empirical non-i.i.d.\ stream rate ($12{,}480+25{,}008 = 37{,}488$ \texttt{P1--P9} Q) \\
+(c1) \texttt{P10\_16Camp}: Eligible Legitimate & $21{,}417$ & $21{,}417/21{,}417$ ($100\%$) & --- ($0$ false rej.) & $16/16$ full-avail.\ campaigns, exact campaign CI $[79.41,100.00]\%$ \\
+(c2) \texttt{P10\_16Camp}: Unconstrained Hijack & $1{,}157$ & --- & $1{,}157/1{,}157$ ($100\%$) & $16/16$ zero-escape campaigns, exact campaign CI $[79.41,100.00]\%$ \\
+(c3) \texttt{P10\_16Camp}: Minimax-3 ($\delta_1=0.015$) & $1{,}426$ & --- ($1{,}446$ replay blk) & $1{,}420/1{,}426$ ($99.58\%$) & Cluster-boot CI $[99.30,99.86]\%$; $10/16$ ($62.50\%$) ZE camp., CI $[35.43,84.80]\%$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ======================================================================
+\section{Multi-Region Cloud-Edge WAN and Unified Egress-Cost Evaluation}\label{sec:wan}
+
+\subsection{Provenance Reconciliation and Unified Cost/SLA Audit Across Track 1 and Track 2}
+We reconcile two complementary multi-region evaluations across Bangkok, Singapore, and US-Central endpoints:
+\begin{enumerate}
+    \item \textbf{Track~1 Provenance and Enclave Density:} \texttt{Track~1} analyzes the locked live wireless-to-cloud dataset (\texttt{v2\_wan\_3regions\_interleaved\_raw.csv}, SHA-256 \texttt{7457faee...}, $1{,}440$ queries across $4$ windows with moving-block bootstrap CIs~\cite{kunsch1989mbb}; $25\%$ \texttt{sql}, $25\%$ \texttt{json}, $25\%$ public \texttt{vec\_1024d}, $25\%$ confidential \texttt{zt\_ckks}). On its dense $N_{\mathrm{vec}}=5{,}000, K_c=64$ enclave, $r=2$ modes (\texttt{M1, M5}) achieved $\mathrm{Recall}@10 = 0.9625$ and $0.9500$, whereas $r=1$ modes (\texttt{M3, M4}) achieved $0.4875$.
+    \item \textbf{Unified Cloud CPU + Serialized Egress Cost Model:} Applying unified GCP regional pricing $C_t = r_{\mathrm{vcpu}} T_{t,\mathrm{srv}} + r_{\mathrm{egress}} W_{t,\mathrm{resp}}$ ($\$0.2264/\$0.2216/\$0.1896$ per vCPU-h and $\$0.12/\$0.12/\$0.085$ per GiB egress in Bangkok/Singapore/US-Central) shows that Multi-CT modes cost $\$18.65$--$\$32.01 / 10^6$ queries, whereas \texttt{1-CT} slot aggregation cuts cloud cost to $\$10.86$--$\$15.29 / 10^6$ queries in \texttt{Track~2} (and $\$3.53$--$\$4.79$ in \texttt{Track~1}).
+    \item \textbf{Per-Class Confidential SLA Reality in Track~2 ($M=224$):} In \texttt{Track~2} (\texttt{netns + tc netem} at Bangkok $300$~Mbps/$0.15\%$ loss, Singapore $250$~Mbps/$0.25\%$ loss, US-Central $200$~Mbps/$0.30\%$ loss; $K_c=96, M=224$), SPANN modes achieve confidential $\mathrm{Recall}@10 = 0.7852$--$0.7856$ ($0.0\%$ under strict $\ge 0.92$ per-query gate, capping stream SLA at $75.0\%$, resolved by provisioning $M\in[896,1152]$ in Table~\ref{tab:v10_sla_reconciliation}). For $\le 250$~ms delivery in Singapore, single-CT UDP modes (\texttt{M8, M5}) raise confidential latency compliance from $8.3\%$ (\texttt{M7} Multi-CT TCP, $359.61$~ms) to $79.2\%$ ($92.04$ and $94.67$~ms).
+    \item \textbf{Why Online Bandit \texttt{M5} Trails Static \texttt{M8} on Stationary Paths:} Across stationary \texttt{Track~2} links without middlebox UDP blocking, static \texttt{M8} outperforms bandit \texttt{M5} ($26.37$ vs.\ $28.57$~ms in Bangkok; $92.04$ vs.\ $94.67$~ms in Singapore; $311.28$ vs.\ $520.46$~ms mean in US-Central) because UCB exploration ($\nu=0.06$) occasionally probes TCP arms over the $225.5$~ms path, incurring $15/96$ TCP HoL stalls ($>700$~ms) versus $4/96$ loss events in static UDP \texttt{M8}. Online bandit switching becomes essential specifically when middleboxes dynamically throttle or blackhole UDP (\texttt{RFC~9308} failover).
+\end{enumerate}
+
+% ======================================================================
+\section{Threats to Validity and Deployment Limitations}\label{sec:limitations}
+
+To guide production deployment and transparent interpretation, we document five operational boundaries:
+\begin{enumerate}
+    \item \textbf{Single-Node CKKS Capacity--SLA Ceiling ($100\text{K}$ Vectors):} At $100{,}000$ vectors, \texttt{OpenFHE} reaches $0.9258$ recall at $M=2{,}560$ with $257.87$~ms median ($329.22$~ms P95 vs.\ $250$~ms SLA); 2-DOF \texttt{B4} requires $2.81\times$ FHE compute versus \texttt{B0}, motivating horizontal shard parallelism above $50\text{K}$--$100\text{K}$ vectors/node.
+    \item \textbf{Local-vs.-Delegated Corpus Crossover ($\le 100$~MiB):} Corpora $\lesssim 100$~MiB with infrequent updates favor local \texttt{AVX2} scan (Table~\ref{tab:crossover_tdsc}).
+    \item \textbf{Residual Leakage (\texttt{A3}) \& Pacing:} Water-filling lowers hotspot accuracy to $8.0\%$--$8.8\%$ but does not hide arrival timing without constant-rate traffic; Tier-3 multi-query security relies on silent post-reassembly pacing.
+    \item \textbf{RAPL Energy Uncertainty:} Thermal idle drift yields GUM $U_{95}$ intervals overlapping zero on short runs, so universal energy superiority is not claimed.
+    \item \textbf{Transport Scope \& Cloud Portability:} \texttt{CAPQ-UDP} is a domain-specific user-space PQC datagram plane rather than a general-purpose kernel RFC~9000 stack; bit-identical core parity (\texttt{0x7be1c0e6734ab91e}) is verified across \texttt{x86\_64} and \texttt{ARM64}.
+\end{enumerate}
+
+% ======================================================================
+\section{Conclusion}\label{sec:conclusion}
+
+We presented \textbf{CAPQ-Pareto} for dependable post-quantum confidential vector retrieval, unifying \texttt{ML-DSA-65} cluster anchors ($k=6$, $293.50$~KiB) with 2-DOF \texttt{CAPQ-DualScalar} (\texttt{B4}; $\tau_{\mathrm{hyb}}=1.5\times 10^{-4}$). The architecture compresses return ciphertexts $7.05\times$ to \texttt{132,103~B}, achieves $0/2{,}000$ false rejections, detects $2{,}000/2{,}000$ ($100.00\%$, 95\% CI $[99.82, 100.00]\%$) tested primary-slice Rank-11 hijacks while explicitly bounding near-margin and sub-threshold regimes, cuts 3-slice minimax co-tamper escape to $0.055\%$--$0.10\%$, reduces policy-aware LAA hotspot accuracy to $8.0\%$--$8.8\%$, and sustains $100.00\%$ legitimate completion across $12{,}480$ phased soak/restart and $24{,}241/24{,}241$ Markov chaos queries with $2.92\times$ lower burst-loss WAN P99 latency than native-C hybrid-PQC QUIC. Across $R=16$ isolated unseen-seed \texttt{P10\_16Camp} campaigns ($24{,}000$~Q, $748$ fault episodes, $830$ recoveries, $1{,}446/1{,}446$ replay blocks), legitimate query completion is $21{,}417/21{,}417$ ($100.00\%$, $0$ drops, $0$ false rejects; $16/16$ full-availability campaigns, exact 95\% CI $[79.41,100.00]\%$), uncompensated hijack detection is $1{,}157/1{,}157$ ($100.00\%$, $16/16$ zero-escape campaigns), and near-margin 3-slice minimax co-tampering ($\delta_1=0.015$) detection is $1{,}420/1{,}426$ ($99.58\%$, 10k cluster-bootstrap 95\% CI $[99.30,99.86]\%$; $10/16 = 62.50\%$ zero-escape campaigns, exact 95\% CI $[35.43,84.80]\%$). Future work will extend hardware TEE attestation and multi-cloud geo-distributed consensus.
+
+\section*{Acknowledgments and Disclosures}
+This research project was financially supported by the Faculty of Informatics, Mahasarakham University. \textbf{Data and Artifact Availability:} Source code, C/C++ harnesses, raw execution CSV/JSON logs, standalone verifier (\texttt{verify\_v14\_submission\_integrity.py}), and 64-hex SHA-256 manifests are publicly available at \url{https://github.com/preecha-msu/CAPQ-Pareto} (release tag \texttt{v14.0.0-tdsc}). \textbf{IEEE Generative AI Disclosure:} In accordance with IEEE Publication Services and Products Board (PSPB) guidelines, generative AI tools were used exclusively for English language polishing and LaTeX formatting diagnostics; all cryptographic proofs, C/C++ implementations, experimental executions, and statistical analyses were conducted and verified by the author.
+
+\section*{Author Biography}
+\textbf{Preecha Noiumkar} (Member, IEEE) received the M.Sc.\ degree in information technology from the Faculty of Information Technology, King Mongkut's Institute of Technology North Bangkok (KMITNB), Bangkok, Thailand. He is currently a Lecturer and Researcher with the Department of Information Technology, Faculty of Informatics, Mahasarakham University, Maha Sarakham, Thailand. His research focuses on cloud-edge security, post-quantum systems, and reliable data engineering.
+
+% ======================================================================
+% PART II: CONSOLIDATED ELECTRONIC SUPPLEMENTARY MATERIAL (V14)
+% ======================================================================
+\newpage
+\appendix
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\setcounter{table}{0}
+
+\noindent\textcolor{ieeeBlue}{\rule{\textwidth}{1.5pt}}
+\begin{center}
+{\Large\textbf{Electronic Supplementary Material --- CAPQ-Pareto (IEEE TDSC V14)}}\\[0.3em]
+{\small Formal Four-Game Hybrid Security Proof, Cluster-Robust Statistical Independence Audit, and Complete 64-Hex SHA-256 Provenance Manifest}
+\end{center}
+\noindent\textcolor{ieeeBlue}{\rule{\textwidth}{1.0pt}}
+
+\section{Formal Four-Game Hybrid Proof ($G_0 \to G_3$) and Coupled-Noise Bound}\label{sec:supp_proofs}
+
+\textbf{Theorem~1 (Coupled-Noise 2-DOF Spot-Check Bound):} Let $\epsilon_1,\epsilon_2,\epsilon_3$ denote the depth-2 RNS-CKKS slot evaluation errors across the primary slice and two scalar-multiplied verification slices bounded by deterministic supremum $|\epsilon_m|\le \epsilon_{\sup}$ ($1.07\times 10^{-5}$). Define coupled residuals $\eta_{m-1} = \epsilon_m - \alpha_{t,m-1}\epsilon_1$ for $m\in\{2,3\}$, which satisfy $|\eta_{m-1}|\le (1+\alpha_{\max})\epsilon_{\sup} = \bar{\eta}_{\sup} = 2.63\times 10^{-5} < \tau_{\mathrm{hyb}} = 1.5\times 10^{-4}$ (yielding zero false rejection on untampered ciphertexts). For any adversarial additive perturbation $(\delta_1,\delta_2,\delta_3)$ committed prior to observing $(\alpha_{t,1},\alpha_{t,2})\xleftarrow{\$}[\alpha_{\min},\alpha_{\max}]^2$ ($\alpha_{\min}=0.50,\alpha_{\max}=1.50,|\Delta_\alpha|=1.0$), slice $m$ passes Eq.~\eqref{eq:v9_dualscalar_bound} iff $\alpha_{t,m-1}\in [(\delta_m - \tau_{\mathrm{hyb}} - \bar{\eta}_{\sup})/\delta_1,\; (\delta_m + \tau_{\mathrm{hyb}} + \bar{\eta}_{\sup})/\delta_1]$ (for $\delta_1>0$), an interval of Lebesgue measure at most $2(\tau_{\mathrm{hyb}}+\bar{\eta}_{\sup})/|\delta_1|$. Conditional on any realized $\epsilon_1$, because $\alpha_{t,1}$ and $\alpha_{t,2}$ are drawn independently from CSPRNG \texttt{RAND\_bytes}, conditional acceptance indicators factorize inside the worst-case envelope $\bar{\eta}_{\sup}$, yielding Eq.~\eqref{eq:v9_squared_fap}.
+
+\textbf{Four-Game Multi-Query / Multi-Epoch Reduction ($G_0\to G_3$):}
+\begin{enumerate}
+    \item \emph{Game $G_0$ (Real \texttt{CASB} Execution):} Across $E$ epochs and $Q$ adaptive queries, the owner derives size-$k$ anchor subsets per bucket using $\mathsf{HMAC\mbox{-}SHA256}(K_{\mathrm{anc}}, \texttt{CAPQ-V10-ANC}\parallel e \parallel b)$ with exact rejection sampling ($\Delta_{\mathrm{perm}}=0$), and the client emits $\mathsf{ct}_t = (\mathsf{Enc}_{\mathsf{pk}}(\mathbf{q}_t), \mathsf{Enc}_{\mathsf{pk}}(\alpha_{t,1}\mathbf{q}_t), \mathsf{Enc}_{\mathsf{pk}}(\alpha_{t,2}\mathbf{q}_t))$ under observable transcript $\mathcal{O}_t = (\mathsf{ct}_t, \mathcal{B}_r(\mathbf{q}_t), \tau_t, |\mathsf{req}_t|, |\mathsf{resp}_t|, \mathsf{nack}_t, \mathsf{conn}_t)$.
+    \item \emph{Game $G_1$ (PRF-to-Random Anchor Replacement):} Replaces $\mathsf{HMAC\mbox{-}SHA256}$ across $E$ epochs with a truly random function; $|\Pr[G_0] - \Pr[G_1]| \le E \cdot \mathsf{Adv}^{\mathsf{PRF}}_{\mathrm{HMAC}}(\lambda)$.
+    \item \emph{Game $G_2$ (Silent Fail-Closed Constant-Rate Pacing):} Enforces post-reassembly client silent suppression on verification failure so emission timestamps $\tau_{t+1}$, packet sizes, retransmission bitmaps, and pool state transitions are independent of the verification verdict bit up to residual feedback leakage $\mathsf{Leak}_{\mathrm{fb}}(Q)$ ($\mathsf{Leak}_{\mathrm{fb}}(Q)=0$ under constant-rate pacing).
+    \item \emph{Game $G_3$ ($3Q$ RLWE Sub-Hybrids):} Replaces the $3Q$ ciphertexts sequentially with encryptions of $\mathbf{0}$ under \texttt{HEStd\_128\_classic} ($\log_2 QP \le 218$ bits at $N=8192/16384$); $|\Pr[G_2]-\Pr[G_3]|\le 3Q\cdot\mathsf{Adv}^{\mathsf{IND\mbox{-}CPA}}_{\mathrm{RLWE}}(\lambda)$. In $G_3$, the cloud's transcript carries zero mutual information with $(\alpha_{t,1},\alpha_{t,2})$, reducing each query independently to Theorem~1's information-theoretic bound and proving Eq.~\eqref{eq:v9_indcpa_reduction}.
+\end{enumerate}
+
+\section{Cluster-Robust Independence Audit ($\mathrm{ICC}$, $\mathrm{DEFF}$, $N_{\mathrm{eff}}$) and Guarantee--Boundary Matrix}\label{sec:supp_stats}
+
+To prevent pseudoreplication when evaluating $m=20$ scalar draws across $C=1{,}000$ fresh \texttt{OpenFHE} ciphertexts ($N=20{,}000$ evaluations), Table~\ref{tab:s19_deff} reports intra-cluster correlation ($\mathrm{ICC}$), Kish Design Effect $\mathrm{DEFF} = 1 + (m-1)\,\mathrm{ICC}$, and Effective Sample Size $N_{\mathrm{eff}} = N / \mathrm{DEFF}$ directly from \texttt{v10\_table7\_cluster\_robust\_independence\_audit.csv}.
+
+\begin{table}[htbp]
+\centering
+\caption{Cluster-Robust Statistical Independence Audit Across $C=1{,}000$ Fresh \texttt{OpenFHE} Ciphertexts ($m=20, N=20{,}000$)}
+\label{tab:s19_deff}
+\small
+\begin{tabularx}{\textwidth}{@{}l r r r r X@{}}
+\toprule
+\textbf{Configuration (\texttt{v10\_table7})} & \textbf{Total $N$} & \textbf{Empirical $\mathrm{ICC}$} & \textbf{$\mathrm{DEFF}$} & \textbf{$N_{\mathrm{eff}}$} & \textbf{Escape / Audit Verdict} \\
+\midrule
+\texttt{B3\_1DOF\_Baseline\_RandomGuess} & $20{,}000$ & $0.00000$ & $1.000$ & $20{,}000.0$ & 1-DOF linear band baseline \\
+\texttt{B3\_1DOF\_MinimaxMidpoint} & $20{,}000$ & $0.00000$ & $1.000$ & $20{,}000.0$ & $\sim 3.1\%$ minimax escape \\
+\textbf{\texttt{B4\_2DOF\_Independent\_Proposed}} & $20{,}000$ & $0.00000$ & $1.000$ & $20{,}000.0$ & $0.00\%$ uncompensated escape ($\mathrm{DEFF}=1.000$) \\
+\textbf{\texttt{B4\_2DOF\_MinimaxMidpoint}} & $20{,}000$ & $0.00000$ & $1.000$ & $20{,}000.0$ & $0.08\%$--$0.10\%$ minimax escape \\
+\texttt{B4\_Correlated\_rho0.50} & $20{,}000$ & $0.00000$ & $1.000$ & $20{,}000.0$ & Moderate scalar correlation ablation \\
+\texttt{B4\_Correlated\_rho0.90} & $20{,}000$ & $0.00349$ & $1.066$ & $18{,}757.0$ & IEEE-754 full-precision $N/\mathrm{DEFF}$ verified \\
+\texttt{B4\_Degenerate\_rho1.00} & $20{,}000$ & $0.00068$ & $1.013$ & $19{,}745.0$ & Collapses 2-DOF back to 1-DOF \texttt{B3} \\
+\texttt{B4\_2DOF\_AdaptiveMargin\_d025} & $20{,}000$ & $0.00000$ & $1.000$ & $20{,}000.0$ & Suprathreshold $\delta_1=0.025$ ($<0.04\%$ esc.) \\
+\texttt{B4\_2DOF\_LargeShift\_d050} & $20{,}000$ & $0.00000$ & $1.000$ & $19{,}999.0$ & Large shift $\delta_1=0.050$ ($<0.01\%$ esc.) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Consolidated 64-Character SHA-256 Artifact Provenance Manifest (V14 Final Lock)}\label{sec:sha256_manifest}
+
+Table~\ref{tab:s20_v14_sha256} records the bit-exact 64-character hexadecimal SHA-256 digests of the core V10--V14 raw execution logs and cleanroom reproduction artifacts verified by \texttt{verify\_v14\_submission\_integrity.py}.
+
+\begin{table}[htbp]
+\centering
+\caption{Locked 64-Character SHA-256 Provenance Digests for Core V10--V14 Raw Logs and Cleanroom Artifacts}
+\label{tab:s20_v14_sha256}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}l >{\ttfamily\scriptsize}X@{}}
+\toprule
+\textbf{Artifact Relative Path} & \normalfont\textbf{64-Character Hexadecimal SHA-256 Digest} \\
+\midrule
+\texttt{v14\_p10\_isolated\_16campaigns\_raw.csv} & 5a5df7546a89d7553c1ee493f25011fa2ef435a3d5b5a02163fb2ed8ad086514 \\
+\texttt{v14\_p10\_o2.csv} (\texttt{gcc -O2} parity) & 5a5df7546a89d7553c1ee493f25011fa2ef435a3d5b5a02163fb2ed8ad086514 \\
+\texttt{v14\_p10\_o0.csv} (\texttt{gcc -O0} parity) & 5a5df7546a89d7553c1ee493f25011fa2ef435a3d5b5a02163fb2ed8ad086514 \\
+\texttt{v9\_casb1\_static\_1000trials.csv} & 6d9bf924fefa7c182b02b3af9c6df2c498df35dd0be4cacb3f82ef1d240b8a1c \\
+\texttt{v9\_casb3\_multiepoch\_1000trials.csv} & 84b692e9bd25d947b0f01e59a12c59482033d0488691a0d6c1393c69b38defc9 \\
+\texttt{v9\_casb4\_compound\_fault\_soak\_12000q.csv} & 88f6b5bb7e798b7f3c414d45ecdd9f6b2ce556ac4437cc8ffe9982797a5ac0b3 \\
+\texttt{v9\_openfhe\_1000x384\_real\_traces.bin} & 3bbcaccf86654f3516b6e2ce2191731f739344de41bb3feef071dced95746f57 \\
+\texttt{v9\_param\_optimality\_k\_and\_alpha.csv} & 6460c1864139446584da2c57897c11ffe9e873f17822b883394589003153c1fa \\
+\texttt{v9\_pg\_active\_failover\_and\_cleanroom.csv} & fa34dac53f65294b4bc2acd1eb262a0c6fc5610d641b5be7de7611176e828122 \\
+\texttt{v9\_transport\_quic\_vs\_udp\_framing.csv} & 799319f560a54bfe2605fa7c78ca488e4dd2c094787a3a452daed2e1b6ee7144 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ======================================================================
+% INLINED BIBLIOGRAPHY (ZERO EXTERNAL .BIB DEPENDENCY)
+% ======================================================================
+\begin{thebibliography}{99}
+\small
+\bibitem{malkov2020hnsw} Y.~A. Malkov and D.~A. Yashunin, ``Efficient and robust approximate nearest neighbor search using hierarchical navigable small world graphs,'' \textit{IEEE Trans. Pattern Anal. Mach. Intell.}, vol.~42, no.~4, pp.~824--836, Apr.~2020.
+\bibitem{johnson2021billion} J.~Johnson, M.~Douze, and H.~J{\'e}gou, ``Billion-scale similarity search with GPUs,'' \textit{IEEE Trans. Big Data}, vol.~7, no.~3, pp.~535--547, Jul.~2021.
+\bibitem{islam2012access} M.~S. Islam, M.~Kuzu, and M.~Kantarcioglu, ``Access pattern disclosure on searchable encryption: Ramification, attack and mitigation,'' in \textit{Proc. Netw. Distrib. Syst. Secur. Symp. (NDSS)}, 2012, pp.~1--15.
+\bibitem{cash2015leakage} D.~Cash, P.~Grubbs, J.~Perry, and T.~Ristenpart, ``Leakage-abuse attacks against searchable encryption,'' in \textit{Proc. ACM SIGSAC Conf. Comput. Commun. Secur. (CCS)}, 2015, pp.~668--679.
+\bibitem{fips203} National Institute of Standards and Technology, ``Module-lattice-based key-encapsulation mechanism standard,'' \textit{FIPS PUB 203 (ML-KEM)}, Aug.~2024.
+\bibitem{fips204} National Institute of Standards and Technology, ``Module-lattice-based digital signature standard,'' \textit{FIPS PUB 204 (ML-DSA)}, Aug.~2024.
+\bibitem{cheon2017ckks} J.~H. Cheon, A.~Kim, M.~Kim, and Y.~Song, ``Homomorphic encryption for arithmetic of approximate numbers,'' in \textit{Proc. Int. Conf. Theory Appl. Cryptol. Inf. Secur. (ASIACRYPT)}, 2017, pp.~409--437.
+\bibitem{halevi2014algorithms} S.~Halevi and V.~Shoup, ``Algorithms in HElib,'' in \textit{Proc. Annu. Cryptol. Conf. (CRYPTO)}, 2014, pp.~554--571.
+\bibitem{paquin2020benchmarking} C.~Paquin, D.~Stebila, and G.~Tamvada, ``Benchmarking post-quantum cryptography in TLS,'' in \textit{Proc. Int. Conf. Post-Quantum Cryptogr. (PQCrypto)}, 2020, pp.~72--91.
+\bibitem{bernstein2017post} D.~J. Bernstein and T.~Lange, ``Post-quantum cryptography,'' \textit{Nature}, vol.~549, no.~7671, pp.~188--194, Sep.~2017.
+\bibitem{sikeridis2020post} D.~Sikeridis, P.~Kampanakis, and M.~Devetsikiotis, ``Post-quantum authentication in TLS 1.3: A performance study,'' in \textit{Proc. Netw. Distrib. Syst. Secur. Symp. (NDSS)}, 2020, pp.~1--15.
+\bibitem{sosnowski2023performance} M.~Sosnowski, F.~Wiedner, E.~Hauser, L.~Steger, D.~Dimitriadis, and G.~Carle, ``The performance of post-quantum TLS 1.3,'' in \textit{Proc. Netw. Traffic Meas. Anal. Conf. (TMA)}, 2023, pp.~1--10.
+\bibitem{rfc9000} J.~Iyengar and M.~Thomson, ``QUIC: A UDP-based multiplexed and secure transport,'' Internet Engineering Task Force (IETF), \textit{RFC 9000}, May~2021.
+\bibitem{rfc9002} J.~Iyengar and I.~Swett, ``QUIC loss detection and congestion control,'' Internet Engineering Task Force (IETF), \textit{RFC 9002}, May~2021.
+\bibitem{rfc9308} M.~K{\"u}hlewind and B.~Trammell, ``Applicability of the QUIC transport protocol,'' Internet Engineering Task Force (IETF), \textit{RFC 9308}, Sep.~2022.
+\bibitem{chen2020sanns} H.~Chen, I.~Chillotti, Y.~Dong, O.~Poburinnaya, I.~Razenshteyn, and M.~S. Riazi, ``SANNS: Scaling up secure approximate $k$-nearest neighbors search,'' in \textit{Proc. USENIX Security Symp.}, 2020, pp.~2111--2128.
+\bibitem{henzinger2023tiptoe} A.~Henzinger, E.~Dauterman, H.~Corrigan-Gibbs, and N.~Zeldovich, ``Private web search with Tiptoe,'' in \textit{Proc. ACM Symp. Oper. Syst. Princ. (SOSP)}, 2023, pp.~396--416.
+\bibitem{chen2021spann} Q.~Chen \textit{et al.}, ``SPANN: Highly-efficient billion-scale approximate nearest neighbor search,'' in \textit{Proc. Adv. Neural Inf. Process. Syst. (NeurIPS)}, vol.~34, 2021, pp.~5199--5212.
+\bibitem{kunsch1989mbb} H.~R. K{\"u}nsch, ``The jackknife and the bootstrap for general stationary observations,'' \textit{Ann. Statist.}, vol.~17, no.~3, pp.~1217--1241, Sep.~1989.
+\end{thebibliography}
+
+\end{document}
