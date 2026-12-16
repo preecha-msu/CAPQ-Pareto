@@ -1,9 +1,10 @@
 # IEEE TDSC V14 Pre-Submission Zero-Estimation & Zero-Overlap Audit Certificate
+**Official Submission Date:** December 17, 2026 (`2026-12-17`)
 
-## 1. Compiled Submission PDFs (IEEE PDF eXpress & BBox Overlap Verified)
-- `main.pdf`: **14 pages**, `0` prose overlaps, `0` undefined refs, `0` Type-3 fonts, `0` overfull boxes, `248`-word abstract (`SHA-256: 1b051c2b3050cb0affdb889098394a80418ca2dac06ed91d5f3097127ee88358`)
-- `supplement.pdf`: **14 pages**, `0` prose overlaps, `0` undefined refs, `0` Type-3 fonts, `0` overfull boxes (`SHA-256: c38d295062506edfb19b79e97c904fcd602a7b25afca8e99182d8cf4b3275145`)
-- `cover_letter_tdsc.pdf`: **1 page**, `0` prose overlaps, `0` Type-3 fonts, `0` overfull boxes (`SHA-256: 9c637016fc9c5c81836448e1cde31c3dca0af7d55ac8a6e6813981e2ec3ed2b0`)
-- `response_to_reviewers.pdf`: **2 pages**, `0` prose overlaps, `0` Type-3 fonts, `0` overfull boxes (`SHA-256: 0e627af469c305f815d3344f7d9b9f2cbdd3d8de2bf71342ef8f74be818bbff0`)
-- `CAPQ_Pareto_IEEE_TDSC_Overleaf_SingleFile_V14.zip`: Single-file Overleaf archive, cleanroom build verified `14p/14p/1p/2p` (`SHA-256: faaba0e59e374ec362ef7266ea7ff258b9ae59a2d41e3a202a992704b13768f9`)
-- `CAPQ_Pareto_IEEE_TDSC_LaTeX_Source_V14.zip`: Modular ScholarOne LaTeX archive (`SHA-256: 50fd947c79141771dc9f6a9e0779119da641157c66d89ea3cad409cb2bbd9ca2`)
+## Compiled Submission PDFs (IEEE PDF eXpress & BBox Overlap Verified)
+- `main.pdf`: **14 pages**, `0` overlaps, `0` undefined refs, `0` Type-3 fonts, `0` overfull boxes (`SHA-256: 0bd9599fb9762fb0d1ab2e6850896f49e11db7be1fb1efb9cb45d130057254a7`)
+- `supplement.pdf`: **14 pages**, `0` overlaps, `0` undefined refs, `0` Type-3 fonts, `0` overfull boxes (`SHA-256: 4656478ceec1ad52400fd30969c449808818a141ee3874f9bd414996baec7806`)
+- `cover_letter_tdsc.pdf`: **1 page**, dated **December 17, 2026**, `0` Type-3 fonts (`SHA-256: 09915d00abe2cb2c6a6cdb132f2eda1b08d45b82c35d79b921ac0789d31a69b1`)
+- `response_to_reviewers.pdf`: **2 pages**, `0` Type-3 fonts (`SHA-256: 108ba3f937ab5a517e2b54949310ddd909600c27daba7a7989a2d44e7a514bea`)
+- `CAPQ_Pareto_IEEE_TDSC_Overleaf_SingleFile_V14.zip`: Single-file Overleaf archive (`SHA-256: d83ffbfad4b7f403758275d74847cfa7f5bf859786cda1c7d25c8db596309b7f`)
+- `CAPQ_Pareto_IEEE_TDSC_LaTeX_Source_V14.zip`: Modular ScholarOne LaTeX archive (`SHA-256: 2a452042d6733d0f0eb3447a1909fecd4fa5c447558bf3bda080e9d11a2205f1`)
