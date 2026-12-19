@@ -6,8 +6,8 @@
   "abstract_correlation_range_verified": "rho in [0, 0.90] -> 0.055%-0.115% (11-23/20,000 slot-draws; 0.055% across [0, 0.50])",
   "table_s13_part_a_verified": "7/500 (1.40%, Exact 95% CI [0.56%, 2.86%], raw log sha256 prefix dfc045399c30)",
   "p10_ci_verified": "1,420/1,426 (99.58%), Primary 10k Cluster-Boot 95% CI [99.30, 99.86]%, Pooled Exact CP 95% CI [99.09, 99.85]%",
-  "main_tex_sha256": "74900205885e87a5764be71de87c8975172df96c784161417a403fc01dd3bb6c",
+  "main_tex_sha256": "8acb8fc0a0f520e4509a17ede52b0521d2a94120dc439ea3e284444ba3cbc496",
   "supplement_tex_sha256": "214d790d009c963491bc702aa1e5cc204649d7600eac117b519d44e30043ebc0",
-  "main_pdf_sha256": "fc8a27aa827712a805519436f063585af3b6a7f70354ae63278feaaf1a33f485",
-  "supplement_pdf_sha256": "73e9b600e32fc8bfea95b29fa3c4e2eec6d1a7439e68eff729690c286bc92a6c"
+  "main_pdf_sha256": "ab7b83fed378ebf5e0f2c7100041ccefc87d5d9f104b322290730b9e128d3608",
+  "supplement_pdf_sha256": "ad2770fbdcbdb9b810c6bdcb57d3d82bd8451b20cd530ec807651ae73b7aff7b"
 }
