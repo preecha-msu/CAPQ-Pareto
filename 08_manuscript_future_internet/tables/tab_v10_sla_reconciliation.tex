@@ -1,0 +1,24 @@
+\begin{table*}[!t]
+\centering
+\caption{Operational Capacity--SLA Envelope Across Corpus Scales ($N_q=500$ Real C++ \texttt{OpenFHE~v1.2.3} Encrypted Queries per Row, \texttt{OMP=8}, Single \texttt{1-CT} $129.01$~KiB): Cohort Mean [95\% CI], Step-Function Per-Query Distribution ($10/10$ Exact vs.\ $\ge 9/10$), and Joint Per-Query Recall--Latency Compliance (\textbf{Primary Operational SLA Decision Criterion: $R_q\ge 0.90 \land L_q\le 250$~ms})}
+\label{tab:v10_sla_reconciliation}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\renewcommand{\arraystretch}{0.97}
+\resizebox{0.99\textwidth}{!}{%
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+\textbf{Workload ($N$, $K_c$)} & \textbf{Slot Budget ($r, M$)} & \textbf{CKKS Mean Recall@10 [95\% CI]} & \textbf{Per-Query $10/10$ / $\ge 9/10$ / $\ge 8/10$} & \textbf{FHE Med / P95} & \textbf{Joint ($10/10 \land \le 250$~ms)} & \textbf{Joint ($\ge 9/10 \land \le 250$~ms)} & \textbf{Envelope Regime} \\
+\midrule
+5K ($K_c=96$) & $r=2, M=224$ (1-CT) & $0.7882$ $[0.7704,0.8060]$ (PT $0.7890$) & $25.4\%$ / $43.8\%$ / $66.4\%$ & $30.99$ / $33.64$~ms & $25.4\%$ & $43.8\%$ & Fast interactive ($<0.92$) \\
+5K ($K_c=96$) & $r=4, M=512$ (1-CT) & $0.9176$ $[0.9072,0.9276]$ (PT $0.9218$) & $54.8\%$ / $79.2\%$ / $90.6\%$ & $50.55$ / $53.62$~ms & $54.8\%$ [50.3,59.2]\% & $79.2\%$ [75.4,82.7]\% & Borderline ($-0.0024$ vs.\ $0.92$) \\
+\textbf{5K ($K_c=96$)} & \textbf{$r=6, M=768$ (1-CT)} & \textbf{$0.9554$ $[0.9482,0.9622]$} (PT $0.9610$) & \textbf{$69.8\%$ / $89.6\%$ / $96.6\%$} & \textbf{$81.97$ / $94.78$~ms} & \textbf{$69.8\%$ [65.6,73.8]\%} & \textbf{$89.6\%$ [86.6,92.1]\%} & \textbf{Passes Cohort \& P95 SLA} \\
+\textbf{12.3K ($K_c=192$)$^{\dagger}$} & \textbf{$r=7, M=896$ (1-CT)} & \textbf{$0.9332$ [0.9246,0.9416]} (PT $0.9378$) & $58.0\%$ / $82.8\%$ / $95.6\%$ & \textbf{$87.46$ / $95.60$~ms} & $58.0\%$ [53.5,62.4]\% & \textbf{$82.8\%$ [79.2,86.0]\%} & \textbf{Passes Cohort \& P95 SLA} \\
+\textbf{25K ($K_c=384$)} & \textbf{$r=12, M=1{,}536$ (1-CT)} & \textbf{$0.9420$ $[0.9346,0.9492]$} (PT $0.9522$) & $59.0\%$ / $87.2\%$ / $96.8\%$ & \textbf{$155.92$ / $168.49$~ms} & $58.4\%$ [53.9,62.8]\% & \textbf{$86.0\%$ [82.6,88.9]\%} & \textbf{Passes (\texttt{OMP=8} single-1CT)} \\
+100K ($K_c=1{,}280$) & $r=16, M=2{,}048$ (1-CT) & $0.9106$ $[0.9012,0.9196]$ (PT $0.9218$) & $43.8\%$ / $78.0\%$ / $92.2\%$ & $260.71$ / $288.13$~ms & $12.0\%$ [9.3,15.2]\% & $21.0\%$ [17.5,24.8]\% & Fails Recall \& $250$~ms P95 \\
+100K ($K_c=1{,}280$) & $r=20, M=2{,}560$ (1-CT) & \textbf{$0.9258$ $[0.9178,0.9336]$} (PT $0.9402$) & $47.8\%$ / $84.6\%$ / $95.2\%$ & $257.87$ / $329.22$~ms & $15.2\%$ [12.2,18.7]\% & $26.8\%$ [23.0,30.9]\% & Passes Recall; CPU P95 $>250$~ms \\
+\bottomrule
+\multicolumn{8}{@{}p{0.98\textwidth}}{\tiny \textbf{Step-Function \& Envelope Scope:} Because single-query Top-10 recall $R_q\in\{0.0,0.1,\dots,1.0\}$, a strict per-query threshold $R_q\ge 0.92$ requires $R_q=1.0$ ($10/10$ exact neighbors). CAPQ-Pareto satisfies both cohort mean $\ge 0.92$ and local FHE $\mathrm{P95}\le 250$~ms up to $N=25\text{K}$ ($M=1{,}536$, single \texttt{1-CT} under \texttt{OMP=8}); at $N=100\text{K}$, $M=2{,}560$ achieves cohort CKKS recall $0.9258$ ($84.6\%$ of queries $\ge 9/10$) but exceeds the $250$~ms CPU latency target ($\mathrm{P95}=329.22$~ms, requiring GPU/ASIC FHE acceleration for sub-$250$~ms WAN budgets). $^{\dagger}$At $N=12.3\text{K}$ unique vectors, $K_c=192$ maintains the $\approx 64$-vector/cluster density; under coarsened $K_c=96$ ($\rho_{\max}=2$), 500q CKKS recall is $0.8616$, whereas the $96\times 128$-slot LAA enclave ($5\text{K}$ replicated vectors, $r_{\mathrm{real}}=4+r_{\mathrm{dum}}=3$) achieves $0.9598$ PT / $0.9733$ CKKS.}
+\end{tabular}%
+}
+\end{table*}

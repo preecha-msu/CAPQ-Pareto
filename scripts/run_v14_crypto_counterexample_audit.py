@@ -1,7 +1,7 @@
 from pathlib import Path
 import hashlib, hmac, json, random, re, subprocess
 
-ROOT = Path(r"D:\Research\CAPQ-Pareto-V10-TDSC")
+ROOT = Path(r"D:\Research\CAPQ-Pareto-FutureInternet")
 SDIR = ROOT / "scripts"
 V10  = ROOT / "06_experiments_results" / "v10_tdsc_raw_logs"
 
@@ -108,5 +108,5 @@ md_text = (
            .replace("__R_RETX__", str(fb_res["reactive_retx"]))
            .replace("__R_RST__", str(fb_res["reactive_pool_resets"]))
 )
-Path(r"D:\Research\CAPQ-Pareto-V10-TDSC\PROOF_AUDIT_REPORT_V14.md").write_text(md_text, encoding="utf-8", newline="\n")
+Path(r"D:\Research\CAPQ-Pareto-FutureInternet\PROOF_AUDIT_REPORT_V14.md").write_text(md_text, encoding="utf-8", newline="\n")
 print("CRYPTO_COUNTEREXAMPLE_AUDIT_DONE")

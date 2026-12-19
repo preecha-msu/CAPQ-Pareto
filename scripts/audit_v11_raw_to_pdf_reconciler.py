@@ -1,8 +1,8 @@
 from pathlib import Path
 import csv, hashlib, json, re
 
-ROOT = Path(r'D:\Research\CAPQ-Pareto-V10-TDSC')
-MS   = ROOT / '08_manuscript_ieee_tdsc_v10'
+ROOT = Path(r'D:\Research\CAPQ-Pareto-FutureInternet')
+MS   = ROOT / '08_manuscript_future_internet'
 V10  = ROOT / '06_experiments_results' / 'v10_tdsc_raw_logs'
 CLEAN_LOG = ROOT / '06_experiments_results' / 'v11_cleanroom_repro' / 'v11_cleanroom_reproduction_log.json'
 PROOF_MD  = ROOT / 'PROOF_AUDIT_REPORT_V11.md'

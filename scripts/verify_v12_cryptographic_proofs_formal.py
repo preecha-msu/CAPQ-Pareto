@@ -1,7 +1,7 @@
 from pathlib import Path
 import hashlib, hmac, json, math
 
-ROOT = Path(r'D:\Research\CAPQ-Pareto-V10-TDSC')
+ROOT = Path(r'D:\Research\CAPQ-Pareto-FutureInternet')
 V10  = ROOT / '06_experiments_results' / 'v10_tdsc_raw_logs'
 
 # 1. Key & domain separation check across PRF/KDF contexts

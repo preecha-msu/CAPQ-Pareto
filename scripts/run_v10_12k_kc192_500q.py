@@ -7,7 +7,7 @@ import numpy as np
 os.environ["OMP_WAIT_POLICY"] = "PASSIVE"
 os.environ["OMP_NUM_THREADS"] = "8"
 
-LOGS = Path("/mnt/d/Research/CAPQ-Pareto-V10-TDSC/06_experiments_results/v10_tdsc_raw_logs")
+LOGS = Path("/mnt/d/Research/CAPQ-Pareto-FutureInternet/06_experiments_results/v10_tdsc_raw_logs")
 V6_ROOT = Path("/mnt/d/Research/CAPQ-Pareto-V6")
 
 def _betacf(a: float, b: float, x: float) -> float:

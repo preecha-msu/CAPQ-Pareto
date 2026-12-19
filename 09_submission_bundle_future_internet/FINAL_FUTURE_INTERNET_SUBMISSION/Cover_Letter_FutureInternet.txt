@@ -1,0 +1,4 @@
+Cover Letter — MDPI Future Internet Submission
+Title: CAPQ-Pareto: Cross-Layer Post-Quantum WAN Transport, Verifiable Single-Ciphertext Aggregation, and Leakage-Aware Multi-Probe Routing for Edge-Cloud Retrieval
+Author: Preecha Noiumkar (ORCID: 0009-0000-5964-4896), Mahasarakham University
+Artifact Provenance: Frozen experimental scripts, raw logs, and SHA-256 manifests are anchored at release tdsc-submission-v10 (commit b21ec9cb5b); this Future Internet package is compiled from those verified artifacts without altering underlying experimental measurements.

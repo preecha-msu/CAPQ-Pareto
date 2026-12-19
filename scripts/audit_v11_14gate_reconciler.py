@@ -1,8 +1,8 @@
 from pathlib import Path
 import csv, hashlib, json, re, subprocess
 
-ROOT = Path(r'D:\Research\CAPQ-Pareto-V10-TDSC')
-MS   = ROOT / '08_manuscript_ieee_tdsc_v10'
+ROOT = Path(r'D:\Research\CAPQ-Pareto-FutureInternet')
+MS   = ROOT / '08_manuscript_future_internet'
 V10  = ROOT / '06_experiments_results' / 'v10_tdsc_raw_logs'
 CLEAN= ROOT / '06_experiments_results' / 'v11_cleanroom_repro'
 
@@ -74,7 +74,7 @@ for tf in [MS / 'main.tex', MS / 'supplement.tex'] + sorted((MS / 'tables').glob
             assert lo_v >= 50.0, f'Suspicious low bound with 100.00% upper bound [{lo_v}, {hi_v}] in {tf.name}'
 
 # Gate 13: main.pdf page count check (report & verify <= 14 if pdfinfo available)
-p_info = subprocess.run(['wsl', '-u', 'root', '-e', 'pdfinfo', '/mnt/d/Research/CAPQ-Pareto-V10-TDSC/08_manuscript_ieee_tdsc_v10/main.pdf'], capture_output=True, text=True)
+p_info = subprocess.run(['wsl', '-u', 'root', '-e', 'pdfinfo', '/mnt/d/Research/CAPQ-Pareto-FutureInternet/08_manuscript_future_internet/main.pdf'], capture_output=True, text=True)
 m_pg = re.search(r'^Pages:\s*(\d+)', p_info.stdout or '', re.M)
 pages_num = int(m_pg.group(1)) if m_pg else -1
 assert pages_num == 14, f'main.pdf exceeded 14 pages: {pages_num}'

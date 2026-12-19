@@ -1,7 +1,7 @@
 from pathlib import Path
 import hashlib, json, re, subprocess
 
-ROOT = Path(r"D:\Research\CAPQ-Pareto-V10-TDSC")
+ROOT = Path(r"D:\Research\CAPQ-Pareto-FutureInternet")
 SDIR = ROOT / "scripts"
 V10  = ROOT / "06_experiments_results" / "v10_tdsc_raw_logs"
 

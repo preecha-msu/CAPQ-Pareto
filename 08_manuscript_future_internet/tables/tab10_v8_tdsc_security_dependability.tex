@@ -1,0 +1,37 @@
+\begin{table*}[!t]
+\centering
+\caption{Empirical Security, Owner-Signed Spot-Checking, Four-Scheme 7-Attack Matrix (\texttt{B0--B3}), and WAN Dependability: (Panel A) Owner-Signed \texttt{ML-DSA-65} Anchor Spot-Check ($k=6$/Cluster $= 293.50$~KiB Signed Manifest, $N=200$/Topology, GoF $\min p=0.0749$) \& \texttt{B0--B3} Comparison Including \texttt{B3: CAPQ-Hybrid} (Anchors $+$ Secret-Scalar Dual-Half $2\times$ Duplication); (Panel B) Policy-Aware LAA ($K_c=96, s=1.15$); (Panel C) Fault-Recovery (\texttt{F1--F3})}
+\label{tab:v8_tdsc_audit}
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{0.98}
+\begin{adjustbox}{max width=\textwidth}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllcccccc@{}}
+\toprule
+\textbf{Panel} & \textbf{Protocol / Corpus} & \textbf{Configuration or Symmetric Attack Suite} & \textbf{Wire / Provision} & \textbf{Metric 1} & \textbf{Metric 2} & \textbf{Metric 3} & \textbf{Metric 4} & \textbf{FHE Cost / Privacy} \\
+\midrule
+\multirow{7}{*}{\shortstack[l]{\textbf{Panel A: F4}\\\textbf{Owner-Signed}\\\textbf{Spot-Check}\\\&\textbf{ \texttt{B0--B3}}\\\textbf{7-Attack}\\\textbf{Matrix}}}
+ & \texttt{FP32}+Slack8 Step & $k\!=\!6$/Bkt ($18+8$ Slots, $288.56$~KiB Cache) & $+\!0$~B / $+30.05$~B$^\dagger$ & $\epsilon_{\max}\!=\!0.001116$ & $\delta\!\le\!0.004$: $0.0\%$ & $\mathbf{\delta\!\ge\!0.006}$: $\mathbf{100.0\%}$ & Spill: \textbf{100\%} ($50/50$) & $370/370$ Blind-Spec \\
+ & Spread vs.\ $1$-Bkt ($N\!=\!200$) & $(11,11,10), (22,21,21)$ vs.\ $(s,0,0)$ & 132,103~B ($129.01$~KiB) & $s\!=\!1$: $4.5\%$ (Th.\ $4.69\%$) & $s\!=\!32$: $78.0\%$ vs $\mathbf{85.0\%}$ & $s\!=\!64$: $97.5\%$ vs $\mathbf{98.5\%}$ & $s\!=\!8, E\!=\!10$: $\mathbf{97.9\%}$ & GoF $p\!\ge\!0.0749$ \\
+ & Top-10 Hijack ($N\!=\!100$) & Blind Random $s\!=\!1..64$ vs.\ Rank-$11$ Oracle & 132,103~B ($1$-CT) & Blind $s\!=\!1,\delta\!=\!.02$: $6.0\%$ & Blind $s\!=\!1,\delta\!=\!.12$: $28.0\%$ & \textbf{Oracle $s\!=\!1$: 93.0\% Undet.} & $s\!=\!64,\delta\!=\!.05$: $\mathbf{1.0\%}$ & \texttt{B0} $s\!=\!1$ Bound \\
+ & \textbf{\texttt{B0}: CAPQ-Fast ($k\!=\!6$)} & \textbf{7-Attack}: Rot / Unif / $s\!=\!64$ / R33 / \textbf{Rank11} / $s\!=\!2$ & $+\!0$~B ($293.50$~KiB/Ep$^\dagger$) & Rot/Unif: $\mathbf{100\%/100\%}$ & Spread $s\!=\!64$: $\mathbf{98.3\%}$ & R33--96: $\mathbf{96.7\%}$ & \textbf{Rank11 $s\!=\!1$: 3.3\%} & $\mathbf{11.28}$~\textbf{ms ($1.00\times$)} / \textbf{0 Leak} \\
+ & \texttt{B1}: Top-$32$ Plain Fetch & \textbf{Same 7 Attacks} + Fetch $32$ Plain \texttt{FP32} Vecs & $+\!16,384$~B/query & Rot/Unif: $100\%/100\%$ & Spread $s\!=\!64$: $90.0\%$ & \textbf{R33--96: 0.0\%} & Rank11 $s\!=\!1$: $100\%$ & \textbf{Leaks Top-32 IDs!} \\
+ & \texttt{B2}: Unkeyed $2\times$ Dup & \textbf{Same 7 Attacks} + Dual-Half ($\alpha\!=\!1$, No Anchors) & $+\!0$~B ($\le\!1536$) / $2$-CT & Rot/\textbf{Unif}: $100\%/\mathbf{0.0\%}$ & Spread $s\!=\!64$: $100\%$ & R33--96: $100\%$ & Rank11: $100\%$ / \textbf{Co-$s\!=\!2$: 0.0\%} & $22.36$~ms ($1.98\times$ FHE) \\
+ & \textbf{\texttt{B3}: CAPQ-Hybrid ($k\!=\!6\!+\!\alpha$)} & \textbf{Anchors + Secret-Scalar Dual-Half ($y'\!=\!\alpha y$)} & $+\!0$~B ($\le\!1536$) / $2$-CT & \textbf{Rot/Unif: 100\%/100\%} & \textbf{Spread $s\!=\!64$: 100\%} & \textbf{R33--96: 100.0\%} & \textbf{Rank11: 100.0\% / Co-$s\!=\!2$: 95.0\%} & $\mathbf{22.22}$~\textbf{ms ($\mathbf{1.97\times}$ FHE)} \\
+\midrule
+\multirow{4}{*}{\shortstack[l]{\textbf{Panel B: LAA}\\\textbf{Policy-Aware}\\($K_c\!=\!96, s\!=\!1.15$)}}
+ & SIFT1M ($128$d, Disjoint) & \texttt{M0} Unpadded ($r_{\mathrm{SLA}}\!=\!5$) $\rightarrow$ \texttt{M2} Pad & $129.01$~KiB (1-CT) & \texttt{M0} A1: $\mathbf{22.58\%}\!\rightarrow\!0.96\%$ & \textbf{\texttt{M0} A2: 58.0\% / \texttt{M2}: 48.0\%} & \texttt{M2} $H(r)\!=\!1.03$~b (\texttt{M1} R@10 $0.5600$) & CKKS: $0.9467$--$0.9600$ & $58.65$--$71.69$~ms \\
+ & \textbf{SIFT1M ($128$d, Disjoint)} & \textbf{\texttt{M4} CAPQ Water-Fill ($+4$ Dummy, $M\!=\!1152$)} & \textbf{129.01~KiB ($\Delta\!=\!0$~B)} & \textbf{A1 Vol: 0.96\%} & \textbf{A2 vs \texttt{M0}: 58.0\%$\rightarrow$8.8\%} & \textbf{$H(r)\!=\!0$, $D_{\mathrm{KL}}\!=\!0.0763$~b} & \textbf{CKKS R@10: 0.9467} & $103.13$~ms ($8.4\times$ Rand) \\
+ & BGE-M3 (Disjoint $3.5\text{k}/1.5\text{k}$) & \texttt{M0} Unpadded ($r_{\mathrm{SLA}}\!=\!4$) $\rightarrow$ \texttt{M2} Pad & $129.01$~KiB (1-CT) & \texttt{M0} A1: $\mathbf{42.92\%}\!\rightarrow\!0.96\%$ & \textbf{\texttt{M0} A2: 31.2\% / \texttt{M2}: 51.6\%} & \texttt{M2} $H(r)\!=\!0.83$~b (\texttt{M1} A2 $80.0\%$) & CKKS: $0.9533$--$0.9933$ & $32.81$--$42.46$~ms \\
+ & \textbf{BGE-M3 (Disjoint $3.5\text{k}/1.5\text{k}$)} & \textbf{\texttt{M4} CAPQ Water-Fill ($+4$ Dummy, $M\!=\!1024$)} & \textbf{129.01~KiB ($\Delta\!=\!0$~B)} & \textbf{A1 Vol: 0.96\%} & \textbf{A2 vs \texttt{M0}: 31.2\%$\rightarrow$8.0\%} & \textbf{$H(r)\!=\!0$, $D_{\mathrm{KL}}\!=\!0.0865$~b} & \textbf{CKKS R@10: 0.9933} & $119.88$~ms ($7.7\times$ Rand) \\
+\midrule
+\multirow{3}{*}{\shortstack[l]{\textbf{Panel C: F1--F3}\\\textbf{Dependability}\\(Native-C Sock)}}
+ & \texttt{F1} Key-Rotation Storm & Cold PQC Reset vs.\ \textbf{Dual-Epoch Pool} & $225$~ms Intercont.\ RTT & MTTR: $451.39\!\rightarrow\!\mathbf{0.05}$~ms & Fault P95: $679.6\!\rightarrow\!\mathbf{227.9}$~ms & $9,027\times$ Faster Swap & Avail: $66.7\%\!\rightarrow\!\mathbf{97.8\%}$ & $0.0\%$ Dropped \\
+ & \texttt{F2} Silent UDP Blackhole & Fixed $100$~ms vs.\ \textbf{Probe-Scaled RFC~9308} & $10 / 56 / 225$~ms RTT & False-Trip (225ms): $100\%\!\rightarrow\!\mathbf{0\%}$ & Metro MTTR: $103.6\!\rightarrow\!\mathbf{43.1}$~ms & $\tau_{\mathrm{probe}}\!=\!\max(2.2\widehat{\mathrm{RTT}}, 40\text{ms})$ & \textbf{100.0\% Completion} & \textbf{0.0\% Dropped} \\
+ & \texttt{F3} 0-RTT Replay Flood & \textbf{$16$-KiB ($2\times 64$-Kb) Dual-Bloom ($k\!=\!5$)} & $10,000$ Replay Pkts & Steady FP: $0.154\%$ (Th.\ $0.1492\%$) & Union Sup: $0.255\%$ ($\le 0.2514\%$) & Core: $\mathbf{8.7}$~\textbf{ns} ($0.181\,\mu$s Frame) & \textbf{100.0\% 1-RTT Safe} & $\mathbf{0 / 10,000}$ (\textbf{0.000\%}) \\
+\bottomrule
+\multicolumn{9}{@{}l@{}}{\scriptsize $^\dagger$Owner-signed \texttt{ML-DSA-65} anchor manifest ($300,549$~B $= 293.50$~KiB, $0.00$-bit server anchor leakage) adds $+30.05$~B/query ($+0.023\%$) at $Q_E\!=\!10,000$ (vs.\ $6.00$~MiB/$+629.15$~B self-owned stream).}
+\end{tabular}%
+}
+\end{adjustbox}
+\end{table*}

@@ -18,7 +18,7 @@ import numpy as np
 os.environ["OMP_WAIT_POLICY"] = "PASSIVE"
 os.environ["OMP_NUM_THREADS"] = "8"
 
-ROOT    = Path("/mnt/d/Research/CAPQ-Pareto-V10-TDSC")
+ROOT    = Path("/mnt/d/Research/CAPQ-Pareto-FutureInternet")
 LOGS    = ROOT / "06_experiments_results" / "v10_tdsc_raw_logs"
 V6_ROOT = Path("/mnt/d/Research/CAPQ-Pareto-V6")
 WORK_V6 = V6_ROOT / "11_v6_workspace"

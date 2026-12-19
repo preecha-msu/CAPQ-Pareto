@@ -9,7 +9,7 @@ import csv, math, struct
 from pathlib import Path
 import numpy as np
 
-ROOT = Path("/mnt/d/Research/CAPQ-Pareto-V10-TDSC")
+ROOT = Path("/mnt/d/Research/CAPQ-Pareto-FutureInternet")
 LOGS = ROOT / "06_experiments_results" / "v10_tdsc_raw_logs"
 
 raw = (LOGS / "v9_openfhe_1000x384_real_traces.bin").read_bytes()

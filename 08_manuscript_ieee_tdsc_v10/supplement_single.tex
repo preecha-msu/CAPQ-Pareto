@@ -566,7 +566,7 @@ Scalar domain ($\alpha$) & \texttt{Extreme-0.50-5.00} & 288.6 / 293.5~KiB & 0.00
 \scriptsize
 \setlength{\tabcolsep}{2.9pt}
 
-enewcommand{rraystretch}{0.84}
+\renewcommand{\arraystretch}{0.84}
 \resizebox{0.975\textwidth}{!}{%
 \scriptsize
 \begin{tabular}{@{}lcccccccc@{}}
@@ -605,7 +605,7 @@ Adaptive (flawed leaky state) & 100.00\% & 9.30\% & 90.70\% & 90.60\% & 100.00\%
 \scriptsize
 \setlength{\tabcolsep}{3.0pt}
 
-enewcommand{rraystretch}{0.84}
+\renewcommand{\arraystretch}{0.84}
 \resizebox{0.975\textwidth}{!}{%
 \scriptsize
 \begin{tabular}{@{}llllcccc@{}}
@@ -654,7 +654,7 @@ Prop.~2(c) (Non-Uniform) & $(\kappa_\infty L(\delta_1))^2+\zeta_{\mathrm{noise}}
 \scriptsize
 \setlength{\tabcolsep}{3.2pt}
 
-enewcommand{rraystretch}{0.84}
+\renewcommand{\arraystretch}{0.84}
 \resizebox{0.975\textwidth}{!}{%
 \scriptsize
 \begin{tabular}{@{}llcccccc@{}}
@@ -698,7 +698,7 @@ Delayed sleeper (flawed leaky schedule) & Benign $e=1..5$, attacks $e=6..20$ & $
 \scriptsize
 \setlength{\tabcolsep}{3.2pt}
 
-enewcommand{rraystretch}{0.84}
+\renewcommand{\arraystretch}{0.84}
 \resizebox{0.975\textwidth}{!}{%
 \scriptsize
 \begin{tabular}{@{}lllllll@{}}
@@ -737,7 +737,7 @@ Ablation 2: Over-aggressive static ($260\,\mu$s, no AIMD) & 0/40 & N/A (0/40 TBF
 \scriptsize
 \setlength{\tabcolsep}{3.1pt}
 
-enewcommand{rraystretch}{0.84}
+\renewcommand{\arraystretch}{0.84}
 \resizebox{0.975\textwidth}{!}{%
 \scriptsize
 \begin{tabular}{@{}llllll@{}}
@@ -767,7 +767,7 @@ Multi-CT CKKS ($N=4096$, 14 CTs, $M=224$) & $15.99$~ms FHE+dec & $128.81$~KiB re
 \scriptsize
 \setlength{\tabcolsep}{2.8pt}
 
-enewcommand{rraystretch}{0.84}
+\renewcommand{\arraystretch}{0.84}
 \resizebox{0.975\textwidth}{!}{%
 \scriptsize
 \begin{tabular}{@{}llll@{}}
@@ -796,7 +796,7 @@ enewcommand{rraystretch}{0.84}
 \scriptsize
 \setlength{\tabcolsep}{3.2pt}
 
-enewcommand{rraystretch}{0.84}
+\renewcommand{\arraystretch}{0.84}
 \resizebox{0.975\textwidth}{!}{%
 \scriptsize
 \begin{tabular}{@{}lllll@{}}
@@ -825,7 +825,7 @@ Phased Soak \& Markov Chaos & Independent runs/campaigns ($R=16$ chaos campaigns
 \scriptsize
 \setlength{\tabcolsep}{1.5pt}
 
-enewcommand{rraystretch}{0.84}
+\renewcommand{\arraystretch}{0.84}
 \resizebox{0.975\textwidth}{!}{%
 \scriptsize
 \begin{tabular}{@{}llcccccc@{}}
@@ -864,7 +864,7 @@ Continental ($100$~ms, $2.0\%$ loss) & $202.79$~ms & $902.41$ / $1305.25$~ms & $
 Continental ($100$~ms, $5.0\%$ loss) & $232.51$~ms & $1707.51$ / $3465.53$~ms & $305.28$~ms & $2662.36$ / $4008.50$~ms & $100.97$ ($0.00$)~ms & \textbf{$241.78$ / $524.71$~ms} & $6.60\times$ / $7.64\times$ \\
 Intercont.\ ($200$~ms, $2.0\%$ loss) & $403.14$~ms & $1403.70$ / $2204.01$~ms & $604.25$~ms & $3432.23$ / $5461.14$~ms & $200.95$ ($0.00$)~ms & \textbf{$476.96$ / $753.84$~ms} & $2.92\times$ / $7.24\times$ \\
 \midrule
-\multicolumn{8}{@{}p{0.98\textwidth}}{\tiny \textbf{(d) Statistical Independence, Cross-ISA \texttt{ARM64} Parity \& Endurance Summary:} Across Table~7(a)'s $C=1{,}000$ independent ciphertext clusters $\times 20$ fresh scalar draws, $10{,}000$-resample cluster bootstrap confirms $\mathrm{ICC}\le 0.00349$, $\mathrm{DEFF}\in[1.000,1.066]$, and $N_{\mathrm{eff}}\in[18{,}757,20{,}000]$ (\texttt{B4} minimax ClusterBoot95 $[0.025,0.090]\%$; $\rho=1.00$ ClusterBoot95 $[2.335,2.775]\%$). Compiling our C17 core verifier across \texttt{x86\_64} (\texttt{fa2527b121ac}), \texttt{ARM64} IEEE-strict (\texttt{cf9e8e5ba421}), and \texttt{ARM64} hardware-\texttt{fmsub} FMA (\texttt{f585e82fbcff}, executed via \texttt{qemu-aarch64} for ISA behavioral equivalence alongside native ARM64 hardware benchmarks in Fig.~S5) produces bit-identical transcript \texttt{0x7be1c0e6734ab91e} ($2{,}000/2{,}000$ benign, $2{,}000/2{,}000$ primary Rank-11, $1{,}998/2{,}000$ co-tamper, $2{,}000/2{,}000$ 98-frag reassembly \& Bloom replay block). In $10{,}000$-query endurance ($100$ dual-epoch rotations, $0$ failures), \texttt{VmRSS} grows at $0.1170$~B/q ($6{,}716\to 6{,}920$~KiB), open FDs remain $5\to 5$ ($0$ leak), latency drift is $-0.0011$~ms, and $5$ live \texttt{PostgreSQL} restarts recover in $2{,}388.0$--$2{,}467.9$~ms (median $2{,}407.3$~ms, P95 $2{,}460.7$~ms).}
+\multicolumn{8}{@{}p{0.98\textwidth}}{\tiny \textbf{(d) Statistical Independence, Cross-ISA \texttt{ARM64} Parity \& Endurance Summary:} Across Table~7(a)'s $C=1{,}000$ independent ciphertext clusters $\times 20$ fresh scalar draws, $10{,}000$-resample cluster bootstrap confirms $\mathrm{ICC}\le 0.00349$, $\mathrm{DEFF}\in[1.000,1.066]$, and $N_{\mathrm{eff}}\in[18{,}757,20{,}000]$ (\texttt{B4} minimax ClusterBoot95 $[0.025,0.090]\%$; $\rho=1.00$ ClusterBoot95 $[2.335,2.775]\%$). Compiling our C17 core verifier across \texttt{x86\_64} (\texttt{fa2527b121ac}), \texttt{ARM64} IEEE-strict (\texttt{cf9e8e5ba421}), and \texttt{ARM64} hardware-\texttt{fmsub} FMA (\texttt{f585e82fbcff}, executed via \texttt{qemu-aarch64} for ISA behavioral equivalence alongside native ARM64 hardware benchmarks in Fig.~S5) produces bit-identical transcript \texttt{0x7be1c0e6734ab91e} ($2{,}000/2{,}000$ benign, $2{,}000/2{,}000$ primary Rank-11, $1{,}998/2{,}000$ co-tamper, $2{,}000/2{,}000$ 98-frag reassembly \& Bloom replay block). In $10{,}000$-query endurance ($100$ dual-epoch rotations, $0$ failures), \texttt{VmRSS} grows at $0.1170$~B/q ($6{,}716\to 6{,}920$~KiB), open FDs remain $5\to 5$ ($0$ leak), latency drift is $-0.0011$~ms, and $5$ live \texttt{PostgreSQL} restarts recover in $2{,}388.0$--$2{,}467.9$~ms (median $2{,}407.3$~ms, P95 $2{,}460.7$~ms).} \\
 \bottomrule
 \end{tabular}%
 }
@@ -882,7 +882,7 @@ Intercont.\ ($200$~ms, $2.0\%$ loss) & $403.14$~ms & $1403.70$ / $2204.01$~ms & 
 \scriptsize
 \setlength{\tabcolsep}{3.0pt}
 
-enewcommand{rraystretch}{0.84}
+\renewcommand{\arraystretch}{0.84}
 \resizebox{0.975\textwidth}{!}{%
 \scriptsize
 \begin{tabular}{@{}lllr@{}}
@@ -935,7 +935,7 @@ enewcommand{rraystretch}{0.84}
 \scriptsize
 \setlength{\tabcolsep}{1.5pt}
 
-enewcommand{rraystretch}{0.84}
+\renewcommand{\arraystretch}{0.84}
 \resizebox{0.975\textwidth}{!}{%
 \scriptsize
 \begin{tabular}{@{}llr@{}}

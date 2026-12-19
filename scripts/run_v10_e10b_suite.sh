@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
-cd /mnt/d/Research/CAPQ-Pareto-V10-TDSC/scripts
-OUT="/mnt/d/Research/CAPQ-Pareto-V10-TDSC/06_experiments_results/v10_tdsc_raw_logs"
+cd /mnt/d/Research/CAPQ-Pareto-FutureInternet/scripts
+OUT="/mnt/d/Research/CAPQ-Pareto-FutureInternet/06_experiments_results/v10_tdsc_raw_logs"
 
 killall -9 run_v10_e10b_5stack_dos_fairness 2>/dev/null || true
 

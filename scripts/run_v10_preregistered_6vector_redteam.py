@@ -4,7 +4,7 @@ import csv, hashlib, json, math, os, shutil, struct, subprocess
 from pathlib import Path
 import numpy as np
 
-ROOT = Path("/mnt/d/Research/CAPQ-Pareto-V10-TDSC")
+ROOT = Path("/mnt/d/Research/CAPQ-Pareto-FutureInternet")
 LOGS = ROOT / "06_experiments_results" / "v10_tdsc_raw_logs"
 SBOX = Path("/tmp/capq_v10_rt6_sandbox")
 

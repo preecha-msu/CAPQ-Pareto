@@ -1,7 +1,7 @@
 from pathlib import Path
 import json
 
-ROOT = Path(r'D:\Research\CAPQ-Pareto-V10-TDSC')
+ROOT = Path(r'D:\Research\CAPQ-Pareto-FutureInternet')
 OUT_MD = ROOT / 'PROOF_AUDIT_REPORT_V11.md'
 OUT_JS = ROOT / '06_experiments_results' / 'v10_tdsc_raw_logs' / 'v11_proof_audit_verification.json'
 OUT_JS.parent.mkdir(parents=True, exist_ok=True)

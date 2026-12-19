@@ -1,0 +1,23 @@
+\begin{table}[!htbp]
+\centering
+\caption{Master Formal Guarantee--Assumptions--Failure Boundary Matrix for CAPQ-Pareto}
+\label{tab:v10_guarantee_boundary}
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+
+\renewcommand{\arraystretch}{0.84}
+\resizebox{0.975\textwidth}{!}{%
+\scriptsize
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Component} & \textbf{Formal / Empirical Guarantee} & \textbf{Assumptions} & \textbf{Failure / Degradation Boundary} \\
+\midrule
+\textbf{Coupled \texttt{B4} (Thm.~1)} & $\mathrm{FAR}_{\mathrm{B4}}(\delta_1)\le L(\delta_1)^2+\zeta_{\mathrm{noise}}$ ($0.086\%$ at $\delta_1=0.015$; $0/2{,}000$ hold-out exceedances, $\zeta_{\mathrm{noise},95\%}\le 0.150\%$) & \textbf{(A1)} Fresh CSPRNG $\alpha_{1,2}\sim\mathcal{U}[0.65,1.45]$; \textbf{(A2)} CKKS bound $\mathcal{G}$ & At $\rho=1.00$ ($\alpha_1\equiv\alpha_2$), reduces to 1-DOF \texttt{B3} ($\mathrm{FAR}=2.555\%$); sub-threshold $|\delta_1|\le 2.71\times 10^{-4}$ skims ties ($2.50\%$ ASR). \\
+\textbf{\texttt{CASB} (Eq.~(6))} & $\mathsf{Adv}^{\mathrm{CASB}}_{\mathcal{A}}(Q,E)\le 3Q\cdot\mathsf{Adv}^{\mathsf{IND\mbox{-}CPA}}_{\mathrm{RLWE}}+E\cdot\mathsf{Adv}^{\mathsf{PRF}}_{\mathrm{HMAC}}+\mathsf{Leak}_{\mathrm{fb}}(Q)$ & \textbf{(A1)}, \textbf{(A3)} RLWE $\mathsf{IND\mbox{-}CPA}$ ($\log_2 QP=140$); \textbf{(A4)} silent pacing & Static scalars + timing/1-bit feedback ($\mathsf{Leak}_{\mathrm{fb}}>0$) raise $\mathrm{FAR}$ to $32.25\%$--$69.00\%$ (Main Table~7(b)). \\
+\textbf{Collusion ($C$ Clients)} & Honest-victim hijack $\mathrm{ASR}\le 0.05\%$--$0.10\%$ under worker + $C=16$ colluding clients & Per-client CSPRNG scalar isolation ($I(\text{coll};\alpha_{\mathrm{vic}})=0$~b) & Anchor-only \texttt{B0} and shared-seed \texttt{B4-SharedPRF} hit $100.00\%$ $\mathrm{FAR}$ ($99.50\%$ $\mathrm{ASR}$) for $C\ge 1$. \\
+\textbf{Water-Fill LAA (\texttt{M3})} & Policy-aware LAA accuracy $8.0\%$--$8.8\%$; $100\text{K}$ $E=20$ $\hat{I}_{\mathrm{corr}}\le 0.138$--$0.143$~b & Uniform $B_{\max}=128$ padding ($r_{\mathrm{real}}=4, r_{\mathrm{dum}}=3$) & Not oblivious PIR/ORAM: bursty arrival timing correlates macro-topics ($r=0.923$) without constant-rate pacing. \\
+\textbf{SLA \& \texttt{CAPQ-UDP}} & Joint $(R_q\ge 0.90\land L_q\le 250\text{ ms})=82.8\%$--$89.6\%$ ($N\le 25\text{K}$); $100.00\%$ chaos; $\mathrm{BAF}=0.00\times$ & Single-node \texttt{OMP=8} ($M\le 1{,}536$), AEAD cookies, AIMD pacing & At $N=100\text{K}$ ($M=2{,}560$), recall passes ($0.9258$) but CPU FHE $\mathrm{P95}=329.22$~ms exceeds $250$~ms ($26.8\%$ joint). \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

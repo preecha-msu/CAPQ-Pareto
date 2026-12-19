@@ -14,7 +14,7 @@ import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parents[1]
 LOGS = ROOT / "06_experiments_results" / "v10_tdsc_raw_logs"
-MS   = ROOT / "08_manuscript_ieee_tdsc_v10"
+MS   = ROOT / "08_manuscript_future_internet"
 TABS = MS / "tables"
 FIGS = MS / "figures"
 
