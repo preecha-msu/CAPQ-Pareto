@@ -8,6 +8,6 @@
   "p10_ci_verified": "1,420/1,426 (99.58%), Primary 10k Cluster-Boot 95% CI [99.30, 99.86]%, Pooled Exact CP 95% CI [99.09, 99.85]%",
   "main_tex_sha256": "74900205885e87a5764be71de87c8975172df96c784161417a403fc01dd3bb6c",
   "supplement_tex_sha256": "214d790d009c963491bc702aa1e5cc204649d7600eac117b519d44e30043ebc0",
-  "main_pdf_sha256": "e89de7afb72e20d394032187578172a0a239394c7db0dd44b57d0ac741791f14",
-  "supplement_pdf_sha256": "80d7775c5efe5fd71781bb20952a28b39f0adc422a6a6290a95547209562d8ef"
+  "main_pdf_sha256": "fc8a27aa827712a805519436f063585af3b6a7f70354ae63278feaaf1a33f485",
+  "supplement_pdf_sha256": "73e9b600e32fc8bfea95b29fa3c4e2eec6d1a7439e68eff729690c286bc92a6c"
 }
