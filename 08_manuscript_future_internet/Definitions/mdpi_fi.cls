@@ -23,7 +23,7 @@
 \sloppy
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\footnotesize \textit{Future Internet} (Manuscript Submission --- Package \texttt{CAPQ-Pareto-FutureInternet-v1})}
+\fancyhead[L]{\footnotesize \textit{Future Internet} (Manuscript Submission --- Package \texttt{CAPQ-Pareto-FutureInternet-V3})}
 \fancyhead[R]{\footnotesize \thepage\ of \pageref*{LastPage}}
 \fancyfoot[L]{\footnotesize Pre-submission Build Anchored to Frozen Measurement Commit \texttt{b21ec9cb5b}}
 \fancyfoot[R]{\footnotesize \textbf{MDPI Submission Format}}
