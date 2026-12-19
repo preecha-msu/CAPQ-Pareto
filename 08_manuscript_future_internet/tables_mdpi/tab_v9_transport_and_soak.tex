@@ -54,10 +54,10 @@ P7: Compound Fault + Attack & Key Rotation + Failover + 400 Live Attacks & 1200/
 P8: Live PostgreSQL~18 Restart & \texttt{systemctl restart postgresql} Under Load & 480/480 & 100.00\% & [99.23,100.00]\% & 80.05~ms & 112.65~ms & 272.72~ms & Live systemctl restart postgresql during active pool traffic \\
 \textbf{P9: Continuous Markov Chaos} & \textbf{16-Client Random Loss/Replay/Tamper/Rot} & 24241/24241 & 100.00\% & Non-i.i.d.\ stream & 0.04~ms & 8.11~ms & 8.17~ms & Rot=12, Replay=1263/1263 (100\%), TamperDet=767/767 (100.00\%), Failovers=226 \\
 \texttt{P10\_16Camp (Legit Q)} & $16$ Camp/$748$~Ep (Unit: Cluster Q) & 21417/21417 & 100.00\% & --- & --- & --- & --- & 0 drops, 0 FR; FullAvail Camp=16/16 CP95 [79.41,100.00]\% \\
-\texttt{P10\_16Camp (Uncomp Atk)} & $16$ Camp (Unit: Attack Attempt) & 1157/1157 & 100.00\% & --- & --- & --- & --- & Empirical rate ($\delta_1=0.015, \delta_2=\delta_3=0$; 0 escapes) \\
-\texttt{P10\_16Camp (Uncomp ZE)} & $16$ Camp (Unit: Indep.\ Campaign) & 16/16 & 100.00\% & [79.41,100.00]\% & --- & --- & --- & Exact campaign CP95 (zero uncomp.\ escapes in camp) \\
-\texttt{P10\_16Camp (Minimax-3 Atk)} & $16$ Camp (Unit: Cluster Attempt) & 1420/1426 & 99.58\% & [99.30,99.86]\% & --- & --- & --- & 10k Cluster-Boot 95\% CI (6 escapes / 1426 co-tampers) \\
-\texttt{P10\_16Camp (Minimax-3 ZE)} & $16$ Camp (Unit: Indep.\ Campaign) & 10/16 & 62.50\% & [35.43,84.80]\% & --- & --- & --- & Exact campaign CP95; Server ReplayBlk=1446/1446 \\
+\texttt{P10\_\allowbreak{}16Camp (Uncomp Atk)} & $16$ Camp (Unit: Attack Attempt) & 1157/1157 & 100.00\% & --- & --- & --- & --- & Empirical rate ($\delta_1=0.015, \delta_2=\delta_3=0$; 0 escapes) \\
+\texttt{P10\_\allowbreak{}16Camp (Uncomp ZE)} & $16$ Camp (Unit: Indep.\ Campaign) & 16/16 & 100.00\% & [79.41,100.00]\% & --- & --- & --- & Exact campaign CP95 (zero uncomp.\ escapes in camp) \\
+\texttt{P10\_\allowbreak{}16Camp (Minimax-\allowbreak{}3 Atk)} & $16$ Camp (Unit: Cluster Attempt) & 1420/1426 & 99.58\% & [99.30,99.86]\% & --- & --- & --- & 10k Cluster-Boot 95\% CI (6 escapes / 1426 co-tampers) \\
+\texttt{P10\_\allowbreak{}16Camp (Minimax-\allowbreak{}3 ZE)} & $16$ Camp (Unit: Indep.\ Campaign) & 10/16 & 62.50\% & [35.43,84.80]\% & --- & --- & --- & Exact campaign CP95; Server ReplayBlk=1446/1446 \\
 \bottomrule
 \end{tabular}%
 }

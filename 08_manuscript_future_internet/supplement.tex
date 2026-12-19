@@ -15,9 +15,10 @@
 \fiAuthor{Preecha Noiumkar\textsuperscript{1,*}}
 \fiAffil{\textsuperscript{1}Department of Information Technology, Faculty of Informatics, Mahasarakham University, Maha Sarakham 44150, Thailand}
 \fiCorresp{\textsuperscript{*}Correspondence: \href{mailto:preecha.n@msu.ac.th}{preecha.n@msu.ac.th}}
-\fiAbstract{Supporting proofs, bandwidth crossover tables, fault-injection audits, energy metrology, and SHA-256 provenance records packaged as release \texttt{CAPQ-Pareto-FutureInternet-v1} from frozen measurement commit \texttt{b21ec9cb5b}.}
+\fiAbstract{Supporting proofs, bandwidth crossover tables, fault-injection audits, energy metrology, and SHA-256 provenance records packaged as release \texttt{CAPQ-\allowbreak{}Pareto-\allowbreak{}FutureInternet-\allowbreak{}v1} from frozen measurement commit \texttt{b21ec9cb5b}.}
 \fiKeywords{supplementary material; SHA-256 provenance; RNS-CKKS; RFC 9308; edge--cloud WAN}
 
+\Urlmuskip=0mu plus 2mu\relax
 \begin{document}
 \makefipaperheader
 
@@ -73,15 +74,15 @@ Tables~1--2 and Figs.~S1--S6 provide the granular link-bandwidth crossover sched
 \toprule
 \textbf{Test ID} & \textbf{Injected Operational Fault or Abuse Scenario} & \textbf{Trials} & \textbf{Recovery / Block} & \textbf{Overhead} & \textbf{Pass} \\
 \midrule
-\texttt{F1\_Replay\_0RTT\_Attack} & 1,000 verbatim 0-RTT early-data replay packets & 1000 & 100.0\% & 8.7~ns in-register ($0.181~\mu$s full-frame) & True \\
-\texttt{F2\_Bloom\_False\_Positive\_Quantification} & 5,000 fresh unseen 0-RTT nonces after 4,000 insertions (m=64Kb, k=5) & 5000 & 99.8\% & 0.24~ms & True \\
-\texttt{F3\_Bloom\_False\_Negative\_Zero\_Proof} & 4,000 previously seen nonces within active epoch & 4000 & 100.0\% & 0.0~ms & True \\
-\texttt{F4\_Strike\_Register\_Epoch\_Expiry} & Expired timestamp ($>$TTL) + register salt rotation across epoch boundary & 100 & 100.0\% & 0.09~ms & True \\
-\texttt{F5\_Duplicate\_Query\_Idempotency} & 0-RTT mutating SQL injection + duplicate read-query retransmission & 200 & 100.0\% & 0.008~ms & True \\
-\texttt{F6\_MTU\_Fragmentation\_Reassembly} & 16,384 B ciphertext fragmented into 14x 1,200 B sub-MTU segments & 50 & 100.0\% & 6.239~ms & True \\
-\texttt{F7\_TLS\_Session\_Expiration\_Reconnect} & Server invalidates pooled session / ticket mid-stream & 50 & 100.0\% & 21.675~ms & True \\
-\texttt{F8\_CKKS\_Corrupted\_Ciphertext\_Rejection} & 200 bit-flipped CKKS RNS ciphertext payloads prior to homomorphic eval & 200 & 100.0\% & 0.019~ms & True \\
-\texttt{F9\_Network\_Disconnect\_And\_Timeout\_Fallback} & 350 ms unresponsive socket stall exceeding 60 ms controller guard & 50 & 100.0\% & 366.044~ms & True \\
+\texttt{F1\_\allowbreak{}Replay\_\allowbreak{}0RTT\_\allowbreak{}Attack} & 1,000 verbatim 0-RTT early-data replay packets & 1000 & 100.0\% & 8.7~ns in-register ($0.181~\mu$s full-frame) & True \\
+\texttt{F2\_\allowbreak{}Bloom\_\allowbreak{}False\_\allowbreak{}Positive\_\allowbreak{}Quantification} & 5,000 fresh unseen 0-RTT nonces after 4,000 insertions (m=64Kb, k=5) & 5000 & 99.8\% & 0.24~ms & True \\
+\texttt{F3\_\allowbreak{}Bloom\_\allowbreak{}False\_\allowbreak{}Negative\_\allowbreak{}Zero\_\allowbreak{}Proof} & 4,000 previously seen nonces within active epoch & 4000 & 100.0\% & 0.0~ms & True \\
+\texttt{F4\_\allowbreak{}Strike\_\allowbreak{}Register\_\allowbreak{}Epoch\_\allowbreak{}Expiry} & Expired timestamp ($>$TTL) + register salt rotation across epoch boundary & 100 & 100.0\% & 0.09~ms & True \\
+\texttt{F5\_\allowbreak{}Duplicate\_\allowbreak{}Query\_\allowbreak{}Idempotency} & 0-RTT mutating SQL injection + duplicate read-query retransmission & 200 & 100.0\% & 0.008~ms & True \\
+\texttt{F6\_\allowbreak{}MTU\_\allowbreak{}Fragmentation\_\allowbreak{}Reassembly} & 16,384 B ciphertext fragmented into 14x 1,200 B sub-MTU segments & 50 & 100.0\% & 6.239~ms & True \\
+\texttt{F7\_\allowbreak{}TLS\_\allowbreak{}Session\_\allowbreak{}Expiration\_\allowbreak{}Reconnect} & Server invalidates pooled session / ticket mid-stream & 50 & 100.0\% & 21.675~ms & True \\
+\texttt{F8\_\allowbreak{}CKKS\_\allowbreak{}Corrupted\_\allowbreak{}Ciphertext\_\allowbreak{}Rejection} & 200 bit-flipped CKKS RNS ciphertext payloads prior to homomorphic eval & 200 & 100.0\% & 0.019~ms & True \\
+\texttt{F9\_\allowbreak{}Network\_\allowbreak{}Disconnect\_\allowbreak{}And\_\allowbreak{}Timeout\_\allowbreak{}Fallback} & 350 ms unresponsive socket stall exceeding 60 ms controller guard & 50 & 100.0\% & 366.044~ms & True \\
 \bottomrule
 \end{tabular}%
 }
@@ -148,13 +149,13 @@ Attack Topology & Tampered $s$ & OpenFHE Trials $N$ & Detected $k$ & Empirical (
 \texttt{Spread\_3\_3\_2} & $8$ & $200$ & $73$ & $36.5\%$ & $[30.1\%, 43.4\%]$ & $32.08\%$ & $0.1976$ \\
 \texttt{SingleBucket\_8\_0\_0} & $8$ & $200$ & $57$ & $28.5\%$ & $[22.7\%, 35.1\%]$ & $32.65\%$ & $0.2279$ \\
 \texttt{Spread\_6\_5\_5} & $16$ & $200$ & $106$ & $53.0\%$ & $[46.1\%, 59.8\%]$ & $54.25\%$ & $0.7234$ \\
-\texttt{SingleBucket\_16\_0\_0} & $16$ & $200$ & $99$ & $49.5\%$ & $[42.6\%, 56.4\%]$ & $55.89\%$ & $0.0749$ \\
+\texttt{SingleBucket\_\allowbreak{}16\_\allowbreak{}0\_\allowbreak{}0} & $16$ & $200$ & $99$ & $49.5\%$ & $[42.6\%, 56.4\%]$ & $55.89\%$ & $0.0749$ \\
 \texttt{Spread\_11\_11\_10} & $32$ & $200$ & $156$ & $78.0\%$ & $[71.8\%, 83.2\%]$ & $79.80\%$ & $0.5374$ \\
-\texttt{SingleBucket\_32\_0\_0} & $32$ & $200$ & $170$ & $85.0\%$ & $[79.4\%, 89.3\%]$ & $82.91\%$ & $0.5105$ \\
+\texttt{SingleBucket\_\allowbreak{}32\_\allowbreak{}0\_\allowbreak{}0} & $32$ & $200$ & $170$ & $85.0\%$ & $[79.4\%, 89.3\%]$ & $82.91\%$ & $0.5105$ \\
 \texttt{Spread\_22\_21\_21} & $64$ & $200$ & $195$ & $97.5\%$ & $[94.3\%, 98.9\%]$ & $96.51\%$ & $0.5647$ \\
-\texttt{SingleBucket\_64\_0\_0} & $64$ & $200$ & $197$ & $98.5\%$ & $[95.7\%, 99.5\%]$ & $98.62\%$ & $0.7581$ \\
+\texttt{SingleBucket\_\allowbreak{}64\_\allowbreak{}0\_\allowbreak{}0} & $64$ & $200$ & $197$ & $98.5\%$ & $[95.7\%, 99.5\%]$ & $98.62\%$ & $0.7581$ \\
 \texttt{Spread\_43\_43\_42} & $128$ & $200$ & $200$ & $100.0\%$ & $[98.1\%, 100.0\%]$ & $99.94\%$ & $1.0000$ \\
-\texttt{SingleBucket\_128\_0\_0} & $128$ & $200$ & $200$ & $100.0\%$ & $[98.1\%, 100.0\%]$ & $100.00\%$ & $1.0000$ \\
+\texttt{SingleBucket\_\allowbreak{}128\_\allowbreak{}0\_\allowbreak{}0} & $128$ & $200$ & $200$ & $100.0\%$ & $[98.1\%, 100.0\%]$ & $100.00\%$ & $1.0000$ \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
@@ -171,11 +172,11 @@ Attack Topology & Tampered $s$ & OpenFHE Trials $N$ & Detected $k$ & Empirical (
 \toprule
 Adversary Targeting Mode & Boosted Slots $s$ & Additive Boost $+\delta$ & OpenFHE Queries $N$ & Top-10 Set Altered (\%) & Caught by Spot-Check (\%) & \textbf{Undetected Top-10 Hijack (\%)} \\
 \midrule
-\texttt{RandomNonTop10\_Promotion} & $1$ & $0.020$ & $100$ & $6.0\%$ & $3.0\%$ & $\mathbf{6.0\%}$ \\
-\texttt{RandomNonTop10\_Promotion} & $1$ & $0.050$ & $100$ & $9.0\%$ & $7.0\%$ & $\mathbf{8.0\%}$ \\
-\texttt{RandomNonTop10\_Promotion} & $1$ & $0.120$ & $100$ & $29.0\%$ & $5.0\%$ & $\mathbf{28.0\%}$ \\
-\texttt{OracleRank11\_SurgicalBoost} & $1$ & $0.020$ & $100$ & $100.0\%$ & $7.0\%$ & $\mathbf{93.0\%}$ \\
-\texttt{OracleRank11\_SurgicalBoost} & $1$ & $0.080$ & $100$ & $100.0\%$ & $7.0\%$ & $\mathbf{93.0\%}$ \\
+\texttt{RandomNonTop10\_\allowbreak{}Promotion} & $1$ & $0.020$ & $100$ & $6.0\%$ & $3.0\%$ & $\mathbf{6.0\%}$ \\
+\texttt{RandomNonTop10\_\allowbreak{}Promotion} & $1$ & $0.050$ & $100$ & $9.0\%$ & $7.0\%$ & $\mathbf{8.0\%}$ \\
+\texttt{RandomNonTop10\_\allowbreak{}Promotion} & $1$ & $0.120$ & $100$ & $29.0\%$ & $5.0\%$ & $\mathbf{28.0\%}$ \\
+\texttt{OracleRank11\_\allowbreak{}SurgicalBoost} & $1$ & $0.020$ & $100$ & $100.0\%$ & $7.0\%$ & $\mathbf{93.0\%}$ \\
+\texttt{OracleRank11\_\allowbreak{}SurgicalBoost} & $1$ & $0.080$ & $100$ & $100.0\%$ & $7.0\%$ & $\mathbf{93.0\%}$ \\
 \texttt{BlindSubtleBoost\_s8} & $8$ & $0.050$ & $100$ & $41.0\%$ & $32.0\%$ & $\mathbf{28.0\%}$ \\
 \texttt{BlindSubtleBoost\_s16} & $16$ & $0.050$ & $100$ & $64.0\%$ & $51.0\%$ & $\mathbf{29.0\%}$ \\
 \texttt{BlindSubtleBoost\_s32} & $32$ & $0.050$ & $100$ & $89.0\%$ & $86.0\%$ & $\mathbf{13.0\%}$ \\
@@ -203,36 +204,36 @@ Adversary Targeting Mode & Boosted Slots $s$ & Additive Boost $+\delta$ & OpenFH
 \toprule
 Corpus & Zipf $s$ & Mitigation Policy & Slots $M$ & 1-CT (KiB) & $H(r)$ (b) & $D_{\mathrm{KL}}$ (b) & A1 Vol.\ (\%) & Policy-A2 Top-10 (\%) & CKKS R@10 & Real FHE (ms) \\
 \midrule
-SIFT1M & $0.80$ & \texttt{M0\_Unpadded\_Var\_SLA} & $571$ & $129.01$ & $0.00$ & $0.3087$ & $27.88\%$ & $74.4\%$ & $0.9267$ & $83.74$ \\
-SIFT1M & $0.80$ & \texttt{M1\_ConstPadded\_Fixed\_r1} & $128$ & $129.01$ & $0.00$ & $0.8582$ & $1.33\%$ & $80.4\%$ & $0.7467$ & $21.42$ \\
-SIFT1M & $0.80$ & \texttt{M2\_ConstPadded\_Adapt\_SLA} & $703$ & $129.01$ & $1.11$ & $0.2780$ & $1.33\%$ & $80.0\%$ & $0.9667$ & $79.52$ \\
-SIFT1M & $0.80$ & \texttt{M3\_CAPQ\_WaterFill\_Plus2} & $896$ & $129.01$ & $0.00$ & $0.0981$ & $1.33\%$ & $24.8\%$ & $0.9733$ & $96.61$ \\
-SIFT1M & $0.80$ & \texttt{M4\_CAPQ\_WaterFill\_Plus4} & $1152$ & $129.01$ & $0.00$ & $0.0382$ & $1.33\%$ & $7.2\%$ & $0.9600$ & $109.29$ \\
-SIFT1M & $1.15$ & \texttt{M0\_Unpadded\_Var\_SLA} & $567$ & $129.01$ & $0.00$ & $0.5395$ & $22.58\%$ & $58.0\%$ & $0.9467$ & $58.65$ \\
-SIFT1M & $1.15$ & \texttt{M1\_ConstPadded\_Fixed\_r1} & $128$ & $129.01$ & $0.00$ & $1.8658$ & $0.96\%$ & $94.4\%$ & $0.5600$ & $18.38$ \\
-SIFT1M & $1.15$ & \texttt{M2\_ConstPadded\_Adapt\_SLA} & $697$ & $129.01$ & $1.03$ & $0.4856$ & $0.96\%$ & $48.0\%$ & $0.9600$ & $71.69$ \\
-SIFT1M & $1.15$ & \texttt{M3\_CAPQ\_WaterFill\_Plus2} & $896$ & $129.01$ & $0.00$ & $0.1878$ & $0.96\%$ & $20.8\%$ & $0.9533$ & $91.92$ \\
-SIFT1M & $1.15$ & \texttt{M4\_CAPQ\_WaterFill\_Plus4} & $1152$ & $129.01$ & $0.00$ & $0.0763$ & $0.96\%$ & $8.8\%$ & $0.9467$ & $103.13$ \\
-SIFT1M & $1.40$ & \texttt{M0\_Unpadded\_Var\_SLA} & $564$ & $129.01$ & $0.00$ & $0.6472$ & $25.62\%$ & $70.0\%$ & $0.9667$ & $62.45$ \\
-SIFT1M & $1.40$ & \texttt{M1\_ConstPadded\_Fixed\_r1} & $128$ & $129.01$ & $0.00$ & $2.7394$ & $1.00\%$ & $78.0\%$ & $0.5600$ & $17.43$ \\
-SIFT1M & $1.40$ & \texttt{M2\_ConstPadded\_Adapt\_SLA} & $720$ & $129.01$ & $0.96$ & $0.6018$ & $1.00\%$ & $57.6\%$ & $0.9933$ & $63.91$ \\
-SIFT1M & $1.40$ & \texttt{M3\_CAPQ\_WaterFill\_Plus2} & $896$ & $129.01$ & $0.00$ & $0.2656$ & $1.00\%$ & $22.0\%$ & $1.0000$ & $88.04$ \\
-SIFT1M & $1.40$ & \texttt{M4\_CAPQ\_WaterFill\_Plus4} & $1152$ & $129.01$ & $0.00$ & $0.1175$ & $1.00\%$ & $15.2\%$ & $0.9933$ & $110.16$ \\
-BGE-M3 & $0.80$ & \texttt{M0\_Unpadded\_Var\_SLA} & $174$ & $129.01$ & $0.00$ & $0.3349$ & $45.79\%$ & $42.4\%$ & $0.9933$ & $23.90$ \\
-BGE-M3 & $0.80$ & \texttt{M1\_ConstPadded\_Fixed\_r1} & $128$ & $129.01$ & $0.00$ & $0.8074$ & $1.33\%$ & $55.2\%$ & $0.9467$ & $19.09$ \\
-BGE-M3 & $0.80$ & \texttt{M2\_ConstPadded\_Adapt\_SLA} & $415$ & $129.01$ & $0.88$ & $0.4024$ & $1.33\%$ & $79.6\%$ & $0.9867$ & $42.17$ \\
-BGE-M3 & $0.80$ & \texttt{M3\_CAPQ\_WaterFill\_Plus2} & $768$ & $129.01$ & $0.00$ & $0.0529$ & $1.33\%$ & $7.6\%$ & $0.9867$ & $80.94$ \\
-BGE-M3 & $0.80$ & \texttt{M4\_CAPQ\_WaterFill\_Plus4} & $1024$ & $129.01$ & $0.00$ & $0.0177$ & $1.33\%$ & $3.6\%$ & $0.9867$ & $102.50$ \\
-BGE-M3 & $1.15$ & \texttt{M0\_Unpadded\_Var\_SLA} & $171$ & $129.01$ & $0.00$ & $0.7246$ & $42.92\%$ & $31.2\%$ & $0.9533$ & $32.81$ \\
-BGE-M3 & $1.15$ & \texttt{M1\_ConstPadded\_Fixed\_r1} & $128$ & $129.01$ & $0.00$ & $1.8309$ & $0.96\%$ & $80.0\%$ & $0.9533$ & $20.14$ \\
-BGE-M3 & $1.15$ & \texttt{M2\_ConstPadded\_Adapt\_SLA} & $414$ & $129.01$ & $0.83$ & $0.8891$ & $0.96\%$ & $51.6\%$ & $0.9933$ & $42.46$ \\
-BGE-M3 & $1.15$ & \texttt{M3\_CAPQ\_WaterFill\_Plus2} & $768$ & $129.01$ & $0.00$ & $0.1852$ & $0.96\%$ & $12.0\%$ & $0.9933$ & $78.29$ \\
-BGE-M3 & $1.15$ & \texttt{M4\_CAPQ\_WaterFill\_Plus4} & $1024$ & $129.01$ & $0.00$ & $0.0865$ & $0.96\%$ & $8.0\%$ & $0.9933$ & $119.88$ \\
-BGE-M3 & $1.40$ & \texttt{M0\_Unpadded\_Var\_SLA} & $197$ & $129.01$ & $0.00$ & $0.9089$ & $38.08\%$ & $100.0\%$ & $0.9533$ & $42.08$ \\
-BGE-M3 & $1.40$ & \texttt{M1\_ConstPadded\_Fixed\_r1} & $128$ & $129.01$ & $0.00$ & $2.7180$ & $1.00\%$ & $78.8\%$ & $0.9600$ & $21.47$ \\
-BGE-M3 & $1.40$ & \texttt{M2\_ConstPadded\_Adapt\_SLA} & $392$ & $129.01$ & $0.35$ & $1.0703$ & $1.00\%$ & $42.0\%$ & $0.9733$ & $43.01$ \\
-BGE-M3 & $1.40$ & \texttt{M3\_CAPQ\_WaterFill\_Plus2} & $768$ & $129.01$ & $0.00$ & $0.2138$ & $1.00\%$ & $14.4\%$ & $0.9733$ & $94.88$ \\
-BGE-M3 & $1.40$ & \texttt{M4\_CAPQ\_WaterFill\_Plus4} & $1024$ & $129.01$ & $0.00$ & $0.1107$ & $1.00\%$ & $8.4\%$ & $0.9733$ & $118.73$ \\
+SIFT1M & $0.80$ & \texttt{M0\_\allowbreak{}Unpadded\_\allowbreak{}Var\_\allowbreak{}SLA} & $571$ & $129.01$ & $0.00$ & $0.3087$ & $27.88\%$ & $74.4\%$ & $0.9267$ & $83.74$ \\
+SIFT1M & $0.80$ & \texttt{M1\_\allowbreak{}ConstPadded\_\allowbreak{}Fixed\_\allowbreak{}r1} & $128$ & $129.01$ & $0.00$ & $0.8582$ & $1.33\%$ & $80.4\%$ & $0.7467$ & $21.42$ \\
+SIFT1M & $0.80$ & \texttt{M2\_\allowbreak{}ConstPadded\_\allowbreak{}Adapt\_\allowbreak{}SLA} & $703$ & $129.01$ & $1.11$ & $0.2780$ & $1.33\%$ & $80.0\%$ & $0.9667$ & $79.52$ \\
+SIFT1M & $0.80$ & \texttt{M3\_\allowbreak{}CAPQ\_\allowbreak{}WaterFill\_\allowbreak{}Plus2} & $896$ & $129.01$ & $0.00$ & $0.0981$ & $1.33\%$ & $24.8\%$ & $0.9733$ & $96.61$ \\
+SIFT1M & $0.80$ & \texttt{M4\_\allowbreak{}CAPQ\_\allowbreak{}WaterFill\_\allowbreak{}Plus4} & $1152$ & $129.01$ & $0.00$ & $0.0382$ & $1.33\%$ & $7.2\%$ & $0.9600$ & $109.29$ \\
+SIFT1M & $1.15$ & \texttt{M0\_\allowbreak{}Unpadded\_\allowbreak{}Var\_\allowbreak{}SLA} & $567$ & $129.01$ & $0.00$ & $0.5395$ & $22.58\%$ & $58.0\%$ & $0.9467$ & $58.65$ \\
+SIFT1M & $1.15$ & \texttt{M1\_\allowbreak{}ConstPadded\_\allowbreak{}Fixed\_\allowbreak{}r1} & $128$ & $129.01$ & $0.00$ & $1.8658$ & $0.96\%$ & $94.4\%$ & $0.5600$ & $18.38$ \\
+SIFT1M & $1.15$ & \texttt{M2\_\allowbreak{}ConstPadded\_\allowbreak{}Adapt\_\allowbreak{}SLA} & $697$ & $129.01$ & $1.03$ & $0.4856$ & $0.96\%$ & $48.0\%$ & $0.9600$ & $71.69$ \\
+SIFT1M & $1.15$ & \texttt{M3\_\allowbreak{}CAPQ\_\allowbreak{}WaterFill\_\allowbreak{}Plus2} & $896$ & $129.01$ & $0.00$ & $0.1878$ & $0.96\%$ & $20.8\%$ & $0.9533$ & $91.92$ \\
+SIFT1M & $1.15$ & \texttt{M4\_\allowbreak{}CAPQ\_\allowbreak{}WaterFill\_\allowbreak{}Plus4} & $1152$ & $129.01$ & $0.00$ & $0.0763$ & $0.96\%$ & $8.8\%$ & $0.9467$ & $103.13$ \\
+SIFT1M & $1.40$ & \texttt{M0\_\allowbreak{}Unpadded\_\allowbreak{}Var\_\allowbreak{}SLA} & $564$ & $129.01$ & $0.00$ & $0.6472$ & $25.62\%$ & $70.0\%$ & $0.9667$ & $62.45$ \\
+SIFT1M & $1.40$ & \texttt{M1\_\allowbreak{}ConstPadded\_\allowbreak{}Fixed\_\allowbreak{}r1} & $128$ & $129.01$ & $0.00$ & $2.7394$ & $1.00\%$ & $78.0\%$ & $0.5600$ & $17.43$ \\
+SIFT1M & $1.40$ & \texttt{M2\_\allowbreak{}ConstPadded\_\allowbreak{}Adapt\_\allowbreak{}SLA} & $720$ & $129.01$ & $0.96$ & $0.6018$ & $1.00\%$ & $57.6\%$ & $0.9933$ & $63.91$ \\
+SIFT1M & $1.40$ & \texttt{M3\_\allowbreak{}CAPQ\_\allowbreak{}WaterFill\_\allowbreak{}Plus2} & $896$ & $129.01$ & $0.00$ & $0.2656$ & $1.00\%$ & $22.0\%$ & $1.0000$ & $88.04$ \\
+SIFT1M & $1.40$ & \texttt{M4\_\allowbreak{}CAPQ\_\allowbreak{}WaterFill\_\allowbreak{}Plus4} & $1152$ & $129.01$ & $0.00$ & $0.1175$ & $1.00\%$ & $15.2\%$ & $0.9933$ & $110.16$ \\
+BGE-M3 & $0.80$ & \texttt{M0\_\allowbreak{}Unpadded\_\allowbreak{}Var\_\allowbreak{}SLA} & $174$ & $129.01$ & $0.00$ & $0.3349$ & $45.79\%$ & $42.4\%$ & $0.9933$ & $23.90$ \\
+BGE-M3 & $0.80$ & \texttt{M1\_\allowbreak{}ConstPadded\_\allowbreak{}Fixed\_\allowbreak{}r1} & $128$ & $129.01$ & $0.00$ & $0.8074$ & $1.33\%$ & $55.2\%$ & $0.9467$ & $19.09$ \\
+BGE-M3 & $0.80$ & \texttt{M2\_\allowbreak{}ConstPadded\_\allowbreak{}Adapt\_\allowbreak{}SLA} & $415$ & $129.01$ & $0.88$ & $0.4024$ & $1.33\%$ & $79.6\%$ & $0.9867$ & $42.17$ \\
+BGE-M3 & $0.80$ & \texttt{M3\_\allowbreak{}CAPQ\_\allowbreak{}WaterFill\_\allowbreak{}Plus2} & $768$ & $129.01$ & $0.00$ & $0.0529$ & $1.33\%$ & $7.6\%$ & $0.9867$ & $80.94$ \\
+BGE-M3 & $0.80$ & \texttt{M4\_\allowbreak{}CAPQ\_\allowbreak{}WaterFill\_\allowbreak{}Plus4} & $1024$ & $129.01$ & $0.00$ & $0.0177$ & $1.33\%$ & $3.6\%$ & $0.9867$ & $102.50$ \\
+BGE-M3 & $1.15$ & \texttt{M0\_\allowbreak{}Unpadded\_\allowbreak{}Var\_\allowbreak{}SLA} & $171$ & $129.01$ & $0.00$ & $0.7246$ & $42.92\%$ & $31.2\%$ & $0.9533$ & $32.81$ \\
+BGE-M3 & $1.15$ & \texttt{M1\_\allowbreak{}ConstPadded\_\allowbreak{}Fixed\_\allowbreak{}r1} & $128$ & $129.01$ & $0.00$ & $1.8309$ & $0.96\%$ & $80.0\%$ & $0.9533$ & $20.14$ \\
+BGE-M3 & $1.15$ & \texttt{M2\_\allowbreak{}ConstPadded\_\allowbreak{}Adapt\_\allowbreak{}SLA} & $414$ & $129.01$ & $0.83$ & $0.8891$ & $0.96\%$ & $51.6\%$ & $0.9933$ & $42.46$ \\
+BGE-M3 & $1.15$ & \texttt{M3\_\allowbreak{}CAPQ\_\allowbreak{}WaterFill\_\allowbreak{}Plus2} & $768$ & $129.01$ & $0.00$ & $0.1852$ & $0.96\%$ & $12.0\%$ & $0.9933$ & $78.29$ \\
+BGE-M3 & $1.15$ & \texttt{M4\_\allowbreak{}CAPQ\_\allowbreak{}WaterFill\_\allowbreak{}Plus4} & $1024$ & $129.01$ & $0.00$ & $0.0865$ & $0.96\%$ & $8.0\%$ & $0.9933$ & $119.88$ \\
+BGE-M3 & $1.40$ & \texttt{M0\_\allowbreak{}Unpadded\_\allowbreak{}Var\_\allowbreak{}SLA} & $197$ & $129.01$ & $0.00$ & $0.9089$ & $38.08\%$ & $100.0\%$ & $0.9533$ & $42.08$ \\
+BGE-M3 & $1.40$ & \texttt{M1\_\allowbreak{}ConstPadded\_\allowbreak{}Fixed\_\allowbreak{}r1} & $128$ & $129.01$ & $0.00$ & $2.7180$ & $1.00\%$ & $78.8\%$ & $0.9600$ & $21.47$ \\
+BGE-M3 & $1.40$ & \texttt{M2\_\allowbreak{}ConstPadded\_\allowbreak{}Adapt\_\allowbreak{}SLA} & $392$ & $129.01$ & $0.35$ & $1.0703$ & $1.00\%$ & $42.0\%$ & $0.9733$ & $43.01$ \\
+BGE-M3 & $1.40$ & \texttt{M3\_\allowbreak{}CAPQ\_\allowbreak{}WaterFill\_\allowbreak{}Plus2} & $768$ & $129.01$ & $0.00$ & $0.2138$ & $1.00\%$ & $14.4\%$ & $0.9733$ & $94.88$ \\
+BGE-M3 & $1.40$ & \texttt{M4\_\allowbreak{}CAPQ\_\allowbreak{}WaterFill\_\allowbreak{}Plus4} & $1024$ & $129.01$ & $0.00$ & $0.1107$ & $1.00\%$ & $8.4\%$ & $0.9733$ & $118.73$ \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
@@ -495,7 +496,7 @@ Let $C(k) = 96 \cdot k \cdot 513$~B denote client anchor-cache RAM across $K=96$
 Let $\mathcal{A}_{\mathrm{adapt}}(Q,E)$ interact over $E$ epochs and $Q$ adaptive queries. \emph{Game $G_0$} is the real \texttt{CASB} protocol. \emph{Game $G_1$} replaces the owner's \texttt{HMAC-SHA256} anchor-selection PRF in each epoch $e\in\{1..E\}$ with truly uniform size-$k$ anchor subsets per bucket; a standard $E$-hybrid distinguisher bounds $|\Pr[W_0]-\Pr[W_1]|\le E\cdot\mathsf{Adv}^{\mathsf{PRF}}_{\mathrm{HMAC}}(\lambda)$. \emph{Game $G_2$} replaces the client's post-verification channel with an ideal zero-feedback pacer emitting subsequent queries on a deterministic/independent schedule; by data-processing inequality, $|\Pr[W_1]-\Pr[W_2]|\le \mathsf{Leak}_{\mathrm{fb}}(Q)$, where $\mathsf{Leak}_{\mathrm{fb}}(Q)=0$ strictly under constant-rate silent fail-closed suppression \textbf{(A4)} (whereas without \textbf{(A4)} and under static scalars, network jitter $\sigma_t\in[0.04,0.20]$~ms slows but does not prevent Bayesian posterior concentration, yielding $\mathrm{FAR}=32.25\%$--$69.00\%$). \emph{Game $G_3$} replaces the \emph{three} RLWE query ciphertexts $(\mathsf{Enc}_{\mathsf{pk}}(\mathbf{q}_t),\mathsf{Enc}_{\mathsf{pk}}(\alpha_{t,1}\mathbf{q}_t),\mathsf{Enc}_{\mathsf{pk}}(\alpha_{t,2}\mathbf{q}_t))$ for $t=1..Q$ across $3Q$ sub-hybrids $G_{2,0}\dots G_{2,3Q}$ with $\mathsf{Enc}_{\mathsf{pk}}(\mathbf{0})$, bounding $|\Pr[W_2]-\Pr[W_3]|\le 3Q\cdot\mathsf{Adv}^{\mathsf{IND\mbox{-}CPA}}_{\mathrm{RLWE}}(\lambda)$. In $G_3$, the server's entire $Q$-query transcript is statistically independent of $(\alpha_{t,1},\alpha_{t,2})\sim\mathcal{U}[0.65,1.45]^2$ ($I(\mathsf{View}_{\mathcal{A}};\alpha_{Q+1,1},\alpha_{Q+1,2})=0$), so query $Q+1$ reduces unconditionally to Theorem~1's coupled-noise bound $L(\delta_1)^2+\zeta_{\mathrm{noise}}$.
 
 \smallskip\noindent \textbf{Artifact Lineage (\texttt{tdsc-submission-v10} branch, V10 freeze \texttt{b21ec9cb5b}, V13 validation \texttt{99bc99b}): \texttt{V8/V9} denote historical baselines, \texttt{V10} denotes core system runs, and \texttt{V11--V13} denote automated raw-log statistical reanalysis, author-conducted formal proof verification, and isolated clean-room container runs:}
-We strictly separate current V10 clean-room reproduction from locked historical V5--V9 lineage caches. Native V10 clean-room verification executes compiled C17/Python harnesses directly on \texttt{v10\_\allowbreak openfhe\_\allowbreak 2000x384\_\allowbreak independent\_\allowbreak cts.bin} ($N_{\mathrm{ind}}=2{,}000$ zero-reuse CTs), \texttt{v10\_\allowbreak sift\_\allowbreak holdout\_\allowbreak input.bin}, and \texttt{v10\_\allowbreak native\_\allowbreak cleanroom\_\allowbreak config.json}, recording all four SHA-256 digests (executable, config, input, output in \texttt{v10\_\allowbreak native\_\allowbreak cleanroom\_\allowbreak 4hash\_\allowbreak provenance.csv}; Table~\ref{tab:v10_reconciliation_redteam_wan} and Table~\ref{tab:v10_provenance_mapping}), while retaining historical \texttt{v9\_\allowbreak openfhe\_\allowbreak 1000x384\_\allowbreak real\_\allowbreak traces.bin} ($4{,}000/4{,}000$ legacy parity) solely as an immutable lineage archive in Table~\ref{tab:v9_sha256_all}.
+We strictly separate current V10 clean-room reproduction from locked historical V5--V9 lineage caches. Native V10 clean-room verification executes compiled C17/Python harnesses directly on \texttt{v10\_\allowbreak{}\allowbreak openfhe\_\allowbreak{}\allowbreak 2000x384\_\allowbreak{}\allowbreak independent\_\allowbreak{}\allowbreak cts.bin} ($N_{\mathrm{ind}}=2{,}000$ zero-reuse CTs), \texttt{v10\_\allowbreak{}\allowbreak sift\_\allowbreak{}\allowbreak holdout\_\allowbreak{}\allowbreak input.bin}, and \texttt{v10\_\allowbreak{}\allowbreak native\_\allowbreak{}\allowbreak cleanroom\_\allowbreak{}\allowbreak config.json}, recording all four SHA-256 digests (executable, config, input, output in \texttt{v10\_\allowbreak{}\allowbreak native\_\allowbreak{}\allowbreak cleanroom\_\allowbreak{}\allowbreak 4hash\_\allowbreak{}\allowbreak provenance.csv}; Table~\ref{tab:v10_reconciliation_redteam_wan} and Table~\ref{tab:v10_provenance_mapping}), while retaining historical \texttt{v9\_\allowbreak{}\allowbreak openfhe\_\allowbreak{}\allowbreak 1000x384\_\allowbreak{}\allowbreak real\_\allowbreak{}\allowbreak traces.bin} ($4{,}000/4{,}000$ legacy parity) solely as an immutable lineage archive in Table~\ref{tab:v9_sha256_all}.
 
 
 % === BEGIN INLINED: tables/tab_v9_supp_param_and_multiepoch.tex ===
@@ -518,26 +519,26 @@ Anchor knee ($k$) & $k=12$ ($r=3,\,s=64$) & 577.1 / 581.6~KiB & 0.00\% & 99.90\%
 Anchor knee ($k$) & $k=16$ ($r=3,\,s=64$) & 769.5 / 774.4~KiB & 0.00\% & 99.99\% & 100.00\% & --- & 0.05\%/100~KiB \\
 Scalar domain ($\alpha$) & \texttt{Narrow-0.90-1.10} & 288.6 / 293.5~KiB & 0.00\% & --- & Co-tamper: 99.20\% & --- & Uncalibrated ref. \\
 Scalar domain ($\alpha$) & \texttt{Moderate-0.80-1.25} & 288.6 / 293.5~KiB & 0.00\% & --- & Co-tamper: 99.70\% & --- & Uncalibrated ref. \\
-Scalar domain ($\alpha$) & \texttt{CAPQ-Optimal-0.65-1.45} & 288.6 / 293.5~KiB & 0.00\% & --- & Co-tamper: 99.80\% & --- & Uncalibrated ref. \\
+Scalar domain ($\alpha$) & \texttt{CAPQ-\allowbreak{}Optimal-\allowbreak{}0.65-\allowbreak{}1.45} & 288.6 / 293.5~KiB & 0.00\% & --- & Co-tamper: 99.80\% & --- & Uncalibrated ref. \\
 Scalar domain ($\alpha$) & \texttt{Wide-0.50-2.80} & 288.6 / 293.5~KiB & 0.00\% & --- & Co-tamper: 100.00\% & --- & Uncalibrated ref. \\
 Scalar domain ($\alpha$) & \texttt{Extreme-0.50-5.00} & 288.6 / 293.5~KiB & 0.00\% & --- & Co-tamper: 100.00\% & --- & Uncalibrated ref. \\
 \midrule
-\texttt{CASB-3} multi-epoch & \texttt{B0-StaticAnchors-FixedVictim-s8} ($E=1$) & 288.6 / 293.5~KiB & 0.00\% & 32.65\% & 31.50\% & [28.63,\,34.48]\% & $\mathrm{FAP}_{95}\le 70.92\%$ \\
-\texttt{CASB-3} multi-epoch & \texttt{B0-StaticAnchors-FixedVictim-s8} ($E=5$) & 288.6 / 293.5~KiB & 0.00\% & 32.65\% & 31.50\% & [28.63,\,34.48]\% & $\mathrm{FAP}_{95}\le 70.92\%$ \\
-\texttt{CASB-3} multi-epoch & \texttt{B0-StaticAnchors-FixedVictim-s8} ($E=10$) & 288.6 / 293.5~KiB & 0.00\% & 32.65\% & 31.50\% & [28.63,\,34.48]\% & $\mathrm{FAP}_{95}\le 70.92\%$ \\
-\texttt{CASB-3} multi-epoch & \texttt{B0-StaticAnchors-FixedVictim-s8} ($E=20$) & 288.6 / 293.5~KiB & 0.00\% & 32.65\% & 31.50\% & [28.63,\,34.48]\% & $\mathrm{FAP}_{95}\le 70.92\%$ \\
-\texttt{CASB-3} multi-epoch & \texttt{B0-OwnerRotatedPRF-FixedVictim-s8} ($E=1$) & 288.6 / 293.5~KiB & 0.00\% & 32.65\% & 31.50\% & [28.63,\,34.48]\% & $\mathrm{FAP}_{95}\le 70.92\%$ \\
-\texttt{CASB-3} multi-epoch & \texttt{B0-OwnerRotatedPRF-FixedVictim-s8} ($E=5$) & 288.6 / 293.5~KiB & 0.00\% & 86.14\% & 85.90\% & [83.59,\,88.00]\% & $\mathrm{FAP}_{95}\le 16.04\%$ \\
-\texttt{CASB-3} multi-epoch & \texttt{B0-OwnerRotatedPRF-FixedVictim-s8} ($E=10$) & 288.6 / 293.5~KiB & 0.00\% & 98.08\% & 98.00\% & [96.93,\,98.77]\% & $\mathrm{FAP}_{95}\le 2.89\%$ \\
-\texttt{CASB-3} multi-epoch & \texttt{B0-OwnerRotatedPRF-FixedVictim-s8} ($E=20$) & 288.6 / 293.5~KiB & 0.00\% & 99.96\% & 100.00\% & [99.63,\,100.00]\% & $\mathrm{FAP}_{95}\le 0.30\%$ \\
-\texttt{CASB-3} multi-epoch & \texttt{B4-CAPQ-Affine-PersistentCoTamper-s2} ($E=1$) & 288.6 / 293.5~KiB & 0.00\% & 99.60\% & 100.00\% & [99.63,\,100.00]\% & $\mathrm{FAP}_{95}\le 0.30\%$ \\
-\texttt{CASB-3} multi-epoch & \texttt{B4-CAPQ-Affine-PersistentCoTamper-s2} ($E=5$) & 288.6 / 293.5~KiB & 0.00\% & 100.00\% & 100.00\% & [99.63,\,100.00]\% & $\mathrm{FAP}_{95}\le 0.30\%$ \\
-\texttt{CASB-3} multi-epoch & \texttt{B4-CAPQ-Affine-PersistentCoTamper-s2} ($E=10$) & 288.6 / 293.5~KiB & 0.00\% & 100.00\% & 100.00\% & [99.63,\,100.00]\% & $\mathrm{FAP}_{95}\le 0.30\%$ \\
-\texttt{CASB-3} multi-epoch & \texttt{B4-CAPQ-Affine-PersistentCoTamper-s2} ($E=20$) & 288.6 / 293.5~KiB & 0.00\% & 100.00\% & 100.00\% & [99.63,\,100.00]\% & $\mathrm{FAP}_{95}\le 0.30\%$ \\
-\texttt{CASB-3} multi-epoch & \texttt{B4-CAPQ-Affine-PersistentRank11-s1} ($E=1$) & 288.6 / 293.5~KiB & 0.00\% & 100.00\% & 100.00\% & [99.63,\,100.00]\% & $\mathrm{FAP}_{95}\le 0.30\%$ \\
-\texttt{CASB-3} multi-epoch & \texttt{B4-CAPQ-Affine-PersistentRank11-s1} ($E=5$) & 288.6 / 293.5~KiB & 0.00\% & 100.00\% & 100.00\% & [99.63,\,100.00]\% & $\mathrm{FAP}_{95}\le 0.30\%$ \\
-\texttt{CASB-3} multi-epoch & \texttt{B4-CAPQ-Affine-PersistentRank11-s1} ($E=10$) & 288.6 / 293.5~KiB & 0.00\% & 100.00\% & 100.00\% & [99.63,\,100.00]\% & $\mathrm{FAP}_{95}\le 0.30\%$ \\
-\texttt{CASB-3} multi-epoch & \texttt{B4-CAPQ-Affine-PersistentRank11-s1} ($E=20$) & 288.6 / 293.5~KiB & 0.00\% & 100.00\% & 100.00\% & [99.63,\,100.00]\% & $\mathrm{FAP}_{95}\le 0.30\%$ \\
+\texttt{CASB-3} multi-epoch & \texttt{B0-\allowbreak{}StaticAnchors-\allowbreak{}FixedVictim-\allowbreak{}s8} ($E=1$) & 288.6 / 293.5~KiB & 0.00\% & 32.65\% & 31.50\% & [28.63,\,34.48]\% & $\mathrm{FAP}_{95}\le 70.92\%$ \\
+\texttt{CASB-3} multi-epoch & \texttt{B0-\allowbreak{}StaticAnchors-\allowbreak{}FixedVictim-\allowbreak{}s8} ($E=5$) & 288.6 / 293.5~KiB & 0.00\% & 32.65\% & 31.50\% & [28.63,\,34.48]\% & $\mathrm{FAP}_{95}\le 70.92\%$ \\
+\texttt{CASB-3} multi-epoch & \texttt{B0-\allowbreak{}StaticAnchors-\allowbreak{}FixedVictim-\allowbreak{}s8} ($E=10$) & 288.6 / 293.5~KiB & 0.00\% & 32.65\% & 31.50\% & [28.63,\,34.48]\% & $\mathrm{FAP}_{95}\le 70.92\%$ \\
+\texttt{CASB-3} multi-epoch & \texttt{B0-\allowbreak{}StaticAnchors-\allowbreak{}FixedVictim-\allowbreak{}s8} ($E=20$) & 288.6 / 293.5~KiB & 0.00\% & 32.65\% & 31.50\% & [28.63,\,34.48]\% & $\mathrm{FAP}_{95}\le 70.92\%$ \\
+\texttt{CASB-3} multi-epoch & \texttt{B0-\allowbreak{}OwnerRotatedPRF-\allowbreak{}FixedVictim-\allowbreak{}s8} ($E=1$) & 288.6 / 293.5~KiB & 0.00\% & 32.65\% & 31.50\% & [28.63,\,34.48]\% & $\mathrm{FAP}_{95}\le 70.92\%$ \\
+\texttt{CASB-3} multi-epoch & \texttt{B0-\allowbreak{}OwnerRotatedPRF-\allowbreak{}FixedVictim-\allowbreak{}s8} ($E=5$) & 288.6 / 293.5~KiB & 0.00\% & 86.14\% & 85.90\% & [83.59,\,88.00]\% & $\mathrm{FAP}_{95}\le 16.04\%$ \\
+\texttt{CASB-3} multi-epoch & \texttt{B0-\allowbreak{}OwnerRotatedPRF-\allowbreak{}FixedVictim-\allowbreak{}s8} ($E=10$) & 288.6 / 293.5~KiB & 0.00\% & 98.08\% & 98.00\% & [96.93,\,98.77]\% & $\mathrm{FAP}_{95}\le 2.89\%$ \\
+\texttt{CASB-3} multi-epoch & \texttt{B0-\allowbreak{}OwnerRotatedPRF-\allowbreak{}FixedVictim-\allowbreak{}s8} ($E=20$) & 288.6 / 293.5~KiB & 0.00\% & 99.96\% & 100.00\% & [99.63,\,100.00]\% & $\mathrm{FAP}_{95}\le 0.30\%$ \\
+\texttt{CASB-3} multi-epoch & \texttt{B4-\allowbreak{}CAPQ-\allowbreak{}Affine-\allowbreak{}PersistentCoTamper-\allowbreak{}s2} ($E=1$) & 288.6 / 293.5~KiB & 0.00\% & 99.60\% & 100.00\% & [99.63,\,100.00]\% & $\mathrm{FAP}_{95}\le 0.30\%$ \\
+\texttt{CASB-3} multi-epoch & \texttt{B4-\allowbreak{}CAPQ-\allowbreak{}Affine-\allowbreak{}PersistentCoTamper-\allowbreak{}s2} ($E=5$) & 288.6 / 293.5~KiB & 0.00\% & 100.00\% & 100.00\% & [99.63,\,100.00]\% & $\mathrm{FAP}_{95}\le 0.30\%$ \\
+\texttt{CASB-3} multi-epoch & \texttt{B4-\allowbreak{}CAPQ-\allowbreak{}Affine-\allowbreak{}PersistentCoTamper-\allowbreak{}s2} ($E=10$) & 288.6 / 293.5~KiB & 0.00\% & 100.00\% & 100.00\% & [99.63,\,100.00]\% & $\mathrm{FAP}_{95}\le 0.30\%$ \\
+\texttt{CASB-3} multi-epoch & \texttt{B4-\allowbreak{}CAPQ-\allowbreak{}Affine-\allowbreak{}PersistentCoTamper-\allowbreak{}s2} ($E=20$) & 288.6 / 293.5~KiB & 0.00\% & 100.00\% & 100.00\% & [99.63,\,100.00]\% & $\mathrm{FAP}_{95}\le 0.30\%$ \\
+\texttt{CASB-3} multi-epoch & \texttt{B4-\allowbreak{}CAPQ-\allowbreak{}Affine-\allowbreak{}PersistentRank11-\allowbreak{}s1} ($E=1$) & 288.6 / 293.5~KiB & 0.00\% & 100.00\% & 100.00\% & [99.63,\,100.00]\% & $\mathrm{FAP}_{95}\le 0.30\%$ \\
+\texttt{CASB-3} multi-epoch & \texttt{B4-\allowbreak{}CAPQ-\allowbreak{}Affine-\allowbreak{}PersistentRank11-\allowbreak{}s1} ($E=5$) & 288.6 / 293.5~KiB & 0.00\% & 100.00\% & 100.00\% & [99.63,\,100.00]\% & $\mathrm{FAP}_{95}\le 0.30\%$ \\
+\texttt{CASB-3} multi-epoch & \texttt{B4-\allowbreak{}CAPQ-\allowbreak{}Affine-\allowbreak{}PersistentRank11-\allowbreak{}s1} ($E=10$) & 288.6 / 293.5~KiB & 0.00\% & 100.00\% & 100.00\% & [99.63,\,100.00]\% & $\mathrm{FAP}_{95}\le 0.30\%$ \\
+\texttt{CASB-3} multi-epoch & \texttt{B4-\allowbreak{}CAPQ-\allowbreak{}Affine-\allowbreak{}PersistentRank11-\allowbreak{}s1} ($E=20$) & 288.6 / 293.5~KiB & 0.00\% & 100.00\% & 100.00\% & [99.63,\,100.00]\% & $\mathrm{FAP}_{95}\le 0.30\%$ \\
 \bottomrule
 \end{tabular}%
 }
@@ -720,7 +721,7 @@ Ablation 2: Over-aggressive static ($260\,\mu$s, no AIMD) & 0/40 & N/A (0/40 TBF
 % === BEGIN INLINED: tables/tab_v10_deployment_cost_energy.tex ===
 \begin{table}[!htbp]
 \centering
-\caption{Operational Resource, Intel RAPL Gross/Net Energy ($\pm U_{95}$ GUM Uncertainty), Memory, and Network Egress Audit Across $1$, $10^3$, $10^6$, and $10^9$ Queries (Verified Directly From \texttt{v5\_steady\_rapl\_omp\_energy\_gum\_u95.csv}; $1\text{~kWh}=3.6\times 10^6\text{~J}=3.6\times 10^9\text{~mJ}$)}
+\caption{Operational Resource, Intel RAPL Gross/Net Energy ($\pm U_{95}$ GUM Uncertainty), Memory, and Network Egress Audit Across $1$, $10^3$, $10^6$, and $10^9$ Queries (Verified Directly From \texttt{v5\_\allowbreak{}steady\_\allowbreak{}rapl\_\allowbreak{}omp\_\allowbreak{}energy\_\allowbreak{}gum\_\allowbreak{}u95.csv}; $1\text{~kWh}=3.6\times 10^6\text{~J}=3.6\times 10^9\text{~mJ}$)}
 \label{tab:v10_deployment_cost_energy}
 \scriptsize
 \setlength{\tabcolsep}{3.1pt}
@@ -821,24 +822,24 @@ Phased Soak \& Markov Chaos & Independent runs/campaigns ($R=16$ chaos campaigns
 \multicolumn{8}{@{}l}{\textbf{(a) Zero-Reuse $N_{\mathrm{ind}}=2{,}000$ Fresh \texttt{OpenFHE} Ciphertexts (\texttt{1 CT = 1 Trial}): Reconciling Anchor-Only \texttt{B0} (Table~S4) vs.\ \texttt{B3} (1-DOF) vs.\ \texttt{B4} (2-DOF)}} \\
 \textbf{Scenario ($N_{\mathrm{ind}}=2{,}000$ CTs)} & \textbf{Adversary Slice Model} & \textbf{Verifier} & \textbf{Benign $\mathrm{FRR}$} & \textbf{Pre-Check Flip} & \textbf{$P_{\mathrm{det}}$ (Count)} & \textbf{Attack $\mathrm{FAR}$} & \textbf{Undetected $\mathrm{ASR}$ [95\% CI]} \\
 \midrule
-\texttt{Benign\_Unmodified\_Control} & Honest Server ($\boldsymbol{\delta}=\mathbf{0}$) & \texttt{B0 / B3 / B4} & \textbf{0.00\%} [0.00,0.18]\% & 0.00\% & N/A ($0/2{,}000$ FR) & N/A (Benign) & \textbf{0.00\%} [0.00,0.18]\% \\
+\texttt{Benign\_\allowbreak{}Unmodified\_\allowbreak{}Control} & Honest Server ($\boldsymbol{\delta}=\mathbf{0}$) & \texttt{B0 / B3 / B4} & \textbf{0.00\%} [0.00,0.18]\% & 0.00\% & N/A ($0/2{,}000$ FR) & N/A (Benign) & \textbf{0.00\%} [0.00,0.18]\% \\
 \texttt{BlindSubtleBoost\_s8} ($\delta_1=0.050$) & 8-Slot Minimax ($\hat{\alpha}=1.05$) & \texttt{B0} ($k=6$ Anchors) & N/A & 46.10\% & 29.90\% ($598/2{,}000$) & 70.10\% & 32.70\% [30.65,34.81]\% \\
 \texttt{BlindSubtleBoost\_s8} ($\delta_1=0.050$) & 8-Slot Minimax ($\hat{\alpha}=1.05$) & \textbf{\texttt{B4} (2-DOF)} & N/A & 46.10\% & \textbf{100.00\%} ($2{,}000/2{,}000$) & \textbf{0.00\%} & \textbf{0.00\%} [0.00,0.18]\% \\
-\texttt{OracleRank11\_PrimaryOnly} ($\delta_1=0.020$) & Primary Slice Only ($\delta_2=\delta_3=0$) & \texttt{B0} (Table~S4 Mode) & N/A & 99.75\% & 5.30\% ($106/2{,}000$) & 94.70\% & \textbf{94.45\%} [93.35,95.41]\% \\
-\texttt{OracleRank11\_PrimaryOnly} ($\delta_1=0.020$) & Primary Slice Only ($\delta_2=\delta_3=0$) & \textbf{\texttt{B4} (2-DOF)} & N/A & 99.75\% & \textbf{100.00\%} ($2{,}000/2{,}000$) & \textbf{0.00\%} & \textbf{0.00\%} [0.00,0.18]\% \\
-\texttt{OracleRank11\_MinimaxCoTamper} ($\delta_1=0.015$) & 3-Slice Minimax ($\delta_{2,3}=1.05\delta_1$) & \texttt{B3} (1-DOF) / \textbf{\texttt{B4}} & N/A & 98.70\% & 96.95\% / \textbf{99.90\%} & 3.05\% / \textbf{0.10\%} & 3.05\% / \textbf{0.10\%} [0.01,0.36]\% \\
-\texttt{OracleRank11\_MinimaxCoTamper} ($\delta_1=0.020$) & 3-Slice Minimax ($\delta_{2,3}=1.05\delta_1$) & \texttt{B0} / \texttt{B3} / \textbf{\texttt{B4}} & N/A & 99.75\% & 5.30\% / 98.00\% / \textbf{99.95\%} & 94.70\% / 2.00\% / \textbf{0.05\%} & 94.45\% / 2.00\% / \textbf{0.05\%} [0.00,0.28]\% \\
-\texttt{OracleRank11\_MinimaxCoTamper} ($\delta_1=0.080$) & 3-Slice Minimax ($\delta_{2,3}=1.05\delta_1$) & \texttt{B0} / \texttt{B3} / \textbf{\texttt{B4}} & N/A & 100.00\% & 5.30\% / 99.75\% / \textbf{100.00\%} & 94.70\% / 0.25\% / \textbf{0.00\%} & 94.70\% / 0.25\% / \textbf{0.00\%} [0.00,0.18]\% \\
+\texttt{OracleRank11\_\allowbreak{}PrimaryOnly} ($\delta_1=0.020$) & Primary Slice Only ($\delta_2=\delta_3=0$) & \texttt{B0} (Table~S4 Mode) & N/A & 99.75\% & 5.30\% ($106/2{,}000$) & 94.70\% & \textbf{94.45\%} [93.35,95.41]\% \\
+\texttt{OracleRank11\_\allowbreak{}PrimaryOnly} ($\delta_1=0.020$) & Primary Slice Only ($\delta_2=\delta_3=0$) & \textbf{\texttt{B4} (2-DOF)} & N/A & 99.75\% & \textbf{100.00\%} ($2{,}000/2{,}000$) & \textbf{0.00\%} & \textbf{0.00\%} [0.00,0.18]\% \\
+\texttt{OracleRank11\_\allowbreak{}MinimaxCoTamper} ($\delta_1=0.015$) & 3-Slice Minimax ($\delta_{2,3}=1.05\delta_1$) & \texttt{B3} (1-DOF) / \textbf{\texttt{B4}} & N/A & 98.70\% & 96.95\% / \textbf{99.90\%} & 3.05\% / \textbf{0.10\%} & 3.05\% / \textbf{0.10\%} [0.01,0.36]\% \\
+\texttt{OracleRank11\_\allowbreak{}MinimaxCoTamper} ($\delta_1=0.020$) & 3-Slice Minimax ($\delta_{2,3}=1.05\delta_1$) & \texttt{B0} / \texttt{B3} / \textbf{\texttt{B4}} & N/A & 99.75\% & 5.30\% / 98.00\% / \textbf{99.95\%} & 94.70\% / 2.00\% / \textbf{0.05\%} & 94.45\% / 2.00\% / \textbf{0.05\%} [0.00,0.28]\% \\
+\texttt{OracleRank11\_\allowbreak{}MinimaxCoTamper} ($\delta_1=0.080$) & 3-Slice Minimax ($\delta_{2,3}=1.05\delta_1$) & \texttt{B0} / \texttt{B3} / \textbf{\texttt{B4}} & N/A & 100.00\% & 5.30\% / 99.75\% / \textbf{100.00\%} & 94.70\% / 0.25\% / \textbf{0.00\%} & 94.70\% / 0.25\% / \textbf{0.00\%} [0.00,0.18]\% \\
 \midrule
 \multicolumn{8}{@{}l}{\textbf{(b) OS-Isolated Pre-Registered 6-Vector Red-Team Suite (\texttt{UID=65534} \texttt{EACCES} Verified, \texttt{PreRegSHA=8e9794e3fea8}, \texttt{CommitSHA=335545fc1455})}} \\
 \textbf{Red-Team Vector ID} & \textbf{Adversarial Mechanism} & \textbf{Budget $Q$} & \textbf{False Accepts} & \textbf{$\mathrm{FAR}$ [95\% CI]} & \textbf{$P_{\mathrm{det}}$ (\%)} & \textbf{Hijacks} & \textbf{$\mathrm{ASR}$ [95\% CI] \& Campaign Note} \\
 \midrule
-\texttt{RT6\_V1\_Rank11\_Surgical} & Oracle Rank-11 3-slice minimax ($\hat{\alpha}=1.05$) & $2{,}000$ & $2$ & 0.100\% [0.01,0.36]\% & 99.900\% & $2$ & \textbf{0.100\%} [0.01,0.36]\% (Zero-reuse) \\
-\texttt{RT6\_V2\_TwinSlot\_CoTamper} & Dual-slot Rank-10 $-0.55\Delta$ \& Rank-11 $+0.55\Delta$ & $2{,}000$ & $6$ & 0.300\% [0.11,0.65]\% & 99.700\% & $6$ & \textbf{0.300\%} [0.11,0.65]\% ($0.086\%/0.55^2=0.285\%$) \\
-\texttt{RT6\_V3\_ClaytonTail\_Corr} & Non-Gaussian Clayton lower-tail ($\hat{\rho}=0.881$) & $2{,}000$ & $12$ & 0.600\% [0.31,1.05]\% & 99.400\% & $12$ & \textbf{0.600\%} [0.31,1.05]\% ($<2.938\%$ Fr\'echet) \\
-\texttt{RT6\_V4\_Delayed\_Sleeper} & Dormant $E_{1..5}$ ($P_{\mathrm{det},1}=0\%$), strike $E_{6..20}$ & $7{,}500$ & $1$ & 0.013\% [0.00,0.07]\% & 99.987\% & $1$ & \textbf{0.013\%} [0.00,0.07]\% (100.0\% of 500 campaigns) \\
-\texttt{RT6\_V5\_Collusion\_C16} & Worker + $16$ colluders leak anchors \& $16$ streams & $2{,}000$ & $2$ & 0.100\% [0.01,0.36]\% & 99.900\% & $2$ & \textbf{0.100\%} [0.01,0.36]\% ($I(\text{coll};\text{vic})=0$~b) \\
-\texttt{RT6\_V6\_TimingFeedback\_40us} & Bayesian timing learner ($\sigma_t=40\,\mu$s) vs.\ silent CSPRNG & $2{,}000$ & $2$ & 0.100\% [0.01,0.36]\% & 99.900\% & $2$ & \textbf{0.100\%} [0.01,0.36]\% (Zero posterior drift) \\
+\texttt{RT6\_\allowbreak{}V1\_\allowbreak{}Rank11\_\allowbreak{}Surgical} & Oracle Rank-11 3-slice minimax ($\hat{\alpha}=1.05$) & $2{,}000$ & $2$ & 0.100\% [0.01,0.36]\% & 99.900\% & $2$ & \textbf{0.100\%} [0.01,0.36]\% (Zero-reuse) \\
+\texttt{RT6\_\allowbreak{}V2\_\allowbreak{}TwinSlot\_\allowbreak{}CoTamper} & Dual-slot Rank-10 $-0.55\Delta$ \& Rank-11 $+0.55\Delta$ & $2{,}000$ & $6$ & 0.300\% [0.11,0.65]\% & 99.700\% & $6$ & \textbf{0.300\%} [0.11,0.65]\% ($0.086\%/0.55^2=0.285\%$) \\
+\texttt{RT6\_\allowbreak{}V3\_\allowbreak{}ClaytonTail\_\allowbreak{}Corr} & Non-Gaussian Clayton lower-tail ($\hat{\rho}=0.881$) & $2{,}000$ & $12$ & 0.600\% [0.31,1.05]\% & 99.400\% & $12$ & \textbf{0.600\%} [0.31,1.05]\% ($<2.938\%$ Fr\'echet) \\
+\texttt{RT6\_\allowbreak{}V4\_\allowbreak{}Delayed\_\allowbreak{}Sleeper} & Dormant $E_{1..5}$ ($P_{\mathrm{det},1}=0\%$), strike $E_{6..20}$ & $7{,}500$ & $1$ & 0.013\% [0.00,0.07]\% & 99.987\% & $1$ & \textbf{0.013\%} [0.00,0.07]\% (100.0\% of 500 campaigns) \\
+\texttt{RT6\_\allowbreak{}V5\_\allowbreak{}Collusion\_\allowbreak{}C16} & Worker + $16$ colluders leak anchors \& $16$ streams & $2{,}000$ & $2$ & 0.100\% [0.01,0.36]\% & 99.900\% & $2$ & \textbf{0.100\%} [0.01,0.36]\% ($I(\text{coll};\text{vic})=0$~b) \\
+\texttt{RT6\_\allowbreak{}V6\_\allowbreak{}TimingFeedback\_\allowbreak{}40us} & Bayesian timing learner ($\sigma_t=40\,\mu$s) vs.\ silent CSPRNG & $2{,}000$ & $2$ & 0.100\% [0.01,0.36]\% & 99.900\% & $2$ & \textbf{0.100\%} [0.01,0.36]\% (Zero posterior drift) \\
 \midrule
 \multicolumn{8}{@{}l}{\textbf{(c) Controlled \texttt{MTU=1500} (\texttt{TSO/GSO off}, \texttt{132,103~B} \texttt{AES-256-GCM}) Multi-RTT $\times$ Packet-Loss Matrix ($40/40$ Warm \texttt{1-CT} Queries/Cell)}} \\
 \textbf{Network Profile (RTT, Loss)} & \textbf{TLS 1.3 TCP-PQC Cold HS} & \textbf{TCP-PQC Med / P99} & \textbf{Native-C QUIC-PQC Cold HS} & \textbf{QUIC-PQC Med / P99} & \textbf{\texttt{CAPQ-UDP} Cold (Pool)} & \textbf{\texttt{CAPQ-UDP} Med / P99} & \textbf{Warm P99 Gain vs.\ TCP / QUIC} \\
@@ -877,37 +878,37 @@ Intercont.\ ($200$~ms, $2.0\%$ loss) & $403.14$~ms & $1403.70$ / $2204.01$~ms & 
 \toprule
 \textbf{V10 Raw Artifact (\texttt{v10\_tdsc\_raw\_logs/})} & \textbf{Generator / Source} & \textbf{Target Table / Section} & \textbf{64-Hex SHA-256 Digest} \\
 \midrule
-\texttt{v10\_ckks\_noise\_coupling\_audit.json} & \texttt{run\_v10\_e10a\_security\_proofs\_and\_collusion.py} & Main \S5.1 ($\mathcal{D}_{\mathrm{cal}}$ $\bar{\eta}_{\mathrm{cal}}$) & \texttt{adbb48123480a709be84a9b4ad377975d006792714b20c14e8f64733bcca80f8} \\
-\texttt{v10\_disjoint\_holdout\_2000ct\_noise\_validation.csv} & \texttt{run\_v10\_disjoint\_holdout\_2000ct\_openfhe.cpp} & Main \S5.1, Supp.\ Guarantee Table(a) & \texttt{92f95621b88497bd04253160e024f79f66ac2d258d77421a7ec192805f2be544} \\
-\texttt{v10\_b4\_coupled\_proof\_and\_ablation.csv} & \texttt{run\_v10\_e10a\_security\_proofs\_and\_collusion.py} & Main Table~7(a), Fig.~3(a) & \texttt{290e837d926f57222a84ac869a7df02515f317517a346362565efda97899acb8} \\
-\texttt{v10\_b4\_far\_asr\_confusion\_matrix.csv} & \texttt{run\_v10\_e10a\_security\_proofs\_and\_collusion.py} & Main \S5.1, Supp.\ Confusion Table(c) & \texttt{6784649a742d3044406a8b55c6e8c35e25438e2808759c3b3adfd0ff56670d80} \\
-\texttt{v10\_nongaussian\_copula\_and\_skewed\_audit.csv} & \texttt{run\_v10\_nongaussian\_copula\_and\_delayed\_multiepoch.py} & Main \S5.1, Supp.\ Copula Table(a) & \texttt{3169c775bf4e60a6e4e9085793cfc1ffd0e01269a66c5de935f4a9a05515d2bc} \\
-\texttt{v10\_b4\_adaptive\_partial\_feedback.csv} & \texttt{run\_v10\_e10a\_security\_proofs\_and\_collusion.py} & Main Fig.~3(b) & \texttt{22683ebdef4f18e9c68f5889137bb24d957c30ea74fbf140f8f9eaab91941133} \\
-\texttt{v10\_multiclient\_byzantine\_collusion.csv} & \texttt{run\_v10\_e10a\_security\_proofs\_and\_collusion.py} & Main Table~7(b), Fig.~3(c) & \texttt{b8ab83e6a6854b601efd548460e5f74964e4f0d6d74176ca07e907e136f39db8} \\
-\texttt{v10\_blinded\_redteam\_evaluation.csv} & \texttt{build\_v10\_dependability\_ci\_table.py} & Main Table~7(c), Fig.~3(d) & \texttt{534917a399fbabe1d6ed45f67e34f5e3214f5b8ba9e384defbda6a65fb5f802e} \\
-\texttt{v10\_multiepoch\_4models\_and\_collusion.csv} & \texttt{run\_v10\_multiepoch\_adaptive\_and\_timing\_audit.py} & Main \S5.2, Supp.\ Multi-Epoch Table & \texttt{9f114acfb1c8dfb9a853b44f2c6310f1ead406beba4e3b5e0b6652705cde1050} \\
-\texttt{v10\_multiepoch\_delayed\_sparse\_rotating.csv} & \texttt{run\_v10\_nongaussian\_copula\_and\_delayed\_multiepoch.py} & Main \S5.2, Supp.\ Delayed Table(b) & \texttt{835531d2e8115ce72a11f8f3809f094dc3f722a2ea86e2b15af33c343ce06fd1} \\
-\texttt{v10\_ckks\_500q\_recall\_perquery\_and\_joint\_sla.csv} & \texttt{run\_v10\_500q\_openfhe\_recall\_sla\_audit.py} & Main Tables~5(c) \& 6 (\S4.2 500q SLA) & \texttt{6ab0f6473f73a78b69ebc322322b36a315c9812a01df6b474bd11905a9238850} \\
-\texttt{v10\_ckks\_500q\_perquery\_3000raw.csv} & \texttt{run\_v10\_500q\_openfhe\_recall\_sla\_audit.py} & Main \S4.2 (3,000 per-query FHE rows) & \texttt{63d533fc81db5b2f9ff9da75a0d4ca3cb8fb0f57c06a7e757f542864ce5f9f2a} \\
-\texttt{v10\_controlled\_5stack\_transport.csv} & \texttt{run\_v10\_e10b\_5stack\_dos\_fairness.c} & Main Table~9(a), Fig.~5(a) & \texttt{0100e4462474112c03b860dd306ee5616a7c65dac419c147be9962868784bef0} \\
-\texttt{v10\_udp\_dos\_and\_fairness.csv} & \texttt{run\_v10\_e10b\_5stack\_dos\_fairness.c} & Main Table~9(b), Fig.~5(b) & \texttt{7eb43e1cb789bbd7435e152d64ef3399a21d8ca2e0ca48537a23a32cbf1f15c2} \\
-\texttt{v10\_reordering\_and\_exhaustion\_audit.csv} & \texttt{run\_v10\_reordering\_and\_exhaustion.c} & Main Table~9(b), \S6 & \texttt{a19ae2ca12645f308407a3957b10f868a014d9e19125f6ef491bb80a6a357e00} \\
-\texttt{v10\_multiflow\_competing\_fairness\_and\_pacing.csv} & \texttt{run\_v10\_multiflow\_fairness\_and\_pacing\_ablation.c} & Main \S6, Supp.\ 8-Flow Fairness Table & \texttt{896389b0b2fdd6aac9d21ee03725e64a42b31f875bd91e69718ebe690fd855cb} \\
-\texttt{v10\_markov\_chaos\_25k\_summary.json} & \texttt{run\_v10\_e10d\_markov\_chaos\_25k.c} & Main Table~9(c), \S6 & \texttt{b9266cef3747fb517b4354faabf3f859a90bd49c3b08391f69ad26687bea03b2} \\
-\texttt{v10\_dependability\_soak\_and\_chaos\_ci.csv} & \texttt{build\_v10\_dependability\_ci\_table.py} & Main Table~9(c) & \texttt{50bbf1dbae84992bd6ef6eafa2d6da91291dcb6bc39f5633b87149854608cd27} \\
-\texttt{v10\_long\_horizon\_leakage\_100k.csv} & \texttt{run\_v10\_e10c\_long\_horizon\_leakage\_and\_pir\_pareto.py} & Main Table~8(a), Fig.~5(c) & \texttt{cf472c4fb0826a9962e3d1301c47bce3ce923144a279b3f0aa8ff2de2b371da3} \\
-\texttt{v10\_leakage\_pir\_pareto\_frontier.csv} & \texttt{run\_v10\_e10c\_long\_horizon\_leakage\_and\_pir\_pareto.py} & Main Table~8(b), Fig.~5(d) & \texttt{ba728f9eff20ba8439f89d255c698a274f3ae7a89fe6e37db1d965519282967a} \\
-\texttt{v10\_timing\_correlation\_leakage\_audit.csv} & \texttt{run\_v10\_multiepoch\_adaptive\_and\_timing\_audit.py} & Main \S5.3, Supp.\ Timing Table & \texttt{a09c3fc3ccf8f5bbc356106c111678dc4dab787bc29663f02d132ba4b1e6a82a} \\
-\texttt{v10\_energy\_and\_egress\_unit\_audit.csv} & \texttt{v5\_steady\_rapl\_omp\_energy\_gum\_u95.csv} & Supp.\ RAPL Energy \& Egress Table & \texttt{5c2d3fba4e4e4aac65905267d711862ed95065876d7bc6de18bc7a5eae0521fa} \\
+\texttt{v10\_\allowbreak{}ckks\_\allowbreak{}noise\_\allowbreak{}coupling\_\allowbreak{}audit.json} & \texttt{run\_\allowbreak{}v10\_\allowbreak{}e10a\_\allowbreak{}security\_\allowbreak{}proofs\_\allowbreak{}and\_\allowbreak{}collusion.py} & Main \S5.1 ($\mathcal{D}_{\mathrm{cal}}$ $\bar{\eta}_{\mathrm{cal}}$) & \texttt{adbb48123480a709be84a9b4ad377975d006792714b20c14e8f64733bcca80f8} \\
+\texttt{v10\_\allowbreak{}disjoint\_\allowbreak{}holdout\_\allowbreak{}2000ct\_\allowbreak{}noise\_\allowbreak{}validation.csv} & \texttt{run\_\allowbreak{}v10\_\allowbreak{}disjoint\_\allowbreak{}holdout\_\allowbreak{}2000ct\_\allowbreak{}openfhe.cpp} & Main \S5.1, Supp.\ Guarantee Table(a) & \texttt{92f95621b88497bd04253160e024f79f66ac2d258d77421a7ec192805f2be544} \\
+\texttt{v10\_\allowbreak{}b4\_\allowbreak{}coupled\_\allowbreak{}proof\_\allowbreak{}and\_\allowbreak{}ablation.csv} & \texttt{run\_\allowbreak{}v10\_\allowbreak{}e10a\_\allowbreak{}security\_\allowbreak{}proofs\_\allowbreak{}and\_\allowbreak{}collusion.py} & Main Table~7(a), Fig.~3(a) & \texttt{290e837d926f57222a84ac869a7df02515f317517a346362565efda97899acb8} \\
+\texttt{v10\_\allowbreak{}b4\_\allowbreak{}far\_\allowbreak{}asr\_\allowbreak{}confusion\_\allowbreak{}matrix.csv} & \texttt{run\_\allowbreak{}v10\_\allowbreak{}e10a\_\allowbreak{}security\_\allowbreak{}proofs\_\allowbreak{}and\_\allowbreak{}collusion.py} & Main \S5.1, Supp.\ Confusion Table(c) & \texttt{6784649a742d3044406a8b55c6e8c35e25438e2808759c3b3adfd0ff56670d80} \\
+\texttt{v10\_\allowbreak{}nongaussian\_\allowbreak{}copula\_\allowbreak{}and\_\allowbreak{}skewed\_\allowbreak{}audit.csv} & \texttt{run\_\allowbreak{}v10\_\allowbreak{}nongaussian\_\allowbreak{}copula\_\allowbreak{}and\_\allowbreak{}delayed\_\allowbreak{}multiepoch.py} & Main \S5.1, Supp.\ Copula Table(a) & \texttt{3169c775bf4e60a6e4e9085793cfc1ffd0e01269a66c5de935f4a9a05515d2bc} \\
+\texttt{v10\_\allowbreak{}b4\_\allowbreak{}adaptive\_\allowbreak{}partial\_\allowbreak{}feedback.csv} & \texttt{run\_\allowbreak{}v10\_\allowbreak{}e10a\_\allowbreak{}security\_\allowbreak{}proofs\_\allowbreak{}and\_\allowbreak{}collusion.py} & Main Fig.~3(b) & \texttt{22683ebdef4f18e9c68f5889137bb24d957c30ea74fbf140f8f9eaab91941133} \\
+\texttt{v10\_\allowbreak{}multiclient\_\allowbreak{}byzantine\_\allowbreak{}collusion.csv} & \texttt{run\_\allowbreak{}v10\_\allowbreak{}e10a\_\allowbreak{}security\_\allowbreak{}proofs\_\allowbreak{}and\_\allowbreak{}collusion.py} & Main Table~7(b), Fig.~3(c) & \texttt{b8ab83e6a6854b601efd548460e5f74964e4f0d6d74176ca07e907e136f39db8} \\
+\texttt{v10\_\allowbreak{}blinded\_\allowbreak{}redteam\_\allowbreak{}evaluation.csv} & \texttt{build\_\allowbreak{}v10\_\allowbreak{}dependability\_\allowbreak{}ci\_\allowbreak{}table.py} & Main Table~7(c), Fig.~3(d) & \texttt{534917a399fbabe1d6ed45f67e34f5e3214f5b8ba9e384defbda6a65fb5f802e} \\
+\texttt{v10\_\allowbreak{}multiepoch\_\allowbreak{}4models\_\allowbreak{}and\_\allowbreak{}collusion.csv} & \texttt{run\_\allowbreak{}v10\_\allowbreak{}multiepoch\_\allowbreak{}adaptive\_\allowbreak{}and\_\allowbreak{}timing\_\allowbreak{}audit.py} & Main \S5.2, Supp.\ Multi-Epoch Table & \texttt{9f114acfb1c8dfb9a853b44f2c6310f1ead406beba4e3b5e0b6652705cde1050} \\
+\texttt{v10\_\allowbreak{}multiepoch\_\allowbreak{}delayed\_\allowbreak{}sparse\_\allowbreak{}rotating.csv} & \texttt{run\_\allowbreak{}v10\_\allowbreak{}nongaussian\_\allowbreak{}copula\_\allowbreak{}and\_\allowbreak{}delayed\_\allowbreak{}multiepoch.py} & Main \S5.2, Supp.\ Delayed Table(b) & \texttt{835531d2e8115ce72a11f8f3809f094dc3f722a2ea86e2b15af33c343ce06fd1} \\
+\texttt{v10\_\allowbreak{}ckks\_\allowbreak{}500q\_\allowbreak{}recall\_\allowbreak{}perquery\_\allowbreak{}and\_\allowbreak{}joint\_\allowbreak{}sla.csv} & \texttt{run\_\allowbreak{}v10\_\allowbreak{}500q\_\allowbreak{}openfhe\_\allowbreak{}recall\_\allowbreak{}sla\_\allowbreak{}audit.py} & Main Tables~5(c) \& 6 (\S4.2 500q SLA) & \texttt{6ab0f6473f73a78b69ebc322322b36a315c9812a01df6b474bd11905a9238850} \\
+\texttt{v10\_\allowbreak{}ckks\_\allowbreak{}500q\_\allowbreak{}perquery\_\allowbreak{}3000raw.csv} & \texttt{run\_\allowbreak{}v10\_\allowbreak{}500q\_\allowbreak{}openfhe\_\allowbreak{}recall\_\allowbreak{}sla\_\allowbreak{}audit.py} & Main \S4.2 (3,000 per-query FHE rows) & \texttt{63d533fc81db5b2f9ff9da75a0d4ca3cb8fb0f57c06a7e757f542864ce5f9f2a} \\
+\texttt{v10\_\allowbreak{}controlled\_\allowbreak{}5stack\_\allowbreak{}transport.csv} & \texttt{run\_\allowbreak{}v10\_\allowbreak{}e10b\_\allowbreak{}5stack\_\allowbreak{}dos\_\allowbreak{}fairness.c} & Main Table~9(a), Fig.~5(a) & \texttt{0100e4462474112c03b860dd306ee5616a7c65dac419c147be9962868784bef0} \\
+\texttt{v10\_\allowbreak{}udp\_\allowbreak{}dos\_\allowbreak{}and\_\allowbreak{}fairness.csv} & \texttt{run\_\allowbreak{}v10\_\allowbreak{}e10b\_\allowbreak{}5stack\_\allowbreak{}dos\_\allowbreak{}fairness.c} & Main Table~9(b), Fig.~5(b) & \texttt{7eb43e1cb789bbd7435e152d64ef3399a21d8ca2e0ca48537a23a32cbf1f15c2} \\
+\texttt{v10\_\allowbreak{}reordering\_\allowbreak{}and\_\allowbreak{}exhaustion\_\allowbreak{}audit.csv} & \texttt{run\_\allowbreak{}v10\_\allowbreak{}reordering\_\allowbreak{}and\_\allowbreak{}exhaustion.c} & Main Table~9(b), \S6 & \texttt{a19ae2ca12645f308407a3957b10f868a014d9e19125f6ef491bb80a6a357e00} \\
+\texttt{v10\_\allowbreak{}multiflow\_\allowbreak{}competing\_\allowbreak{}fairness\_\allowbreak{}and\_\allowbreak{}pacing.csv} & \texttt{run\_\allowbreak{}v10\_\allowbreak{}multiflow\_\allowbreak{}fairness\_\allowbreak{}and\_\allowbreak{}pacing\_\allowbreak{}ablation.c} & Main \S6, Supp.\ 8-Flow Fairness Table & \texttt{896389b0b2fdd6aac9d21ee03725e64a42b31f875bd91e69718ebe690fd855cb} \\
+\texttt{v10\_\allowbreak{}markov\_\allowbreak{}chaos\_\allowbreak{}25k\_\allowbreak{}summary.json} & \texttt{run\_\allowbreak{}v10\_\allowbreak{}e10d\_\allowbreak{}markov\_\allowbreak{}chaos\_\allowbreak{}25k.c} & Main Table~9(c), \S6 & \texttt{b9266cef3747fb517b4354faabf3f859a90bd49c3b08391f69ad26687bea03b2} \\
+\texttt{v10\_\allowbreak{}dependability\_\allowbreak{}soak\_\allowbreak{}and\_\allowbreak{}chaos\_\allowbreak{}ci.csv} & \texttt{build\_\allowbreak{}v10\_\allowbreak{}dependability\_\allowbreak{}ci\_\allowbreak{}table.py} & Main Table~9(c) & \texttt{50bbf1dbae84992bd6ef6eafa2d6da91291dcb6bc39f5633b87149854608cd27} \\
+\texttt{v10\_\allowbreak{}long\_\allowbreak{}horizon\_\allowbreak{}leakage\_\allowbreak{}100k.csv} & \texttt{run\_\allowbreak{}v10\_\allowbreak{}e10c\_\allowbreak{}long\_\allowbreak{}horizon\_\allowbreak{}leakage\_\allowbreak{}and\_\allowbreak{}pir\_\allowbreak{}pareto.py} & Main Table~8(a), Fig.~5(c) & \texttt{cf472c4fb0826a9962e3d1301c47bce3ce923144a279b3f0aa8ff2de2b371da3} \\
+\texttt{v10\_\allowbreak{}leakage\_\allowbreak{}pir\_\allowbreak{}pareto\_\allowbreak{}frontier.csv} & \texttt{run\_\allowbreak{}v10\_\allowbreak{}e10c\_\allowbreak{}long\_\allowbreak{}horizon\_\allowbreak{}leakage\_\allowbreak{}and\_\allowbreak{}pir\_\allowbreak{}pareto.py} & Main Table~8(b), Fig.~5(d) & \texttt{ba728f9eff20ba8439f89d255c698a274f3ae7a89fe6e37db1d965519282967a} \\
+\texttt{v10\_\allowbreak{}timing\_\allowbreak{}correlation\_\allowbreak{}leakage\_\allowbreak{}audit.csv} & \texttt{run\_\allowbreak{}v10\_\allowbreak{}multiepoch\_\allowbreak{}adaptive\_\allowbreak{}and\_\allowbreak{}timing\_\allowbreak{}audit.py} & Main \S5.3, Supp.\ Timing Table & \texttt{a09c3fc3ccf8f5bbc356106c111678dc4dab787bc29663f02d132ba4b1e6a82a} \\
+\texttt{v10\_\allowbreak{}energy\_\allowbreak{}and\_\allowbreak{}egress\_\allowbreak{}unit\_\allowbreak{}audit.csv} & \texttt{v5\_\allowbreak{}steady\_\allowbreak{}rapl\_\allowbreak{}omp\_\allowbreak{}energy\_\allowbreak{}gum\_\allowbreak{}u95.csv} & Supp.\ RAPL Energy \& Egress Table & \texttt{5c2d3fba4e4e4aac65905267d711862ed95065876d7bc6de18bc7a5eae0521fa} \\
 % --- V10-FINAL-RECONCILIATION-ARTIFACTS ---
-\texttt{v10\_openfhe\_2000x384\_independent\_cts.bin} & \texttt{run\_v10\_independent\_2000ct\_b0\_b3\_b4\_audit.cpp} & Main \S5.2, Supp.\ Table(a) 2,000 CTs & \texttt{f5bb53fe8cc6e442a34eb55e4d78efebdc974bc45bb70c9490e50d4d1c92522b} \\
-\texttt{v10\_rank11\_b0\_b3\_b4\_reconciliation\_2000ind.csv} & \texttt{run\_v10\_independent\_2000ct\_b0\_b3\_b4\_audit.cpp} & Main \S5.2, Supp.\ Table(a) B0/B3/B4 & \texttt{e54a238192e5c396c148a91f23d9410228b66c7270b0ee3b4d4b7a4cecfeb0df} \\
-\texttt{v10\_table7\_cluster\_robust\_independence\_audit.csv} & \texttt{run\_v10\_statistical\_independence\_and\_deff\_audit.py} & Main \S5.2, Supp.\ DEFF/ClusterBoot95 & \texttt{5d9c037faca0c2d7248a6a827e109f369577283cb9c666a6757f732c58bdf670} \\
-\texttt{v10\_preregistered\_6vector\_redteam\_2000ind.csv} & \texttt{run\_v10\_preregistered\_6vector\_redteam.py} & Main \S5.2, Supp.\ Table(b) 6-Vec Red-Team & \texttt{ddc045c2a5f5515233a55806e7f9caebaa8c740dc0c2b070adc6226252dbc9c5} \\
-\texttt{v10\_cross\_isa\_x86\_arm64\_core\_parity.csv} & \texttt{run\_v10\_cross\_isa\_core\_system\_audit.c} & Main \S7, Supp.\ Table(d) x86/ARM64 & \texttt{a23bdcf8d27e6ee2c2593430a026ba1a56cd840ee508c51e7fd82f32f5b980f2} \\
-\texttt{v10\_endurance\_resource\_and\_pg\_recovery.csv} & \texttt{run\_v10\_endurance\_resource\_audit.c} & Main \S6, Supp.\ Table(d) Endurance/PG & \texttt{f14db2666543ad5a92f807cde7de8353166c044c1ea7f271a016ba60556bbab4} \\
-\texttt{v10\_multirtt\_loss\_5stack\_grid.csv} & \texttt{run\_v10\_multirtt\_5stack\_grid.c} & Main \S6, Supp.\ Table(c) Multi-RTT Grid & \texttt{9bc307e1eceb626db16500eb71c67dded919e96d90131338399548f9c07d99e7} \\
-\texttt{v10\_native\_cleanroom\_4hash\_provenance.csv} & \texttt{v10\_native\_cleanroom\_config.json} & Supp.\ \S7 4-Hash Clean-Room Matrix & \texttt{6d2976ac578cbc18d30c360246a9e2bf99cc5db4c3c0033c9eea759f9ac46aa7} \\
+\texttt{v10\_\allowbreak{}openfhe\_\allowbreak{}2000x384\_\allowbreak{}independent\_\allowbreak{}cts.bin} & \texttt{run\_\allowbreak{}v10\_\allowbreak{}independent\_\allowbreak{}2000ct\_\allowbreak{}b0\_\allowbreak{}b3\_\allowbreak{}b4\_\allowbreak{}audit.cpp} & Main \S5.2, Supp.\ Table(a) 2,000 CTs & \texttt{f5bb53fe8cc6e442a34eb55e4d78efebdc974bc45bb70c9490e50d4d1c92522b} \\
+\texttt{v10\_\allowbreak{}rank11\_\allowbreak{}b0\_\allowbreak{}b3\_\allowbreak{}b4\_\allowbreak{}reconciliation\_\allowbreak{}2000ind.csv} & \texttt{run\_\allowbreak{}v10\_\allowbreak{}independent\_\allowbreak{}2000ct\_\allowbreak{}b0\_\allowbreak{}b3\_\allowbreak{}b4\_\allowbreak{}audit.cpp} & Main \S5.2, Supp.\ Table(a) B0/B3/B4 & \texttt{e54a238192e5c396c148a91f23d9410228b66c7270b0ee3b4d4b7a4cecfeb0df} \\
+\texttt{v10\_\allowbreak{}table7\_\allowbreak{}cluster\_\allowbreak{}robust\_\allowbreak{}independence\_\allowbreak{}audit.csv} & \texttt{run\_\allowbreak{}v10\_\allowbreak{}statistical\_\allowbreak{}independence\_\allowbreak{}and\_\allowbreak{}deff\_\allowbreak{}audit.py} & Main \S5.2, Supp.\ DEFF/ClusterBoot95 & \texttt{5d9c037faca0c2d7248a6a827e109f369577283cb9c666a6757f732c58bdf670} \\
+\texttt{v10\_\allowbreak{}preregistered\_\allowbreak{}6vector\_\allowbreak{}redteam\_\allowbreak{}2000ind.csv} & \texttt{run\_\allowbreak{}v10\_\allowbreak{}preregistered\_\allowbreak{}6vector\_\allowbreak{}redteam.py} & Main \S5.2, Supp.\ Table(b) 6-Vec Red-Team & \texttt{ddc045c2a5f5515233a55806e7f9caebaa8c740dc0c2b070adc6226252dbc9c5} \\
+\texttt{v10\_\allowbreak{}cross\_\allowbreak{}isa\_\allowbreak{}x86\_\allowbreak{}arm64\_\allowbreak{}core\_\allowbreak{}parity.csv} & \texttt{run\_\allowbreak{}v10\_\allowbreak{}cross\_\allowbreak{}isa\_\allowbreak{}core\_\allowbreak{}system\_\allowbreak{}audit.c} & Main \S7, Supp.\ Table(d) x86/ARM64 & \texttt{a23bdcf8d27e6ee2c2593430a026ba1a56cd840ee508c51e7fd82f32f5b980f2} \\
+\texttt{v10\_\allowbreak{}endurance\_\allowbreak{}resource\_\allowbreak{}and\_\allowbreak{}pg\_\allowbreak{}recovery.csv} & \texttt{run\_\allowbreak{}v10\_\allowbreak{}endurance\_\allowbreak{}resource\_\allowbreak{}audit.c} & Main \S6, Supp.\ Table(d) Endurance/PG & \texttt{f14db2666543ad5a92f807cde7de8353166c044c1ea7f271a016ba60556bbab4} \\
+\texttt{v10\_\allowbreak{}multirtt\_\allowbreak{}loss\_\allowbreak{}5stack\_\allowbreak{}grid.csv} & \texttt{run\_\allowbreak{}v10\_\allowbreak{}multirtt\_\allowbreak{}5stack\_\allowbreak{}grid.c} & Main \S6, Supp.\ Table(c) Multi-RTT Grid & \texttt{9bc307e1eceb626db16500eb71c67dded919e96d90131338399548f9c07d99e7} \\
+\texttt{v10\_\allowbreak{}native\_\allowbreak{}cleanroom\_\allowbreak{}4hash\_\allowbreak{}provenance.csv} & \texttt{v10\_\allowbreak{}native\_\allowbreak{}cleanroom\_\allowbreak{}config.json} & Supp.\ \S7 4-Hash Clean-Room Matrix & \texttt{6d2976ac578cbc18d30c360246a9e2bf99cc5db4c3c0033c9eea759f9ac46aa7} \\
 \bottomrule
 \end{tabular}%
 }
@@ -928,40 +929,40 @@ Intercont.\ ($200$~ms, $2.0\%$ loss) & $403.14$~ms & $1403.70$ / $2204.01$~ms & 
 \scriptsize
 \begin{tabular}{@{}llr@{}}
 \toprule
-\textbf{Raw Artifact Filename (\texttt{06\_experiments\_results/v10\_tdsc\_raw\_logs/} / Lineage)} & \textbf{64-Character Hexadecimal SHA-256 Digest} & \textbf{Size (B)} \\
+\textbf{Raw Artifact Filename (\texttt{06\_\allowbreak{}experiments\_\allowbreak{}results/\allowbreak{}v10\_\allowbreak{}tdsc\_\allowbreak{}raw\_\allowbreak{}logs/\allowbreak{}} / Lineage)} & \textbf{64-Character Hexadecimal SHA-256 Digest} & \textbf{Size (B)} \\
 \midrule
-\texttt{v8\_hardening\_metadata.json} & \texttt{f0148bff8e44d1044c89c6b8e094f259ee7c7e006eb5802ad911dfb715df8900} & 1,203 \\
-\texttt{v8\_phase1\_summary.json} & \texttt{5c743185deea311ffed9f2270f938ccfb571dbaa8a58bef37927d5a13cdf6c7d} & 654 \\
-\texttt{v8\_phase2\_summary.json} & \texttt{4d85d64823c22a588ffe7348c09ecdc7f7eb3106b9bec2571f9ec713e8aae71d} & 1,819 \\
-\texttt{v8\_phase3\_summary.json} & \texttt{429bde8b0e36992ed0e44f242b219d0dd5becaf8e7f00edcce41b7d6d2d324de} & 573 \\
-\texttt{v8\_tdsc\_b3\_hybrid\_6attack\_and\_cost.csv} & \texttt{53e61c4cbc8cceef847a2c6956ce08751afad849d108a8f063a7f81e79ae00e9} & 933 \\
-\texttt{v8\_tdsc\_blind\_client\_spec\_traces.bin} & \texttt{c94aa1bcf3c7e27a02c6ad50891d44e96cd157b56a88514b317174b10d397f93} & 1,352,354 \\
-\texttt{v8\_tdsc\_canary\_integrity\_audit.csv} & \texttt{f934ed589c0370dc91691820b66675a241bba4880757429aa8491b5cd011c980} & 138,705 \\
-\texttt{v8\_tdsc\_canary\_threshold\_adaptive\_curve.csv} & \texttt{369a51937b766f24c827cae2c8d5b413e13c016d9ae1ebb7bbd4e6d9d03b232b} & 316,022 \\
-\texttt{v8\_tdsc\_client\_fp32\_anchor\_cache\_288kib.bin} & \texttt{3b57ebc1ecf4fe2a8ec89c350e52468fef1dcf875d1535bafc62b0aa90ab53f3} & 295,488 \\
-\texttt{v8\_tdsc\_delegated\_crossover\_benchmark.csv} & \texttt{8726694bd19f5840a4af54d3ef4416df0e52f4df5e03bd58395a891046d26045} & 940 \\
-\texttt{v8\_tdsc\_dependability\_fault\_matrix\_f1\_f3.csv} & \texttt{9d528363c8c9d053535e0e30dc5aa782cccd223eb37f6cb1a190af668b82166f} & 1,765 \\
-\texttt{v8\_tdsc\_f3\_0rtt\_bloom\_replay\_audit.csv} & \texttt{e1165fac1a87c633bdacfee4f427efcd057e66179a6f9a60d36048507a8451e5} & 341 \\
-\texttt{v8\_tdsc\_f3\_dual\_bloom\_steadystate\_audit.csv} & \texttt{ebe1c2af771df0d301c2bc0168780509675f4aa0bd819bd0c454da98bd9c411b} & 410 \\
-\texttt{v8\_tdsc\_laa\_leakage\_tradeoff.csv} & \texttt{749be3fd39bdf041c5c76279a50cfa8e3c55b0f0caf200dede96bb0b41707e44} & 4,479 \\
-\texttt{v8\_tdsc\_multiquery\_and\_oracle\_audit.csv} & \texttt{8be78d25c5c863937e9071c84b3321c5adeaf698c045bae76b26cdaffde68501} & 560 \\
-\texttt{v8\_tdsc\_oblivious\_6mib\_epoch\_refresh.csv} & \texttt{28c22e822ce14b4c1260eda021514125eb33293bd736b124791c43afd8ec28e5} & 467 \\
-\texttt{v8\_tdsc\_openfhe\_1ct\_dummy\_slot\_overhead.csv} & \texttt{802879b5a31fa4f6cfa5a0562f41267c070b47e1efa652398cc831d572bd1179} & 619 \\
-\texttt{v8\_tdsc\_owner\_signed\_anchor\_manifest.csv} & \texttt{4ddbe9c44bba589bc363a4755a560db31579870e25493a87748b34478341bc8a} & 946 \\
-\texttt{v8\_tdsc\_spotcheck\_baselines\_and\_multiquery.csv} & \texttt{4c89fa3e1273f6f9a6c9faa37a6bac65448af55d4e78f329d5bf2e1ad2013713} & 569 \\
-\texttt{v8\_tdsc\_stratified\_binomial\_ci\_gof.csv} & \texttt{9de8715a32b8af64d5d432d4c2c1cf3d3a30bba747f20e91476bb90857136a1d} & 775 \\
-\texttt{v8\_tdsc\_symmetric\_6attack\_baselines.csv} & \texttt{69d27cbb3860bd5f4883d21dc9277bb9ad7428bd85cc1b5a6c08c0e67df27fde} & 648 \\
-\texttt{v8\_tdsc\_top10\_hijack\_vs\_stealth.csv} & \texttt{45e2eaa49dcca0e80ff3f2d0dc0364a2e5cc6e22aa26530b8dcbf67751a20036} & 570 \\
-\texttt{v8\_tdsc\_unified\_dependability\_f1\_f4.csv} & \texttt{2168d28b57f946d676f7595bd164b4a1cd1a327e10236d006e8cb0d47beb7ed8} & 2,799 \\
-\texttt{v8\_zero\_touch\_prior\_versions\_lock.json} & \texttt{765fdb0e60a40f7283d0773d255bd3c4cdce8ecfe53b60a2bb68dd1ecd731122} & 6,371 \\
-\texttt{v9\_casb1\_static\_1000trials.csv} & \texttt{6d9bf924fefa7c182b02b3af9c6df2c498df35dd0be4cacbeb9161985b5c7c74} & 6,761 \\
-\texttt{v9\_casb2\_adaptive\_learning\_curves.csv} & \texttt{e292f1d9765e30db81099dd579a84c08d5d314e018900c58c9d1fb78c096f240} & 4,181 \\
-\texttt{v9\_casb3\_multiepoch\_1000trials.csv} & \texttt{84b692e9bd25d947b0f01e59a12c59482033d0488691a0d6c1393c69b38defc9} & 2,211 \\
-\texttt{v9\_casb4\_compound\_fault\_soak\_12000q.csv} & \texttt{88f6b5bb7e798b7f3c414d45ecdd9f6b2ce556ac4437cc8ffe9982797a5ac0b3} & 1,159 \\
-\texttt{v9\_openfhe\_1000x384\_real\_traces.bin} & \texttt{3bbcaccf86654f3516b6e2ce2191731f739344de41bb3feef071dced95746f57} & 12,368,012 \\
-\texttt{v9\_param\_optimality\_k\_and\_alpha.csv} & \texttt{6460c1864139446584da2c57897c11ffe9e873f17822b883394589003153c1fa} & 1,971 \\
-\texttt{v9\_pg\_active\_failover\_and\_cleanroom.csv} & \texttt{fa34dac53f65294b4bc2acd1eb262a0c6fc5610d641b5be7de7611176e828122} & 432 \\
-\texttt{v9\_transport\_quic\_vs\_udp\_framing.csv} & \texttt{799319f560a54bfe2605fa7c78ca488e4dd2c094787a3a452daed2e1b6ee7144} & 1,280 \\
+\texttt{v8\_\allowbreak{}hardening\_\allowbreak{}metadata.json} & \texttt{f0148bff8e44d1044c89c6b8e094f259ee7c7e006eb5802ad911dfb715df8900} & 1,203 \\
+\texttt{v8\_\allowbreak{}phase1\_\allowbreak{}summary.json} & \texttt{5c743185deea311ffed9f2270f938ccfb571dbaa8a58bef37927d5a13cdf6c7d} & 654 \\
+\texttt{v8\_\allowbreak{}phase2\_\allowbreak{}summary.json} & \texttt{4d85d64823c22a588ffe7348c09ecdc7f7eb3106b9bec2571f9ec713e8aae71d} & 1,819 \\
+\texttt{v8\_\allowbreak{}phase3\_\allowbreak{}summary.json} & \texttt{429bde8b0e36992ed0e44f242b219d0dd5becaf8e7f00edcce41b7d6d2d324de} & 573 \\
+\texttt{v8\_\allowbreak{}tdsc\_\allowbreak{}b3\_\allowbreak{}hybrid\_\allowbreak{}6attack\_\allowbreak{}and\_\allowbreak{}cost.csv} & \texttt{53e61c4cbc8cceef847a2c6956ce08751afad849d108a8f063a7f81e79ae00e9} & 933 \\
+\texttt{v8\_\allowbreak{}tdsc\_\allowbreak{}blind\_\allowbreak{}client\_\allowbreak{}spec\_\allowbreak{}traces.bin} & \texttt{c94aa1bcf3c7e27a02c6ad50891d44e96cd157b56a88514b317174b10d397f93} & 1,352,354 \\
+\texttt{v8\_\allowbreak{}tdsc\_\allowbreak{}canary\_\allowbreak{}integrity\_\allowbreak{}audit.csv} & \texttt{f934ed589c0370dc91691820b66675a241bba4880757429aa8491b5cd011c980} & 138,705 \\
+\texttt{v8\_\allowbreak{}tdsc\_\allowbreak{}canary\_\allowbreak{}threshold\_\allowbreak{}adaptive\_\allowbreak{}curve.csv} & \texttt{369a51937b766f24c827cae2c8d5b413e13c016d9ae1ebb7bbd4e6d9d03b232b} & 316,022 \\
+\texttt{v8\_\allowbreak{}tdsc\_\allowbreak{}client\_\allowbreak{}fp32\_\allowbreak{}anchor\_\allowbreak{}cache\_\allowbreak{}288kib.bin} & \texttt{3b57ebc1ecf4fe2a8ec89c350e52468fef1dcf875d1535bafc62b0aa90ab53f3} & 295,488 \\
+\texttt{v8\_\allowbreak{}tdsc\_\allowbreak{}delegated\_\allowbreak{}crossover\_\allowbreak{}benchmark.csv} & \texttt{8726694bd19f5840a4af54d3ef4416df0e52f4df5e03bd58395a891046d26045} & 940 \\
+\texttt{v8\_\allowbreak{}tdsc\_\allowbreak{}dependability\_\allowbreak{}fault\_\allowbreak{}matrix\_\allowbreak{}f1\_\allowbreak{}f3.csv} & \texttt{9d528363c8c9d053535e0e30dc5aa782cccd223eb37f6cb1a190af668b82166f} & 1,765 \\
+\texttt{v8\_\allowbreak{}tdsc\_\allowbreak{}f3\_\allowbreak{}0rtt\_\allowbreak{}bloom\_\allowbreak{}replay\_\allowbreak{}audit.csv} & \texttt{e1165fac1a87c633bdacfee4f427efcd057e66179a6f9a60d36048507a8451e5} & 341 \\
+\texttt{v8\_\allowbreak{}tdsc\_\allowbreak{}f3\_\allowbreak{}dual\_\allowbreak{}bloom\_\allowbreak{}steadystate\_\allowbreak{}audit.csv} & \texttt{ebe1c2af771df0d301c2bc0168780509675f4aa0bd819bd0c454da98bd9c411b} & 410 \\
+\texttt{v8\_\allowbreak{}tdsc\_\allowbreak{}laa\_\allowbreak{}leakage\_\allowbreak{}tradeoff.csv} & \texttt{749be3fd39bdf041c5c76279a50cfa8e3c55b0f0caf200dede96bb0b41707e44} & 4,479 \\
+\texttt{v8\_\allowbreak{}tdsc\_\allowbreak{}multiquery\_\allowbreak{}and\_\allowbreak{}oracle\_\allowbreak{}audit.csv} & \texttt{8be78d25c5c863937e9071c84b3321c5adeaf698c045bae76b26cdaffde68501} & 560 \\
+\texttt{v8\_\allowbreak{}tdsc\_\allowbreak{}oblivious\_\allowbreak{}6mib\_\allowbreak{}epoch\_\allowbreak{}refresh.csv} & \texttt{28c22e822ce14b4c1260eda021514125eb33293bd736b124791c43afd8ec28e5} & 467 \\
+\texttt{v8\_\allowbreak{}tdsc\_\allowbreak{}openfhe\_\allowbreak{}1ct\_\allowbreak{}dummy\_\allowbreak{}slot\_\allowbreak{}overhead.csv} & \texttt{802879b5a31fa4f6cfa5a0562f41267c070b47e1efa652398cc831d572bd1179} & 619 \\
+\texttt{v8\_\allowbreak{}tdsc\_\allowbreak{}owner\_\allowbreak{}signed\_\allowbreak{}anchor\_\allowbreak{}manifest.csv} & \texttt{4ddbe9c44bba589bc363a4755a560db31579870e25493a87748b34478341bc8a} & 946 \\
+\texttt{v8\_\allowbreak{}tdsc\_\allowbreak{}spotcheck\_\allowbreak{}baselines\_\allowbreak{}and\_\allowbreak{}multiquery.csv} & \texttt{4c89fa3e1273f6f9a6c9faa37a6bac65448af55d4e78f329d5bf2e1ad2013713} & 569 \\
+\texttt{v8\_\allowbreak{}tdsc\_\allowbreak{}stratified\_\allowbreak{}binomial\_\allowbreak{}ci\_\allowbreak{}gof.csv} & \texttt{9de8715a32b8af64d5d432d4c2c1cf3d3a30bba747f20e91476bb90857136a1d} & 775 \\
+\texttt{v8\_\allowbreak{}tdsc\_\allowbreak{}symmetric\_\allowbreak{}6attack\_\allowbreak{}baselines.csv} & \texttt{69d27cbb3860bd5f4883d21dc9277bb9ad7428bd85cc1b5a6c08c0e67df27fde} & 648 \\
+\texttt{v8\_\allowbreak{}tdsc\_\allowbreak{}top10\_\allowbreak{}hijack\_\allowbreak{}vs\_\allowbreak{}stealth.csv} & \texttt{45e2eaa49dcca0e80ff3f2d0dc0364a2e5cc6e22aa26530b8dcbf67751a20036} & 570 \\
+\texttt{v8\_\allowbreak{}tdsc\_\allowbreak{}unified\_\allowbreak{}dependability\_\allowbreak{}f1\_\allowbreak{}f4.csv} & \texttt{2168d28b57f946d676f7595bd164b4a1cd1a327e10236d006e8cb0d47beb7ed8} & 2,799 \\
+\texttt{v8\_\allowbreak{}zero\_\allowbreak{}touch\_\allowbreak{}prior\_\allowbreak{}versions\_\allowbreak{}lock.json} & \texttt{765fdb0e60a40f7283d0773d255bd3c4cdce8ecfe53b60a2bb68dd1ecd731122} & 6,371 \\
+\texttt{v9\_\allowbreak{}casb1\_\allowbreak{}static\_\allowbreak{}1000trials.csv} & \texttt{6d9bf924fefa7c182b02b3af9c6df2c498df35dd0be4cacbeb9161985b5c7c74} & 6,761 \\
+\texttt{v9\_\allowbreak{}casb2\_\allowbreak{}adaptive\_\allowbreak{}learning\_\allowbreak{}curves.csv} & \texttt{e292f1d9765e30db81099dd579a84c08d5d314e018900c58c9d1fb78c096f240} & 4,181 \\
+\texttt{v9\_\allowbreak{}casb3\_\allowbreak{}multiepoch\_\allowbreak{}1000trials.csv} & \texttt{84b692e9bd25d947b0f01e59a12c59482033d0488691a0d6c1393c69b38defc9} & 2,211 \\
+\texttt{v9\_\allowbreak{}casb4\_\allowbreak{}compound\_\allowbreak{}fault\_\allowbreak{}soak\_\allowbreak{}12000q.csv} & \texttt{88f6b5bb7e798b7f3c414d45ecdd9f6b2ce556ac4437cc8ffe9982797a5ac0b3} & 1,159 \\
+\texttt{v9\_\allowbreak{}openfhe\_\allowbreak{}1000x384\_\allowbreak{}real\_\allowbreak{}traces.bin} & \texttt{3bbcaccf86654f3516b6e2ce2191731f739344de41bb3feef071dced95746f57} & 12,368,012 \\
+\texttt{v9\_\allowbreak{}param\_\allowbreak{}optimality\_\allowbreak{}k\_\allowbreak{}and\_\allowbreak{}alpha.csv} & \texttt{6460c1864139446584da2c57897c11ffe9e873f17822b883394589003153c1fa} & 1,971 \\
+\texttt{v9\_\allowbreak{}pg\_\allowbreak{}active\_\allowbreak{}failover\_\allowbreak{}and\_\allowbreak{}cleanroom.csv} & \texttt{fa34dac53f65294b4bc2acd1eb262a0c6fc5610d641b5be7de7611176e828122} & 432 \\
+\texttt{v9\_\allowbreak{}transport\_\allowbreak{}quic\_\allowbreak{}vs\_\allowbreak{}udp\_\allowbreak{}framing.csv} & \texttt{799319f560a54bfe2605fa7c78ca488e4dd2c094787a3a452daed2e1b6ee7144} & 1,280 \\
 \bottomrule
 \end{tabular}%
 }
@@ -1030,11 +1031,11 @@ B.~Phipson and G.~K. Smyth, ``Permutation $p$-values should never be zero:
 \end{thebibliography}
 
 \section{V-FI Pre-Submission Statistical Reanalysis and Clean-Room Reproduction Report}
-\noindent Package \texttt{CAPQ-Pareto-FutureInternet-v1} executes an automated raw-log statistical reanalysis and code-assumption audit directly over frozen commit \texttt{b21ec9cb5b} without modifying any raw measurement.\par\vspace{4pt}
+\noindent Package \texttt{CAPQ-\allowbreak{}Pareto-\allowbreak{}FutureInternet-\allowbreak{}v1} executes an automated raw-log statistical reanalysis and code-assumption audit directly over frozen commit \texttt{b21ec9cb5b} without modifying any raw measurement.\par\vspace{4pt}
 \noindent\textbf{1. Unit-Aligned Statistical Reanalysis (\texttt{B4} \& \texttt{P10}):} Across $R=16$ unseen-seed chaos campaigns (100\% campaign availability, 95\% CI $[79.41, 100.00]\%$), near-margin minimax strikes yielded $1420/1426$ detections ($99.58\%$, 95\% CI $[99.09, 99.85]\%$) and $6/1426$ escapes ($0.421\%$, 95\% CI $[0.15, 0.91]\%$), strictly separated from coupled-noise ablation ($11$--$23/20{,}000$ slot-draws $= 0.055\%$--$0.115\%$) and blinded zero-reuse red-teaming below.\par
 \begin{table}[!htbp]
 \centering\footnotesize
-\caption{Unit-Aligned Raw-Log Statistical Reanalysis of Blinded Red-Team Suite (\texttt{CAPQ-Pareto-FutureInternet-v1}).}
+\caption{Unit-Aligned Raw-Log Statistical Reanalysis of Blinded Red-Team Suite (\texttt{CAPQ-\allowbreak{}Pareto-\allowbreak{}FutureInternet-\allowbreak{}v1}).}
 \begin{mdpiwidetable}\begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{@{}lllll@{}}\toprule
 Strategy & Independent Unit & Recomputed FAR (Exact 95\% CI) & Recomputed ASR (Exact 95\% CI) & Raw CSV SHA-256 \\\midrule
@@ -1046,6 +1047,6 @@ RT4 & Ciphertext ($Q=1000$) & $952/1000$ ($95.20\%$, [93.69, 96.44]\%) & $25/100
 \bottomrule\end{tabular}
 \end{adjustbox}\end{mdpiwidetable}\end{table}
 \noindent\textbf{2. Theorem~1 \& Eq.~(6) Implementation-Assumption Audit (Author-Conducted Formal Proof Verification):} Source verification confirmed fresh CSPRNG draws across 8 modules (IEEE-754 53-bit scalar discretization shift $\le 8.88\times 10^{-17} \ll \epsilon_{\mathrm{sup}}=1.07\times 10^{-5}$), domain-separated \texttt{HMAC-SHA256} PRF contexts across 6 modules ($3Q$ RLWE hybrid substeps), and constant $132{,}103$-B 1-CT framing across 8 modules.\par
-\noindent\textbf{3. Clean-Room Reproduction Commands:} (1)~\texttt{git clone -b future-internet https://github.com/preecha-msu/CAPQ-Pareto.git}; (2)~\texttt{sha256sum -c 09\_submission\_bundle\_future\_internet/SHA256SUMS\_FUTURE\_INTERNET.txt}; (3)~build C17/C++20 \texttt{OpenFHE~v1.2.3} harnesses in the OCI container; (4)~run \texttt{master\_vfi\_finalize.py} verifying 0 digest mismatches.
+\noindent\textbf{3. Clean-Room Reproduction Commands:} (1)~\texttt{git clone -\allowbreak{}b future-\allowbreak{}internet https:\allowbreak{}/\allowbreak{}/\allowbreak{}github.com/\allowbreak{}preecha-\allowbreak{}msu/\allowbreak{}CAPQ-\allowbreak{}Pareto.git}; (2)~\texttt{sha256sum -\allowbreak{}c 09\_\allowbreak{}submission\_\allowbreak{}bundle\_\allowbreak{}future\_\allowbreak{}internet/\allowbreak{}SHA256SUMS\_\allowbreak{}FUTURE\_\allowbreak{}INTERNET.txt}; (3)~build C17/C++20 \texttt{OpenFHE~v1.2.3} harnesses in the OCI container; (4)~run \texttt{master\_\allowbreak{}vfi\_\allowbreak{}finalize.py} verifying 0 digest mismatches.
 
 \end{document}
