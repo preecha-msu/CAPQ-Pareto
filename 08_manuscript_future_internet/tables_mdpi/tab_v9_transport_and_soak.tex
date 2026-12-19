@@ -53,7 +53,7 @@ P6: Overload Backpressure & 1.67$\times$ Burst (960 Admitted + 640 Token-Shed) &
 P7: Compound Fault + Attack & Key Rotation + Failover + 400 Live Attacks & 1200/1200 & 100.00\% & [99.69,100.00]\% & 57.20~ms & 57.21~ms & 114.81~ms & ReplayBlk=100.00\%, AttackDet=100.00\% (inj=400) \\
 P8: Live PostgreSQL~18 Restart & \texttt{systemctl restart postgresql} Under Load & 480/480 & 100.00\% & [99.23,100.00]\% & 80.05~ms & 112.65~ms & 272.72~ms & Live systemctl restart postgresql during active pool traffic \\
 \textbf{P9: Continuous Markov Chaos} & \textbf{16-Client Random Loss/Replay/Tamper/Rot} & 24241/24241 & 100.00\% & Non-i.i.d.\ stream & 0.04~ms & 8.11~ms & 8.17~ms & Rot=12, Replay=1263/1263 (100\%), TamperDet=767/767 (100.00\%), Failovers=226 \\
-\texttt{P10\_16Camp (Legit Q)} & $16$ Camp/$748$~Ep (Unit: Cluster Q) & 21417/21417 & 100.00\% & --- & --- & --- & --- & 0 drops, 0 FR; FullAvail Camp=16/16 CP95 [79.41,100.00]\% \\
+\texttt{P10\_\allowbreak{}16Camp (Legit Q)} & $16$ Camp/$748$~Ep (Unit: Cluster Q) & 21417/21417 & 100.00\% & --- & --- & --- & --- & 0 drops, 0 FR; FullAvail Camp=16/16 CP95 [79.41,100.00]\% \\
 \texttt{P10\_\allowbreak{}16Camp (Uncomp Atk)} & $16$ Camp (Unit: Attack Attempt) & 1157/1157 & 100.00\% & --- & --- & --- & --- & Empirical rate ($\delta_1=0.015, \delta_2=\delta_3=0$; 0 escapes) \\
 \texttt{P10\_\allowbreak{}16Camp (Uncomp ZE)} & $16$ Camp (Unit: Indep.\ Campaign) & 16/16 & 100.00\% & [79.41,100.00]\% & --- & --- & --- & Exact campaign CP95 (zero uncomp.\ escapes in camp) \\
 \texttt{P10\_\allowbreak{}16Camp (Minimax-\allowbreak{}3 Atk)} & $16$ Camp (Unit: Cluster Attempt) & 1420/1426 & 99.58\% & [99.30,99.86]\% & --- & --- & --- & 10k Cluster-Boot 95\% CI (6 escapes / 1426 co-tampers) \\
@@ -61,4 +61,5 @@ P8: Live PostgreSQL~18 Restart & \texttt{systemctl restart postgresql} Under Loa
 \bottomrule
 \end{tabular}%
 }
+\vspace{2pt}\noindent{\footnotesize\textit{CI Methodology Note (P10 Near-Margin Minimax Strikes):} For $1{,}420/1{,}426$ ($99.58\%$) detection ($6/1{,}426 = 0.421\%$ escape), $[99.30, 99.86]\%$ (escape $[0.14, 0.70]\%$) is the \textbf{primary} campaign-cluster percentile bootstrap 95\% CI ($R=16$ unseen-seed campaigns as cluster units, $B=$ 10,000 resamples); the pooled strike-level exact Clopper--Pearson binomial reference 95\% CI ($N=1{,}426$ strikes) is $[99.09, 99.85]\%$ (escape $[0.15, 0.91]\%$).}\par
 \end{table}

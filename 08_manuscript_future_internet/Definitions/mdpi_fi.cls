@@ -19,6 +19,8 @@
 \setlength{\parskip}{2pt}
 \linespread{1.08}
 \setlength{\emergencystretch}{3em}
+\IfFileExists{xurl.sty}{\RequirePackage{xurl}}{\RequirePackage[hyphens]{url}}
+\sloppy
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\footnotesize \textit{Future Internet} (Manuscript Submission --- Package \texttt{CAPQ-Pareto-FutureInternet-v1})}

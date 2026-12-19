@@ -1,0 +1,107 @@
+{
+  "s13": {
+    "k": 7,
+    "n": 500,
+    "pct": 1.4,
+    "ci95": [
+      0.56,
+      2.86
+    ],
+    "source_file": "06_experiments_results/foundation_raw_logs/v5_controlled_3regions_m1_m8_interleaved_2304raw.csv",
+    "source_sha256": "dfc045399c300a2d5976ffc9403e3d7643020f63f0c9ca304530e4235eab8141"
+  },
+  "rt_rows": [
+    {
+      "st": "RT0",
+      "q": 1000,
+      "kf": 0,
+      "ka": 0,
+      "fci": [
+        0.0,
+        0.37
+      ],
+      "aci": [
+        0.0,
+        0.37
+      ]
+    },
+    {
+      "st": "RT1",
+      "q": 1000,
+      "kf": 1,
+      "ka": 1,
+      "fci": [
+        0.0,
+        0.56
+      ],
+      "aci": [
+        0.0,
+        0.56
+      ]
+    },
+    {
+      "st": "RT2",
+      "q": 1000,
+      "kf": 952,
+      "ka": 15,
+      "fci": [
+        93.69,
+        96.44
+      ],
+      "aci": [
+        0.84,
+        2.46
+      ]
+    },
+    {
+      "st": "RT3",
+      "q": 1000,
+      "kf": 8,
+      "ka": 4,
+      "fci": [
+        0.35,
+        1.57
+      ],
+      "aci": [
+        0.11,
+        1.02
+      ]
+    },
+    {
+      "st": "RT4",
+      "q": 1000,
+      "kf": 952,
+      "ka": 25,
+      "fci": [
+        93.69,
+        96.44
+      ],
+      "aci": [
+        1.62,
+        3.67
+      ]
+    }
+  ],
+  "rt_sha": "534917a399fbabe1d6ed45f67e34f5e3214f5b8ba9e384defbda6a65fb5f802e",
+  "t6_csvs": [
+    {
+      "name": "v6_ckks_scaling_5k_25k_100k_with_recall_500q.csv",
+      "sha": "1ace2278c9398ae5026a06d18b87b9a12d1ffe0f674620a9cec4f62c0cb76f67"
+    },
+    {
+      "name": "v6_ckks_scaling_and_breakeven_500q.csv",
+      "sha": "093ba409d308bf761a69c7cbba1e6070e416f505b4aedfde579cdff42f0395ae"
+    },
+    {
+      "name": "v10_ckks_500q_recall_perquery_and_joint_sla.csv",
+      "sha": "6ab0f6473f73a78b69ebc322322b36a315c9812a01df6b474bd11905a9238850"
+    }
+  ],
+  "t5_sha": "0100e4462474112c03b860dd306ee5616a7c65dac419c147be9962868784bef0",
+  "p10_sha": "7457faee41c40c8bedf85653e24f49ab6923c400d25e7942d201e96f62134cb7",
+  "code_counts": {
+    "cs": 8,
+    "hm": 6,
+    "ct": 8
+  }
+}

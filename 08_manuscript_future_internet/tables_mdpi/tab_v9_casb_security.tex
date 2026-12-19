@@ -31,7 +31,7 @@
 \textbf{\texttt{B4-Ephemeral} (Proposed Constant-Rate)} & Silent Zero-Bit Suppression & $Q=1{,}000$ & 0.00\% & [0.00,\,0.92]\% & 100.00\% & 0.00\% & \textbf{Resilient ($0/400$ Hijacks)} \\
 \texttt{B0} Anchor-Only (Shared Epoch Manifest) & Worker + $1$ Colluding Client & $C=1$ ($N=2{,}000$) & 100.00\% & [99.82,\,100.00]\% & 0.00\% & 99.50\% & Broken (Anchor Set Leaked) \\
 \texttt{B4-SharedPRF} (Flawed Global Seed) & Worker + $1$ Colluding Client & $C=1$ ($N=2{,}000$) & 100.00\% & [99.82,\,100.00]\% & 0.00\% & 99.50\% & Broken (Scalar Seed Leaked) \\
-\textbf{\texttt{B4-PerClientCSPRNG} (Proposed)} & Worker + $16$ Colluding Clients & $C=16$ ($N=2{,}000$) & 0.05\% & [0.00,\,0.28]\% & 99.95\% & 0.05\% & \textbf{Collusion-Immune ($I=0$ bits)} \\
+\textbf{\texttt{B4-\allowbreak{}PerClientCSPRNG} (Proposed)} & Worker + $16$ Colluding Clients & $C=16$ ($N=2{,}000$) & 0.05\% & [0.00,\,0.28]\% & 99.95\% & 0.05\% & \textbf{Collusion-Immune ($I=0$ bits)} \\
 \midrule
 \multicolumn{8}{@{}l}{\textbf{(c) OS-Isolated Blinded Cryptographic-Commitment Red-Team Evaluation (\texttt{nobody} Process, $1{,}000/1{,}000$ SHA-256 Commitments Verified)}} \\
 \textbf{Independent Red-Team Campaign} & \textbf{Grey-Box Perturbation Strategy} & \textbf{Budget $Q$} & \textbf{$\mathrm{FAR}$ (\%)} & \textbf{Exact 95\% CI ($\mathrm{ASR}$)} & \textbf{$P_{\mathrm{det}}$ (\%)} & \textbf{$\mathrm{ASR}$ (\%)} & \textbf{Benign $\mathrm{FPR}$ (\%)} \\
