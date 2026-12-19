@@ -6,9 +6,9 @@
 \footnotesize
 \setlength{\tabcolsep}{4.2pt}
 \capqfitbox{%
-\begin{tabular}{@{}llcccccc@{}}
+{\setlength{\aboverulesep}{0.25ex}\setlength{\belowrulesep}{0.35ex}\setlength{\tabcolsep}{2.2pt}\begin{tabular}{@{}L{2.13cm}L{3.44cm}C{1.68cm}ccC{1.99cm}C{2.82cm}C{2.26cm}@{}}
 \toprule
-\textbf{Audit Group} & \textbf{Configuration / Epoch Horizon} & \textbf{Client RAM / Manifest} & \textbf{Benign FRR} & \textbf{Theory Det.} & \textbf{Empirical Det.\ ($N=1{,}000$)} & \textbf{95\% Clopper--Pearson} & \textbf{Marginal Gain} \\
+ \textbf{Audit Group} & \textbf{Configuration / Epoch Horizon} & \textbf{Client RAM / Manifest} & \capqhdr{c}{\textbf{Benign} \\ \textbf{FRR}} & \capqhdr{c}{\textbf{Theory} \\ \textbf{Det.}} & \textbf{Empirical Det.\ ($N=1{,}000$)} & \textbf{95\% Clopper--Pearson} & \textbf{Marginal Gain} \\
 \midrule
 Anchor knee ($k$) & $k=2$ ($r=3,\,s=64$) & 96.2 / 99.7~KiB & 0.00\% & 66.67\% & 65.20\% & --- & 69.31\%/100~KiB \\
 Anchor knee ($k$) & $k=4$ ($r=3,\,s=64$) & 192.4 / 196.1~KiB & 0.00\% & 89.10\% & 89.40\% & --- & 23.32\%/100~KiB \\
@@ -22,24 +22,23 @@ Scalar domain ($\alpha$) & \texttt{CAPQ-\allowbreak{}Optimal-\allowbreak{}0.65-\
 Scalar domain ($\alpha$) & \texttt{Wide-0.50-2.80} & 288.6 / 293.5~KiB & 0.00\% & --- & Co-tamper: 100.00\% & --- & Uncalibrated ref. \\
 Scalar domain ($\alpha$) & \texttt{Extreme-0.50-5.00} & 288.6 / 293.5~KiB & 0.00\% & --- & Co-tamper: 100.00\% & --- & Uncalibrated ref. \\
 \midrule
-\texttt{CASB-3} multi-epoch & \texttt{B0-\allowbreak{}StaticAnchors-\allowbreak{}FixedVictim-\allowbreak{}s8} ($E=1$) & 288.6 / 293.5~KiB & 0.00\% & 32.65\% & 31.50\% & [28.63,\,34.48]\% & $\mathrm{FAP}_{95}\le 70.92\%$ \\
-\texttt{CASB-3} multi-epoch & \texttt{B0-\allowbreak{}StaticAnchors-\allowbreak{}FixedVictim-\allowbreak{}s8} ($E=5$) & 288.6 / 293.5~KiB & 0.00\% & 32.65\% & 31.50\% & [28.63,\,34.48]\% & $\mathrm{FAP}_{95}\le 70.92\%$ \\
-\texttt{CASB-3} multi-epoch & \texttt{B0-\allowbreak{}StaticAnchors-\allowbreak{}FixedVictim-\allowbreak{}s8} ($E=10$) & 288.6 / 293.5~KiB & 0.00\% & 32.65\% & 31.50\% & [28.63,\,34.48]\% & $\mathrm{FAP}_{95}\le 70.92\%$ \\
-\texttt{CASB-3} multi-epoch & \texttt{B0-\allowbreak{}StaticAnchors-\allowbreak{}FixedVictim-\allowbreak{}s8} ($E=20$) & 288.6 / 293.5~KiB & 0.00\% & 32.65\% & 31.50\% & [28.63,\,34.48]\% & $\mathrm{FAP}_{95}\le 70.92\%$ \\
-\texttt{CASB-3} multi-epoch & \texttt{B0-\allowbreak{}OwnerRotatedPRF-\allowbreak{}FixedVictim-\allowbreak{}s8} ($E=1$) & 288.6 / 293.5~KiB & 0.00\% & 32.65\% & 31.50\% & [28.63,\,34.48]\% & $\mathrm{FAP}_{95}\le 70.92\%$ \\
-\texttt{CASB-3} multi-epoch & \texttt{B0-\allowbreak{}OwnerRotatedPRF-\allowbreak{}FixedVictim-\allowbreak{}s8} ($E=5$) & 288.6 / 293.5~KiB & 0.00\% & 86.14\% & 85.90\% & [83.59,\,88.00]\% & $\mathrm{FAP}_{95}\le 16.04\%$ \\
-\texttt{CASB-3} multi-epoch & \texttt{B0-\allowbreak{}OwnerRotatedPRF-\allowbreak{}FixedVictim-\allowbreak{}s8} ($E=10$) & 288.6 / 293.5~KiB & 0.00\% & 98.08\% & 98.00\% & [96.93,\,98.77]\% & $\mathrm{FAP}_{95}\le 2.89\%$ \\
-\texttt{CASB-3} multi-epoch & \texttt{B0-\allowbreak{}OwnerRotatedPRF-\allowbreak{}FixedVictim-\allowbreak{}s8} ($E=20$) & 288.6 / 293.5~KiB & 0.00\% & 99.96\% & 100.00\% & [99.63,\,100.00]\% & $\mathrm{FAP}_{95}\le 0.30\%$ \\
-\texttt{CASB-3} multi-epoch & \texttt{B4-\allowbreak{}CAPQ-\allowbreak{}Affine-\allowbreak{}PersistentCoTamper-\allowbreak{}s2} ($E=1$) & 288.6 / 293.5~KiB & 0.00\% & 99.60\% & 100.00\% & [99.63,\,100.00]\% & $\mathrm{FAP}_{95}\le 0.30\%$ \\
-\texttt{CASB-3} multi-epoch & \texttt{B4-\allowbreak{}CAPQ-\allowbreak{}Affine-\allowbreak{}PersistentCoTamper-\allowbreak{}s2} ($E=5$) & 288.6 / 293.5~KiB & 0.00\% & 100.00\% & 100.00\% & [99.63,\,100.00]\% & $\mathrm{FAP}_{95}\le 0.30\%$ \\
-\texttt{CASB-3} multi-epoch & \texttt{B4-\allowbreak{}CAPQ-\allowbreak{}Affine-\allowbreak{}PersistentCoTamper-\allowbreak{}s2} ($E=10$) & 288.6 / 293.5~KiB & 0.00\% & 100.00\% & 100.00\% & [99.63,\,100.00]\% & $\mathrm{FAP}_{95}\le 0.30\%$ \\
-\texttt{CASB-3} multi-epoch & \texttt{B4-\allowbreak{}CAPQ-\allowbreak{}Affine-\allowbreak{}PersistentCoTamper-\allowbreak{}s2} ($E=20$) & 288.6 / 293.5~KiB & 0.00\% & 100.00\% & 100.00\% & [99.63,\,100.00]\% & $\mathrm{FAP}_{95}\le 0.30\%$ \\
-\texttt{CASB-3} multi-epoch & \texttt{B4-\allowbreak{}CAPQ-\allowbreak{}Affine-\allowbreak{}PersistentRank11-\allowbreak{}s1} ($E=1$) & 288.6 / 293.5~KiB & 0.00\% & 100.00\% & 100.00\% & [99.63,\,100.00]\% & $\mathrm{FAP}_{95}\le 0.30\%$ \\
-\texttt{CASB-3} multi-epoch & \texttt{B4-\allowbreak{}CAPQ-\allowbreak{}Affine-\allowbreak{}PersistentRank11-\allowbreak{}s1} ($E=5$) & 288.6 / 293.5~KiB & 0.00\% & 100.00\% & 100.00\% & [99.63,\,100.00]\% & $\mathrm{FAP}_{95}\le 0.30\%$ \\
-\texttt{CASB-3} multi-epoch & \texttt{B4-\allowbreak{}CAPQ-\allowbreak{}Affine-\allowbreak{}PersistentRank11-\allowbreak{}s1} ($E=10$) & 288.6 / 293.5~KiB & 0.00\% & 100.00\% & 100.00\% & [99.63,\,100.00]\% & $\mathrm{FAP}_{95}\le 0.30\%$ \\
-\texttt{CASB-3} multi-epoch & \texttt{B4-\allowbreak{}CAPQ-\allowbreak{}Affine-\allowbreak{}PersistentRank11-\allowbreak{}s1} ($E=20$) & 288.6 / 293.5~KiB & 0.00\% & 100.00\% & 100.00\% & [99.63,\,100.00]\% & $\mathrm{FAP}_{95}\le 0.30\%$ \\
-\bottomrule
-\end{tabular}%
+\texttt{CASB-3} multi-epoch & \texttt{B0-\allowbreak{}StaticAnchors-\allowbreak{}FixedVictim-\allowbreak{}s8} ($E=1$) & 288.6 / 293.5~KiB & 0.00\% & 32.65\% & 31.50\% & [28.63,\allowbreak{}34.48]\% & $\mathrm{FAP}_{95}\le 70.92\%$ \\
+\texttt{CASB-3} multi-epoch & \texttt{B0-\allowbreak{}StaticAnchors-\allowbreak{}FixedVictim-\allowbreak{}s8} ($E=5$) & 288.6 / 293.5~KiB & 0.00\% & 32.65\% & 31.50\% & [28.63,\allowbreak{}34.48]\% & $\mathrm{FAP}_{95}\le 70.92\%$ \\
+\texttt{CASB-3} multi-epoch & \texttt{B0-\allowbreak{}StaticAnchors-\allowbreak{}FixedVictim-\allowbreak{}s8} ($E=10$) & 288.6 / 293.5~KiB & 0.00\% & 32.65\% & 31.50\% & [28.63,\allowbreak{}34.48]\% & $\mathrm{FAP}_{95}\le 70.92\%$ \\
+\texttt{CASB-3} multi-epoch & \texttt{B0-\allowbreak{}StaticAnchors-\allowbreak{}FixedVictim-\allowbreak{}s8} ($E=20$) & 288.6 / 293.5~KiB & 0.00\% & 32.65\% & 31.50\% & [28.63,\allowbreak{}34.48]\% & $\mathrm{FAP}_{95}\le 70.92\%$ \\
+\texttt{CASB-3} multi-epoch & \texttt{B0-\allowbreak{}OwnerRotatedPRF-\allowbreak{}FixedVictim-\allowbreak{}s8} ($E=1$) & 288.6 / 293.5~KiB & 0.00\% & 32.65\% & 31.50\% & [28.63,\allowbreak{}34.48]\% & $\mathrm{FAP}_{95}\le 70.92\%$ \\
+\texttt{CASB-3} multi-epoch & \texttt{B0-\allowbreak{}OwnerRotatedPRF-\allowbreak{}FixedVictim-\allowbreak{}s8} ($E=5$) & 288.6 / 293.5~KiB & 0.00\% & 86.14\% & 85.90\% & [83.59,\allowbreak{}88.00]\% & $\mathrm{FAP}_{95}\le 16.04\%$ \\
+\texttt{CASB-3} multi-epoch & \texttt{B0-\allowbreak{}OwnerRotatedPRF-\allowbreak{}FixedVictim-\allowbreak{}s8} ($E=10$) & 288.6 / 293.5~KiB & 0.00\% & 98.08\% & 98.00\% & [96.93,\allowbreak{}98.77]\% & $\mathrm{FAP}_{95}\le 2.89\%$ \\
+\texttt{CASB-3} multi-epoch & \texttt{B0-\allowbreak{}OwnerRotatedPRF-\allowbreak{}FixedVictim-\allowbreak{}s8} ($E=20$) & 288.6 / 293.5~KiB & 0.00\% & 99.96\% & 100.00\% & [99.63,\allowbreak{}100.00]\% & $\mathrm{FAP}_{95}\le 0.30\%$ \\
+\texttt{CASB-3} multi-epoch & \texttt{B4-\allowbreak{}CAPQ-\allowbreak{}Affine-\allowbreak{}PersistentCoTamper-\allowbreak{}s2} ($E=1$) & 288.6 / 293.5~KiB & 0.00\% & 99.60\% & 100.00\% & [99.63,\allowbreak{}100.00]\% & $\mathrm{FAP}_{95}\le 0.30\%$ \\
+\texttt{CASB-3} multi-epoch & \texttt{B4-\allowbreak{}CAPQ-\allowbreak{}Affine-\allowbreak{}PersistentCoTamper-\allowbreak{}s2} ($E=5$) & 288.6 / 293.5~KiB & 0.00\% & 100.00\% & 100.00\% & [99.63,\allowbreak{}100.00]\% & $\mathrm{FAP}_{95}\le 0.30\%$ \\
+\texttt{CASB-3} multi-epoch & \texttt{B4-\allowbreak{}CAPQ-\allowbreak{}Affine-\allowbreak{}PersistentCoTamper-\allowbreak{}s2} ($E=10$) & 288.6 / 293.5~KiB & 0.00\% & 100.00\% & 100.00\% & [99.63,\allowbreak{}100.00]\% & $\mathrm{FAP}_{95}\le 0.30\%$ \\
+\texttt{CASB-3} multi-epoch & \texttt{B4-\allowbreak{}CAPQ-\allowbreak{}Affine-\allowbreak{}PersistentCoTamper-\allowbreak{}s2} ($E=20$) & 288.6 / 293.5~KiB & 0.00\% & 100.00\% & 100.00\% & [99.63,\allowbreak{}100.00]\% & $\mathrm{FAP}_{95}\le 0.30\%$ \\
+\texttt{CASB-3} multi-epoch & \texttt{B4-\allowbreak{}CAPQ-\allowbreak{}Affine-\allowbreak{}PersistentRank11-\allowbreak{}s1} ($E=1$) & 288.6 / 293.5~KiB & 0.00\% & 100.00\% & 100.00\% & [99.63,\allowbreak{}100.00]\% & $\mathrm{FAP}_{95}\le 0.30\%$ \\
+\texttt{CASB-3} multi-epoch & \texttt{B4-\allowbreak{}CAPQ-\allowbreak{}Affine-\allowbreak{}PersistentRank11-\allowbreak{}s1} ($E=5$) & 288.6 / 293.5~KiB & 0.00\% & 100.00\% & 100.00\% & [99.63,\allowbreak{}100.00]\% & $\mathrm{FAP}_{95}\le 0.30\%$ \\
+\texttt{CASB-3} multi-epoch & \texttt{B4-\allowbreak{}CAPQ-\allowbreak{}Affine-\allowbreak{}PersistentRank11-\allowbreak{}s1} ($E=10$) & 288.6 / 293.5~KiB & 0.00\% & 100.00\% & 100.00\% & [99.63,\allowbreak{}100.00]\% & $\mathrm{FAP}_{95}\le 0.30\%$ \\
+\texttt{CASB-3} multi-epoch & \texttt{B4-\allowbreak{}CAPQ-\allowbreak{}Affine-\allowbreak{}PersistentRank11-\allowbreak{}s1} ($E=20$) & 288.6 / 293.5~KiB & 0.00\% & 100.00\% & 100.00\% & [99.63,\allowbreak{}100.00]\% & $\mathrm{FAP}_{95}\le 0.30\%$ \\
+\bottomrule\end{tabular}}%
 }
 \end{mdpiwidetable}
 \end{table}

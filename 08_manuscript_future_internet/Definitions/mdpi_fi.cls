@@ -35,6 +35,11 @@
 \titlespacing*{\section}{0pt}{11pt plus 2pt minus 2pt}{4pt}
 \titlespacing*{\subsection}{0pt}{8pt plus 2pt minus 1pt}{3pt}
 \newenvironment{mdpiwidetable}{\begin{adjustwidth}{-1.4cm}{0cm}}{\end{adjustwidth}}
+\RequirePackage{array}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash\sloppy\hspace{0pt}}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash\sloppy\hspace{0pt}}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash\sloppy\hspace{0pt}}p{#1}}
+\newcommand{\capqhdr}[2]{\begin{tabular}[t]{@{}#1@{}}#2\end{tabular}}
 \newsavebox{\capqtabbox}
 \newcommand{\capqfitbox}[1]{\sbox{\capqtabbox}{#1}\ifdim\wd\capqtabbox>\linewidth\resizebox{\linewidth}{!}{\usebox{\capqtabbox}}\else\usebox{\capqtabbox}\fi}
 \newenvironment{mdpiwidefig}{\begin{adjustwidth}{-1.4cm}{0cm}}{\end{adjustwidth}}

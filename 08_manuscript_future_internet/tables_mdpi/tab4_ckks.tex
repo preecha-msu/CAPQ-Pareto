@@ -3,12 +3,13 @@
 \centering
 \caption{Coordinate-Confidential OpenFHE RNS-CKKS Evaluation ($N_q=500$ SIFT Queries): Equal-Budget Controls, Plaintext-vs.-CKKS Noise Decomposition, 100k Scaling, Downlink Crossover $B^\star$, and Exact $\ge 0.92$ 1-CT Empirical Recall--Latency Provisioning Curve}
 \label{tab:ckks_full}
+\footnotesize
 \capqfitbox{%
-\begin{tabular}{@{}rrlrrrrrrrrc@{}}
+{\setlength{\aboverulesep}{0.25ex}\setlength{\belowrulesep}{0.35ex}\setlength{\tabcolsep}{1.9pt}\begin{tabular}{@{}rrL{2.53cm}L{2.22cm}rL{2.43cm}rR{1.47cm}rR{1.60cm}R{1.48cm}c@{}}
 \toprule
-\textbf{$N_{\text{vec}}$} & \textbf{$K_c$} & \textbf{Indexing \& Return Mode (Ring $N$)} & \textbf{Uniq.\ / Rule} & \textbf{Plain FP64 R@10} & \textbf{CKKS R@10 [95\% CI]} & \textbf{$\Delta R_{\text{CKKS}}$} & \textbf{Srv / Dec (ms)} & \textbf{Med.\ E2E (ms)} & \textbf{Req / Resp (KiB)} & \textbf{Max $|\Delta\text{IP}|$} & \textbf{Crossover $B^\star$} \\
+ \textbf{$N_{\text{vec}}$} & \textbf{$K_c$} & \textbf{Indexing \& Return Mode (Ring $N$)} & \textbf{Uniq.\ / Rule} & \capqhdr{r}{\textbf{Plain} \\ \textbf{FP64 R@10}} & \textbf{CKKS R@10 [95\% CI]} & \textbf{$\Delta R_{\text{CKKS}}$} & \textbf{Srv / Dec (ms)} & \capqhdr{r}{\textbf{Med.\ E2E} \\ \textbf{(ms)}} & \textbf{Req / Resp (KiB)} & \textbf{Max $|\Delta\text{IP}|$} & \capqhdr{c}{\textbf{Crossover} \\ \textbf{$B^\star$}} \\
 \midrule
-\multicolumn{12}{@{}l@{}}{\textit{Part A: Controlled Disjoint vs.\ SPANN Evaluation at $N_{\text{vec}}=5{,}000$ (Separating Equal-Probe $r=2$ from Equal-Budget $M=224$)}} \\
+\multicolumn{12}{@{}L{17.1cm}@{}}{\textit{Part A: Controlled Disjoint vs.\ SPANN Evaluation at $N_{\text{vec}}=5{,}000$ (Separating Equal-Probe $r=2$ from Equal-Budget $M=224$)}} \\
 5,000 & 96 & Disjoint Equal-Probe $r=2$, 1-CT ($8192$) & 113.3 & 0.5950 & 0.5968 [0.574, 0.619] & $-0.0018$ & 15.89 / 0.54 & 19.30 & 384.9 / 129.0 & 0.00095 & --- \\
 5,000 & 96 & Disjoint Equal-Budget $M=224$, 1-CT ($8192$) & 224.0 & 0.7834 & 0.7846 [0.767, 0.802] & $-0.0012$ & 26.64 / 0.57 & 29.84 & 384.9 / 129.0 & 0.00109 & --- \\
 5,000 & 96 & SPANN $r=2, M=224$, Multi-CT ($4096$) & 202.3 & 0.7826 & 0.7856 [0.767, 0.804] & $-0.0030$ & 11.23 / 3.28 & 15.55 & 128.8 / 909.3 & 0.00018 & --- \\
@@ -18,7 +19,7 @@
 5,000 & 192 & SPANN $r=2, M=224$, Multi-CT ($4096$) & 155.5 & 0.7586 & 0.7618 [0.743, 0.781] & $-0.0032$ & 11.31 / 3.31 & 15.70 & 128.8 / 909.3 & 0.00020 & --- \\
 5,000 & 192 & SPANN $r=2, M=224$, True 1-CT ($8192$) & 155.5 & 0.7586 & 0.7612 [0.742, 0.780] & $-0.0026$ & 27.27 / 0.58 & 30.60 & 384.9 / 129.0 & 0.00110 & 429.0~Mbps \\
 \midrule
-\multicolumn{12}{@{}l@{}}{\textit{Part B: Fixed-Budget Corpus Scaling ($5{,}000 \to 25{,}000 \to 100{,}000$ Vectors at $M=224$ and $M=512$)}} \\
+\multicolumn{12}{@{}L{17.1cm}@{}}{\textit{Part B: Fixed-Budget Corpus Scaling ($5{,}000 \to 25{,}000 \to 100{,}000$ Vectors at $M=224$ and $M=512$)}} \\
 5,000 & 96 & SPANN $r=2, M=224$, Multi-CT ($4096$) & $M=224$ & 0.7862 & 0.7890 [0.771, 0.807] & $-0.0028$ & 11.49 / 3.40 & 15.99 & 128.8 / 909.3 & 0.00019 & --- \\
 5,000 & 96 & SPANN $r=2, M=224$, True 1-CT ($8192$) & $M=224$ & 0.7862 & 0.7882 [0.770, 0.806] & $-0.0020$ & 27.58 / 0.58 & 30.99 & 384.9 / 129.0 & 0.00108 & 426.2~Mbps \\
 5,000 & 96 & SPANN $r=4, M=512$, True 1-CT ($8192$) & $M=512$ & 0.9218 & 0.9216 [0.911, 0.932] & $+0.0002$ & 60.30 / 0.60 & 63.79 & 384.9 / 129.0 & 0.00164 & --- \\
@@ -29,14 +30,13 @@
 100,000 & 1280 & SPANN $r=2, M=224$, True 1-CT ($8192$) & $M=224$ & 0.5452 & 0.5502 [0.527, 0.573] & $-0.0050$ & 26.45 / 0.57 & 29.85 & 384.9 / 129.0 & 0.00111 & 464.2~Mbps \\
 100,000 & 1280 & SPANN $r=4, M=512$, True 1-CT ($8192$) & $M=512$ & 0.7318 & 0.7322 [0.713, 0.751] & $-0.0004$ & 57.92 / 0.59 & 61.44 & 384.9 / 129.0 & 0.00135 & --- \\
 \midrule
-\multicolumn{12}{@{}l@{}}{\textit{Part C: Empirical Recall--Latency Provisioning Curve \& 30-Query C++ CKKS Margin Audit at Ring $N=8192$ ($M_{\text{cap}}=3{,}072$, 1 Response CT $= 129.01$~KiB)}} \\
-5,000 & 96 & Provisioned SPANN $r=4, M=512$, 1-CT ($8192$) & $r_{0.90}=4, r_{0.92}=4$ & 0.9218 & 0.9176 [0.9072,0.9276] (500q) & -- & 47.23 & -- & \textbf{50.55 (53.62)} & 129.01 (1 CT) & 0.00136 \\
-5,000 & 96 & \textbf{Provisioned SPANN $r=6, M=768$, 1-CT ($8192$)} & $\ge 0.92$ CKKS target & 0.9610 & \textbf{0.9554 [0.9482,0.9622] (500q)} & -- & 77.58 & -- & \textbf{81.97 (94.78)} & 129.01 (1 CT) & 0.00152 \\
-25,000 & 384 & \textbf{Provisioned SPANN $r=12, M=1536$, 1-CT ($8192$)} & $r_{0.90}=8, r_{0.92}=12$ & 0.9522 & \textbf{0.9420 [0.9346,0.9492] (500q)} & -- & 152.19 & -- & \textbf{155.92 (168.49)} & 129.01 (1 CT) & 0.00204 \\
-100,000 & 1280 & Provisioned SPANN $r=16, M=2048$, 1-CT ($8192$) & $r_{0.90}=16$ (borderline) & 0.9218 & 0.9106 [0.9012,0.9196] (500q) & -- & 255.67 & -- & 260.71 (288.13) & 129.01 (1 CT) & 0.00240 \\
-100,000 & 1280 & Provisioned SPANN $r=20, M=2560$, 1-CT ($8192$) & $\ge 0.92$ CKKS crossover & 0.9402 & \textbf{0.9258 [0.9178,0.9336] (500q)} & -- & 253.43 & -- & 257.87 (329.22) & 129.01 (1 CT) & 0.00253 \\
-\bottomrule
-\end{tabular}%
+\multicolumn{12}{@{}L{17.1cm}@{}}{\textit{Part C: Empirical Recall--Latency Provisioning Curve \& 30-Query C++ CKKS Margin Audit at Ring $N=8192$ ($M_{\text{cap}}=3{,}072$, 1 Response CT $= 129.01$~KiB)}} \\
+5,000 & 96 & Provisioned SPANN $r=4, M=512$, 1-CT ($8192$) & $r_{0.90}=4, r_{0.92}=4$ & 0.9218 & 0.9176 [0.9072,\allowbreak{}0.9276] (500q) & -- & 47.23 & -- & \textbf{50.55 (53.62)} & 129.01 (1 CT) & 0.00136 \\
+5,000 & 96 & \textbf{Provisioned SPANN $r=6, M=768$, 1-CT ($8192$)} & $\ge 0.92$ CKKS target & 0.9610 & \textbf{0.9554 [0.9482,\allowbreak{}0.9622] (500q)} & -- & 77.58 & -- & \textbf{81.97 (94.78)} & 129.01 (1 CT) & 0.00152 \\
+25,000 & 384 & \textbf{Provisioned SPANN $r=12, M=1536$, 1-CT ($8192$)} & $r_{0.90}=8, r_{0.92}=12$ & 0.9522 & \textbf{0.9420 [0.9346,\allowbreak{}0.9492] (500q)} & -- & 152.19 & -- & \textbf{155.92 (168.49)} & 129.01 (1 CT) & 0.00204 \\
+100,000 & 1280 & Provisioned SPANN $r=16, M=2048$, 1-CT ($8192$) & $r_{0.90}=16$ (borderline) & 0.9218 & 0.9106 [0.9012,\allowbreak{}0.9196] (500q) & -- & 255.67 & -- & 260.71 (288.13) & 129.01 (1 CT) & 0.00240 \\
+100,000 & 1280 & Provisioned SPANN $r=20, M=2560$, 1-CT ($8192$) & $\ge 0.92$ CKKS crossover & 0.9402 & \textbf{0.9258 [0.9178,\allowbreak{}0.9336] (500q)} & -- & 253.43 & -- & 257.87 (329.22) & 129.01 (1 CT) & 0.00253 \\
+\bottomrule\end{tabular}}%
 }
 \vspace{2pt}\noindent{\footnotesize\textit{Provenance Note on $N=5{,}000, K_c=96, M=512$ (Independent Frozen Runs):} Part~B ($\mathrm{Recall@10}=0.9216$, \textbf{Independent Frozen Run~\#1}: fixed-$5\mathrm{K}$ slot-budget Pareto sweep) and Part~C ($\mathrm{Recall@10}=0.9176$, \textbf{Independent Frozen Run~\#2}: multi-scale corpus-growth sweep; \texttt{v6\_\allowbreak{}ckks\_\allowbreak{}scaling\_\allowbreak{}5k\_\allowbreak{}25k\_\allowbreak{}100k\_\allowbreak{}with\_\allowbreak{}recall\_\allowbreak{}500q.csv}:\allowbreak\texttt{1ace2278c9}, \texttt{v6\_\allowbreak{}ckks\_\allowbreak{}scaling\_\allowbreak{}and\_\allowbreak{}breakeven\_\allowbreak{}500q.csv}:\allowbreak\texttt{093ba409d3}, \texttt{v10\_\allowbreak{}ckks\_\allowbreak{}500q\_\allowbreak{}recall\_\allowbreak{}perquery\_\allowbreak{}and\_\allowbreak{}joint\_\allowbreak{}sla.csv}:\allowbreak\texttt{6ab0f6473f}) are two distinct frozen experimental runs rather than repeated readings of a single run. Their $\Delta=0.0040$ difference lies within query-sampling variability ($\mathrm{SE}_{\mathrm{slot}}\approx 0.0038$--$0.0054$; distribution-free envelope $\mathrm{SE}_{\max}\le 0.0170$), confirming that $M=512$ straddles the $0.9200$ SLA boundary.}\par
 \vspace{3pt}

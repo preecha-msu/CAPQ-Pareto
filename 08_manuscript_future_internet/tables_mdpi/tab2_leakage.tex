@@ -3,17 +3,17 @@
 \centering
 \caption{Empirical Adversarial Leakage Audit on Confidential Routing (\texttt{A1--A3}, $K_c=64$, $N=5{,}000$)}
 \label{tab:leakage}
+\footnotesize
 \capqfitbox{%
-\begin{tabular}{@{}llrrrr@{}}
+{\setlength{\tabcolsep}{2.8pt}\begin{tabular}{@{}L{7.15cm}L{5.65cm}rrrr@{}}
 \toprule
-\textbf{Attack Scenario} & \textbf{Mitigation State} & \textbf{MI (bits)} & \textbf{Adv.\ Hit} & \textbf{Rand.} & \textbf{Time-$|B_k|$ $r$} \\
+ \textbf{Attack Scenario} & \textbf{Mitigation State} & \textbf{MI (bits)} & \textbf{Adv.\ Hit} & \textbf{Rand.} & \capqhdr{r}{\textbf{Time-$|B_k|$} \\ \textbf{$r$}} \\
 \midrule
 A1: Unpadded $|B_k|$ & Disabled & 4.0351 & 78.15\% & 1.56\% & 0.8028 \\
-A1: Padded $B_{\max}$ & No ORAM/Cover & 0.0000 & 1.56\% & 1.56\% & 0.1680 \\
+A1: Padded $B_{\max}$ & No ORAM/\allowbreak{}Cover & 0.0000 & 1.56\% & 1.56\% & 0.1680 \\
 A2: Eval Timing & Fixed $M$ SIMD & 0.0000 & 2.40\% & 1.56\% & 0.1680 \\
 A3: Zipf(1.15) Top-5 & Fixed $M$ SIMD & 4.4348 & 100.00\% & 7.81\% & 0.0000 \\
-\bottomrule
-\end{tabular}%
+\bottomrule\end{tabular}}%
 }
 \vspace{3pt}
 \par\noindent{\footnotesize Source: \nolinkurl{v6_ref_adversarial_leakage_attacks.csv}. Fixed-slot padding suppresses bucket-cardinality and server FHE execution-time correlation (\texttt{A1, A2}) while leaving client inter-arrival burst timing, whereas Zipfian query-frequency correlation (\texttt{A3}) identifies top-5 popular clusters ($100\%$) unless paired with ORAM or dummy cover traffic.\par}

@@ -6,20 +6,19 @@
 \footnotesize
 \setlength{\tabcolsep}{3.2pt}
 
-\renewcommand{\arraystretch}{1.08}
+\renewcommand{\arraystretch}{1.04}
 \capqfitbox{%
 \footnotesize
-\begin{tabular}{@{}lllll@{}}
+{\setlength{\tabcolsep}{2.8pt}\begin{tabular}{@{}L{2.66cm}L{3.61cm}L{2.98cm}L{3.78cm}L{3.47cm}@{}}
 \toprule
-\textbf{Experiment / Audit Suite} & \textbf{Independent Experimental Unit} & \textbf{Repeated / Dependent Obs.} & \textbf{Primary Statistical Estimator \& CI} & \textbf{Dependence / Scope Note} \\
+ \textbf{Experiment / Audit Suite} & \textbf{Independent Experimental Unit} & \textbf{Repeated / Dependent Obs.} & \textbf{Primary Statistical Estimator \& CI} & \textbf{Dependence / Scope Note} \\
 \midrule
 \texttt{B4} Zero-Reuse Validation & Fresh zero-reuse ciphertext ($N_{\mathrm{ind}}=2{,}000$ CTs) & $1$ verdict per fresh CT (\texttt{1 CT = 1 Trial}) & Empirical detection rate + exact Clopper--Pearson 95\% CI ($2{,}000/2{,}000 \implies [99.82, 100.00]\%$) & Zero CT reuse; empirical rate under tested attack config, not $\Pr[\text{fail}]=0$. \\
-Coupled-Noise \texttt{B4} Ablation & Independent ciphertext cluster ($C=1{,}000$ CTs) & $20$ fresh scalar draws/CT ($20{,}000$ evals) & $10{,}000$-resample cluster bootstrap + ANOVA $\mathrm{ICC}/\mathrm{DEFF}$ & $\mathrm{ICC}\le 0.00349$, $\mathrm{DEFF}\in[1.000,1.066]$; $C=1{,}000$ failure CP95 $[0.00, 0.37]\%$ (success $[99.63, 100.00]\%$). \\
+Coupled-Noise \texttt{B4} Ablation & Independent ciphertext cluster ($C=1{,}000$ CTs) & $20$ fresh scalar draws/\allowbreak{}CT ($20{,}000$ evals) & $10{,}000$-resample cluster bootstrap + ANOVA $\mathrm{ICC}/\mathrm{DEFF}$ & $\mathrm{ICC}\le 0.00349$, $\mathrm{DEFF}\in[1.000,1.066]$; $C=1{,}000$ failure CP95 $[0.00,\allowbreak 0.37]\%$ (success $[99.63,\allowbreak 100.00]\%$). \\
 OS-Isolated 6-Vector Red-Team & Fresh CT / attack campaign ($N_{\mathrm{ind}}=2{,}000$ CTs; $500$ sleeper campaigns) & Attack variants / active strike steps & Clopper--Pearson / Wilson 95\% CI + campaign-level rate & Separate benign $\mathrm{FRR}$, attack $\mathrm{FAR}$, and undetected $\mathrm{ASR}$; report active-strike $\mathrm{ASR}$ for sleepers. \\
 Multi-Epoch ($E=20$) Audit & Independent multi-epoch campaign ($N_{\mathrm{camp}}=1{,}000$ campaigns) & Sequential queries across $E=20$ epochs & Campaign-level empirical rate + Clopper--Pearson CI & Naive $1-(1-P_{\mathrm{det}})^E$ fails under static anchors or adaptive state reuse; use campaign unit. \\
-Phased Soak \& Markov Chaos & Independent runs/campaigns ($R=16$ chaos campaigns; $9$ phases, $37{,}488$ total Q) \& fault/rotation episodes ($\ge 3051$ events) & Sequential queries within phase / $16$-client Markov stream & Per-phase + campaign-level Clopper--Pearson CI + episode summary & $37{,}488 = 12{,}480$ (\texttt{P1--P8}) $+ 25{,}008$ (\texttt{P9}: $24{,}241$ legit $+ 767$ tamper); sequential queries are non-i.i.d. \\
-\bottomrule
-\end{tabular}%
+Phased Soak \& Markov Chaos & Independent runs/\allowbreak{}campaigns ($R=16$ chaos campaigns; $9$ phases, $37{,}488$ total Q) \& fault/\allowbreak{}rotation episodes ($\ge 3051$ events) & Sequential queries within phase / $16$-client Markov stream & Per-phase + campaign-level Clopper--Pearson CI + episode summary & $37{,}488 = 12{,}480$ (\texttt{P1--P8}) $+ 25{,}008$ (\texttt{P9}: $24{,}241$ legit $+ 767$ tamper); sequential queries are non-i.i.d. \\
+\bottomrule\end{tabular}}%
 }
 \end{mdpiwidetable}
 \end{table}
