@@ -1,6 +1,6 @@
 # CAPQ-Pareto: Cross-Layer Post-Quantum WAN Transport, Verifiable Single-Ciphertext Aggregation, and Leakage-Aware Multi-Probe Routing for Edge-Cloud Retrieval
 
-**Target Journal:** *Future Internet* (MDPI) — **Release Package `CAPQ-Pareto-FutureInternet-v1`**
+**Target Journal:** *Future Internet* (MDPI) — **Release Package `CAPQ-Pareto-FutureInternet-v2`**
 
 ---
 
@@ -9,7 +9,7 @@
 **CAPQ-Pareto** is a cross-layer edge-cloud confidential retrieval and post-quantum wide-area network (WAN) architecture integrating three mechanisms:
 
 1. **Post-Quantum Datagram Transport (`CAPQ-UDP`):** Dual-epoch hybrid `X25519 + ML-KEM-768` session pooling, 16-KiB dual-Bloom 0-RTT replay filtering (`8.7 ns` check), AIMD micro-pacing (Jain's fairness `J = 0.9050-0.9608` alongside TCP Cubic), and RTT-scaled RFC 9308 TCP failover—achieving **37.49 ms** warm 1-CT P99 latency over a 36 ms / 2%-loss WAN (vs. **109.31 ms** for hybrid-PQC RFC 9000 QUIC and **73.81 ms** for PQC-TLS 1.3 TCP under the evaluated implementation and network configuration).
-2. **Verifiable Single-Ciphertext (`1-CT`) Homomorphic Aggregation (`CAPQ-DualScalar B4`):** Packs `RNS-CKKS` responses `7.05x` into **132,103 B** (`129.01 KiB`, analytical downlink crossover `B* = 426.16 Mbps`) paired with `ML-DSA-65` owner-signed FP32 cluster anchors (`k = 6`, `293.50 KiB`) and `tau_hyb = 1.5e-4`, yielding `0/2,000` (`0.00%`) benign false rejections, `999/1,000` (`99.90%`) blinded zero-reuse red-team Rank-11 detection, and `1,420/1,426` (`99.58%`; 10k campaign-cluster bootstrap 95% CI `[99.30, 99.86]%`, exact Clopper-Pearson 95% CI `[99.09, 99.85]%`) unseen-seed near-margin chaos detection.
+2. **Verifiable Single-Ciphertext (`1-CT`) Homomorphic Aggregation (`CAPQ-DualScalar B4`):** Packs `RNS-CKKS` responses `7.05x` into **132,103 B** (`129.01 KiB`, analytical downlink crossover `B* = 426.16 Mbps`) paired with `ML-DSA-65` owner-signed FP32 cluster anchors (`k = 6`, `293.50 KiB`) and `tau_hyb = 1.5e-4`, yielding `0/2,000` (`0.00%`) benign false rejections, `0.055%-0.115%` coupled-noise correlation-ablation FAR across `rho in [0, 0.90]` (`11-23/20,000` slot-draws), `999/1,000` (`99.90%`) blinded zero-reuse red-team Rank-11 detection, and `1,420/1,426` (`99.58%`; 10k campaign-cluster bootstrap 95% CI `[99.30, 99.86]%`, exact Clopper-Pearson 95% CI `[99.09, 99.85]%`) unseen-seed near-margin chaos detection.
 3. **Leakage-Aware Multi-Probe Routing:** Deterministic water-filling dummy probes attenuate single-epoch bucket-ID hotspot identification from `58.0%` to `8.8%` (`SIFT1M`) and `31.2%` to `8.0%` (`BGE-M3`) within the same `1-CT` slot budget.
 
 ---
