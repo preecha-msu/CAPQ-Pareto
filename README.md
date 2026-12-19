@@ -1,6 +1,6 @@
 # CAPQ-Pareto: Cross-Layer Post-Quantum WAN Transport, Verifiable Single-Ciphertext Aggregation, and Leakage-Aware Multi-Probe Routing for Edge-Cloud Retrieval
 
-**Target Journal:** *Future Internet* (MDPI) — **Release Package `CAPQ-Pareto-FutureInternet-V3`**
+**Target Journal:** *Future Internet* (MDPI) — **Release Package `CAPQ-Pareto-FutureInternet-V4`**
 
 ---
 
@@ -31,4 +31,4 @@ All empirical results follow the **Zero Estimation / 100% Real Execution** polic
 
     sha256sum -c 09_submission_bundle_future_internet/SHA256SUMS_FUTURE_INTERNET.txt
 
-    python 09_submission_bundle_future_internet/vfi_reviewer_audit/run_v3_full_verification_suite.py
+    python 09_submission_bundle_future_internet/vfi_reviewer_audit/run_v4_full_verification_suite.py

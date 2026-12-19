@@ -1,0 +1,54 @@
+{
+  "package_id": "CAPQ-Pareto-FutureInternet-V4",
+  "manuscript_revision": "V4",
+  "supplement_revision": "V4",
+  "verification_tier": "Author-Conducted Raw-Log & Clean-Room Verification (Packaged for External Third-Party Audit)",
+  "supplement_inventory_verified": "Sections S1-S8, Figures S1-S13, Tables S1-S25",
+  "section_s8_table_map_verified": {
+    "Table_S22": "P10 16-Campaign Breakdown, LOCO Sensitivity & Empirical vs. Beta-Binomial Dispersion Audit",
+    "Table_S23": "Unit-Aligned Raw-Log Statistical Reanalysis",
+    "Table_S24": "Author-Conducted Formal Proof-to-Code Verification Matrix",
+    "Table_S25": "Automated Clean-Room Table Recomputation"
+  },
+  "frozen_measurement_commit": "b21ec9cb5b",
+  "historical_baseline_tag": "tdsc-submission-v10",
+  "hardware_policy": "Locked hardware baseline (zero additional hardware)",
+  "p10_v4_statistical_summary": {
+    "raw_csv_sha256": "5a5df7546a89d7553c1ee493f25011fa2ef435a3d5b5a02163fb2ed8ad086514",
+    "campaign_availability": "16/16 full-availability campaigns (21,417/21,417 queries), campaign-level exact 95% CI [79.41%, 100.00%]",
+    "empirical_cochran_deff": 0.661,
+    "empirical_pearson_phi": 0.659,
+    "beta_binomial_boundary_mle": "rho_BB = 0.000 (LRT = 0.0000) => model-based DEFF_BB = 1.000 (cannot model ICC < 0)",
+    "conservative_primary_cp95_pct": [
+      99.09,
+      99.85
+    ],
+    "separate_sensitivity_analyses": {
+      "loco_range_3dec_pct": [
+        99.548,
+        99.627
+      ],
+      "loco_range_2dec_pct": [
+        99.55,
+        99.63
+      ],
+      "delete1_jackknife_se_pct": 0.139,
+      "delete1_jackknife_t15_ci95_pct": [
+        99.28,
+        99.88
+      ],
+      "cochran_ratio_t15_ci95_pct": [
+        99.28,
+        99.88
+      ],
+      "cluster_bootstrap_10k_percentile_ci95_pct": [
+        99.3,
+        99.86
+      ]
+    }
+  },
+  "main_tex_sha256": "09598ec68f4259d16c81fb5f51d4b438cfd91531701120d012f6618d3a704599",
+  "supplement_tex_sha256": "0f64b694309efed92db7d7537d77d287e26b44d4ed34c57c305b45680ee0c1de",
+  "main_pdf_sha256": "2fbd521d759645368937f06edf38963e14283a7ddcd933c9d1f15cf8c0957be8",
+  "supplement_pdf_sha256": "328b9f78c088b36fae40405b0246f78e77780ad3094621725490464efe1ebbf5"
+}

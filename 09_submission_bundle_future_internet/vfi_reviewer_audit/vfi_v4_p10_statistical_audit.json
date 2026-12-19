@@ -1,0 +1,234 @@
+{
+  "package_id": "CAPQ-Pareto-FutureInternet-V4",
+  "verification_type": "Author-Conducted Raw-Log Statistical Audit (Standalone Reproducible Script)",
+  "raw_file": "06_experiments_results/v11_cleanroom_repro/v14_p10_isolated_16campaigns_raw.csv",
+  "raw_sha256": "5a5df7546a89d7553c1ee493f25011fa2ef435a3d5b5a02163fb2ed8ad086514",
+  "totals": {
+    "R_campaigns": 16,
+    "legit_queries_completed": 21417,
+    "full_availability_campaigns": "16/16",
+    "campaign_availability_exact_cp95_pct": [
+      79.41,
+      100.0
+    ],
+    "N_minimax_strikes": 1426,
+    "D_detected": 1420,
+    "E_escaped": 6,
+    "zero_escape_campaigns": 10,
+    "pooled_detection_pct": 99.58
+  },
+  "empirical_dispersion_moment_estimators": {
+    "cochran_cluster_se_pct": 0.1394,
+    "srs_binomial_se_pct": 0.1714,
+    "cochran_ratio_deff": 0.661,
+    "jackknife_deff": 0.662,
+    "pearson_chi2_df15": 9.8906,
+    "quasi_binomial_phi_pearson": 0.659,
+    "chi2_pval_overdispersion": 0.8266,
+    "chi2_pval_underdispersion": 0.1734,
+    "anova_icc": -0.00387,
+    "raw_escape_count_var_ratio": 0.669,
+    "exact_iid_no_burst_prob_given_E6": 0.3462
+  },
+  "parametric_beta_binomial_model_test": {
+    "parameter_space_constraint": "rho_BB in [0, 1); cannot model underdispersion (ICC < 0)",
+    "rho_bb_boundary_mle": 0.0,
+    "lrt_vs_homogeneous_binomial": 0.0,
+    "model_implied_deff_at_mle": 1.0
+  },
+  "conservative_primary_intervals_deff_floored_at_1": {
+    "exact_clopper_pearson_ci95_pct": [
+      99.09,
+      99.85
+    ],
+    "jeffreys_beta_ci95_pct": [
+      99.13,
+      99.82
+    ]
+  },
+  "separate_cluster_sensitivity_analyses": {
+    "loco_range_3dec_pct": [
+      99.548,
+      99.627
+    ],
+    "loco_range_2dec_pct": [
+      99.55,
+      99.63
+    ],
+    "delete1_jackknife_se_pct": 0.139,
+    "delete1_jackknife_t15_ci95_pct": [
+      99.28,
+      99.88
+    ],
+    "cochran_ratio_t15_ci95_pct": [
+      99.28,
+      99.88
+    ],
+    "cluster_bootstrap_10k_percentile_ci95_pct": [
+      99.3,
+      99.86
+    ]
+  },
+  "campaigns": [
+    {
+      "campaign_idx": 1,
+      "campaign_id": "p10_camp_01",
+      "legit_queries": 1326,
+      "uncomp_strikes": 77,
+      "minimax_strikes": 97,
+      "minimax_detected": 96,
+      "minimax_escaped": 1,
+      "loco_det_pct": 99.624
+    },
+    {
+      "campaign_idx": 2,
+      "campaign_id": "p10_camp_02",
+      "legit_queries": 1346,
+      "uncomp_strikes": 70,
+      "minimax_strikes": 84,
+      "minimax_detected": 83,
+      "minimax_escaped": 1,
+      "loco_det_pct": 99.627
+    },
+    {
+      "campaign_idx": 3,
+      "campaign_id": "p10_camp_03",
+      "legit_queries": 1344,
+      "uncomp_strikes": 63,
+      "minimax_strikes": 93,
+      "minimax_detected": 92,
+      "minimax_escaped": 1,
+      "loco_det_pct": 99.625
+    },
+    {
+      "campaign_idx": 4,
+      "campaign_id": "p10_camp_04",
+      "legit_queries": 1319,
+      "uncomp_strikes": 81,
+      "minimax_strikes": 100,
+      "minimax_detected": 100,
+      "minimax_escaped": 0,
+      "loco_det_pct": 99.548
+    },
+    {
+      "campaign_idx": 5,
+      "campaign_id": "p10_camp_05",
+      "legit_queries": 1314,
+      "uncomp_strikes": 93,
+      "minimax_strikes": 93,
+      "minimax_detected": 93,
+      "minimax_escaped": 0,
+      "loco_det_pct": 99.55
+    },
+    {
+      "campaign_idx": 6,
+      "campaign_id": "p10_camp_06",
+      "legit_queries": 1339,
+      "uncomp_strikes": 72,
+      "minimax_strikes": 89,
+      "minimax_detected": 89,
+      "minimax_escaped": 0,
+      "loco_det_pct": 99.551
+    },
+    {
+      "campaign_idx": 7,
+      "campaign_id": "p10_camp_07",
+      "legit_queries": 1333,
+      "uncomp_strikes": 76,
+      "minimax_strikes": 91,
+      "minimax_detected": 91,
+      "minimax_escaped": 0,
+      "loco_det_pct": 99.551
+    },
+    {
+      "campaign_idx": 8,
+      "campaign_id": "p10_camp_08",
+      "legit_queries": 1345,
+      "uncomp_strikes": 67,
+      "minimax_strikes": 88,
+      "minimax_detected": 88,
+      "minimax_escaped": 0,
+      "loco_det_pct": 99.552
+    },
+    {
+      "campaign_idx": 9,
+      "campaign_id": "p10_camp_09",
+      "legit_queries": 1340,
+      "uncomp_strikes": 71,
+      "minimax_strikes": 89,
+      "minimax_detected": 89,
+      "minimax_escaped": 0,
+      "loco_det_pct": 99.551
+    },
+    {
+      "campaign_idx": 10,
+      "campaign_id": "p10_camp_10",
+      "legit_queries": 1333,
+      "uncomp_strikes": 79,
+      "minimax_strikes": 88,
+      "minimax_detected": 88,
+      "minimax_escaped": 0,
+      "loco_det_pct": 99.552
+    },
+    {
+      "campaign_idx": 11,
+      "campaign_id": "p10_camp_11",
+      "legit_queries": 1339,
+      "uncomp_strikes": 72,
+      "minimax_strikes": 89,
+      "minimax_detected": 88,
+      "minimax_escaped": 1,
+      "loco_det_pct": 99.626
+    },
+    {
+      "campaign_idx": 12,
+      "campaign_id": "p10_camp_12",
+      "legit_queries": 1346,
+      "uncomp_strikes": 63,
+      "minimax_strikes": 91,
+      "minimax_detected": 90,
+      "minimax_escaped": 1,
+      "loco_det_pct": 99.625
+    },
+    {
+      "campaign_idx": 13,
+      "campaign_id": "p10_camp_13",
+      "legit_queries": 1347,
+      "uncomp_strikes": 71,
+      "minimax_strikes": 82,
+      "minimax_detected": 82,
+      "minimax_escaped": 0,
+      "loco_det_pct": 99.554
+    },
+    {
+      "campaign_idx": 14,
+      "campaign_id": "p10_camp_14",
+      "legit_queries": 1361,
+      "uncomp_strikes": 52,
+      "minimax_strikes": 87,
+      "minimax_detected": 86,
+      "minimax_escaped": 1,
+      "loco_det_pct": 99.627
+    },
+    {
+      "campaign_idx": 15,
+      "campaign_id": "p10_camp_15",
+      "legit_queries": 1345,
+      "uncomp_strikes": 70,
+      "minimax_strikes": 85,
+      "minimax_detected": 85,
+      "minimax_escaped": 0,
+      "loco_det_pct": 99.553
+    },
+    {
+      "campaign_idx": 16,
+      "campaign_id": "p10_camp_16",
+      "legit_queries": 1340,
+      "uncomp_strikes": 80,
+      "minimax_strikes": 80,
+      "minimax_detected": 80,
+      "minimax_escaped": 0,
+      "loco_det_pct": 99.554
+    }
+  ]
+}

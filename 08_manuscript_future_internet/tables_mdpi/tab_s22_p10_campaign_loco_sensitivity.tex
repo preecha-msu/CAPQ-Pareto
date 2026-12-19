@@ -1,0 +1,24 @@
+\begin{table}[!htbp]
+\centering
+\caption{Per-Campaign Breakdown, Leave-One-Campaign-Out (LOCO) Sensitivity, and Empirical vs.\ Model-Based Dispersion Audit for Unseen-Seed Near-Margin Chaos Campaign \texttt{P10} ($R=16$ Independent Campaigns, Raw Log \texttt{v14\_\allowbreak{}p10\_\allowbreak{}isolated\_\allowbreak{}16campaigns\_\allowbreak{}raw.csv}, SHA-256 \texttt{5a5df7546a89}).}
+\label{tab:s22_p10_loco}
+{\scriptsize\setlength{\tabcolsep}{2.6pt}\renewcommand{\arraystretch}{1.08}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lrrrr@{\hspace{8pt}}lrrrr@{}}
+\toprule
+\textbf{Camp.\ (Seed/ID)} & \textbf{Legit OK} & \textbf{Det./Strikes} & \textbf{Esc.} & \textbf{LOCO $\hat{p}_{(-c)}$} & \textbf{Camp.\ (Seed/ID)} & \textbf{Legit OK} & \textbf{Det./Strikes} & \textbf{Esc.} & \textbf{LOCO $\hat{p}_{(-c)}$} \\
+\midrule
+C01 (\texttt{p10\_camp\_01}) & 1,326 & 96/97 & 1 & 99.62\% & C09 (\texttt{p10\_camp\_09}) & 1,340 & 89/89 & 0 & 99.55\% \\
+C02 (\texttt{p10\_camp\_02}) & 1,346 & 83/84 & 1 & 99.63\% & C10 (\texttt{p10\_camp\_10}) & 1,333 & 88/88 & 0 & 99.55\% \\
+C03 (\texttt{p10\_camp\_03}) & 1,344 & 92/93 & 1 & 99.62\% & C11 (\texttt{p10\_camp\_11}) & 1,339 & 88/89 & 1 & 99.63\% \\
+C04 (\texttt{p10\_camp\_04}) & 1,319 & 100/100 & 0 & 99.55\% & C12 (\texttt{p10\_camp\_12}) & 1,346 & 90/91 & 1 & 99.62\% \\
+C05 (\texttt{p10\_camp\_05}) & 1,314 & 93/93 & 0 & 99.55\% & C13 (\texttt{p10\_camp\_13}) & 1,347 & 82/82 & 0 & 99.55\% \\
+C06 (\texttt{p10\_camp\_06}) & 1,339 & 89/89 & 0 & 99.55\% & C14 (\texttt{p10\_camp\_14}) & 1,361 & 86/87 & 1 & 99.63\% \\
+C07 (\texttt{p10\_camp\_07}) & 1,333 & 91/91 & 0 & 99.55\% & C15 (\texttt{p10\_camp\_15}) & 1,345 & 85/85 & 0 & 99.55\% \\
+C08 (\texttt{p10\_camp\_08}) & 1,345 & 88/88 & 0 & 99.55\% & C16 (\texttt{p10\_camp\_16}) & 1,340 & 80/80 & 0 & 99.55\% \\
+\bottomrule
+\end{tabular}%
+}}
+\vspace{3pt}
+\par\noindent{\scriptsize \textbf{Statistical Dispersion \& Small-Cluster Audit Note (Empirical vs.\ Model-Based Separation):} Pooled near-margin detection is $1{,}420/1{,}426 = \mathbf{99.58\%}$ ($10/16 = 62.50\%$ zero-escape campaigns; $6$ singleton-escape campaigns; $0$ multi-escape campaigns), while all $16/16$ campaigns sustain $100\%$ legitimate query completion ($21{,}417/21{,}417$; campaign-level exact 95\% CI $[79.41\%,\,100.00\%]$). \emph{(1)~Empirical Moment Dispersion:} Unequal-cluster Cochran ratio variance yields $\mathrm{SE}_{\mathrm{Cochran}}=0.139\%$ versus SRS binomial $\mathrm{SE}_{\mathrm{SRS}}=0.171\%$, giving empirical $\widehat{\mathrm{DEFF}}_{\mathrm{Cochran}}=\mathbf{0.661}$ (quasi-binomial Pearson $\hat{\phi}=X^2/15=9.89/15=\mathbf{0.659}$, one-way ANOVA $\widehat{\mathrm{ICC}}=-0.0039$, raw escape-count variance ratio $0.669$). Under exact homogeneous i.i.d.\ binomial allocation conditional on $E=6$ total escapes, observing zero multi-escape collisions ($\max_c e_c \le 1$) has exact hypergeometric probability $34.62\%$ ($\chi^2_{15}$ $p_{\mathrm{under}}=0.1734$, $p_{\mathrm{over}}=0.8266$). \emph{(2)~Beta-Binomial Boundary Behavior:} Because the standard Beta-Binomial mixture restricts $\rho_{\mathrm{BB}}\in [0,1)$, it cannot represent underdispersion ($\mathrm{ICC}<0$); its boundary MLE $\hat{\rho}_{\mathrm{BB}}=0$ ($\mathrm{LRT}=0.0000$) collapses to homogeneous binomial with \textbf{model-based $\mathrm{DEFF}_{\mathrm{BB}}=1.000$} (testing solely against positive overdispersion, never explaining $\widehat{\mathrm{DEFF}}<1$). \emph{(3)~Conservative Floor \& Separate Sensitivity Checks:} Applying a conservative $\mathrm{DEFF}\ge 1.000$ floor yields primary exact Clopper--Pearson 95\% CI $\mathbf{[99.09\%,\,99.85\%]}$ (Jeffreys Beta $\mathbf{[99.13\%,\,99.82\%]}$). Reported separately as cluster-level sensitivity checks: LOCO across all $16$ delete-1 subsets holds within $\mathbf{[99.548\%,\,99.627\%]}$ ($[99.55\%,\,99.63\%]$), delete-1 Student-$t_{15}$ jackknife yields $\mathbf{[99.28\%,\,99.88\%]}$ ($\mathrm{SE}_{\mathrm{JK}}=0.139\%$), and 10k percentile cluster bootstrap yields $\mathbf{[99.30\%,\,99.86\%]}$.\par}
+\end{table}
