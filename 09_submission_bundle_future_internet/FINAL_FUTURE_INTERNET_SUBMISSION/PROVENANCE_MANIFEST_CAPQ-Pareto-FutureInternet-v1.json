@@ -2,10 +2,9 @@
   "package_id": "CAPQ-Pareto-FutureInternet-v1",
   "target_journal": "Future Internet (MDPI)",
   "frozen_measurement_commit": "b21ec9cb5b",
-  "historical_measurement_tag": "tdsc-submission-v10",
-  "hardware_policy": "Locked hardware baseline (zero new hardware added)",
-  "main_tex_sha256": "a699f4a9910adb375d00e5a52485934185faaff531f02429e79c12cfadb72683",
-  "supplement_tex_sha256": "d53809659c312eb80ade419fd88d02a74f833493b93510675c384332469b2009",
-  "main_pdf_sha256": "56f303ec7aba1dd6d38d557c0d8c8c8d477499170cdcdb1c5192c4f4cb1a7e0c",
-  "supplement_pdf_sha256": "817d1955e644ecb0967b5f4ae018a562d0c19d07d80c378dfcb4d2d856380870"
+  "hardware_policy": "Locked hardware baseline (zero additional hardware)",
+  "main_tex_sha256": "95c753309f00fca2728b55b91ea339bebeeadee160c315dcf6c9c1b0aec3745e",
+  "supplement_tex_sha256": "07fcaff56b01893f95e4a6293f6b05bc3d3dc9e34ed6202c73233035175742d5",
+  "main_pdf_sha256": "1b24f56c78258e85cf0237684a95990da8693f9eff7b4f87a0d4fdb924afd002",
+  "supplement_pdf_sha256": "3cf8447277220358c30528b6779210812b583cec510a28a56170184d05d08fc1"
 }
