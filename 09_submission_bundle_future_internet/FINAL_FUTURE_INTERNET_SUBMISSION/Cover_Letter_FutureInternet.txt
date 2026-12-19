@@ -1,4 +1,20 @@
-Cover Letter — MDPI Future Internet Submission
-Title: CAPQ-Pareto: Cross-Layer Post-Quantum WAN Transport, Verifiable Single-Ciphertext Aggregation, and Leakage-Aware Multi-Probe Routing for Edge-Cloud Retrieval
-Author: Preecha Noiumkar (ORCID: 0009-0000-5964-4896), Mahasarakham University
-Artifact Provenance: Frozen experimental scripts, raw logs, and SHA-256 manifests are anchored at release tdsc-submission-v10 (commit b21ec9cb5b); this Future Internet package is compiled from those verified artifacts without altering underlying experimental measurements.
+Dear Editor-in-Chief and Academic Editors of Future Internet (MDPI),
+
+Please find enclosed our original research article entitled:
+"CAPQ-Pareto: Cross-Layer Post-Quantum WAN Transport, Verifiable Single-Ciphertext Aggregation, and Leakage-Aware Multi-Probe Routing for Edge-Cloud Retrieval"
+by Preecha Noiumkar (Department of Information Technology, Faculty of Informatics, Mahasarakham University, Thailand; ORCID: 0009-0000-5964-4896).
+
+Why Future Internet: Delivering confidential hybrid relational and vector retrieval over lossy edge-cloud wide-area networks requires co-designing post-quantum datagram transport, bandwidth-aware homomorphic payload packing, and multi-probe routing privacy:
+1. Dependable Post-Quantum Edge-Cloud Transport (CAPQ-UDP): Dual-epoch X25519+ML-KEM-768 session pooling, 16-KiB dual-Bloom 0-RTT replay filtering (8.7 ns), AIMD micro-pacing (Jain's fairness J = 0.9050-0.9608 alongside TCP Cubic), and RTT-scaled RFC 9308 TCP failover reduce 36 ms/2%-loss WAN warm 1-CT P99 latency by 2.92x vs. native-C hybrid-PQC RFC 9000 QUIC (37.49 vs. 109.31 ms) and 1.97x vs. PQC-TLS 1.3 TCP (73.81 ms), achieving 100.00% completion across 12,480 phased soak queries, 24,241/24,241 Markov chaos queries, and 21,417/21,417 queries across R = 16 unseen-seed campaigns (95% CI [79.41, 100.00]%).
+2. Verifiable 1-CT Payload Aggregation (CAPQ-DualScalar B4): RNS-CKKS 1-CT slot packing compresses downlink payloads 7.05x to 132,103 B (analytical crossover B* = 426.16 Mbps) and verifies pre-AEAD inner-product integrity against ML-DSA-65 owner-signed anchors (0/2,000 false rejections; 2,000/2,000 primary Rank-11 hijack detection; 0.055%-0.115% coupled-noise ablation FAR across 20,000 slot-draws; 0.10% [1/1,000] grey-box sniper escape in blinded zero-reuse red-teaming; and 0.421% [6/1,426] near-margin escape across R = 16 unseen-seed chaos campaigns).
+3. Leakage-Aware Multi-Probe Routing & Operational SLA Envelope: Deterministic water-filling dummy probes packed inside the constant 132,103-B 1-CT response cut single-epoch LAA hotspot exposure from 58.0% to 8.8% (SIFT1M) and 31.2% to 8.0% (BGE-M3), decaying to 0.081-0.143 bits across 100,000 rotated-epoch queries.
+
+Reproducibility & Artifact Provenance: The complete release package CAPQ-Pareto-FutureInternet-v1 (C17/C++20 OpenFHE v1.2.3 harnesses, raw CSV/JSON logs, automated statistical reanalysis, and 64-character SHA-256 manifests anchored to frozen measurement commit b21ec9cb5b) is publicly available at https://github.com/preecha-msu/CAPQ-Pareto/tree/future-internet.
+
+This manuscript is original, has not been published elsewhere, and is not currently under consideration by any other journal. The author declares no conflicts of interest.
+
+Sincerely,
+Preecha Noiumkar
+Department of Information Technology, Faculty of Informatics
+Mahasarakham University, Maha Sarakham 44150, Thailand
+Email: preecha.n@msu.ac.th

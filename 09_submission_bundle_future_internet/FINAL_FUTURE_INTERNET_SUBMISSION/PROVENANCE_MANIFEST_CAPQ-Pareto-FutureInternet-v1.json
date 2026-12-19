@@ -1,0 +1,11 @@
+{
+  "package_id": "CAPQ-Pareto-FutureInternet-v1",
+  "target_journal": "Future Internet (MDPI)",
+  "frozen_measurement_commit": "b21ec9cb5b",
+  "historical_measurement_tag": "tdsc-submission-v10",
+  "hardware_policy": "Locked hardware baseline (zero new hardware added)",
+  "main_tex_sha256": "989be34e4990c57320c93bff0d1ec25c565e11cd13bf25a540e3fa030118a90f",
+  "supplement_tex_sha256": "56751daaf0e0ac6f717fd024c9dcdfd7c99cf723949c7169aca865415b740b4f",
+  "main_pdf_sha256": "43fdeef069dfe6c467029e06711544e4325a605a7f9573a861261b2db364b083",
+  "supplement_pdf_sha256": "d252ecda983cfc5158466519c7ce745b9528eb7fd6f0a24b6d2c0dbbc15e0661"
+}

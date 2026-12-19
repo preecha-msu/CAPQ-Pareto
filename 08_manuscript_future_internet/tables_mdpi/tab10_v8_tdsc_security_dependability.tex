@@ -5,7 +5,8 @@
 \setlength{\tabcolsep}{2.5pt}
 \renewcommand{\arraystretch}{0.98}
 \begin{adjustbox}{max width=\textwidth}
-\resizebox{\textwidth}{!}{%
+\begin{mdpiwidetable}
+\begin{adjustbox}{max width=\linewidth}%
 \begin{tabular}{@{}lllcccccc@{}}
 \toprule
 \textbf{Panel} & \textbf{Protocol / Corpus} & \textbf{Configuration or Symmetric Attack Suite} & \textbf{Wire / Provision} & \textbf{Metric 1} & \textbf{Metric 2} & \textbf{Metric 3} & \textbf{Metric 4} & \textbf{FHE Cost / Privacy} \\
@@ -32,6 +33,7 @@
 \bottomrule
 \multicolumn{9}{@{}l@{}}{\scriptsize $^\dagger$Owner-signed \texttt{ML-DSA-65} anchor manifest ($300,549$~B $= 293.50$~KiB, $0.00$-bit server anchor leakage) adds $+30.05$~B/query ($+0.023\%$) at $Q_E\!=\!10,000$ (vs.\ $6.00$~MiB/$+629.15$~B self-owned stream).}
 \end{tabular}%
-}
+\end{adjustbox}
+\end{mdpiwidetable}
 \end{adjustbox}
 \end{table}
