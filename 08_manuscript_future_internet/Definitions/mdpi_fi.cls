@@ -35,6 +35,10 @@
 \titlespacing*{\section}{0pt}{11pt plus 2pt minus 2pt}{4pt}
 \titlespacing*{\subsection}{0pt}{8pt plus 2pt minus 1pt}{3pt}
 \newenvironment{mdpiwidetable}{\begin{adjustwidth}{-1.4cm}{0cm}}{\end{adjustwidth}}
+\newsavebox{\capqtabbox}
+\newcommand{\capqfitbox}[1]{\sbox{\capqtabbox}{#1}\ifdim\wd\capqtabbox>\linewidth\resizebox{\linewidth}{!}{\usebox{\capqtabbox}}\else\usebox{\capqtabbox}\fi}
+\newenvironment{mdpiwidefig}{\begin{adjustwidth}{-1.4cm}{0cm}}{\end{adjustwidth}}
+
 \newcommand{\fiTitle}[1]{\gdef\@fiTitle{#1}}
 \newcommand{\fiAuthor}[1]{\gdef\@fiAuthor{#1}}
 \newcommand{\fiAffil}[1]{\gdef\@fiAffil{#1}}

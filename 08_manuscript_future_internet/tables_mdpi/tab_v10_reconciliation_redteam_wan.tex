@@ -1,13 +1,14 @@
 \begin{table}[!htbp]
+\begin{mdpiwidetable}
 \centering
 \caption{V10/V11 Native Verification Suite (Distinct from Historical $N=200$ Anchor-Only \texttt{B0} Table~S4 Setup): (a) Zero-Reuse $N_{\mathrm{ind}}=2{,}000$ Fresh-Ciphertext \texttt{B0} (Anchor-Only) vs.\ \texttt{B3} (1-DOF) vs.\ \texttt{B4} (2-DOF Dual-Scalar) Rank-11 Reconciliation \& Cluster-Bootstrap $\mathrm{DEFF}$, (b) Pre-Registered OS-Isolated 6-Vector Red-Team (\texttt{UID=65534}), (c) Controlled \texttt{MTU=1500} Multi-RTT/Loss 5-Stack Grid, and (d) Cross-ISA \texttt{ARM64} Parity \& Endurance Profiling}
 \label{tab:v10_reconciliation_redteam_wan}
-\scriptsize
+\footnotesize
 \setlength{\tabcolsep}{1.5pt}
 
-\renewcommand{\arraystretch}{0.84}
-\resizebox{0.975\textwidth}{!}{%
-\scriptsize
+\renewcommand{\arraystretch}{1.08}
+\capqfitbox{%
+\footnotesize
 \begin{tabular}{@{}llcccccc@{}}
 \toprule
 \multicolumn{8}{@{}l}{\textbf{(a) Zero-Reuse $N_{\mathrm{ind}}=2{,}000$ Fresh \texttt{OpenFHE} Ciphertexts (\texttt{1 CT = 1 Trial}): Reconciling Anchor-Only \texttt{B0} (Table~S4) vs.\ \texttt{B3} (1-DOF) vs.\ \texttt{B4} (2-DOF)}} \\
@@ -43,9 +44,11 @@ Continental ($100$~ms, $0.5\%$ loss) & $202.75$~ms & $300.84$ / $815.97$~ms & $3
 Continental ($100$~ms, $2.0\%$ loss) & $202.79$~ms & $902.41$ / $1305.25$~ms & $304.54$~ms & $1906.10$ / $2735.94$~ms & $100.76$ ($0.00$)~ms & \textbf{$241.75$ / $525.03$~ms} & $2.49\times$ / $5.21\times$ \\
 Continental ($100$~ms, $5.0\%$ loss) & $232.51$~ms & $1707.51$ / $3465.53$~ms & $305.28$~ms & $2662.36$ / $4008.50$~ms & $100.97$ ($0.00$)~ms & \textbf{$241.78$ / $524.71$~ms} & $6.60\times$ / $7.64\times$ \\
 Intercont.\ ($200$~ms, $2.0\%$ loss) & $403.14$~ms & $1403.70$ / $2204.01$~ms & $604.25$~ms & $3432.23$ / $5461.14$~ms & $200.95$ ($0.00$)~ms & \textbf{$476.96$ / $753.84$~ms} & $2.92\times$ / $7.24\times$ \\
-\midrule
-\multicolumn{8}{@{}p{0.98\textwidth}}{\tiny \textbf{(d) Statistical Independence, Cross-ISA \texttt{ARM64} Parity \& Endurance Summary:} Across Table~7(a)'s $C=1{,}000$ independent ciphertext clusters $\times 20$ fresh scalar draws, $10{,}000$-resample cluster bootstrap confirms $\mathrm{ICC}\le 0.00349$, $\mathrm{DEFF}\in[1.000,1.066]$, and $N_{\mathrm{eff}}\in[18{,}757,20{,}000]$ (\texttt{B4} minimax ClusterBoot95 $[0.025,0.090]\%$; $\rho=1.00$ ClusterBoot95 $[2.335,2.775]\%$). Compiling our C17 core verifier across \texttt{x86\_64} (\texttt{fa2527b121ac}), \texttt{ARM64} IEEE-strict (\texttt{cf9e8e5ba421}), and \texttt{ARM64} hardware-\texttt{fmsub} FMA (\texttt{f585e82fbcff}, executed via \texttt{qemu-aarch64} for ISA behavioral equivalence alongside native ARM64 hardware benchmarks in Fig.~S5) produces bit-identical transcript \texttt{0x7be1c0e6734ab91e} ($2{,}000/2{,}000$ benign, $2{,}000/2{,}000$ primary Rank-11, $1{,}998/2{,}000$ co-tamper, $2{,}000/2{,}000$ 98-frag reassembly \& Bloom replay block). In $10{,}000$-query endurance ($100$ dual-epoch rotations, $0$ failures), \texttt{VmRSS} grows at $0.1170$~B/q ($6{,}716\to 6{,}920$~KiB), open FDs remain $5\to 5$ ($0$ leak), latency drift is $-0.0011$~ms, and $5$ live \texttt{PostgreSQL} restarts recover in $2{,}388.0$--$2{,}467.9$~ms (median $2{,}407.3$~ms, P95 $2{,}460.7$~ms).} \\
 \bottomrule
 \end{tabular}%
 }
+\vspace{3pt}
+\par\noindent{\footnotesize \textbf{(d) Statistical Independence, Cross-ISA \texttt{ARM64} Parity \& Endurance Summary:} Across Table~7(a)'s $C=1{,}000$ independent ciphertext clusters $\times 20$ fresh scalar draws, $10{,}000$-resample cluster bootstrap confirms $\mathrm{ICC}\le 0.00349$, $\mathrm{DEFF}\in[1.000,1.066]$, and $N_{\mathrm{eff}}\in[18{,}757,20{,}000]$ (\texttt{B4} minimax ClusterBoot95 $[0.025,0.090]\%$; $\rho=1.00$ ClusterBoot95 $[2.335,2.775]\%$). Compiling our C17 core verifier across \texttt{x86\_64} (\texttt{fa2527b121ac}), \texttt{ARM64} IEEE-strict (\texttt{cf9e8e5ba421}), and \texttt{ARM64} hardware-\texttt{fmsub} FMA (\texttt{f585e82fbcff}, executed via \texttt{qemu-aarch64} for ISA behavioral equivalence alongside native ARM64 hardware benchmarks in Fig.~S5) produces bit-identical transcript \texttt{0x7be1c0e6734ab91e} ($2{,}000/2{,}000$ benign, $2{,}000/2{,}000$ primary Rank-11, $1{,}998/2{,}000$ co-tamper, $2{,}000/2{,}000$ 98-frag reassembly \& Bloom replay block). In $10{,}000$-query endurance ($100$ dual-epoch rotations, $0$ failures), \texttt{VmRSS} grows at $0.1170$~B/q ($6{,}716\to 6{,}920$~KiB), open FDs remain $5\to 5$ ($0$ leak), latency drift is $-0.0011$~ms, and $5$ live \texttt{PostgreSQL} restarts recover in $2{,}388.0$--$2{,}467.9$~ms (median $2{,}407.3$~ms, P95 $2{,}460.7$~ms).\par}
+
+\end{mdpiwidetable}
 \end{table}

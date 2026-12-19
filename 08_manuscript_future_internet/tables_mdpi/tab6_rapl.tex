@@ -1,8 +1,9 @@
 \begin{table}[t]
+\begin{mdpiwidetable}
 \centering
 \caption{Steady-State Intel RAPL Package Energy, Idle Power Drift, and GUM $U_{95}$ Uncertainty (\nolinkurl{v5_steady_rapl_omp_energy_gum_u95.csv})}
 \label{tab:rapl}
-\resizebox{0.975\textwidth}{!}{%
+\capqfitbox{%
 \begin{tabular}{@{}lcrrrrr@{}}
 \toprule
 \textbf{Mode} & \textbf{OMP} & \textbf{Med.\ (ms)} & \textbf{$P_{\text{act}}$ (W)} & \textbf{Drift} & \textbf{Gross $\pm U_{95}$ (mJ)} & \textbf{Net $\pm U_{95}$ (mJ)} \\
@@ -18,7 +19,10 @@ Heavy 12-Blk & 4 & 88.9 & 38.38 & $-0.1\%$ & $3464\pm211$ & $2851\pm240$ \\
 Heavy 12-Blk & 8 & 68.0 & 41.29 & $+48.1\%$ & $2829\pm124$ & $2336\pm215$ \\
 Heavy 12-Blk & 12 & 68.5 & 43.43 & $+101.5\%$ & $2970\pm171$ & $2433\pm330$ \\
 \bottomrule
-\multicolumn{7}{@{}p{0.98\textwidth}@{}}{\scriptsize Background OS idle drift ($-76.9\%$ to $+116.4\%$) causes Heavy Batch \texttt{OMP=1,2} net uncertainty ($U_{95}=2{,}367\text{--}2{,}494$~mJ) to exceed net point estimates, and 1-CT \texttt{OMP=8} vs.\ \texttt{12} overlap within $\pm U_{95}$.} \\
 \end{tabular}%
 }
+\vspace{3pt}
+\par\noindent{\footnotesize Background OS idle drift ($-76.9\%$ to $+116.4\%$) causes Heavy Batch \texttt{OMP=1,2} net uncertainty ($U_{95}=2{,}367\text{--}2{,}494$~mJ) to exceed net point estimates, and 1-CT \texttt{OMP=8} vs.\ \texttt{12} overlap within $\pm U_{95}$.\par}
+
+\end{mdpiwidetable}
 \end{table}

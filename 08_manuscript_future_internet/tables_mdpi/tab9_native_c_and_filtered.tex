@@ -1,8 +1,9 @@
 \begin{table}[!htbp]
+\begin{mdpiwidetable}
 \centering
 \caption{Controlled Confounder \& Hybrid Query Audits: (Part A) Native-C \texttt{OpenSSL EVP AES-\allowbreak{}256-\allowbreak{}GCM} Pooled TCP vs.\ Paced UDP Socket Benchmark ($480$ ABBA Pairs) and (Part B) \texttt{PostgreSQL 18.6} Predicate-Filtered Hybrid SQL+HNSW ($4{,}000$ Queries)}
 \label{tab:confounder_hybrid}
-\resizebox{0.98\textwidth}{!}{%
+\capqfitbox{%
 \begin{tabular}{@{}llrrrrrrr@{}}
 \toprule
 \multicolumn{9}{@{}l@{}}{\textbf{Part A: Native-C Per-Packet \texttt{AES-256-GCM} Socket Benchmark (\nolinkurl{v6_b1_native_c_tcp_vs_udp_aead.csv}, Zero Python Runtime Overhead)}} \\
@@ -26,4 +27,5 @@ $\sigma = 1\%$ & 500 & 0.376~ms & 0.0600 (0.6) & 0.9990 & 5.09 / 7.58~ms & \text
 \bottomrule
 \end{tabular}%
 }
+\end{mdpiwidetable}
 \end{table}

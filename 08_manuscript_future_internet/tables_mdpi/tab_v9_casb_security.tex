@@ -1,11 +1,12 @@
 \begin{table}[!htbp]
+\begin{mdpiwidetable}
 \centering
 \caption{Coupled-Noise \texttt{CAPQ-DualScalar} (\texttt{B4}) Security Verification on $1{,}000$ Real \texttt{OpenFHE~v1.2.3} Decrypted Traces ($1{,}152{,}000$ Active Slots; Slice $\epsilon_{\sup}=1.07e-05$, Raw $r(\epsilon_2,\epsilon_3)=-0.0002$, Coupled Residual $r(\eta_2,\eta_3)=+0.5070$, $|\eta|_{\max}=1.75e-05$, Envelope $\bar{\eta}_{\sup}=(1+\alpha_{\max})\epsilon_{\sup}=2.63e-05$): Strict Separation of $\mathrm{FAR}$, $P_{\mathrm{det}}$, and $\mathrm{ASR}$ Linked to Theorem~1 Gaussian-Copula Bounds $B_{\mathrm{cop}}(\delta_1;\rho)$}
 \label{tab:v9_casb_security}
-\scriptsize
+\footnotesize
 \setlength{\tabcolsep}{3.2pt}
-\renewcommand{\arraystretch}{0.97}
-\resizebox{0.99\textwidth}{!}{%
+\renewcommand{\arraystretch}{1.08}
+\capqfitbox{%
 \begin{tabular}{@{}llcccccc@{}}
 \toprule
 \multicolumn{8}{@{}l}{\textbf{(a) Coupled-Noise \texttt{B4} Ablation: Independence, Gaussian-Copula Correlation ($\rho\in[0,1]$), and Minimax Adversary ($N=20{,}000$ Real-Trace Evals/Row)}} \\
@@ -44,4 +45,5 @@ RT3: Multi-Slot Top-10 Supp.+Boost & Coordinated top-$10$ shift & 1,000 & 0.80\%
 \bottomrule
 \end{tabular}%
 }
+\end{mdpiwidetable}
 \end{table}

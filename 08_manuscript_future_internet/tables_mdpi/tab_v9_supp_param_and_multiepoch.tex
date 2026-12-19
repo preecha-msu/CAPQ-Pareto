@@ -1,10 +1,11 @@
 \begin{table}[!htbp]
+\begin{mdpiwidetable}
 \centering
 \caption{Formal Parameter Optimality Sweep ($k \in \{2..16\}$ Anchors/Cluster and Secret Scalar Intervals) and \texttt{CASB-3} Multi-Epoch Persistence Audit ($E \in \{1..20\}$ Epochs, $N=1{,}000$ Real \texttt{OpenFHE} Sequences)}
 \label{tab:v9_supp_param_multiepoch}
-\scriptsize
+\footnotesize
 \setlength{\tabcolsep}{4.2pt}
-\resizebox{0.975\textwidth}{!}{%
+\capqfitbox{%
 \begin{tabular}{@{}llcccccc@{}}
 \toprule
 \textbf{Audit Group} & \textbf{Configuration / Epoch Horizon} & \textbf{Client RAM / Manifest} & \textbf{Benign FRR} & \textbf{Theory Det.} & \textbf{Empirical Det.\ ($N=1{,}000$)} & \textbf{95\% Clopper--Pearson} & \textbf{Marginal Gain} \\
@@ -40,4 +41,5 @@ Scalar domain ($\alpha$) & \texttt{Extreme-0.50-5.00} & 288.6 / 293.5~KiB & 0.00
 \bottomrule
 \end{tabular}%
 }
+\end{mdpiwidetable}
 \end{table}

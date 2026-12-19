@@ -44,20 +44,23 @@ Vector similarity search underpins retrieval-augmented generation, biometric aut
 \end{enumerate}
 
 \begin{figure}[!htbp]
+\begin{mdpiwidefig}
 \centering
-\includegraphics[width=0.98\textwidth]{figures/fig1_architecture.pdf}
+\includegraphics[width=0.98\linewidth]{figures/fig1_architecture.pdf}
 \caption{CAPQ-Pareto cross-layer system architecture and dual cloud threat boundary across (1) the trusted client edge gateway (CKKS secret-key isolation, owner-signed ML-DSA-65 FP32 anchor cache, water-filling dummy router, and fast/hybrid spot-check verifier), (2) the dual-epoch hybrid PQC WAN transport plane, and (3) the cloud crypto-database engine evaluated under passive LAA observation ($\mathcal{A}_{\mathrm{passive}}$) and pre-AEAD worker slot faults ($\mathcal{A}_{\mathrm{tamper}}$).}
 \label{fig:arch}
+\end{mdpiwidefig}
 \end{figure}
 
 \section{Related Work}\label{sec:related}
 
 % === BEGIN INLINED: tables/tab1_related.tex ===
 \begin{table}[!htbp]
+\begin{mdpiwidetable}
 \centering
 \caption{Positioning of CAPQ-Pareto Relative to Representative Post-Quantum Transport, Encrypted ANN, and Bandit Systems}
 \label{tab:related}
-\resizebox{0.98\textwidth}{!}{%
+\capqfitbox{%
 \begin{tabular}{@{}lllllll@{}}
 \toprule
 \textbf{System / Study} & \textbf{Transport Security} & \textbf{Middlebox UDP Fallback} & \textbf{Public SQL+Vector} & \textbf{Confidential ANN Tier} & \textbf{Leakage \& Noise Audit} & \textbf{Online Control Scope} \\
@@ -71,6 +74,7 @@ Russac D-LinUCB~\cite{russac2019dlinucb}, SW-UCB~\cite{garivier2011swucb} & N/A 
 \bottomrule
 \end{tabular}%
 }
+\end{mdpiwidetable}
 \end{table}
 
 % === END INLINED: tables/tab1_related.tex ===
@@ -94,7 +98,7 @@ Table~\ref{tab:related} contrasts CAPQ-Pareto against four intersecting research
 \centering
 \caption{Mechanism-Level Comparison Across Five System Classes (Distinct Threat Models Noted)}
 \label{tab:v12_mechanism_matrix}
-\scriptsize
+\footnotesize
 \setlength{\tabcolsep}{2.2pt}
 \begin{mdpiwidetable}
 \begin{adjustbox}{max width=\linewidth}%
@@ -121,14 +125,15 @@ For confidential vector queries ($c_t = \texttt{conf}$), CAPQ-Pareto operates in
 
 % === BEGIN INLINED: tables/tab_crossover_tdsc.tex ===
 \begin{table}[!htbp]
+\begin{mdpiwidetable}
 \centering
 \caption{Three-Party Delegated Retrieval Crossover: Edge RAM Footprint, Exact Local Scan vs.\ Cloud Bucketed FHE Kernel, and $5\%$/hr Churn Sync Break-Even}
 \label{tab:crossover_retrieval}
 \setlength{\tabcolsep}{2.3pt}
-\renewcommand{\arraystretch}{1.03}
+\renewcommand{\arraystretch}{1.08}
 \footnotesize
 \begin{adjustbox}{max width=0.82\textwidth}
-\resizebox{0.98\textwidth}{!}{%
+\capqfitbox{%
 \begin{tabular}{@{}lrrrrrr@{}}
 \toprule
 \textbf{Corpus ($N \times D$)} & \textbf{Raw DB} & \textbf{Manifest} & \textbf{RAM Cut} & \textbf{Edge Scan} & \textbf{Cloud B0/B3} & \textbf{5\%/h Break-Even} \\
@@ -140,10 +145,11 @@ $250\text{k}\!\times\!1024$ & $976.6$~MiB & $2.26$~MiB & $433.0\times$ & $93.56$
 $\mathbf{1\text{M}\!\times\!1024}$ \textbf{(Ent)} & $\mathbf{3.81}$~\textbf{GiB} & $\mathbf{2.26}$~\textbf{MiB} & $\mathbf{1,732.0\times}$ & $498.64$~ms & $\mathbf{11.28/22.22}$~\textbf{ms} & $\mathbf{<\!775.2}$~\textbf{q/h/edge} \\
 $\mathbf{10\text{M}\!\times\!1024}$ & $\mathbf{38.15}$~\textbf{GiB} & $\mathbf{2.26}$~\textbf{MiB} & $\mathbf{17,319.7\times}$ & \textbf{OOM ($8$~GiB)} & $\mathbf{11.28/22.22}$~\textbf{ms} & $\mathbf{<\!7,751.5}$~\textbf{q/h/edge} \\
 \bottomrule
-\multicolumn{7}{@{}l@{}}{\scriptsize $^\star$At $\le 100$~MiB, self-owned static corpora favor local search; CAPQ targets confidential owner-held/churning DBs.}
+\multicolumn{7}{@{}l@{}}{\footnotesize $^\star$At $\le 100$~MiB, self-owned static corpora favor local search; CAPQ targets confidential owner-held/churning DBs.}
 \end{tabular}%
 }
 \end{adjustbox}
+\end{mdpiwidetable}
 \end{table}
 
 % === END INLINED: tables/tab_crossover_tdsc.tex ===
@@ -155,10 +161,11 @@ $\mathbf{10\text{M}\!\times\!1024}$ & $\mathbf{38.15}$~\textbf{GiB} & $\mathbf{2
 
 % === BEGIN INLINED: tables/tab2_leakage.tex ===
 \begin{table}[t]
+\begin{mdpiwidetable}
 \centering
 \caption{Empirical Adversarial Leakage Audit on Confidential Routing (\texttt{A1--A3}, $K_c=64$, $N=5{,}000$)}
 \label{tab:leakage}
-\resizebox{0.98\textwidth}{!}{%
+\capqfitbox{%
 \begin{tabular}{@{}llrrrr@{}}
 \toprule
 \textbf{Attack Scenario} & \textbf{Mitigation State} & \textbf{MI (bits)} & \textbf{Adv.\ Hit} & \textbf{Rand.} & \textbf{Time-$|B_k|$ $r$} \\
@@ -168,9 +175,12 @@ A1: Padded $B_{\max}$ & No ORAM/Cover & 0.0000 & 1.56\% & 1.56\% & 0.1680 \\
 A2: Eval Timing & Fixed $M$ SIMD & 0.0000 & 2.40\% & 1.56\% & 0.1680 \\
 A3: Zipf(1.15) Top-5 & Fixed $M$ SIMD & 4.4348 & 100.00\% & 7.81\% & 0.0000 \\
 \bottomrule
-\multicolumn{6}{@{}p{0.98\textwidth}@{}}{\scriptsize Source: \nolinkurl{v6_ref_adversarial_leakage_attacks.\allowbreak{}csv}. Fixed-slot padding suppresses bucket-cardinality and server FHE execution-time correlation (\texttt{A1, A2}) while leaving client inter-arrival burst timing, whereas Zipfian query-frequency correlation (\texttt{A3}) identifies top-5 popular clusters ($100\%$) unless paired with ORAM or dummy cover traffic.} \\
 \end{tabular}%
 }
+\vspace{3pt}
+\par\noindent{\footnotesize Source: \nolinkurl{v6_ref_adversarial_leakage_attacks.\allowbreak{}csv}. Fixed-slot padding suppresses bucket-cardinality and server FHE execution-time correlation (\texttt{A1, A2}) while leaving client inter-arrival burst timing, whereas Zipfian query-frequency correlation (\texttt{A3}) identifies top-5 popular clusters ($100\%$) unless paired with ORAM or dummy cover traffic.\par}
+
+\end{mdpiwidetable}
 \end{table}
 
 % === END INLINED: tables/tab2_leakage.tex ===
@@ -186,10 +196,11 @@ A3: Zipf(1.15) Top-5 & Fixed $M$ SIMD & 4.4348 & 100.00\% & 7.81\% & 0.0000 \\
 
 % === BEGIN INLINED: tables/tab9_native_c_and_filtered.tex ===
 \begin{table}[!htbp]
+\begin{mdpiwidetable}
 \centering
 \caption{Controlled Confounder \& Hybrid Query Audits: (Part A) Native-C \texttt{OpenSSL EVP AES-\allowbreak{}256-\allowbreak{}GCM} Pooled TCP vs.\ Paced UDP Socket Benchmark ($480$ ABBA Pairs) and (Part B) \texttt{PostgreSQL 18.\allowbreak{}6} Predicate-Filtered Hybrid SQL+HNSW ($4{,}000$ Queries)}
 \label{tab:confounder_hybrid}
-\resizebox{0.98\textwidth}{!}{%
+\capqfitbox{%
 \begin{tabular}{@{}llrrrrrrr@{}}
 \toprule
 \multicolumn{9}{@{}l@{}}{\textbf{Part A: Native-C Per-Packet \texttt{AES-256-GCM} Socket Benchmark (\nolinkurl{v6_b1_native_c_tcp_vs_udp_aead.\allowbreak{}csv}, Zero Python Runtime Overhead)}} \\
@@ -213,6 +224,7 @@ $\sigma = 1\%$ & 500 & 0.376~ms & 0.0600 (0.6) & 0.9990 & 5.09 / 7.58~ms & \text
 \bottomrule
 \end{tabular}%
 }
+\end{mdpiwidetable}
 \end{table}
 
 % === END INLINED: tables/tab9_native_c_and_filtered.tex ===
@@ -242,10 +254,11 @@ Equation~\eqref{eq:sla_lp} measures deadline and cryptographic-privacy complianc
 
 % === BEGIN INLINED: tables/tab4_ckks.tex ===
 \begin{table}[!htbp]
+\begin{mdpiwidetable}
 \centering
 \caption{Coordinate-Confidential OpenFHE RNS-CKKS Evaluation ($N_q=500$ SIFT Queries): Equal-Budget Controls, Plaintext-vs.-CKKS Noise Decomposition, 100k Scaling, Downlink Crossover $B^\star$, and Exact $\ge 0.92$ 1-CT Empirical Recall--Latency Provisioning Curve}
 \label{tab:ckks_full}
-\resizebox{0.98\textwidth}{!}{%
+\capqfitbox{%
 \begin{tabular}{@{}rrlrrrrrrrrc@{}}
 \toprule
 \textbf{$N_{\text{vec}}$} & \textbf{$K_c$} & \textbf{Indexing \& Return Mode (Ring $N$)} & \textbf{Uniq.\ / Rule} & \textbf{Plain FP64 R@10} & \textbf{CKKS R@10 [95\% CI]} & \textbf{$\Delta R_{\text{CKKS}}$} & \textbf{Srv / Dec (ms)} & \textbf{Med.\ E2E (ms)} & \textbf{Req / Resp (KiB)} & \textbf{Max $|\Delta\text{IP}|$} & \textbf{Crossover $B^\star$} \\
@@ -278,10 +291,13 @@ Equation~\eqref{eq:sla_lp} measures deadline and cryptographic-privacy complianc
 100,000 & 1280 & Provisioned SPANN $r=16, M=2048$, 1-CT ($8192$) & $r_{0.90}=16$ (borderline) & 0.9218 & 0.9106 [0.9012,0.9196] (500q) & -- & 255.67 & -- & 260.71 (288.13) & 129.01 (1 CT) & 0.00240 \\
 100,000 & 1280 & Provisioned SPANN $r=20, M=2560$, 1-CT ($8192$) & $\ge 0.92$ CKKS crossover & 0.9402 & \textbf{0.9258 [0.9178,0.9336] (500q)} & -- & 253.43 & -- & 257.87 (329.22) & 129.01 (1 CT) & 0.00253 \\
 \bottomrule
-\multicolumn{12}{@{}p{0.99\textwidth}@{}}{\scriptsize Equal-budget ($M=224$) paired effect sizes ($N_q=500$): SPANN minus Disjoint $\Delta\text{R@10} = -0.0008$ (95\% CI $[-0.0158, +0.0142]$, $d_z=-0.005$) at $K_c=96$ and $-0.0892$ ($[-0.1055, -0.0729]$, $d_z=-0.479$) at $K_c=192$. At $N=8192$, up to $3{,}072$ candidate scores aggregate into a single $129.01$~KiB ($132{,}103$~B) response ciphertext.} \\
 \end{tabular}%
 }
 \vspace{2pt}\noindent{\footnotesize\textit{Provenance Note on Independent frozen run --- $N=5{,}000, K_c=96, M=512$ (Independent Frozen Runs):} Part~B ($\mathrm{Recall@10}=0.9216$, \textbf{Independent Frozen Run~\#1}: fixed-$5\mathrm{K}$ slot-budget Pareto sweep) and Part~C ($\mathrm{Recall@10}=0.9176$, \textbf{Independent Frozen Run~\#2}: multi-scale corpus-growth sweep; \texttt{v6\_\allowbreak{}ckks\_\allowbreak{}scaling\_\allowbreak{}5k\_\allowbreak{}25k\_\allowbreak{}100k\_\allowbreak{}with\_\allowbreak{}recall\_\allowbreak{}500q.csv}:\allowbreak\texttt{1ace2278c9}, \texttt{v6\_\allowbreak{}ckks\_\allowbreak{}scaling\_\allowbreak{}and\_\allowbreak{}breakeven\_\allowbreak{}500q.csv}:\allowbreak\texttt{093ba409d3}, \texttt{v10\_\allowbreak{}ckks\_\allowbreak{}500q\_\allowbreak{}recall\_\allowbreak{}perquery\_\allowbreak{}and\_\allowbreak{}joint\_\allowbreak{}sla.csv}:\allowbreak\texttt{6ab0f6473f}) are two distinct frozen experimental runs rather than repeated readings of a single run. Their $\Delta=0.0040$ difference lies within query-sampling variability ($\mathrm{SE}_{\mathrm{slot}}\approx 0.0038$--$0.0054$; distribution-free envelope $\mathrm{SE}_{\max}\le 0.0170$), confirming that $M=512$ straddles the $0.9200$ SLA boundary.}\par
+\vspace{3pt}
+\par\noindent{\footnotesize Equal-budget ($M=224$) paired effect sizes ($N_q=500$): SPANN minus Disjoint $\Delta\text{R@10} = -0.0008$ (95\% CI $[-0.0158, +0.0142]$, $d_z=-0.005$) at $K_c=96$ and $-0.0892$ ($[-0.1055, -0.0729]$, $d_z=-0.479$) at $K_c=192$. At $N=8192$, up to $3{,}072$ candidate scores aggregate into a single $129.01$~KiB ($132{,}103$~B) response ciphertext.\par}
+
+\end{mdpiwidetable}
 \end{table}
 
 % === END INLINED: tables/tab4_ckks.tex ===
@@ -292,17 +308,18 @@ In SIMD-packed \texttt{RNS-CKKS} ($D=128$), a ring of dimension $N$ provides $S 
 To return a single ciphertext (\textbf{True 1-CT Aggregation}), the server multiplies each block inner-product ciphertext $\mathbf{c}_b$ by a binary slot-selector mask $\mathbf{m}_b$, rotates it into disjoint target slot offset $b \cdot P$, and sums $\mathbf{c}_{\text{agg}} = \sum_{b=0}^{B_{\text{blk}}-1} \mathrm{Rot}(\mathbf{c}_b \otimes \mathbf{m}_b, b P)$. This extra plaintext-ciphertext masking multiplication increases multiplicative depth to $L=2$. Under \nolinkurl{HEStd_128_classic}, $N=4096$ caps $\log_2 Q \le 109$~bits (insufficient for clean $L=2$ rescaling), requiring ring promotion to $N=8192$ ($S=4096$, $P=32$, $B_{\text{blk}}=7$ blocks at $M=224$) with $\log_2 QP = 140 \le 218$~bits.
 
 \begin{figure}[t]
+\begin{mdpiwidefig}
 \centering
-\includegraphics[width=0.82\textwidth]{figures/fig4_ckks_1ct_scaling_and_crossover.pdf}
+\includegraphics[width=0.98\linewidth]{figures/fig4_ckks_1ct_scaling_and_crossover.pdf}
 \caption{Coordinate-confidential CKKS evaluation ($N_q=500$ SIFT queries): (a)~$N=8192$ 1-CT slot-provisioning curves ($M\in[128,3072]$) across 5k--100k vectors; (b)~1-CT vs.\ Multi-CT compute+downlink latency crossover ($B^\star = 426.2$~Mbps at $N=5\text{k}$).}
 \label{fig:ckks}
+\end{mdpiwidefig}
 \end{figure}
 
 \smallskip\noindent \textbf{Analytical Downlink Bandwidth Crossover ($B^\star$).} True 1-CT is not unconditionally faster than Multi-CT: at $N_{\text{vec}}=5{,}000, K_c=96$ (Table~\ref{tab:ckks_full}), promoting $N: 4096 \to 8192$ and performing server slot aggregation raises median FHE compute+decrypt latency from $15.99$~ms to $30.99$~ms ($\Delta T_{\text{comp}} = +15.00$~ms) while shrinking serialized response bytes from $931{,}154$~B ($909.33$~KiB) to $132{,}103$~B ($129.01$~KiB, $\Delta W_{\text{resp}} = 799{,}051$~B; request rises from $128.81$ to $384.93$~KiB). Equating downlink serialization savings to compute overhead yields the exact breakeven downlink goodput:
 \begin{equation}
 B^\star_{\text{down}} = \frac{8\,\Delta W_{\text{resp}}}{10^3\,\Delta T_{\text{comp}}} = \frac{8 \times 799{,}051}{10^3 \times 15.00} = 426.16\text{~Mbps} \label{eq:bstar}
-\end{equation} Eq.~\eqref{eq:bstar} predicts the exact throughput crossover where single-ciphertext packing outperforms multi-ciphertext streaming.
-($423.1\text{--}464.2$~Mbps across all configurations; symmetric uplink+downlink breakeven is $286.4$~Mbps). As shown in Fig.~\ref{fig:ckks}(b), on a $100$~Mbps WAN link, 1-CT reduces total response time from $90.48$~ms to $41.56$~ms ($-48.92$~ms net win), whereas on a $1$~Gbps LAN/datacenter link, Multi-CT completes in $23.44$~ms versus $32.05$~ms for 1-CT ($-8.61$~ms in favor of Multi-CT).
+\end{equation} Eq.~\eqref{eq:bstar} predicts the exact throughput crossover where single-ciphertext packing outperforms multi-ciphertext streaming ($423.1\text{--}464.2$~Mbps across all configurations; symmetric uplink+downlink breakeven is $286.4$~Mbps). As shown in Fig.~\ref{fig:ckks}(b), on a $100$~Mbps WAN link, 1-CT reduces total response time from $90.48$~ms to $41.56$~ms ($-48.92$~ms net win), whereas on a $1$~Gbps LAN/datacenter link, Multi-CT completes in $23.44$~ms versus $32.05$~ms for 1-CT ($-8.61$~ms in favor of Multi-CT).
 
 \subsection{Plaintext-vs.-CKKS Noise Decomposition, Equal-Budget Controls, and Scaling}
 Table~\ref{tab:ckks_full} and Fig.~\ref{fig:ckks}(a) establish three candid empirical findings across $N_q=500$ real SIFT queries:
@@ -316,13 +333,14 @@ Table~\ref{tab:ckks_full} and Fig.~\ref{fig:ckks}(a) establish three candid empi
 
 % === BEGIN INLINED: tables/tab_v10_sla_reconciliation.tex ===
 \begin{table}[!htbp]
+\begin{mdpiwidetable}
 \centering
 \caption{Operational Capacity--SLA Envelope Across Corpus Scales ($N_q=500$ Real C++ \texttt{OpenFHE~v1.\allowbreak{}2.\allowbreak{}3} Encrypted Queries per Row, \texttt{OMP=8}, Single \texttt{1-CT} $129.01$~KiB): Cohort Mean [95\% CI], Step-Function Per-Query Distribution ($10/10$ Exact vs.\ $\ge 9/10$), and Joint Per-Query Recall--Latency Compliance (\textbf{Primary Operational SLA Decision Criterion: $R_q\ge 0.90 \land L_q\le 250$~ms})}
 \label{tab:v10_sla_reconciliation}
-\scriptsize
+\footnotesize
 \setlength{\tabcolsep}{3.0pt}
-\renewcommand{\arraystretch}{0.97}
-\resizebox{0.99\textwidth}{!}{%
+\renewcommand{\arraystretch}{1.08}
+\capqfitbox{%
 \begin{tabular}{@{}llcccccc@{}}
 \toprule
 \textbf{Workload ($N$, $K_c$)} & \textbf{Slot Budget ($r, M$)} & \textbf{CKKS Mean Recall@10 [95\% CI]} & \textbf{Per-Query $10/10$ / $\ge 9/10$ / $\ge 8/10$} & \textbf{FHE Med / P95} & \textbf{Joint ($10/10 \land \le 250$~ms)} & \textbf{Joint ($\ge 9/10 \land \le 250$~ms)} & \textbf{Envelope Regime} \\
@@ -335,9 +353,12 @@ Table~\ref{tab:ckks_full} and Fig.~\ref{fig:ckks}(a) establish three candid empi
 100K ($K_c=1{,}280$) & $r=16, M=2{,}048$ (1-CT) & $0.9106$ $[0.9012,0.9196]$ (PT $0.9218$) & $43.8\%$ / $78.0\%$ / $92.2\%$ & $260.71$ / $288.13$~ms & $12.0\%$ [9.3,15.2]\% & $21.0\%$ [17.5,24.8]\% & Fails Recall \& $250$~ms P95 \\
 100K ($K_c=1{,}280$) & $r=20, M=2{,}560$ (1-CT) & \textbf{$0.9258$ $[0.9178,0.9336]$} (PT $0.9402$) & $47.8\%$ / $84.6\%$ / $95.2\%$ & $257.87$ / $329.22$~ms & $15.2\%$ [12.2,18.7]\% & $26.8\%$ [23.0,30.9]\% & Passes Recall; CPU P95 $>250$~ms \\
 \bottomrule
-\multicolumn{8}{@{}p{0.98\textwidth}}{\tiny \textbf{Step-Function \& Envelope Scope:} Because single-query Top-10 recall $R_q\in\{0.0,0.1,\dots,1.0\}$, a strict per-query threshold $R_q\ge 0.92$ requires $R_q=1.0$ ($10/10$ exact neighbors). CAPQ-Pareto satisfies both cohort mean $\ge 0.92$ and local FHE $\mathrm{P95}\le 250$~ms up to $N=25\text{K}$ ($M=1{,}536$, single \texttt{1-CT} under \texttt{OMP=8}); at $N=100\text{K}$, $M=2{,}560$ achieves cohort CKKS recall $0.9258$ ($84.6\%$ of queries $\ge 9/10$) but exceeds the $250$~ms CPU latency target ($\mathrm{P95}=329.22$~ms, requiring GPU/ASIC FHE acceleration for sub-$250$~ms WAN budgets). $^{\dagger}$At $N=12.3\text{K}$ unique vectors, $K_c=192$ maintains the $\approx 64$-vector/cluster density; under coarsened $K_c=96$ ($\rho_{\max}=2$), 500q CKKS recall is $0.8616$, whereas the $96\times 128$-slot LAA enclave ($5\text{K}$ replicated vectors, $r_{\mathrm{real}}=4+r_{\mathrm{dum}}=3$) achieves $0.9598$ PT / $0.9733$ CKKS.}
 \end{tabular}%
 }
+\vspace{3pt}
+\par\noindent{\footnotesize \textbf{Step-Function \& Envelope Scope:} Because single-query Top-10 recall $R_q\in\{0.0,0.1,\dots,1.0\}$, a strict per-query threshold $R_q\ge 0.92$ requires $R_q=1.0$ ($10/10$ exact neighbors). CAPQ-Pareto satisfies both cohort mean $\ge 0.92$ and local FHE $\mathrm{P95}\le 250$~ms up to $N=25\text{K}$ ($M=1{,}536$, single \texttt{1-CT} under \texttt{OMP=8}); at $N=100\text{K}$, $M=2{,}560$ achieves cohort CKKS recall $0.9258$ ($84.6\%$ of queries $\ge 9/10$) but exceeds the $250$~ms CPU latency target ($\mathrm{P95}=329.22$~ms, requiring GPU/ASIC FHE acceleration for sub-$250$~ms WAN budgets). $^{\dagger}$At $N=12.3\text{K}$ unique vectors, $K_c=192$ maintains the $\approx 64$-vector/cluster density; under coarsened $K_c=96$ ($\rho_{\max}=2$), 500q CKKS recall is $0.8616$, whereas the $96\times 128$-slot LAA enclave ($5\text{K}$ replicated vectors, $r_{\mathrm{real}}=4+r_{\mathrm{dum}}=3$) achieves $0.9598$ PT / $0.9733$ CKKS.\par}
+
+\end{mdpiwidetable}
 \end{table}
 
 % === END INLINED: tables/tab_v10_sla_reconciliation.tex ===
@@ -359,17 +380,17 @@ We strictly separate three empirical rates: \emph{False Rejection Rate} $\mathrm
 \item \textbf{Tier 1 (Deterministic Noise-Bounded Integrity):} Any Galois rotation spilling energy $\ge \tau_{\mathrm{FP32}} + \epsilon_{\mathrm{slack},\max}$ into the eight unmasked zero-slack canary slots $\{3072+128z+64\}_{z=0}^{7}$, or any uniform shift $|\delta|\ge \tau_{\mathrm{FP32}} + \epsilon_{\mathrm{FP32},\max}$ across active slots, triggers fail-closed rejection with probability $1$ whenever benign RNS-CKKS error satisfies $\|\boldsymbol{\epsilon}\|_{\infty} \le \epsilon_{\max}$.
 \item \textbf{Tier 2 (Probabilistic and Dual-Scalar Algebraic Detection):} Under zero-overhead \texttt{B0} (\texttt{CAPQ-Fast}), blind corruption of $\mathbf{s}=(s_1,\dots,s_r)$ slots misses all $k$ anchors with hypergeometric probability $\prod_{b=1}^{r}\binom{B_{\max}-k}{s_b}/\binom{B_{\max}}{s_b}$, leaving surgical Rank-11 ($s=1$) attacks largely undetected ($1 - k/B_{\max} = 95.31\%$ miss rate at $B_{\max}=128, k=6$). To close this surgical gap within the \emph{same} \texttt{132,103~B} \texttt{1-CT}, \texttt{B3} (\texttt{CAPQ-Hybrid}, 1-DOF, $M\le 1{,}536$) appends one secret-scaled query slice $\mathbf{q}^{(2)}_t = \alpha_{t,1}\mathbf{q}_t$, whereas \textbf{\texttt{B4} (\texttt{CAPQ-\allowbreak{}DualScalar}, 2-DOF, $M\le 1{,}024$)} packs \emph{two} independent ephemeral scalar slices $\mathbf{q}^{(2)}_t = \alpha_{t,1}\mathbf{q}_t$ and $\mathbf{q}^{(3)}_t = \alpha_{t,2}\mathbf{q}_t$ with fresh per-query $\alpha_{t,1}, \alpha_{t,2} \xleftarrow{\$} [\alpha_{\min}, \alpha_{\max}] = [0.65, 1.45]$. Client $\mathcal{C}_i$ enforces the conjunctive check
 \begin{equation}
-\resizebox{0.85\linewidth}{!}{$\displaystyle \max_{m \in \{2,3\}} \bigl| y^{(m)}_i - \alpha_{t,m-1}\, y^{(1)}_i \bigr| \le \tau_{\mathrm{hyb}}, \quad \forall i \in \{0,\dots,M-1\}.$}
+\max_{m \in \{2,3\}} \bigl| y^{(m)}_i - \alpha_{t,m-1}\, y^{(1)}_i \bigr| \le \tau_{\mathrm{hyb}}, \quad \forall i \in \{0,\dots,M-1\}.
 \label{eq:v9_dualscalar_bound}
 \end{equation}
 For any single-slot hijack ($\delta_1 \ge (\tau_{\mathrm{hyb}}+\epsilon_{\max})/\alpha_{\min}$ with $\delta_2=\delta_3=0$), Eq.~\eqref{eq:v9_dualscalar_bound} detects deterministically ($P_{\mathrm{det}}=1$). For a twin-aware adversary simultaneously co-tampering $(y^{(1)}_i+\delta_1, y^{(2)}_i+\hat{\alpha}_1\delta_1, y^{(3)}_i+\hat{\alpha}_2\delta_1)$, independence of $(\alpha_{t,1}, \alpha_{t,2})$ squares the false-acceptance bound:
 \begin{equation}
-\resizebox{0.85\linewidth}{!}{$\displaystyle \mathrm{FAP}_{\mathrm{B4}}(s=3,\delta_1) \le \left( \min\!\left\{1,\, \frac{2(\tau_{\mathrm{hyb}} + \bar{\eta}_{\sup})}{(\alpha_{\max}-\alpha_{\min})|\delta_1|}\right\} \right)^{\!2}.$}
+\mathrm{FAP}_{\mathrm{B4}}(s=3,\delta_1) \le \left( \min\!\left\{1,\, \frac{2(\tau_{\mathrm{hyb}} + \bar{\eta}_{\sup})}{(\alpha_{\max}-\alpha_{\min})|\delta_1|}\right\} \right)^{\!2}.
 \label{eq:v9_squared_fap}
 \end{equation}
 \item \textbf{Tier 3 (Adaptive Multi-Query and Multi-Epoch Resistance):} When $\mathcal{C}_i$ combines fresh per-query $(\alpha_{t,1},\alpha_{t,2})$ with \emph{silent fail-closed suppression} under constant-rate client pacing (zero NACK/abort bit returned to the cloud on verification failure), the server's transcript across $Q$ queries consists solely of RLWE ciphertexts $\{\mathsf{Enc}_{\mathsf{pk}}(\mathbf{q}_t, \alpha_{t,1}\mathbf{q}_t, \alpha_{t,2}\mathbf{q}_t)\}_{t=1}^{Q}$. We prove multi-query adaptive security via an explicit four-game hybrid sequence ($G_0\to G_1\to G_2\to G_3$ in Supplementary Section~S6): $G_0$ is the real $Q$-query, $E$-epoch \texttt{CASB} game; $G_1$ replaces owner \texttt{HMAC-SHA256} anchor derivation across $E$ epochs with truly random size-$k$ subsets ($|\Pr[G_0]-\Pr[G_1]|\le E\cdot\mathsf{Adv}^{\mathsf{PRF}}_{\mathrm{HMAC}}(\lambda)$); $G_2$ enforces client-side constant-rate silent fail-closed suppression \textbf{(A4)}, decoupling inter-query emission timing from verification accept/abort bits up to residual feedback channel leakage $\mathsf{Leak}_{\mathrm{fb}}(Q)$ ($\mathsf{Leak}_{\mathrm{fb}}(Q)=0$ under constant-rate pacing; whereas without pacing, network jitter $\sigma_{\mathrm{net}}$ alone does not erase timing feedback if scalars are reused, Table~\ref{tab:v9_casb_security}b); and $G_3$ replaces the \emph{three} per-query RLWE ciphertexts $(\mathsf{Enc}_{\mathsf{pk}}(\mathbf{q}_t),\mathsf{Enc}_{\mathsf{pk}}(\alpha_{t,1}\mathbf{q}_t),\mathsf{Enc}_{\mathsf{pk}}(\alpha_{t,2}\mathbf{q}_t))$ across $Q$ queries via $3Q$ standard sub-hybrids with encryptions of $\mathbf{0}$ ($\log_2 QP=140\le 218$ bits at $N=8192$). Whereas $G_0$ computationally hides $(\alpha_{t,1},\alpha_{t,2})$ under RLWE ($3Q$ sequential sub-hybrids across $(\mathsf{ct}^{(1)}_t,\mathsf{ct}^{(2)}_t,\mathsf{ct}^{(3)}_t)$ with domain-separated epoch keys and exact rejection sampling), in $G_3$ (with fixed-size serialized ciphertexts, zero post-decryption retry/pool-reset feedback $\mathsf{Leak}_{\mathrm{fb}}(Q)=0$, and constant-rate silent pacing) the observable transcript $(\mathsf{ct}^{(1..3)}_t, \mathcal{B}_r(\mathbf{q}_t), \tau_t, |\mathsf{req}_t|, |\mathsf{resp}_t|, \mathsf{retx}_t, \mathsf{conn\_\allowbreak{}state}_t)$ has zero mutual information with $(\alpha_{t,1},\alpha_{t,2})$, reducing each query to Theorem~1's information-theoretic bound plus Eq.~\eqref{eq:v9_indcpa_reduction} (synthesized in the Guarantee--Assumptions--Failure Boundary matrix in the Supplement):
 \begin{equation}
-\resizebox{0.85\linewidth}{!}{$\displaystyle \mathsf{Adv}^{\mathrm{CASB}}_{\mathcal{A}}(Q,E) \le 3Q \cdot \mathsf{Adv}^{\mathsf{IND\mbox{-}CPA}}_{\mathrm{RLWE}}(\lambda) + E \cdot \mathsf{Adv}^{\mathsf{PRF}}_{\mathrm{HMAC}}(\lambda) + \mathsf{Leak}_{\mathrm{fb}}(Q).$}
+\mathsf{Adv}^{\mathrm{CASB}}_{\mathcal{A}}(Q,E) \le 3Q \cdot \mathsf{Adv}^{\mathsf{IND\mbox{-}CPA}}_{\mathrm{RLWE}}(\lambda) + E \cdot \mathsf{Adv}^{\mathsf{PRF}}_{\mathrm{HMAC}}(\lambda) + \mathsf{Leak}_{\mathrm{fb}}(Q).
 \label{eq:v9_indcpa_reduction}
 \end{equation}
 \smallskip\noindent\textbf{Proof Audit ($G_0\to G_3$ and $\mathcal{O}_t$):} An independent $256$-bit anchor PRF key $K_{\mathrm{anc}}$, domain tag \texttt{CAPQ-V10-ANC}, rejection-sampled subsets ($\Delta_{\mathrm{perm}}=0$), $3Q$ RLWE sub-hybrids without scalar/key leakage, and post-reassembly silent pacing jointly bound $\mathcal{O}_t=(\mathsf{ct}_t,\tau_t,|\mathsf{req}_t|,|\mathsf{resp}_t|,\mathsf{nack}_t,\mathsf{conn}_t)$.
@@ -383,13 +404,14 @@ Table~\ref{tab:v9_casb_security} reports our expanded security audit across $20{
 
 % === BEGIN INLINED: tables/tab_v9_casb_security.tex ===
 \begin{table}[!htbp]
+\begin{mdpiwidetable}
 \centering
 \caption{Coupled-Noise \texttt{CAPQ-\allowbreak{}DualScalar} (\texttt{B4}) Security Verification on $1{,}000$ Real \texttt{OpenFHE~v1.\allowbreak{}2.\allowbreak{}3} Decrypted Traces ($1{,}152{,}000$ Active Slots; Slice $\epsilon_{\sup}=1.07e-05$, Raw $r(\epsilon_2,\epsilon_3)=-0.0002$, Coupled Residual $r(\eta_2,\eta_3)=+0.5070$, $|\eta|_{\max}=1.75e-05$, Envelope $\bar{\eta}_{\sup}=(1+\alpha_{\max})\epsilon_{\sup}=2.63e-05$): Strict Separation of $\mathrm{FAR}$, $P_{\mathrm{det}}$, and $\mathrm{ASR}$ Linked to Theorem~1 Gaussian-Copula Bounds $B_{\mathrm{cop}}(\delta_1;\rho)$}
 \label{tab:v9_casb_security}
-\scriptsize
+\footnotesize
 \setlength{\tabcolsep}{3.2pt}
-\renewcommand{\arraystretch}{0.97}
-\resizebox{0.99\textwidth}{!}{%
+\renewcommand{\arraystretch}{1.08}
+\capqfitbox{%
 \begin{tabular}{@{}llcccccc@{}}
 \toprule
 \multicolumn{8}{@{}l}{\textbf{(a) Coupled-Noise \texttt{B4} Ablation: Independence, Gaussian-Copula Correlation ($\rho\in[0,1]$), and Minimax Adversary ($N=20{,}000$ Real-Trace Evals/Row)}} \\
@@ -428,6 +450,7 @@ RT3: Multi-Slot Top-10 Supp.+Boost & Coordinated top-$10$ shift & 1,000 & 0.80\%
 \bottomrule
 \end{tabular}%
 }
+\end{mdpiwidetable}
 \end{table}
 
 % === END INLINED: tables/tab_v9_casb_security.tex ===
@@ -435,10 +458,12 @@ RT3: Multi-Slot Top-10 Supp.+Boost & Coordinated top-$10$ shift & 1,000 & 0.80\%
 \smallskip\noindent\textbf{Explicit Security Failure Regimes:} We bound four failure modes rather than claiming unconditional immunity: (1)~at $\rho=1.00$, \texttt{B4} degenerates to 1-DOF ratio checking with $\mathrm{FAR}=2.555\%$ ($2.510\%$ ASR $+ 0.045\%$ harmless FA); (2)~sub-threshold tie-zone skimming (\texttt{RT4}) retains $95.20\%$ FAR on near-margin ties ($2.50\%$ Top-10 shift); (3)~static scalars or timing/1-bit feedback raise FAR substantially; and (4)~shared-seed multi-client collusion weakens dual-scalar unpredictability.
 
 \begin{figure}[!htbp]
+\begin{mdpiwidefig}
 \centering
-\includegraphics[width=0.98\textwidth]{figures/fig_v9_casb_and_dependability.pdf}
+\includegraphics[width=0.98\linewidth]{figures/fig_v9_casb_and_dependability.pdf}
 \caption{Empirical V10 security verification: (a)~\texttt{B4} coupled-noise sensitivity across empirical $\rho(\alpha_1,\alpha_2)\in[0,1]$ vs.\ Theorem~1 bound; (b)~\texttt{CASB-2} adaptive query budget $Q\in[1,1000]$ vs.\ Attack Success Rate; (c)~multi-client Byzantine collusion $C\in\{0,1,4,16\}$ ($N=2{,}000$/bar); and (d)~OS-isolated blinded SHA-256 commitment Red-Team $\mathrm{FAR}$ vs.\ $\mathrm{ASR}$.}
 \label{fig:v9_casb_dep}
+\end{mdpiwidefig}
 \end{figure}
 
 \subsection{Four-Channel Leakage Taxonomy, $100{,}000$-Query Multi-Epoch Audit, and PIR Pareto Frontier}\label{sec:laa_audit}
@@ -449,13 +474,14 @@ Table~\ref{tab:v10_long_horizon_leakage} and Fig.~\ref{fig:v10_5stack_leakage}(c
 
 % === BEGIN INLINED: tables/tab_v10_long_horizon_leakage_pareto.tex ===
 \begin{table}[!htbp]
+\begin{mdpiwidetable}
 \centering
 \caption{Long-Horizon Multi-Query Access-Pattern Leakage ($Q \in \{1{,}000,\, 10{,}000,\, 100{,}000\}$ Queries across $E=20$ Rotated Epochs with Non-Stationary Zipf Drift) and Privacy--Performance Pareto Comparison vs.\ Constant-Rate Dummy Traffic and Full-Scan Computational FHE-PIR on Real \texttt{SIFT1M} ($128$-D) and \texttt{BGE-M3} ($1024$-D) Embeddings}
 \label{tab:v10_long_horizon_leakage}
-\scriptsize
+\footnotesize
 \setlength{\tabcolsep}{3.6pt}
-\renewcommand{\arraystretch}{0.97}
-\resizebox{0.99\textwidth}{!}{%
+\renewcommand{\arraystretch}{1.08}
+\capqfitbox{%
 \begin{tabular}{@{}llllccccccc@{}}
 \toprule
 \textbf{Corpus} & \textbf{Mitigation Policy} & \textbf{Epoch Regime} & \textbf{Horizon $Q$} & \textbf{Slots/q} & \textbf{$\hat{I}_{\mathrm{corr}}(C;B)$} & \textbf{Entropy Red.} & \textbf{Top-10 Hot.} & \textbf{Hungarian Re-ID} & \textbf{FHE Latency} & \textbf{Wire / Real q} \\
@@ -486,16 +512,19 @@ Table~\ref{tab:v10_long_horizon_leakage} and Fig.~\ref{fig:v10_5stack_leakage}(c
 \bottomrule
 \end{tabular}%
 }
+\end{mdpiwidetable}
 \end{table}
 
 % === END INLINED: tables/tab_v10_long_horizon_leakage_pareto.tex ===
 
 
 \begin{figure}[!htbp]
+\begin{mdpiwidefig}
 \centering
-\includegraphics[width=0.96\textwidth]{figures/fig9_v8_tdsc_laa_and_dependability.pdf}
+\includegraphics[width=0.98\linewidth]{figures/fig9_v8_tdsc_laa_and_dependability.pdf}
 \caption{Policy-aware multi-probe LAA hotspot mitigation (\texttt{SIFT1M} and \texttt{BGE-M3}) and multi-link \texttt{RFC~9308} probe-scaled timeout invariance across heterogeneous WAN RTTs.}
 \label{fig:v8_laa_dep}
+\end{mdpiwidefig}
 \end{figure}
 
 \section{Controlled Five-Stack C Transport, Fairness, and $37{,}488$-Query ($12{,}480$ Phased + $25{,}008$ Chaos) Dependability}\label{sec:dependability}
@@ -508,13 +537,14 @@ Table~\ref{tab:v9_transport_and_soak}(b) and Fig.~\ref{fig:v10_5stack_leakage}(b
 
 % === BEGIN INLINED: tables/tab_v9_transport_and_soak.tex ===
 \begin{table}[!htbp]
+\begin{mdpiwidetable}
 \centering
 \caption{Controlled Five-Stack C Transport Benchmark (\texttt{OpenSSL~3.5.5}, \texttt{132,103~B} \texttt{1-CT}, \texttt{AES-256-GCM}), Anti-Amplification DoS \& \texttt{TCP Cubic} Co-Bottleneck Fairness, and $37{,}488$-Query Total Dependability Audit ($12{,}480$ Phased/Restart \texttt{P1--P8} $+$ $25{,}008$ Markov Chaos \texttt{P9}: $24{,}241$ Legit $+$ $767$ Tamper) with Unit-Aligned Exact Clopper--Pearson / Campaign-Cluster Bootstrap 95\% Confidence Intervals}
 \label{tab:v9_transport_and_soak}
-\scriptsize
+\footnotesize
 \setlength{\tabcolsep}{1.8pt}
-\renewcommand{\arraystretch}{0.92}
-\resizebox{0.975\textwidth}{!}{%
+\renewcommand{\arraystretch}{1.08}
+\capqfitbox{%
 \begin{tabular}{@{}llccccccc@{}}
 \toprule
 \multicolumn{9}{@{}l}{\textbf{(a) Controlled Five-Stack C Benchmark (\texttt{Tests A--E}, Identical C17 Binary \& \texttt{AES-256-GCM}; Cold Handshake Clearly Separated from Pooled Warm \texttt{1-CT} Latency)}} \\
@@ -571,16 +601,19 @@ P8: Live PostgreSQL~18 Restart & \texttt{systemctl restart postgresql} Under Loa
 \end{tabular}%
 }
 \vspace{2pt}\noindent{\footnotesize\textit{CI Methodology Note (P10 Near-Margin Minimax Strikes):} For $1{,}420/1{,}426$ ($99.58\%$) detection ($6/1{,}426 = 0.421\%$ escape), $[99.30, 99.86]\%$ (escape $[0.14, 0.70]\%$) is the campaign-cluster percentile bootstrap sensitivity 95\% CI (paired with conservative $\mathrm{DEFF}\ge 1$ exact Clopper--Pearson $[99.09, 99.85]\%$) ($R=16$ unseen-seed campaigns as cluster units, $B=$ 10,000 resamples); the pooled strike-level exact Clopper--Pearson binomial reference 95\% CI ($N=1{,}426$ strikes) is $[99.09, 99.85]\%$ (escape $[0.15, 0.91]\%$).}\par
+\end{mdpiwidetable}
 \end{table}
 
 % === END INLINED: tables/tab_v9_transport_and_soak.tex ===
 
 
 \begin{figure}[!htbp]
+\begin{mdpiwidefig}
 \centering
-\includegraphics[width=0.98\textwidth]{figures/fig_v10_5stack_and_100k_leakage.pdf}
+\includegraphics[width=0.98\linewidth]{figures/fig_v10_5stack_and_100k_leakage.pdf}
 \caption{Empirical V10 transport, fairness, and long-horizon privacy--performance results: (a)~controlled five-stack C benchmark on $36$~ms WAN ($2\%$ burst loss); (b)~\texttt{50~Mbps} \texttt{tc tbf} co-bottleneck goodput and Jain's fairness index vs.\ \texttt{TCP Cubic}; (c)~long-horizon leakage $\hat{I}_{\mathrm{corr}}$ from $1{,}000$ to $100{,}000$ queries; and (d)~privacy--latency Pareto frontier vs.\ constant-rate dummy traffic and 96-bucket FHE-PIR.}
 \label{fig:v10_5stack_leakage}
+\end{mdpiwidefig}
 \end{figure}
 
 \section{Multi-Region Cloud-Edge WAN and Unified Egress-Cost Evaluation}\label{sec:wan}

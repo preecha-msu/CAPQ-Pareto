@@ -24,8 +24,9 @@
       "max_ovf_pt": 0.0
     }
   },
-  "main_tex_sha256": "747f19b684e09701a8bd78e0f7d1c2dd434f6129f4118bf64bb0095be2e3de32",
-  "supplement_tex_sha256": "0f64b694309efed92db7d7537d77d287e26b44d4ed34c57c305b45680ee0c1de",
-  "main_pdf_sha256": "b3b72f8cefbb908ad3b0a6b696a81424e33966d7bba9e30e2e5468ae6078a152",
-  "supplement_pdf_sha256": "fa55e665521f0fa89fff8f31f874a29ef63f19bcb953089b7f2fcd18043062ce"
+  "main_tex_sha256": "4ddd96baa8fea5fb27e12303eb7b922c89330c9f4d4c6387e0afe9a775291ea7",
+  "supplement_tex_sha256": "f8bebb7561413d1b7b0b644a363847cc98fb7dbadabdcd40d9c9f777375418a5",
+  "main_pdf_sha256": "c585f104eb24f22bf391fe372a3261923df86598391ec65a3652d8e52f5fd5b2",
+  "supplement_pdf_sha256": "ed4a6799ef599241adc4cc9e709b8e0a1c57a13baf6fb32892da1bf6cb2a64c9",
+  "typography_overhaul": "Symmetric 17.4cm mdpiwidetable/mdpiwidefig, shrink-only capqfitbox, zero \\tiny, native 10pt unresized equations, extracted full-width footnotes"
 }

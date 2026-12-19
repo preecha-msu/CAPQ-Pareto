@@ -1,8 +1,9 @@
 \begin{table}[!htbp]
+\begin{mdpiwidetable}
 \centering
 \caption{Online Transport Control Across Three 10-Seed Campaigns ($T=320$ Queries/Seed): Adding the Standard RFC~9308 Timeout-Triggered TCP Fallback Rule and Uncapped Latency Percentiles}
 \label{tab:bandit}
-\resizebox{0.975\textwidth}{!}{%
+\capqfitbox{%
 \begin{tabular}{@{}llrrrrrrrrr@{}}
 \toprule
 \textbf{Campaign} & \textbf{Controller / Baseline Policy} & \textbf{Capped Regret [95\% CI]} & \textbf{Mean (ms)} & \textbf{P50 (ms)} & \textbf{P95 (ms)} & \textbf{P99 (ms)} & \textbf{Lat+Priv SLA} & \textbf{Strict $A_t\ge 0.92$ SLA} & \textbf{$p$ vs.\ CAPQ} & \textbf{$p$ vs.\ Rule} \\
@@ -28,7 +29,10 @@ C3: RFC~9308 Policing & Stationary 5D LinUCB + Gate ($\gamma=1.00$) & 30.09 [18.
 C3: RFC~9308 Policing & Sliding-Window 5D LinUCB + Gate ($W=32$) & 34.25 [18.8, 49.7] & 155.44 & 39.3 & 485.3 & 3556.0 & 93.03\% & 72.78\% & 0.1934 & 0.0840 \\
 C3: RFC~9308 Policing & CAPQ 5D D-LinUCB + Gate ($\gamma=0.88$) & 37.21 [22.8, 51.6] & 159.29 & 39.3 & 551.1 & 3556.0 & 92.69\% & 72.78\% & 1.0000 & 0.0840 \\
 \bottomrule
-\multicolumn{11}{@{}p{0.99\textwidth}@{}}{\scriptsize In C3, adding a stateless RFC~9308 timeout rule ($H=16,32,64$) recovers Lat+Priv SLA from $57.81\%$ to $91.91\%\text{--}92.72\%$ ($p=0.0840$ vs.\ CAPQ D-LinUCB), while Stationary LinUCB achieves the lowest regret ($30.09$, $94.47\%$ SLA) because 5D context directly observes policed RTT spikes ($2{,}024.7$~ms). Strict $A_t \ge 0.92$ SLA is capped near $75\%$ because confidential queries use $M=224$ ($\text{Recall@10}=0.7852 < 0.92$).} \\
 \end{tabular}%
 }
+\vspace{3pt}
+\par\noindent{\footnotesize In C3, adding a stateless RFC~9308 timeout rule ($H=16,32,64$) recovers Lat+Priv SLA from $57.81\%$ to $91.91\%\text{--}92.72\%$ ($p=0.0840$ vs.\ CAPQ D-LinUCB), while Stationary LinUCB achieves the lowest regret ($30.09$, $94.47\%$ SLA) because 5D context directly observes policed RTT spikes ($2{,}024.7$~ms). Strict $A_t \ge 0.92$ SLA is capped near $75\%$ because confidential queries use $M=224$ ($\text{Recall@10}=0.7852 < 0.92$).\par}
+
+\end{mdpiwidetable}
 \end{table}

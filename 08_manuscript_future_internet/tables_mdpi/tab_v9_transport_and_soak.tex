@@ -1,11 +1,12 @@
 \begin{table}[!htbp]
+\begin{mdpiwidetable}
 \centering
 \caption{Controlled Five-Stack C Transport Benchmark (\texttt{OpenSSL~3.5.5}, \texttt{132,103~B} \texttt{1-CT}, \texttt{AES-256-GCM}), Anti-Amplification DoS \& \texttt{TCP Cubic} Co-Bottleneck Fairness, and $37{,}488$-Query Total Dependability Audit ($12{,}480$ Phased/Restart \texttt{P1--P8} $+$ $25{,}008$ Markov Chaos \texttt{P9}: $24{,}241$ Legit $+$ $767$ Tamper) with Unit-Aligned Exact Clopper--Pearson / Campaign-Cluster Bootstrap 95\% Confidence Intervals}
 \label{tab:v9_transport_and_soak}
-\scriptsize
+\footnotesize
 \setlength{\tabcolsep}{1.8pt}
-\renewcommand{\arraystretch}{0.92}
-\resizebox{0.975\textwidth}{!}{%
+\renewcommand{\arraystretch}{1.08}
+\capqfitbox{%
 \begin{tabular}{@{}llccccccc@{}}
 \toprule
 \multicolumn{9}{@{}l}{\textbf{(a) Controlled Five-Stack C Benchmark (\texttt{Tests A--E}, Identical C17 Binary \& \texttt{AES-256-GCM}; Cold Handshake Clearly Separated from Pooled Warm \texttt{1-CT} Latency)}} \\
@@ -62,4 +63,5 @@ P8: Live PostgreSQL~18 Restart & \texttt{systemctl restart postgresql} Under Loa
 \end{tabular}%
 }
 \vspace{2pt}\noindent{\footnotesize\textit{CI Methodology Note (P10 Near-Margin Minimax Strikes):} For $1{,}420/1{,}426$ ($99.58\%$) detection ($6/1{,}426 = 0.421\%$ escape), $[99.30, 99.86]\%$ (escape $[0.14, 0.70]\%$) is the campaign-cluster percentile bootstrap sensitivity 95\% CI (paired with conservative $\mathrm{DEFF}\ge 1$ exact Clopper--Pearson $[99.09, 99.85]\%$) ($R=16$ unseen-seed campaigns as cluster units, $B=$ 10,000 resamples); the pooled strike-level exact Clopper--Pearson binomial reference 95\% CI ($N=1{,}426$ strikes) is $[99.09, 99.85]\%$ (escape $[0.15, 0.91]\%$).}\par
+\end{mdpiwidetable}
 \end{table}

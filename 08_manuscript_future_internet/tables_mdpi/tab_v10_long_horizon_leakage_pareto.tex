@@ -1,11 +1,12 @@
 \begin{table}[!htbp]
+\begin{mdpiwidetable}
 \centering
 \caption{Long-Horizon Multi-Query Access-Pattern Leakage ($Q \in \{1{,}000,\, 10{,}000,\, 100{,}000\}$ Queries across $E=20$ Rotated Epochs with Non-Stationary Zipf Drift) and Privacy--Performance Pareto Comparison vs.\ Constant-Rate Dummy Traffic and Full-Scan Computational FHE-PIR on Real \texttt{SIFT1M} ($128$-D) and \texttt{BGE-M3} ($1024$-D) Embeddings}
 \label{tab:v10_long_horizon_leakage}
-\scriptsize
+\footnotesize
 \setlength{\tabcolsep}{3.6pt}
-\renewcommand{\arraystretch}{0.97}
-\resizebox{0.99\textwidth}{!}{%
+\renewcommand{\arraystretch}{1.08}
+\capqfitbox{%
 \begin{tabular}{@{}llllccccccc@{}}
 \toprule
 \textbf{Corpus} & \textbf{Mitigation Policy} & \textbf{Epoch Regime} & \textbf{Horizon $Q$} & \textbf{Slots/q} & \textbf{$\hat{I}_{\mathrm{corr}}(C;B)$} & \textbf{Entropy Red.} & \textbf{Top-10 Hot.} & \textbf{Hungarian Re-ID} & \textbf{FHE Latency} & \textbf{Wire / Real q} \\
@@ -36,4 +37,5 @@
 \bottomrule
 \end{tabular}%
 }
+\end{mdpiwidetable}
 \end{table}

@@ -1,13 +1,14 @@
 \begin{table}[!htbp]
+\begin{mdpiwidetable}
 \centering
 \caption{Operational Resource, Intel RAPL Gross/Net Energy ($\pm U_{95}$ GUM Uncertainty), Memory, and Network Egress Audit Across $1$, $10^3$, $10^6$, and $10^9$ Queries (Verified Directly From \texttt{v5\_\allowbreak{}steady\_\allowbreak{}rapl\_\allowbreak{}omp\_\allowbreak{}energy\_\allowbreak{}gum\_\allowbreak{}u95.csv}; $1\text{~kWh}=3.6\times 10^6\text{~J}=3.6\times 10^9\text{~mJ}$)}
 \label{tab:v10_deployment_cost_energy}
-\scriptsize
+\footnotesize
 \setlength{\tabcolsep}{3.1pt}
 
-\renewcommand{\arraystretch}{0.84}
-\resizebox{0.975\textwidth}{!}{%
-\scriptsize
+\renewcommand{\arraystretch}{1.08}
+\capqfitbox{%
+\footnotesize
 \begin{tabular}{@{}llllll@{}}
 \toprule
 \textbf{Subsystem / Operating Mode} & \textbf{CPU / Latency ($P_{\mathrm{act}}$)} & \textbf{Memory / State} & \textbf{RAPL Energy / Query} & \textbf{Energy at $10^3$ \& $10^6$ Queries} & \textbf{Energy at $10^9$ Queries \& Egress/$10^6$q} \\
@@ -18,7 +19,10 @@ Multi-CT CKKS ($N=4096$, 14 CTs, $M=224$) & $15.99$~ms FHE+dec & $128.81$~KiB re
 \textbf{Heavy Enclave \texttt{1-CT} ($M=512+$, \texttt{OMP=8})} & $68.00$~ms ($P_{\mathrm{idle}}=6.89\!\to\!10.42$~W, $P_{\mathrm{act}}=41.29$~W) & $16$~KiB Dual-Bloom & Gross $2.829\pm0.124$~J (Net $2.336\pm0.215$~J) & $10^3$q: $2.83$~kJ ($0.786$~Wh); $10^6$q: \textbf{$0.7859\pm0.0345$~kWh} (Net $0.6488\pm0.0597$~kWh) & $10^9$q: $785.90\pm34.54$~kWh (Net $648.76\pm59.74$~kWh); \textbf{$123.03$~GiB/$10^6$q} \\
 \textbf{\texttt{CAPQ-UDP} Framing Plane (per \texttt{1-CT} q)} & $0.097$--$0.149$~ms CPU & Fixed 64-slot ring & $<0.005$~J transport CPU & $10^6$q: $<0.0014$~kWh ($<5$~Wh) & $0$~B reflected DoS; $-744.18$~GiB/$10^6$q saved \\
 \bottomrule
-\multicolumn{6}{@{}p{0.98\textwidth}}{\tiny \textbf{Unit Conversion \& Cost Verification:} For \texttt{1-CT OMP=4}, $e_{\mathrm{gross}}=1{,}486.91\pm 153.43$~mJ/q $=1.48691$~J/q, yielding $1.487\times 10^6\text{~J} / (3.6\times 10^6\text{~J/kWh}) = 0.4130\pm 0.0426$~kWh ($413.03\pm 42.62$~Wh) per $10^6$ queries and $413.03\pm 42.62$~kWh per $10^9$ queries (\texttt{OMP=8}: $0.3353\pm 0.0529$~kWh per $10^6$ queries, $335.33\pm 52.88$~kWh per $10^9$ queries). True \texttt{1-CT} (\texttt{132,103~B} vs.\ $931{,}154$~B Multi-CT) saves $799{,}051$~B/q $=744.18$~GiB downlink egress per $10^6$ queries ($\approx\$59.5$--$\$67.0$/$10^6$q at $\$0.08$--$\$0.09$/GiB WAN egress). \textbf{RAPL Domain Limitation:} Measurements reflect the Intel \texttt{RAPL\_\allowbreak{}PACKAGE0\_\allowbreak{}PKG} silicon power plane (cores, caches, uncore); off-package DRAM DIMMs, NICs, NVMe, PSU losses, and data-center cooling PUE are excluded and must not be extrapolated as whole-facility energy without wall-plug metering.}
 \end{tabular}%
 }
+\vspace{3pt}
+\par\noindent{\footnotesize \textbf{Unit Conversion \& Cost Verification:} For \texttt{1-CT OMP=4}, $e_{\mathrm{gross}}=1{,}486.91\pm 153.43$~mJ/q $=1.48691$~J/q, yielding $1.487\times 10^6\text{~J} / (3.6\times 10^6\text{~J/kWh}) = 0.4130\pm 0.0426$~kWh ($413.03\pm 42.62$~Wh) per $10^6$ queries and $413.03\pm 42.62$~kWh per $10^9$ queries (\texttt{OMP=8}: $0.3353\pm 0.0529$~kWh per $10^6$ queries, $335.33\pm 52.88$~kWh per $10^9$ queries). True \texttt{1-CT} (\texttt{132,103~B} vs.\ $931{,}154$~B Multi-CT) saves $799{,}051$~B/q $=744.18$~GiB downlink egress per $10^6$ queries ($\approx\$59.5$--$\$67.0$/$10^6$q at $\$0.08$--$\$0.09$/GiB WAN egress). \textbf{RAPL Domain Limitation:} Measurements reflect the Intel \texttt{RAPL\_\allowbreak{}PACKAGE0\_\allowbreak{}PKG} silicon power plane (cores, caches, uncore); off-package DRAM DIMMs, NICs, NVMe, PSU losses, and data-center cooling PUE are excluded and must not be extrapolated as whole-facility energy without wall-plug metering.\par}
+
+\end{mdpiwidetable}
 \end{table}

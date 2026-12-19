@@ -1,13 +1,14 @@
 \begin{table}[!htbp]
+\begin{mdpiwidetable}
 \centering
 \caption{Formal Security Audit of \texttt{CAPQ-DualScalar} (\texttt{B4}): (A) Strict 3-Way Disjoint OpenFHE Ciphertext Data-Split Certifying $\zeta_{\mathrm{noise}}$ Without Double-Dipping, (B) Guarantee--Assumption--Failure Matrix Separating Lemma~1, Theorem~1, and Proposition~2, and (C) $2\times 2$ Verification-vs.-Ranking Confusion Matrix ($N=20{,}000$ Real-Slot Trials/Row)}
 \label{tab:v10_theorem1_guarantees_and_confusion}
-\scriptsize
+\footnotesize
 \setlength{\tabcolsep}{3.0pt}
 
-\renewcommand{\arraystretch}{0.84}
-\resizebox{0.975\textwidth}{!}{%
-\scriptsize
+\renewcommand{\arraystretch}{1.08}
+\capqfitbox{%
+\footnotesize
 \begin{tabular}{@{}llllcccc@{}}
 \toprule
 \multicolumn{8}{@{}l}{\textbf{Part A: Disjoint OpenFHE RNS-CKKS Ciphertext Split \& Distribution-Shift Audit (Independent Experimental Unit = 1 Encrypted Query Ciphertext)}} \\
@@ -38,7 +39,10 @@ Prop.~2(c) (Non-Uniform) & $(\kappa_\infty L(\delta_1))^2+\zeta_{\mathrm{noise}}
 \texttt{B4} Near-margin shift (diagnostic) & Rank-11 ($0.004$) & \multicolumn{2}{c}{\textbf{0.470\%}} & 0.330\% & 0.800\% & 64.230\% & 34.970\% (99.200\%) \\
 \texttt{B4} Sub-threshold probe (diagnostic) & Rank-301 ($1.2\!\times\!10^{-4}$) & \multicolumn{2}{c}{\textbf{0.000\%}} & 94.900\% & 94.900\% & 0.000\% & 5.100\% (5.100\%) \\
 \bottomrule
-\multicolumn{8}{@{}p{0.98\textwidth}}{\tiny $^{\dagger}$\textbf{Statistical Exchangeability Note:} Raw sample-maximum Wilks bounds assume i.i.d.\ exchangeability; under distribution shift from synthetic Gaussian vectors ($\mathcal{D}_{\mathrm{cal}}$) to real \texttt{SIFT100K} embeddings ($\mathcal{D}_{\mathrm{val}}$), $37/2{,}000$ ciphertexts exceed raw $W_{(1000)}=1.75\times 10^{-5}$, whereas \emph{zero} ($0/2{,}000$, and $0/500$ under OOD norm shift) exceed the pre-locked triangle-inequality envelope $\bar{\eta}_{\mathrm{cal}}=(1+\alpha_{\max})\epsilon_{\sup,\mathrm{cal}}=2.63\times 10^{-5}$, certifying $\zeta_{\mathrm{hold},95\%}\le 0.150\%$ without data reuse.}
 \end{tabular}%
 }
+\vspace{3pt}
+\par\noindent{\footnotesize $^{\dagger}$\textbf{Statistical Exchangeability Note:} Raw sample-maximum Wilks bounds assume i.i.d.\ exchangeability; under distribution shift from synthetic Gaussian vectors ($\mathcal{D}_{\mathrm{cal}}$) to real \texttt{SIFT100K} embeddings ($\mathcal{D}_{\mathrm{val}}$), $37/2{,}000$ ciphertexts exceed raw $W_{(1000)}=1.75\times 10^{-5}$, whereas \emph{zero} ($0/2{,}000$, and $0/500$ under OOD norm shift) exceed the pre-locked triangle-inequality envelope $\bar{\eta}_{\mathrm{cal}}=(1+\alpha_{\max})\epsilon_{\sup,\mathrm{cal}}=2.63\times 10^{-5}$, certifying $\zeta_{\mathrm{hold},95\%}\le 0.150\%$ without data reuse.\par}
+
+\end{mdpiwidetable}
 \end{table}

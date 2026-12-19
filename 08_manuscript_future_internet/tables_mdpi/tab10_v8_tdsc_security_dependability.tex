@@ -3,7 +3,7 @@
 \caption{Empirical Security, Owner-Signed Spot-Checking, Four-Scheme 7-Attack Matrix (\texttt{B0--B3}), and WAN Dependability: (Panel A) Owner-Signed \texttt{ML-DSA-65} Anchor Spot-Check ($k=6$/Cluster $= 293.50$~KiB Signed Manifest, $N=200$/Topology, GoF $\min p=0.0749$) \& \texttt{B0--B3} Comparison Including \texttt{B3: CAPQ-Hybrid} (Anchors $+$ Secret-Scalar Dual-Half $2\times$ Duplication); (Panel B) Policy-Aware LAA ($K_c=96, s=1.15$); (Panel C) Fault-Recovery (\texttt{F1--F3})}
 \label{tab:v8_security_audit}
 \setlength{\tabcolsep}{2.5pt}
-\renewcommand{\arraystretch}{0.98}
+\renewcommand{\arraystretch}{1.08}
 \begin{adjustbox}{max width=\textwidth}
 \begin{mdpiwidetable}
 \begin{adjustbox}{max width=\linewidth}%
@@ -31,7 +31,7 @@
  & \texttt{F2} Silent UDP Blackhole & Fixed $100$~ms vs.\ \textbf{Probe-Scaled RFC~9308} & $10 / 56 / 225$~ms RTT & False-Trip (225ms): $100\%\!\rightarrow\!\mathbf{0\%}$ & Metro MTTR: $103.6\!\rightarrow\!\mathbf{43.1}$~ms & $\tau_{\mathrm{probe}}\!=\!\max(2.2\widehat{\mathrm{RTT}}, 40\text{ms})$ & \textbf{100.0\% Completion} & \textbf{0.0\% Dropped} \\
  & \texttt{F3} 0-RTT Replay Flood & \textbf{$16$-KiB ($2\times 64$-Kb) Dual-Bloom ($k\!=\!5$)} & $10,000$ Replay Pkts & Steady FP: $0.154\%$ (Th.\ $0.1492\%$) & Union Sup: $0.255\%$ ($\le 0.2514\%$) & Core: $\mathbf{8.7}$~\textbf{ns} ($0.181\,\mu$s Frame) & \textbf{100.0\% 1-RTT Safe} & $\mathbf{0 / 10,000}$ (\textbf{0.000\%}) \\
 \bottomrule
-\multicolumn{9}{@{}l@{}}{\scriptsize $^\dagger$Owner-signed \texttt{ML-DSA-65} anchor manifest ($300,549$~B $= 293.50$~KiB, $0.00$-bit server anchor leakage) adds $+30.05$~B/query ($+0.023\%$) at $Q_E\!=\!10,000$ (vs.\ $6.00$~MiB/$+629.15$~B self-owned stream).}
+\multicolumn{9}{@{}l@{}}{\footnotesize $^\dagger$Owner-signed \texttt{ML-DSA-65} anchor manifest ($300,549$~B $= 293.50$~KiB, $0.00$-bit server anchor leakage) adds $+30.05$~B/query ($+0.023\%$) at $Q_E\!=\!10,000$ (vs.\ $6.00$~MiB/$+629.15$~B self-owned stream).}
 \end{tabular}%
 \end{adjustbox}
 \end{mdpiwidetable}
