@@ -2,7 +2,8 @@
 \centering
 \caption{Per-Campaign Breakdown, Leave-One-Campaign-Out (LOCO) Sensitivity, and Small-Cluster Inference Comparison for Unseen-Seed Near-Margin Chaos Campaign \texttt{P10} ($R=16$ Independent Campaigns, Raw Log \texttt{v14\_\allowbreak{}p10\_\allowbreak{}isolated\_\allowbreak{}16campaigns\_\allowbreak{}raw.csv}, SHA-256 \texttt{5a5df7546a89}).}
 \label{tab:s25_p10_loco}
-{\scriptsize\setlength{\tabcolsep}{3.0pt}\renewcommand{\arraystretch}{1.08}
+{\scriptsize\setlength{\tabcolsep}{2.4pt}\renewcommand{\arraystretch}{1.08}
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}lrrrr@{\hspace{8pt}}lrrrr@{}}
 \toprule
 \textbf{Camp.\ (Seed/ID)} & \textbf{Legit OK} & \textbf{Det./Strikes} & \textbf{Esc.} & \textbf{LOCO $\hat{p}_{(-c)}$} & \textbf{Camp.\ (Seed/ID)} & \textbf{Legit OK} & \textbf{Det./Strikes} & \textbf{Esc.} & \textbf{LOCO $\hat{p}_{(-c)}$} \\
@@ -16,7 +17,7 @@ C06 (\texttt{p10\_camp\_06}) & 1,339 & 89/89 & 0 & 99.55\% & C14 (\texttt{p10\_c
 C07 (\texttt{p10\_camp\_07}) & 1,333 & 91/91 & 0 & 99.55\% & C15 (\texttt{p10\_camp\_15}) & 1,345 & 85/85 & 0 & 99.55\% \\
 C08 (\texttt{p10\_camp\_08}) & 1,345 & 88/88 & 0 & 99.55\% & C16 (\texttt{p10\_camp\_16}) & 1,340 & 80/80 & 0 & 99.55\% \\
 \midrule
-\multicolumn{10}{@{}p{0.98\linewidth}@{}}{\textbf{Small-Cluster ($R=16$) Sensitivity \& Dispersion Summary:} Pooled detection is $1{,}420/1{,}426 = \mathbf{99.58\%}$ ($6$ singleton escapes across $6$ distinct campaigns; $10/16 = 62.50\%$ zero-escape campaigns; $0$ multi-escape burst campaigns). Across all $16$ delete-1 subsets, LOCO detection remains tightly bounded within $\mathbf{[99.548\%,\,99.627\%]}$ ($[99.55\%,\,99.63\%]$), confirming zero single-campaign dominance. Because escapes never exceed $1$ per campaign, empirical between-campaign escape variance ($0.2500$) is slightly below homogeneous binomial variance ($0.3734$, $\mathrm{DEFF}=0.669<1$), driving the hierarchical Beta-Binomial dispersion MLE to the boundary $\hat{\rho}_{\mathrm{BB}}\approx 0$ ($\mathrm{LRT}=0.0000$)---which mathematically explains why 10k percentile cluster-bootstrap ($[99.30, 99.86]\%$) and small-cluster Student-$t_{15}$ intervals (Delete-1 Jackknife $\mathrm{SE}=0.139\%$, 95\% CI $\mathbf{[99.28,\,99.88]\%}$; Cochran ratio 95\% CI $\mathbf{[99.28,\,99.88]\%}$) are slightly tighter than pooled Jeffreys Beta($1420.5,6.5$) ($\mathbf{[99.13,\,99.82]\%}$) and exact Clopper--Pearson ($\mathbf{[99.09,\,99.85]\%}$).} \\
+\multicolumn{10}{@{}p{1.06\linewidth}@{}}{\textbf{Small-Cluster ($R=16$) Sensitivity \& Dispersion Summary:} Pooled detection is $1{,}420/1{,}426 = \mathbf{99.58\%}$ ($6$ singleton escapes across $6$ distinct campaigns; $10/16 = 62.50\%$ zero-escape campaigns; $0$ multi-escape burst campaigns). Across all $16$ delete-1 subsets, LOCO detection remains tightly bounded within $\mathbf{[99.548\%,\,99.627\%]}$ ($[99.55\%,\,99.63\%]$), confirming zero single-campaign dominance. Because escapes never exceed $1$ per campaign, empirical between-campaign escape variance ($0.2500$) is slightly below homogeneous binomial variance ($0.3734$, $\mathrm{DEFF}=0.669<1$), driving the hierarchical Beta-Binomial dispersion MLE to the boundary $\hat{\rho}_{\mathrm{BB}}\approx 0$ ($\mathrm{LRT}=0.0000$)---which mathematically explains why 10k percentile cluster-bootstrap ($[99.30, 99.86]\%$) and small-cluster Student-$t_{15}$ intervals (Delete-1 Jackknife $\mathrm{SE}=0.139\%$, 95\% CI $\mathbf{[99.28,\,99.88]\%}$; Cochran ratio 95\% CI $\mathbf{[99.28,\,99.88]\%}$) are slightly tighter than pooled Jeffreys Beta($1420.5,6.5$) ($\mathbf{[99.13,\,99.82]\%}$) and exact Clopper--Pearson ($\mathbf{[99.09,\,99.85]\%}$).} \\
 \bottomrule
-\end{tabular}}
+\end{tabular}}}
 \end{table}
