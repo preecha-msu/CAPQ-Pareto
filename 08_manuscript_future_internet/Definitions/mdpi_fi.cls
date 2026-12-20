@@ -25,6 +25,26 @@
 \setlength{\emergencystretch}{3em}
 \IfFileExists{xurl.sty}{\RequirePackage{xurl}}{\RequirePackage[hyphens]{url}}
 \sloppy
+\IfFileExists{placeins.sty}{\RequirePackage[section]{placeins}}{\providecommand{\FloatBarrier}{}}
+
+% Official MDPI Top-Aligned Float Pages & Harmonized Heading/Figure/Table Spacing
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{14pt}
+\setlength{\@fpbot}{0pt plus 1fil}
+\makeatother
+\renewcommand{\topfraction}{0.90}
+\renewcommand{\bottomfraction}{0.80}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.80}
+\setcounter{topnumber}{4}
+\setcounter{bottomnumber}{3}
+\setcounter{totalnumber}{6}
+\setlength{\textfloatsep}{13pt plus 2pt minus 2pt}
+\setlength{\floatsep}{12pt plus 2pt minus 2pt}
+\setlength{\intextsep}{12pt plus 2pt minus 2pt}
+\captionsetup[table]{font={small},labelfont={bf},labelsep=period,justification=justified,singlelinecheck=false,position=top,aboveskip=0pt,belowskip=5pt}
+\captionsetup[figure]{font={small},labelfont={bf},labelsep=period,justification=justified,singlelinecheck=false,position=bottom,aboveskip=6pt,belowskip=0pt}
 
 \newlength{\extralength}
 \setlength{\extralength}{1.4cm}
@@ -41,8 +61,9 @@
 \titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
 \titleformat{\subsection}{\normalsize\bfseries\itshape}{\thesubsection.}{0.5em}{}
 \titleformat{\subsubsection}{\normalsize\itshape}{\thesubsubsection.}{0.5em}{}
-\titlespacing*{\section}{0pt}{11pt plus 2pt minus 2pt}{4pt}
-\titlespacing*{\subsection}{0pt}{8pt plus 2pt minus 1pt}{3pt}
+\titlespacing*{\section}{0pt}{14pt plus 2pt minus 2pt}{5pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 1pt}{4pt}
+\titlespacing*{\subsubsection}{0pt}{8pt plus 1pt minus 1pt}{3pt}
 
 \newenvironment{mdpiwidetable}{\begin{adjustwidth}{-\extralength}{0cm}}{\end{adjustwidth}}
 \newenvironment{mdpiwidefig}{\begin{adjustwidth}{-\extralength}{0cm}}{\end{adjustwidth}}
