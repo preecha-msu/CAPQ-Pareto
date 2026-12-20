@@ -1,14 +1,22 @@
 Dear Editor-in-Chief and Academic Editors of Future Internet (MDPI),
 
-Please find enclosed Revision V5 (CAPQ-Pareto-FutureInternet-V5) of:
+Please find enclosed our manuscript (Submission Release CAPQ-Pareto-FutureInternet-V5) entitled:
 "CAPQ-Pareto: Cross-Layer Post-Quantum WAN Transport, Verifiable Single-Ciphertext Aggregation, and Leakage-Aware Multi-Probe Routing for Edge--Cloud Retrieval"
+for consideration as an Original Research Article in Future Internet.
 
-Key V5 updates addressing all reviewer comments:
-1. Primary P10 CI harmonized across Abstract, Table 10(c), Conclusion, and Supplement S8: 10,000-resample campaign-cluster ratio bootstrap 95% CI [99.30%, 99.86%] (BCa [99.30%, 99.79%], LOCO [99.548%, 99.627%], logit-t15 jackknife [99.13%, 99.80%]); exact Clopper-Pearson [99.09%, 99.85%] is explicitly scoped as a pooled strike-level i.i.d. reference.
-2. P9 Markov-chaos Abstract clarified: 25,008 total non-i.i.d. events = 24,241/24,241 completed legitimate queries and 767/767 detected tamper events.
-3. Zero-trust machine-verifiable audit reports packaged alongside raw CSVs (frozen commit b21ec9cb5b, 125 CSVs): P10_STATISTICAL_AUDIT_REPORT_V5.md, B4_REPRODUCTION_AUDIT_REPORT_V5.md, and CRYPTO_PROOF_AUDIT_REPORT_V5.md (truthfully attributed as author-packaged reproducible audits).
-4. Figures 3 & 5 captions clarify the frozen V10 measurement baseline packaged in V5; duplicate reference removed; Tables 6C/8c and S25 reconciled.
-5. Deliverables: Main PDF (28 pages), Supplement PDF (27 pages), Source ZIP, and SHA-256 manifests.
+1. Central Cross-Layer Architecture & Core Scientific Contributions:
+   - Central Contribution — Verifiable Single-Ciphertext Retrieval (CAPQ-DualScalar / B4): Compresses packed RNS-CKKS responses 7.05x from 931,154 B to a single 132,103-byte (129.01 KiB) ciphertext (analytical downlink crossover B* = 426.16 Mbps, Eq. 3) and enforces two-degree-of-freedom ephemeral scalar verification coupled with ML-DSA-65 owner-signed FP32 cluster anchors (k = 6, 293.50 KiB) without noise-independence assumptions. Across locked real OpenFHE traces (frozen commit b21ec9cb5b), B4 achieves 0/2,000 (0.00%) benign false rejections, 2,000/2,000 (100.00%) primary-slice Rank-11 hijack detection, 0.055%-0.115% coupled-noise FAR for rho in [0, 0.90] (44.3x below 1-DOF B3), 99.90% detection (999/1,000) in OS-isolated blinded zero-reuse red-teaming, and 99.58% detection (1,420/1,426 strikes; 6 singleton escapes across 6 campaigns; 10/16 zero-escape campaigns) in unseen-seed near-margin P10 chaos testing, with primary 10,000-resample campaign-cluster ratio bootstrap 95% CI [99.30%, 99.86%] (BCa [99.30%, 99.79%], all-16 LOCO [99.548%, 99.627%], delete-1 logit-t15 jackknife [99.13%, 99.80%], linear-t15 [99.28%, 99.88%]; pooled strike-level i.i.d. Clopper-Pearson reference [99.09%, 99.85%]).
+   - Supporting Post-Quantum WAN Transport Plane (CAPQ-UDP): A controlled native-C17 user-space datagram framing plane (dual-epoch hybrid X25519+ML-KEM-768 session pooling, 16-KiB dual-Bloom 0-RTT replay filter, AIMD micro-pacing with Jain's fairness J = 0.9050-0.9608 alongside TCP Cubic, and RTT-scaled RFC 9308 TCP failover) achieving 37.49 ms warm 1-CT P99 latency on 36 ms / 2%-burst-loss WAN links (2.92x lower than native-C hybrid-PQC RFC 9000 QUIC at 109.31 ms and 1.97x lower than PQC-TLS 1.3 TCP at 73.81 ms), 0.0000x pre-authentication amplification across 60,000 spoofed packets, 100.00% completion across 12,480 phased soak/restart queries, 24,241/24,241 completed legitimate queries and 767/767 detected tamper events across 25,008 non-i.i.d. Markov-chaos events (P9), and 100.00% legitimate availability (21,417/21,417 queries) across all 16/16 P10 campaigns (exact campaign 95% CI [79.41%, 100.00%]).
+   - Supporting Leakage-Aware Multi-Probe Routing (M3/M4): Under an explicitly scoped passive bucket-ID observer model (leakage attenuation rather than full PIR/ORAM obliviousness), deterministic water-filling dummy probes reduce single-epoch hotspot identification from 58.0% to 8.8% (SIFT1M) and 31.2% to 8.0% (BGE-M3), decaying to 0.081-0.143 bits of bias-corrected mutual information across 100,000 rotated-epoch queries while characterizing the 25K-vector single-node CPU sub-250 ms SLA boundary.
+
+2. Complete V5 Submission Package & Zero-Trust Reproducibility Suite:
+   - Main Manuscript PDF (28 pages, 10 sections, 5 vector figures, 10 tables, 6 numbered equations; 0 overfull/float/bookmark warnings).
+   - Supplementary Material PDF (27 pages, Sections S1-S8, Figures S1-S13, Tables S1-S25).
+   - LaTeX Source Archive ZIP & Frozen Raw-Artifact Provenance Suite anchored to commit b21ec9cb5b (125 raw experimental CSVs, one-command verifier `run_v5_full_verification_suite.py`, `P10_STATISTICAL_AUDIT_REPORT_V5.md`, `B4_REPRODUCTION_AUDIT_REPORT_V5.md`, and `CRYPTO_PROOF_AUDIT_REPORT_V5.md`, truthfully disclosed as author-packaged machine-verifiable audits for 60-second external reviewer reproduction at https://github.com/preecha-msu/CAPQ-Pareto/releases/tag/CAPQ-Pareto-FutureInternet-V5).
+
+This manuscript is original, unpublished, and not under consideration elsewhere. The author approves the submission and declares no conflicts of interest.
 
 Sincerely,
 Preecha Noiumkar
+Department of Information Technology, Faculty of Informatics, Mahasarakham University, Thailand
+Email: preecha.n@msu.ac.th | ORCID: https://orcid.org/0009-0000-5964-4896

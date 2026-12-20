@@ -15,7 +15,7 @@
 \fiAuthor{Preecha Noiumkar\textsuperscript{1,*}}
 \fiAffil{\textsuperscript{1}Department of Information Technology, Faculty of Informatics, Mahasarakham University, Maha Sarakham 44150, Thailand}
 \fiCorresp{\textsuperscript{*}Correspondence: \href{mailto:preecha.n@msu.ac.th}{preecha.n@msu.ac.th}}
-\fiAbstract{Supporting proofs, bandwidth crossover tables, fault-injection audits, energy metrology, and SHA-256 provenance records packaged as release \texttt{CAPQ-\allowbreak{}Pareto-\allowbreak{}FutureInternet-\allowbreak{}V4} from frozen measurement commit \texttt{b21ec9cb5b}.}
+\fiAbstract{Supporting proofs, bandwidth crossover tables, fault-injection audits, energy metrology, and SHA-256 provenance records packaged as release \texttt{CAPQ-\allowbreak{}Pareto-\allowbreak{}FutureInternet-\allowbreak{}V5} from frozen measurement commit \texttt{b21ec9cb5b}.}
 \fiKeywords{supplementary material; SHA-256 provenance; RNS-CKKS; RFC 9308; edge--cloud WAN}
 
 \Urlmuskip=0mu plus 2mu\relax
@@ -1222,17 +1222,17 @@ Table~\ref{tab:v9_sha256_all} embeds the complete 64-character hexadecimal SHA-2
 
 
 \section{V-FI Pre-Submission Statistical Reanalysis and Clean-Room Reproduction Report}
-\noindent Release \texttt{CAPQ-\allowbreak{}Pareto-\allowbreak{}FutureInternet-\allowbreak{}V4} (documented in \texttt{VERSION\_\allowbreak{}MANIFEST.md}) executes an automated raw-log statistical reanalysis, a six-point author-conducted formal proof-to-code verification of Theorem~1 and Eq.~(6), and deterministic table-by-table clean-room recomputation over frozen commit \texttt{b21ec9cb5b} with zero post-freeze edits to any raw CSV/JSON measurement.\par\vspace{4pt}
+\noindent Release \texttt{CAPQ-\allowbreak{}Pareto-\allowbreak{}FutureInternet-\allowbreak{}V5} (documented in \texttt{VERSION\_\allowbreak{}MANIFEST.md}) executes an automated raw-log statistical reanalysis, a six-point author-conducted formal proof-to-code verification of Theorem~1 and Eq.~(6), and deterministic table-by-table clean-room recomputation over frozen commit \texttt{b21ec9cb5b} with zero post-freeze edits to any raw CSV/JSON measurement.\par\vspace{4pt}
 \noindent\textbf{1. Unit-Aligned Statistical Reanalysis \& P10 Confidence-Interval Reconciliation:} Across $R=16$ independent unseen-seed chaos campaigns (campaign-level 100\% availability exact 95\% CI $[79.41, 100.00]\%$), near-margin minimax strikes yielded $1{,}420/1{,}426$ detections ($99.58\%$) and $6/1{,}426$ escapes ($0.421\%$). Accounting for intra-campaign dependence and unequal cluster sizes ($m_c\in[80,100]$, $\mathrm{CV}=0.0581$, effective clusters $R_{\mathrm{eff}}=15.95/16$), our \textbf{primary inference} uses the 10,000-resample campaign-cluster ratio bootstrap ($R=16$ whole campaigns resampled with replacement), yielding detection 95\% CI $[99.30, 99.86]\%$ (escape $[0.14, 0.70]\%$, matching Abstract, Main Table~10(c), and Conclusion), supported by small-cluster sensitivity bounds (BCa $[99.30, 99.79]\%$, all-16 LOCO $[99.548, 99.627]\%$, range-preserving delete-1 logit-$t_{15}$ jackknife $[99.13, 99.80]\%$, linear-$t_{15}$ $[99.28, 99.88]\%$). Exact Clopper--Pearson $[99.09, 99.85]\%$ (escape $[0.15, 0.91]\%$) is reported strictly as a pooled i.i.d. strike-level reference ($N=1{,}426$), never as a cluster-adjusted interval. Raw-log verification of Table~S13 Part~A confirmed $7/500$ ciphertexts ($1.40\%$, exact 95\% CI $[0.56, 2.86]\%$, SHA-256 \texttt{dfc045399c30}).\par
 
 % [BEGIN-V4-S8-LOCO]
-\smallskip\noindent \textbf{Unified Version \& Artifact Lineage (\texttt{CAPQ-\allowbreak{}Pareto-\allowbreak{}FutureInternet-\allowbreak{}V4}) and Author-Conducted Verification Disclosure:} Both Main Manuscript (Revision~\texttt{V5}) and Supplementary Material (Revision~\texttt{V5}) share unified release identifier \texttt{CAPQ-\allowbreak{}Pareto-\allowbreak{}FutureInternet-\allowbreak{}V4} on the \texttt{future-internet} branch, preserving 100\% bit-identical raw measurement logs from frozen baseline commit \texttt{b21ec9cb5b} (historical archive tag \texttt{tdsc-\allowbreak{}submission-\allowbreak{}v10}). All statistical reanalyses, formal proof-to-code checks, and container recomputations reported in Tables~S22--S25 represent \emph{author-conducted verification} packaged with standalone raw-log scripts and 64-hex SHA-256 manifests to enable zero-trust external third-party audit. Table~\ref{tab:s22_p10_loco} reports the complete 16-campaign \texttt{P10} audit, LOCO sensitivity, and the strict theoretical separation between empirical finite-sample underdispersion ($\widehat{\mathrm{DEFF}}_{\mathrm{Cochran}}=0.661$, Pearson $\hat{\phi}=0.659$) and the boundary Beta-Binomial overdispersion test ($\hat{\rho}_{\mathrm{BB}}=0 \implies \mathrm{DEFF}_{\mathrm{BB}}=1.000$).
+\smallskip\noindent \textbf{Unified Version \& Artifact Lineage (\texttt{CAPQ-\allowbreak{}Pareto-\allowbreak{}FutureInternet-\allowbreak{}V5}) and Author-Conducted Verification Disclosure:} Both Main Manuscript (Revision~\texttt{V5}) and Supplementary Material (Revision~\texttt{V5}) share unified release identifier \texttt{CAPQ-\allowbreak{}Pareto-\allowbreak{}FutureInternet-\allowbreak{}V5} on the \texttt{future-internet} branch, preserving 100\% bit-identical raw measurement logs from frozen baseline commit \texttt{b21ec9cb5b} (historical archive tag \texttt{tdsc-\allowbreak{}submission-\allowbreak{}v10}). All statistical reanalyses, formal proof-to-code checks, and container recomputations reported in Tables~S22--S25 represent \emph{author-conducted verification} packaged with standalone raw-log scripts and 64-hex SHA-256 manifests to enable zero-trust external third-party audit. Table~\ref{tab:s22_p10_loco} reports the complete 16-campaign \texttt{P10} audit, LOCO sensitivity, and the strict theoretical separation between empirical finite-sample underdispersion ($\widehat{\mathrm{DEFF}}_{\mathrm{Cochran}}=0.661$, Pearson $\hat{\phi}=0.659$) and the boundary Beta-Binomial overdispersion test ($\hat{\rho}_{\mathrm{BB}}=0 \implies \mathrm{DEFF}_{\mathrm{BB}}=1.000$).
 
 \input{tables_mdpi/tab_s22_p10_campaign_loco_sensitivity.tex}
 % [END-V4-S8-LOCO]
 
 \begin{table}[!htbp]\centering\footnotesize
-\caption{Unit-Aligned Raw-Log Statistical Reanalysis of Blinded Red-Team Suite (\texttt{CAPQ-\allowbreak{}Pareto-\allowbreak{}FutureInternet-\allowbreak{}V4}).}
+\caption{Unit-Aligned Raw-Log Statistical Reanalysis of Blinded Red-Team Suite (\texttt{CAPQ-\allowbreak{}Pareto-\allowbreak{}FutureInternet-\allowbreak{}V5}).}\label{tab:s23_redteam_reanalysis}
 \begin{mdpiwidetable}\capqfitbox{%
 {\setlength{\tabcolsep}{2.8pt}\begin{tabular}{@{}lL{3.34cm}L{4.52cm}L{4.32cm}L{3.24cm}@{}}\toprule
 Strategy & Independent Unit & Recomputed FAR (Exact 95\% CI) & Recomputed ASR (Exact 95\% CI) & Raw CSV SHA-256 \\\midrule
@@ -1245,7 +1245,7 @@ RT4 & Ciphertext ($Q=1000$) & $952/1000$ ($95.20\%$, $[93.69,\allowbreak 96.44]\
 }\end{mdpiwidetable}\end{table}
 \noindent\textbf{2. Six-Point Author-Conducted Formal Proof-to-Code Verification (Theorem~1 \& Eq.~(6)):} Table below traces every reduction substep and observable transcript assumption directly to verified C17/C++20/Python modules (retaining truthful \textit{author-conducted} attribution; a standalone protocol for optional institutional third-party sign-off is provided in the release bundle).\par
 \begin{table}[!htbp]\centering\footnotesize
-\caption{Six-Point Formal Proof and Implementation-Assumption Verification Matrix for Theorem~1 and Eq.~(6).}
+\caption{Six-Point Formal Proof and Implementation-Assumption Verification Matrix for Theorem~1 and Eq.~(6).}\label{tab:s24_proof_verification}
 \begin{mdpiwidetable}\capqfitbox{%
 \begin{tabular}{@{}L{3.20cm}L{7.20cm}L{6.20cm}@{}}\toprule
 Proof Component & Mathematical Condition Verified & Implementation \& Boundary Evidence \\\midrule
@@ -1260,7 +1260,7 @@ Proof Component & Mathematical Condition Verified & Implementation \& Boundary E
 \noindent\textbf{3. Automated Clean-Room Table Recomputation \& Reproducibility Protocol:} All primary tables were deterministically recomputed from frozen CSV logs:\\[2pt]
 {\footnotesize\noindent(1)~\texttt{git clone -\allowbreak{}b future-\allowbreak{}internet} \url{https://github.com/preecha-msu/CAPQ-Pareto.git}; (2)~\texttt{sha256sum -c 09\_\allowbreak{}submission\_\allowbreak{}bundle\_\allowbreak{}future\_\allowbreak{}internet/\allowbreak{}SHA256SUMS\_\allowbreak{}FUTURE\_\allowbreak{}INTERNET.txt}; (3)~build C17/C++20 \texttt{OpenFHE~v1.\allowbreak{}2.\allowbreak{}3} harnesses in the OCI container; (4)~run \texttt{vfi\_\allowbreak{}r2\_\allowbreak{}s1\_\allowbreak{}forensic.py} confirming 0 digest diffs against \texttt{b21ec9cb5b}.}\par
 \begin{table}[!htbp]\centering\footnotesize
-\caption{Automated Clean-Room Table Recomputation and Frozen Artifact Digest Summary.}
+\caption{Automated Clean-Room Table Recomputation and Frozen Artifact Digest Summary.}\label{tab:s25_cleanroom_recomp}
 \begin{mdpiwidetable}\capqfitbox{%
 {\setlength{\tabcolsep}{2.8pt}\begin{tabular}{@{}L{4.16cm}L{5.09cm}L{3.84cm}L{3.63cm}@{}}\toprule
 Manuscript / Supp.\ Table & Recomputed Key Metric \& Unit & Raw Artifact SHA-256 & Verification Status \\\midrule
