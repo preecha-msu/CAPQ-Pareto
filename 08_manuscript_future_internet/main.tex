@@ -1,5 +1,5 @@
 % [Future Internet MDPI Single-Column Manuscript] Auto-built from verified V10 artifacts (Zero Estimation).
-\documentclass{Definitions/mdpi_fi}
+\documentclass[futureinternet,article,submit,oneauthor,pdftex]{Definitions/mdpi}
 \usepackage{amsmath,amssymb,amsfonts,amsthm}
 \usepackage{mathtools}
 \usepackage{graphicx}
@@ -13,12 +13,13 @@
 \emergencystretch=1.5em
 \newtheorem{proposition}{Proposition}
 
-\fiTitle{CAPQ-Pareto: Cross-Layer Post-Quantum WAN Transport, Verifiable Single-Ciphertext Aggregation, and Leakage-Aware Multi-Probe Routing for Edge--Cloud Retrieval}
-\fiAuthor{Preecha Noiumkar\textsuperscript{1,*} \,(\href{https://orcid.org/0009-0000-5964-4896}{ORCID: 0009-0000-5964-4896})}
-\fiAffil{\textsuperscript{1}Department of Information Technology, Faculty of Informatics, Mahasarakham University, Maha Sarakham 44150, Thailand}
-\fiCorresp{\textsuperscript{*}Correspondence: \href{mailto:preecha.n@msu.ac.th}{preecha.n@msu.ac.th}}
-\fiAbstract{Delegating hybrid relational and confidential vector similarity search from resource-constrained edge gateways to untrusted cloud servers across wide-area networks (WANs) introduces four coupled networking and security bottlenecks: post-quantum handshake and head-of-line (HoL) stalls under burst packet loss, multi-ciphertext homomorphic downlink bloat, pre-transport inner-product slot tampering, and multi-probe access-pattern leakage-abuse attacks (LAAs). We present \textbf{CAPQ-Pareto}, a cross-layer edge--cloud transport, payload-aggregation, and verifiable confidential retrieval architecture. First, under the evaluated single-request 1-CT edge--cloud implementation and 36~ms/2\%-burst-loss WAN configuration, our native-C \texttt{CAPQ-UDP} datagram plane---combining dual-epoch hybrid \texttt{X25519+ML-\allowbreak{}KEM-\allowbreak{}768} session pooling, 16-KiB dual-Bloom 0-RTT replay filtering (8.7~ns check), AIMD micro-pacing (Jain's fairness $J=0.9050$--$0.9608$ alongside TCP Cubic), and RTT-scaled RFC~9308 TCP failover---cuts OpenSSL~3.5.5 warm 1-CT P99 latency by $2.92\times$ versus native-C hybrid-PQC RFC~9000 QUIC (37.49 vs.\ 109.31~ms) and $1.97\times$ versus PQC-TLS~1.3 TCP (73.81~ms) while sustaining $100.00\%$ legitimate completion across 12,480 phased soak/restart queries, $24{,}241/24{,}241$ legitimate queries and $767/767$ injected tamper events detected across $25{,}008$ non-i.i.d. Markov-chaos events, and $21{,}417/21{,}417$ legitimate query completions, with all $16/16$ campaigns achieving full availability (campaign-level exact 95\% CI: $[79.41\%,\,100.00\%]$). Second, \texttt{RNS-CKKS} single-ciphertext (1-CT) slot aggregation compresses responses $7.05\times$ to $132{,}103$~B (129.01~KiB, analytical downlink crossover $B^*=426.16$~Mbps), paired with \texttt{ML-DSA-65} owner-signed FP32 cluster anchors ($k=6$, 293.50~KiB) and \texttt{CAPQ-\allowbreak{}DualScalar} (\texttt{B4}, $\tau_{\mathrm{hyb}}=1.5\times 10^{-4}$), yielding $0/2{,}000$ ($0.00\%$) false rejections, $100.00\%$ ($2{,}000/2{,}000$) primary-slice Rank-11 hijack detection, $0.055\%$--$0.115\%$ coupled-noise correlation-ablation false acceptance across $\rho\in[0,0.90]$ ($11$--$23/20{,}000$ slot-draws), $0.10\%$ grey-box Rank-11 minimax-sniper escape ($1/1{,}000$ fresh ciphertexts; $99.90\%$ detection) in blinded zero-reuse red-teaming, and $0.421\%$ unseen-seed near-margin chaos escape ($6/1{,}426$ strikes; $99.58\%$ detection across $1{,}420/1{,}426$ strikes, with 10k campaign-cluster ratio bootstrap primary 95\% CI $[99.30, 99.86]\%$ [escape $[0.14, 0.70]\%$] (BCa $[99.30, 99.79]\%$, LOCO $[99.548, 99.627]\%$, delete-1 logit-$t_{15}$ jackknife $[99.13, 99.80]\%$, linear-$t_{15}$ $[99.28, 99.88]\%$; pooled i.i.d. strike-level Clopper--Pearson reference $[99.09, 99.85]\%$, not cluster-adjusted)). Third, under an explicitly defined passive bucket-observer model, deterministic water-filling dummy probes provide coarse-bucket leakage attenuation from $58.0\%$ to $8.8\%$ (\texttt{SIFT1M}) and $31.2\%$ to $8.0\%$ (\texttt{BGE-M3}), decaying to $0.081$--$0.143$~bits across $100{,}000$ rotated-epoch queries while characterizing the 25K-vector single-node CPU sub-250~ms SLA boundary and three-region cloud egress economics.}
-\fiKeywords{edge--cloud networks; post-quantum transport; QUIC and UDP fallback; RFC 9308 failover; approximate homomorphic encryption; verifiable vector retrieval; leakage-abuse mitigation; wide-area network dependability}
+\Title{CAPQ-Pareto: Cross-Layer Post-Quantum WAN Transport, Verifiable Single-Ciphertext Aggregation, and Leakage-Aware Multi-Probe Routing for Edge--Cloud Retrieval}
+\AuthorNames{Preecha Noiumkar}
+\Author{Preecha Noiumkar\textsuperscript{1,*} \,(\href{https://orcid.org/0009-0000-5964-4896}{ORCID: 0009-0000-5964-4896})}
+\address[1]{\textsuperscript{1}Department of Information Technology, Faculty of Informatics, Mahasarakham University, Maha Sarakham 44150, Thailand}
+\corres{\textsuperscript{*}Correspondence: \href{mailto:preecha.n@msu.ac.th}{preecha.n@msu.ac.th}}
+\abstract{Delegating hybrid relational and confidential vector search from edge gateways to untrusted cloud servers across wide-area networks (WANs) incurs post-quantum head-of-line loss stalls, homomorphic downlink bloat, pre-transport slot tampering, and multi-probe leakage-abuse attacks. We present \textbf{CAPQ-Pareto}, unifying post-quantum datagram framing, verifiable single-ciphertext (\texttt{1-CT}) aggregation, and leakage-aware routing. On $36$~ms/$2\%$-burst-loss WANs, native-C \texttt{CAPQ-UDP}---combining dual-epoch \texttt{X25519+ML-\allowbreak{}KEM-\allowbreak{}768} pooling, 0-RTT Bloom replay filtering, AIMD micro-pacing (Jain's $J=0.9050$--$0.9608$ with TCP Cubic), and RFC~9308 TCP failover---cuts warm \texttt{1-CT} P99 latency to $37.49$~ms ($2.92\times$ below hybrid-PQC QUIC at $109.31$~ms; $1.97\times$ below PQC-TLS~1.3 TCP at $73.81$~ms). It completes $100.00\%$ of $12{,}480$ phased soak queries, all $24{,}241$ legitimate queries while detecting all $767$ injected tampers across $25{,}008$ non-i.i.d.\ Markov-chaos events, and $21{,}417/21{,}417$ legitimate queries across $16/16$ unseen-seed campaigns (exact 95\% CI $[79.41, 100.00]\%$). Single-ciphertext \texttt{RNS-CKKS} packing shrinks responses $7.05\times$ to $132{,}103$~B ($B^*=426.16$~Mbps); with \texttt{ML-DSA-65} anchors ($k=6$), \texttt{CAPQ-\allowbreak{}DualScalar} (\texttt{B4}) yields $0/2{,}000$ false rejections, $2{,}000/2{,}000$ primary-slice Rank-11 detection, $0.055\%$--$0.115\%$ coupled-noise false acceptance ($\rho\in[0,0.90]$), $99.90\%$ ($999/1{,}000$) blinded red-team detection, and $99.58\%$ ($1{,}420/1{,}426$) near-margin chaos detection (primary 10k campaign-cluster bootstrap 95\% CI $[99.30, 99.86]\%$; pooled strike Clopper--Pearson reference $[99.09, 99.85]\%$). Water-filling dummy probes lower passive-observer hotspot accuracy to $8.0\%$--$8.8\%$ and $100{,}000$-query leakage to $0.081$--$0.143$~bits.}
+\keyword{edge--cloud networks; post-quantum transport; QUIC and UDP fallback; RFC 9308 failover; approximate homomorphic encryption; verifiable vector retrieval; leakage-abuse mitigation; wide-area network dependability}
 
 \Urlmuskip=0mu plus 2mu\relax
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{}
@@ -788,22 +789,22 @@ We presented \textbf{CAPQ-Pareto} for dependable post-quantum confidential vecto
 \vspace{10pt}
 \noindent\rule{\textwidth}{0.4pt}
 
-\mdpiBackItem{Supplementary Materials}{The following supporting information is provided in the accompanying Supplementary Material document (Revision~\texttt{V5}, unified release package \texttt{CAPQ-\allowbreak{}Pareto-\allowbreak{}FutureInternet-\allowbreak{}V5}): Sections~S1--S8, Figures~S1--S13, and Tables~S1--S25, comprising the complete conditional quantization and hybrid reduction proofs, operational WAN fault-injection and multi-epoch endurance audits, per-campaign leave-one-campaign-out (LOCO) and small-cluster dispersion audit for \texttt{P10} (Table~S22), author-conducted unit-aligned raw-log statistical reanalysis (Table~S23), author-conducted formal proof-to-code verification matrix (Table~S24), author-conducted automated clean-room table recomputation (Table~S25), and full 64-character SHA-256 provenance manifests.}
+\supplementary{The following supporting information is provided in the accompanying Supplementary Material document (Revision~\texttt{V5}, unified release package \texttt{CAPQ-\allowbreak{}Pareto-\allowbreak{}FutureInternet-\allowbreak{}V5}): Sections~S1--S8, Figures~S1--S13, and Tables~S1--S25, comprising the complete conditional quantization and hybrid reduction proofs, operational WAN fault-injection and multi-epoch endurance audits, per-campaign leave-one-campaign-out (LOCO) and small-cluster dispersion audit for \texttt{P10} (Table~S22), author-conducted unit-aligned raw-log statistical reanalysis (Table~S23), author-conducted formal proof-to-code verification matrix (Table~S24), author-conducted automated clean-room table recomputation (Table~S25), and full 64-character SHA-256 provenance manifests.}
 
-\mdpiBackItem{Author Contributions}{Conceptualization, methodology, software, formal analysis, investigation, resources, data curation, writing---original draft preparation, writing---review and editing, visualization, and validation: P.N. The author has read and agreed to the published version of the manuscript.}
+\authorcontributions{Conceptualization, methodology, software, formal analysis, investigation, resources, data curation, writing---original draft preparation, writing---review and editing, visualization, and validation: P.N. The author has read and agreed to the published version of the manuscript.}
 
-\mdpiBackItem{Funding}{This research project was financially supported by the Faculty of Informatics, Mahasarakham University, Thailand.}
+\funding{This research project was financially supported by the Faculty of Informatics, Mahasarakham University, Thailand.}
 
-\mdpiBackItem{Institutional Review Board Statement}{Not applicable.}
+\institutionalreview{Not applicable.}
 
-\mdpiBackItem{Informed Consent Statement}{Not applicable.}
+\informedconsent{Not applicable.}
 
 
-\mdpiBackItem{Data Availability Statement}{The complete submission release package \texttt{CAPQ-\allowbreak{}Pareto-\allowbreak{}FutureInternet-\allowbreak{}V5} (see \texttt{VERSION\_\allowbreak{}MANIFEST.md} for the four-stage immutable artifact lineage)---comprising C17/C++20 transport and \texttt{OpenFHE~v1.\allowbreak{}2.\allowbreak{}3} harnesses, automated statistical reanalysis scripts, clean-room table recomputation scripts, and full 64-character SHA-256 provenance manifests---is archived on the \texttt{future-\allowbreak{}internet} branch at \url{https://github.com/preecha-msu/CAPQ-Pareto/tree/future-internet}. \textit{Post-Freeze Integrity Guarantee:} All underlying raw CSV/JSON measurement logs remain 100\% bit-identical to frozen measurement commit \texttt{b21ec9cb5b} (historical baseline tag \texttt{tdsc-\allowbreak{}submission-\allowbreak{}v10}; OCI clean-room verification record \texttt{99bc99b}), with zero raw measurements modified after freeze.}
+\dataavailability{The complete submission release package \texttt{CAPQ-\allowbreak{}Pareto-\allowbreak{}FutureInternet-\allowbreak{}V5} (see \texttt{VERSION\_\allowbreak{}MANIFEST.md} for the four-stage immutable artifact lineage)---comprising C17/C++20 transport and \texttt{OpenFHE~v1.\allowbreak{}2.\allowbreak{}3} harnesses, automated statistical reanalysis scripts, clean-room table recomputation scripts, and full 64-character SHA-256 provenance manifests---is archived on the \texttt{future-\allowbreak{}internet} branch at \url{https://github.com/preecha-msu/CAPQ-Pareto/tree/future-internet}. \textit{Post-Freeze Integrity Guarantee:} All underlying raw CSV/JSON measurement logs remain 100\% bit-identical to frozen measurement commit \texttt{b21ec9cb5b} (historical baseline tag \texttt{tdsc-\allowbreak{}submission-\allowbreak{}v10}; OCI clean-room verification record \texttt{99bc99b}), with zero raw measurements modified after freeze.}
 
-\mdpiBackItem{Acknowledgments}{The author thanks the Faculty of Informatics, Mahasarakham University, for laboratory and cloud computing support. \textit{Generative AI Disclosure:} Generative AI tools were used exclusively for English language polishing and \LaTeX\ formatting diagnostics; all cryptographic proofs, C/C++ implementations, live and emulated network experiments, and statistical analyses were designed, executed, and verified by the author.}
+\acknowledgments{The author thanks the Faculty of Informatics, Mahasarakham University, for laboratory and cloud computing support. \textit{Generative AI Disclosure:} Generative AI tools were used exclusively for English language polishing and \LaTeX\ formatting diagnostics; all cryptographic proofs, C/C++ implementations, live and emulated network experiments, and statistical analyses were designed, executed, and verified by the author.}
 
-\mdpiBackItem{Conflicts of Interest}{The author declares no conflicts of interest. The funders had no role in the design of the study; in the collection, analyses, or interpretation of data; in the writing of the manuscript; or in the decision to publish the results.}
+\conflictsofinterest{The author declares no conflicts of interest. The funders had no role in the design of the study; in the collection, analyses, or interpretation of data; in the writing of the manuscript; or in the decision to publish the results.}
 
 \section*{Abbreviations}
 \noindent The following abbreviations are used in this manuscript:\\[4pt]
@@ -824,203 +825,112 @@ HNSW & Hierarchical Navigable Small World & WAN & Wide-Area Network \\
 \end{tabular}}
 \vspace{8pt}
 
-\begin{thebibliography}{10}
-\providecommand{\url}[1]{#1}
-\csname url@samestyle\endcsname
-\providecommand{\newblock}{\relax}
-\providecommand{\bibinfo}[2]{#2}
-\providecommand{\BIBentrySTDinterwordspacing}{\spaceskip=0pt\relax}
-\providecommand{\BIBentryALTinterwordstretchfactor}{4}
-\providecommand{\BIBentryALTinterwordspacing}{\spaceskip=\fontdimen2\font plus
-\BIBentryALTinterwordstretchfactor\fontdimen3\font minus
-  \fontdimen4\font\relax}
-\providecommand{\BIBforeignlanguage}[2]{{%
-\expandafter\ifx\csname l@#1\endcsname\relax
-\typeout{** WARNING: mdpi-ref: No hyphenation pattern has been}%
-\typeout{** loaded for the language `#1'. Using the pattern for}%
-\typeout{** the default language instead.}%
-\else
-\language=\csname l@#1\endcsname
-\fi
-#2}}
-\providecommand{\BIBdecl}{\relax}
-\BIBdecl
+\begin{thebibliography}{999}
 
 \bibitem{malkov2020hnsw}
-Y.~A. Malkov and D.~A. Yashunin, ``Efficient and robust approximate nearest
-  neighbor search using hierarchical navigable small world graphs,'' \emph{IEEE
-  Trans. Pattern Anal. Mach. Intell.}, vol.~42, no.~4, pp. 824--836, Apr. 2020.
+Malkov, Y.A.; Yashunin, D.A. Efficient and robust approximate nearest neighbor search using hierarchical navigable small world graphs. \emph{IEEE Trans. Pattern Anal. Mach. Intell.} \textbf{2020}, \emph{42}, 824--836.
 
 \bibitem{johnson2021billion}
-J.~Johnson, M.~Douze, and H.~Jegou, ``Billion-scale similarity search with
-  {GPUs},'' \emph{IEEE Transactions on Big Data}, vol.~7, no.~3, pp. 535--547,
-  2021.
+Johnson, J.; Douze, M.; J{\'e}gou, H. Billion-scale similarity search with {GPUs}. \emph{IEEE Trans. Big Data} \textbf{2021}, \emph{7}, 535--547.
 
 \bibitem{islam2012access}
-M.~S. Islam, M.~Kuzu, and M.~Kantarcioglu, ``Access pattern disclosure on
-  searchable encryption: Ramification, attack and mitigation,'' in \emph{Proc.
-  Network and Distributed System Security Symp. (NDSS)}, 2012, pp. 1--15.
+Islam, M.S.; Kuzu, M.; Kantarcioglu, M. Access pattern disclosure on searchable encryption: Ramification, attack and mitigation. In Proceedings of the Network and Distributed System Security Symposium (NDSS), San Diego, CA, USA, 5--8 February 2012; pp. 1--15.
 
 \bibitem{cash2015leakage}
-D.~Cash, P.~Grubbs, J.~Perry, and T.~Ristenpart, ``Leakage-abuse attacks
-  against searchable encryption,'' in \emph{Proc. ACM SIGSAC Conf. Computer and
-  Communications Security (CCS)}, 2015, pp. 668--679.
+Cash, D.; Grubbs, P.; Perry, J.; Ristenpart, T. Leakage-abuse attacks against searchable encryption. In Proceedings of the ACM SIGSAC Conference on Computer and Communications Security (CCS), Denver, CO, USA, 12--16 October 2015; pp. 668--679.
 
 \bibitem{fips203}
-{National Institute of Standards and Technology}, ``Module-lattice-based
-  key-encapsulation mechanism standard ({FIPS} 203),'' U.S. Dept. of Commerce,
-  NIST, FIPS PUB 203, 2024.
+National Institute of Standards and Technology. \emph{Module-Lattice-Based Key-Encapsulation Mechanism Standard}; Federal Information Processing Standards Publication (FIPS) 203; U.S. Department of Commerce: Gaithersburg, MD, USA, 2024.
 
 \bibitem{cheon2017ckks}
-J.~H. Cheon, A.~Kim, M.~Kim, and Y.~Song, ``Homomorphic encryption for
-  arithmetic of approximate numbers,'' in \emph{Proc. Int. Conf. Theory Appl.
-  Cryptology Inf. Security (ASIACRYPT)}, 2017, pp. 409--437.
+Cheon, J.H.; Kim, A.; Kim, M.; Song, Y. Homomorphic encryption for arithmetic of approximate numbers. In Proceedings of the International Conference on the Theory and Application of Cryptology and Information Security (ASIACRYPT), Hong Kong, China, 3--7 December 2017; pp. 409--437.
 
 \bibitem{halevi2014algorithms}
-S.~Halevi and V.~Shoup, ``Algorithms in {HElib},'' in \emph{Advances in
-  Cryptology -- CRYPTO 2014}, 2014, pp. 554--571.
-
-\bibitem{bernstein2017post}
-D.~J. Bernstein and T.~Lange, ``Post-quantum cryptography,'' \emph{Nature},
-  vol. 549, no. 7671, pp. 188--194, 2017.
-
-\bibitem{fips204}
-{National Institute of Standards and Technology}, ``Module-lattice-based
-  digital signature standard ({FIPS} 204),'' U.S. Dept. of Commerce, NIST, FIPS
-  PUB 204, 2024.
-
-\bibitem{rfc9308}
-M.~Kuehlewind and B.~Trammell, ``Applicability of the {QUIC} transport
-  protocol,'' Internet Engineering Task Force (IETF), RFC 9308, Oct. 2022.
+Halevi, S.; Shoup, V. Algorithms in {HElib}. In Proceedings of the Annual Cryptology Conference (CRYPTO), Santa Barbara, CA, USA, 17--21 August 2014; pp. 554--571.
 
 \bibitem{paquin2020pqctls}
-C.~Paquin, D.~Stebila, and G.~Tamvada, ``Benchmarking post-quantum cryptography
-  in {TLS},'' in \emph{Proc. Int. Conf. Post-Quantum Cryptography (PQCrypto)},
-  2020, pp. 72--91.
+Paquin, C.; Stebila, D.; Tamvada, G. Benchmarking post-quantum cryptography in {TLS}. In Proceedings of the International Conference on Post-Quantum Cryptography (PQCrypto), Paris, France, 15--17 April 2020; pp. 72--91.
+
+\bibitem{bernstein2017post}
+Bernstein, D.J.; Lange, T. Post-quantum cryptography. \emph{Nature} \textbf{2017}, \emph{549}, 188--194.
+
+\bibitem{fips204}
+National Institute of Standards and Technology. \emph{Module-Lattice-Based Digital Signature Standard}; Federal Information Processing Standards Publication (FIPS) 204; U.S. Department of Commerce: Gaithersburg, MD, USA, 2024.
+
+\bibitem{rfc9308}
+Kuehlewind, M.; Trammell, B. \emph{Applicability of the {QUIC} Transport Protocol}; RFC 9308; Internet Engineering Task Force (IETF): Fremont, CA, USA, 2022.
 
 \bibitem{sikeridis2020pqctls}
-D.~Sikeridis, P.~Kampanakis, and M.~Devetsikiotis, ``Post-quantum
-  authentication in {TLS 1.3}: A performance study,'' in \emph{Proc. Netw.
-  Traffic Meas. Anal. Conf. (TMA) / NDSS}, 2020, pp. 1--15.
+Sikeridis, D.; Kampanakis, P.; Devetsikiotis, M. Post-quantum authentication in {TLS 1.3}: A performance study. In Proceedings of the Network and Distributed System Security Symposium (NDSS), San Diego, CA, USA, 23--26 February 2020; pp. 1--15.
 
 \bibitem{sosnowski2023pqctls}
-M.~Sosnowski, F.~Wiedner, E.~Hauser, L.~Steger, D.~Dimitriadis, and G.~Carle,
-  ``The performance of post-quantum {TLS 1.3},'' in \emph{Proc. Netw. Traffic
-  Meas. Anal. Conf. (TMA)}, 2023, pp. 1--10.
+Sosnowski, M.; Wiedner, F.; Hauser, E.; Steger, L.; Dimitriadis, D.; Carle, G. The performance of post-quantum {TLS 1.3}. In Proceedings of the Network Traffic Measurement and Analysis Conference (TMA), Naples, Italy, 26--30 June 2023; pp. 1--10.
 
 \bibitem{rfc9000}
-J.~Iyengar and M.~Thomson, ``{QUIC}: A {UDP}-based multiplexed and secure
-  transport,'' Internet Engineering Task Force (IETF), RFC 9000, May 2021.
+Iyengar, J.; Thomson, M. \emph{{QUIC}: A {UDP}-Based Multiplexed and Secure Transport}; RFC 9000; Internet Engineering Task Force (IETF): Fremont, CA, USA, 2021.
 
 \bibitem{rfc9002}
-J.~Iyengar and I.~Swett, ``{QUIC} loss detection and congestion control,''
-  Internet Engineering Task Force (IETF), RFC 9002, May 2021.
+Iyengar, J.; Swett, I. \emph{{QUIC} Loss Detection and Congestion Control}; RFC 9002; Internet Engineering Task Force (IETF): Fremont, CA, USA, 2021.
 
 \bibitem{chen2020sanns}
-H.~Chen, I.~Chillotti, Y.~Dong, O.~Poburinnaya, I.~Razenshteyn, and M.~S.
-  Riazi, ``{SANNS}: Scaling up secure approximate $k$-nearest neighbors
-  search,'' in \emph{Proc. USENIX Security Symp.}, 2020, pp. 2111--2128.
+Chen, H.; Chillotti, I.; Dong, Y.; Poburinnaya, O.; Razenshteyn, I.; Riazi, M.S. {SANNS}: Scaling up secure approximate $k$-nearest neighbors search. In Proceedings of the USENIX Security Symposium, Boston, MA, USA, 12--14 August 2020; pp. 2111--2128.
 
 \bibitem{henzinger2023tiptoe}
-A.~Henzinger, E.~Dauterman, H.~Corrigan-Gibbs, and N.~Zeldovich, ``Private web
-  search with {Tiptoe},'' in \emph{Proc. ACM Symp. Operating Syst. Principles
-  (SOSP)}, 2023, pp. 396--416.
+Henzinger, A.; Dauterman, E.; Corrigan-Gibbs, H.; Zeldovich, N. Private web search with {Tiptoe}. In Proceedings of the ACM Symposium on Operating Systems Principles (SOSP), Koblenz, Germany, 23--26 October 2023; pp. 396--416.
 
 \bibitem{russac2019dlinucb}
-Y.~Russac, C.~Vernade, and O.~Capp{\'e}, ``Weighted linear bandits for
-  non-stationary environments,'' in \emph{Proc. Adv. Neural Inf. Process. Syst.
-  (NeurIPS)}, vol.~32, 2019, pp. 12\,040--12\,049.
+Russac, Y.; Vernade, C.; Capp{\'e}, O. Weighted linear bandits for non-stationary environments. In Proceedings of the Advances in Neural Information Processing Systems (NeurIPS), Vancouver, BC, Canada, 8--14 December 2019; Volume 32, pp. 12040--12049.
 
 \bibitem{garivier2011swucb}
-A.~Garivier and E.~Moulines, ``On upper-confidence bound policies for switching
-  bandit problems,'' in \emph{Proc. Int. Conf. Algorithmic Learn. Theory
-  (ALT)}, 2011, pp. 174--188.
+Garivier, A.; Moulines, E. On upper-confidence bound policies for switching bandit problems. In Proceedings of the International Conference on Algorithmic Learning Theory (ALT), Espoo, Finland, 5--7 October 2011; pp. 174--188.
 
 \bibitem{rfc8879}
-A.~Ghedini and V.~Vasiliev, ``{TLS} certificate compression,'' Internet
-  Engineering Task Force (IETF), RFC 8879, Dec. 2020.
+Ghedini, A.; Vasiliev, V. \emph{{TLS} Certificate Compression}; RFC 8879; Internet Engineering Task Force (IETF): Fremont, CA, USA, 2020.
 
 \bibitem{albadawi2022openfhe}
-A.~Al~Badawi, J.~Bates, F.~Bergamaschi, D.~B. Cousins, S.~Erabelli, N.~Genise,
-  S.~Halevi, H.~Hunt, A.~Kim, Y.~Lee, Z.~Liu, D.~Micciancio, I.~Quah,
-  Y.~Polyakov, S.~Saraswathy, K.~Rohloff, J.~Saylor, D.~Suponitsky,
-  M.~Triplett, V.~Vaikuntanathan, and V.~Zucca, ``{OpenFHE}: Open-source fully
-  homomorphic encryption library,'' in \emph{Proc. ACM Workshop Encrypted
-  Comput. Appl. Homomorphic Cryptography (WAHC)}, 2022, pp. 53--63.
+Al Badawi, A.; Bates, J.; Bergamaschi, F.; Cousins, D.B.; Erabelli, S.; Genise, N.; Halevi, S.; Hunt, H.; Kim, A.; Lee, Y.; et~al. {OpenFHE}: Open-source fully homomorphic encryption library. In Proceedings of the ACM Workshop on Encrypted Computing and Applied Homomorphic Cryptography (WAHC), Los Angeles, CA, USA, 7 November 2022; pp. 53--63.
 
 \bibitem{chen2021spann}
-Q.~Chen, B.~Zhao, H.~Wang, M.~Li, C.~Liu, Z.~Li, M.~Yang, and J.~Wang,
-  ``{SPANN}: Highly-efficient billion-scale approximate nearest neighborhood
-  search,'' in \emph{Proc. Adv. Neural Inf. Process. Syst. (NeurIPS)}, vol.~34,
-  2021, pp. 5199--5212.
+Chen, Q.; Zhao, B.; Wang, H.; Li, M.; Liu, C.; Li, Z.; Yang, M.; Wang, J. {SPANN}: Highly-efficient billion-scale approximate nearest neighborhood search. In Proceedings of the Advances in Neural Information Processing Systems (NeurIPS), Virtual, 6--14 December 2021; Volume 34, pp. 5199--5212.
 
 \bibitem{langley2017quic}
-A.~Langley, A.~Riddoch, A.~Wilk, A.~Vicente, C.~Krasic, D.~Zhang, F.~Yang,
-  F.~Kouranov, I.~Swett, J.~Iyengar \emph{et~al.}, ``The {QUIC} transport
-  protocol: Design and {Internet}-scale deployment,'' in \emph{Proc. ACM
-  SIGCOMM Conf.}, 2017, pp. 183--196.
+Langley, A.; Riddoch, A.; Wilk, A.; Vicente, A.; Krasic, C.; Zhang, D.; Yang, F.; Kouranov, F.; Swett, I.; Iyengar, J.; et~al. The {QUIC} transport protocol: Design and {Internet}-scale deployment. In Proceedings of the ACM SIGCOMM Conference, Los Angeles, CA, USA, 21--25 August 2017; pp. 183--196.
 
 \bibitem{li2010linucb}
-L.~Li, W.~Chu, J.~Langford, and R.~E. Schapire, ``A contextual-bandit approach
-  to personalized news article recommendation,'' in \emph{Proc. Int. Conf.
-  World Wide Web (WWW)}, 2010, pp. 661--670.
+Li, L.; Chu, W.; Langford, J.; Schapire, R.E. A contextual-bandit approach to personalized news article recommendation. In Proceedings of the International Conference on World Wide Web (WWW), Raleigh, NC, USA, 26--30 April 2010; pp. 661--670.
 
 \bibitem{shen2025cumldsa}
-S.~Shen, H.~Yang, W.~Li, and Y.~Zhao, ``{cuML-DSA}: Optimized signing procedure
-  and server-oriented {GPU} design for {ML-DSA},'' \emph{IEEE Transactions on
-  Dependable and Secure Computing}, vol.~22, no.~3, pp. 2295--2307, 2025.
+Shen, S.; Yang, H.; Li, W.; Zhao, Y. {cuML-DSA}: Optimized signing procedure and server-oriented {GPU} design for {ML-DSA}. \emph{IEEE Trans. Dependable Secure Comput.} \textbf{2025}, \emph{22}, 2295--2307.
 
 \bibitem{yang2024phantom}
-H.~Yang, S.~Shen, W.~Dai, L.~Zhou, Z.~Liu, and Y.~Zhao, ``Phantom: A
-  {CUDA}-accelerated word-wise homomorphic encryption library,'' \emph{IEEE
-  Transactions on Dependable and Secure Computing}, vol.~21, no.~5, pp.
-  4895--4906, 2024.
+Yang, H.; Shen, S.; Dai, W.; Zhou, L.; Liu, Z.; Zhao, Y. Phantom: A {CUDA}-accelerated word-wise homomorphic encryption library. \emph{IEEE Trans. Dependable Secure Comput.} \textbf{2024}, \emph{21}, 4895--4906.
 
 \bibitem{xu2025sparseip}
-G.~Xu, S.~Xu, J.~Ning, X.~Huang, H.~Li, and R.~Lu, ``New secure sparse inner
-  product with applications to machine learning,'' \emph{IEEE Transactions on
-  Dependable and Secure Computing}, vol.~22, no.~4, pp. 4040--4052, 2025.
+Xu, G.; Xu, S.; Ning, J.; Huang, X.; Li, H.; Lu, R. New secure sparse inner product with applications to machine learning. \emph{IEEE Trans. Dependable Secure Comput.} \textbf{2025}, \emph{22}, 4040--4052.
 
 \bibitem{tang2025pluto}
-D.~Tang, B.~Liu, K.~Li, S.~Xiao, W.~Liang, and J.~Zhang, ``{PLUTO}: A robust
-  {LDoS} attack defense system executing at line speed,'' \emph{IEEE
-  Transactions on Dependable and Secure Computing}, vol.~22, no.~3, pp.
-  2855--2872, 2025.
+Tang, D.; Liu, B.; Li, K.; Xiao, S.; Liang, W.; Zhang, J. {PLUTO}: A robust {LDoS} attack defense system executing at line speed. \emph{IEEE Trans. Dependable Secure Comput.} \textbf{2025}, \emph{22}, 2855--2872.
 
 \bibitem{zhang2025violin}
-L.~Zhang, J.~Wang, J.~Wu, Y.~Wang, and S.-F. Sun, ``Violin: Powerful volumetric
-  injection attack against searchable encryption with optimal injection size,''
-  \emph{IEEE Transactions on Dependable and Secure Computing}, vol.~22, no.~4,
-  pp. 4103--4115, 2025.
+Zhang, L.; Wang, J.; Wu, J.; Wang, Y.; Sun, S.F. Violin: Powerful volumetric injection attack against searchable encryption with optimal injection size. \emph{IEEE Trans. Dependable Secure Comput.} \textbf{2025}, \emph{22}, 4103--4115.
 
 \bibitem{wu2025flash}
-J.~Wu, J.~Wang, S.-F. Sun, and X.~Chen, ``Flash: Practical volume-hiding
-  encrypted conjunctive multi-map with optimal overhead,'' \emph{IEEE
-  Transactions on Dependable and Secure Computing}, vol.~22, no.~6, pp.
-  7802--7817, 2025.
+Wu, J.; Wang, J.; Sun, S.F.; Chen, X. Flash: Practical volume-hiding encrypted conjunctive multi-map with optimal overhead. \emph{IEEE Trans. Dependable Secure Comput.} \textbf{2025}, \emph{22}, 7802--7817.
 
 \bibitem{li2021indcpad}
-B.~Li and D.~Micciancio, ``On the security of homomorphic encryption on
-  approximate numbers,'' in \emph{Proc. Annu. Int. Conf. Theory Appl.
-  Cryptographic Techn. (EUROCRYPT)}, 2021, pp. 648--677.
+Li, B.; Micciancio, D. On the security of homomorphic encryption on approximate numbers. In Proceedings of the Annual International Conference on the Theory and Applications of Cryptographic Techniques (EUROCRYPT), Zagreb, Croatia, 17--21 October 2021; pp. 648--677.
 
 \bibitem{paninski2003entropy}
-L.~Paninski, ``Estimation of entropy and mutual information,'' \emph{Neural
-  Comput.}, vol.~15, no.~6, pp. 1191--1253, Jun. 2003.
+Paninski, L. Estimation of entropy and mutual information. \emph{Neural Comput.} \textbf{2003}, \emph{15}, 1191--1253.
 
 \bibitem{stebila2017oqs}
-D.~Stebila and M.~Mosca, ``Post-quantum key exchange for the {Internet} and the
-  {Open Quantum Safe} project,'' in \emph{Proc. Int. Conf. Selected Areas
-  Cryptography (SAC)}, 2016, pp. 14--37.
+Stebila, D.; Mosca, M. Post-quantum key exchange for the {Internet} and the {Open Quantum Safe} project. In Proceedings of the International Conference on Selected Areas in Cryptography (SAC), St. John's, NL, Canada, 10--12 August 2016; pp. 14--37.
 
 \bibitem{rfc8446}
-E.~Rescorla, ``The transport layer security ({TLS}) protocol version 1.3,''
-  Internet Engineering Task Force (IETF), RFC 8446, Aug. 2018.
+Rescorla, E. \emph{The Transport Layer Security ({TLS}) Protocol Version 1.3}; RFC 8446; Internet Engineering Task Force (IETF): Fremont, CA, USA, 2018.
 
 \bibitem{kunsch1989mbb}
-H.~R. K{\"u}nsch, ``The jackknife and the bootstrap for general stationary
-  observations,'' \emph{Ann. Statist.}, vol.~17, no.~3, pp. 1217--1241, Sep.
-  1989.
+K{\"u}nsch, H.R. The jackknife and the bootstrap for general stationary observations. \emph{Ann. Stat.} \textbf{1989}, \emph{17}, 1217--1241.
 
 \end{thebibliography}
 \end{document}
