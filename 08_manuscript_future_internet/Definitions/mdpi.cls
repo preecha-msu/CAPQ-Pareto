@@ -49,12 +49,12 @@
 
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\footnotesize \textit{Future Internet} (Manuscript Submission --- Package \texttt{CAPQ-Pareto-FutureInternet-V5})}
+\fancyhead[L]{\footnotesize \textit{Future Internet} \textbf{2026}, \textit{18}, x}
 \fancyhead[R]{\footnotesize \thepage\ of \pageref*{LastPage}}
-\fancyfoot[L]{\footnotesize Pre-submission Build Anchored to Frozen Measurement Commit \texttt{b21ec9cb5b}}
-\fancyfoot[R]{\footnotesize \textbf{MDPI ACS Citation Format}}
+\fancyfoot[L]{}
+\fancyfoot[R]{}
 \renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
 
 \titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
 \titleformat{\subsection}{\normalsize\bfseries\itshape}{\thesubsection.}{0.5em}{}

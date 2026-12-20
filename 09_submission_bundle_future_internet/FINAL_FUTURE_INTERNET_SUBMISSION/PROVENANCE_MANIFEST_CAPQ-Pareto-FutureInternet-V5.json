@@ -1,6 +1,6 @@
 {
   "release": "CAPQ-Pareto-FutureInternet-V5",
-  "mdpi_latex_format": "MDPI ACS Citation Style + Top-Aligned Float Spacing + Semantic Cont. Grouping",
+  "mdpi_latex_format": "Official MDPI Submit Header (Future Internet 2026, 18, x) + MDPI ACS Citation Style",
   "frozen_measurement_commit": "b21ec9cb5b",
   "primary_p10_ci_method": "10k_campaign_cluster_ratio_bootstrap",
   "primary_p10_ci_pct": [
@@ -41,6 +41,6 @@
   "main_tex_sha256": "59049c81544e6f1001bc37aa431b3e0631b8e66bb33eb4c2da0b790d0dd35e9b",
   "template_tex_sha256": "59049c81544e6f1001bc37aa431b3e0631b8e66bb33eb4c2da0b790d0dd35e9b",
   "supplement_tex_sha256": "c33402908d8b400d886001262033f63f57d12f2d8da51d6d1fc85934e7b0a2b4",
-  "main_pdf_sha256": "6a4537d0219f6a486a8c2346cc46d7b0932640d0d112db82af06abc384c7b456",
-  "supplement_pdf_sha256": "9757e4e63280e66397589d34d48be01d94fbe30130e350acd84323b7091a5996"
+  "main_pdf_sha256": "83f8eb6b93e53ff038789e7ff57728245d3bc308a8553743d476feacfc8d1547",
+  "supplement_pdf_sha256": "fe94f5ab1eeb56bd0355c5cb41230892e44d51b860e5c3045cf71996f59e63ec"
 }
