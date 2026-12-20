@@ -1,6 +1,6 @@
 # CAPQ-Pareto: Cross-Layer Post-Quantum WAN Transport, Verifiable Single-Ciphertext Aggregation, and Leakage-Aware Multi-Probe Routing for Edge-Cloud Retrieval
 
-**Target Journal:** *Future Internet* (MDPI) — **Release Package `CAPQ-Pareto-FutureInternet-V4`**
+**Target Journal:** *Future Internet* (MDPI) — **Release Package `CAPQ-Pareto-FutureInternet-V5`**
 
 ---
 
