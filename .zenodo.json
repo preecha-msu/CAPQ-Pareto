@@ -1,0 +1,24 @@
+{
+  "title": "CAPQ-Pareto: Cross-Layer Post-Quantum WAN Transport, Verifiable Single-Ciphertext Aggregation, and Leakage-Aware Multi-Probe Routing for Edge-Cloud Retrieval (Artifact & Raw Measurement Archive)",
+  "upload_type": "software",
+  "description": "Reproducible C/OpenFHE source code, locked raw experimental CSV traces (commit b21ec9cb5b), and zero-trust statistical/cryptographic verification suite accompanying the Future Internet manuscript CAPQ-Pareto.",
+  "creators": [
+    {
+      "name": "Noiumkar, Preecha",
+      "affiliation": "Department of Information Technology, Faculty of Informatics, Mahasarakham University, Thailand",
+      "orcid": "0009-0000-5964-4896"
+    }
+  ],
+  "access_right": "open",
+  "license": "MIT",
+  "keywords": [
+    "post-quantum cryptography",
+    "homomorphic encryption",
+    "RNS-CKKS",
+    "verifiable confidential retrieval",
+    "WAN datagram transport",
+    "ML-KEM-768",
+    "ML-DSA-65",
+    "access-pattern leakage"
+  ]
+}
