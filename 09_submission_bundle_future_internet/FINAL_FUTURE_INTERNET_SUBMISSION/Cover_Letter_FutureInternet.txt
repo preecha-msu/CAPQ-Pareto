@@ -10,7 +10,7 @@ for consideration as an Original Research Article in Future Internet.
    - Supporting Leakage-Aware Multi-Probe Routing (M3/M4): Under an explicitly scoped passive bucket-ID observer model (leakage attenuation rather than full PIR/ORAM obliviousness), deterministic water-filling dummy probes reduce single-epoch hotspot identification from 58.0% to 8.8% (SIFT1M) and 31.2% to 8.0% (BGE-M3), decaying to 0.081-0.143 bits of bias-corrected mutual information across 100,000 rotated-epoch queries while characterizing the 25K-vector single-node CPU sub-250 ms SLA boundary.
 
 2. Complete V5 Submission Package & Zero-Trust Reproducibility Suite:
-   - Main Manuscript PDF (28 pages, 10 sections, 5 vector figures, 10 tables, 6 numbered equations; 0 overfull/float/bookmark warnings).
+   - Main Manuscript PDF (29 pages, 10 sections, 5 vector figures, 10 tables, 6 numbered equations; 0 overfull/float/bookmark warnings).
    - Supplementary Material PDF (27 pages, Sections S1-S8, Figures S1-S13, Tables S1-S25).
    - LaTeX Source Archive ZIP & Frozen Raw-Artifact Provenance Suite anchored to commit b21ec9cb5b (125 raw experimental CSVs, one-command verifier `run_v5_full_verification_suite.py`, `P10_STATISTICAL_AUDIT_REPORT_V5.md`, `B4_REPRODUCTION_AUDIT_REPORT_V5.md`, and `CRYPTO_PROOF_AUDIT_REPORT_V5.md`, truthfully disclosed as author-packaged machine-verifiable audits for 60-second external reviewer reproduction at https://github.com/preecha-msu/CAPQ-Pareto/releases/tag/CAPQ-Pareto-FutureInternet-V5).
 

@@ -28,11 +28,9 @@
 \IfFileExists{placeins.sty}{\RequirePackage[section]{placeins}}{\providecommand{\FloatBarrier}{}}
 
 % Official MDPI Top-Aligned Float Pages & Harmonized Heading/Figure/Table Spacing
-\makeatletter
 \setlength{\@fptop}{0pt}
 \setlength{\@fpsep}{14pt}
 \setlength{\@fpbot}{0pt plus 1fil}
-\makeatother
 \renewcommand{\topfraction}{0.90}
 \renewcommand{\bottomfraction}{0.80}
 \renewcommand{\textfraction}{0.08}

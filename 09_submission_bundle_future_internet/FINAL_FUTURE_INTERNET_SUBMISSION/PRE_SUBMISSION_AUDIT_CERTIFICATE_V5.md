@@ -1,7 +1,7 @@
 # Pre-Submission Zero-Bias Audit Certificate (`CAPQ-Pareto-FutureInternet-V5` — MDPI ACS LaTeX Format)
 
-- **Main Manuscript PDF (28 pages):** `CAPQ-Pareto-Main-FutureInternet-MDPI.pdf` (`sha256 = f14beb6280e3b97ef10c24ba8cf7bfd2e4e762208ff8f5175246fff14603e91f`)
-- **Supplementary Material PDF (27 pages):** `CAPQ-Pareto-Supplement-FutureInternet-MDPI.pdf` (`sha256 = 9b54ea170e738d24e56940c58995e34e1c3e3a1d31d655194995d17c0067c7c6`)
-- **LaTeX Source Archive (58 entries, includes `template.tex` & `Definitions/mdpi.cls`):** `sha256 = 39559ba0751cc6a1f98945300b3ab429ed36e210fef4735f1f80576c30c76aac`
-- **Cover Letter:** `sha256 = 7b26d79878c1d1f52f5c0a6b23fe76efa5f625d6d2e170751273f3deaff7735f` | **Reviewer Response:** `sha256 = 10ebca01e2fdc2b065620c71b754859d26abc07576df936aa3deeca5fe613513`
-- **MDPI LaTeX & ACS Format Gates:** Official `\documentclass[futureinternet,article,submit,oneauthor,pdftex]{Definitions/mdpi}` syntax, ~209-word single-paragraph Abstract, 8 semicolon-separated keywords, full MDPI Back-Matter commands, 35 Main + 4 Supplement references in strict **MDPI ACS Citation Style** sorted in exact first-appearance order (`0` IEEE quoted titles, `0` citation-order mismatches), V5 running header, `0` overfull/float/bookmark warnings, and `0` 4-edge pixel breaches.
+- **Main Manuscript PDF (29 pages):** `CAPQ-Pareto-Main-FutureInternet-MDPI.pdf` (`sha256 = 6a4537d0219f6a486a8c2346cc46d7b0932640d0d112db82af06abc384c7b456`)
+- **Supplementary Material PDF (27 pages):** `CAPQ-Pareto-Supplement-FutureInternet-MDPI.pdf` (`sha256 = 9757e4e63280e66397589d34d48be01d94fbe30130e350acd84323b7091a5996`)
+- **LaTeX Source Archive (58 entries, includes `template.tex` & `Definitions/mdpi.cls`):** `sha256 = cfe65924a07b2c3d8e0086cfab6269602cb76137188d71bb6670759d9cdbdc55`
+- **Cover Letter:** `sha256 = 26ba36bec2886313377b7d30f48df39cbbea50df576d3e0cad1222c8672dfff1` | **Reviewer Response:** `sha256 = 10ebca01e2fdc2b065620c71b754859d26abc07576df936aa3deeca5fe613513`
+- **Table Cont. Ordering & Vertical Spacing Gates:** Table 8(c) ordered canonically `RT0..RT4`; Table 9 split cleanly by corpus (`SIFT1M` / `BGE-M3`); Table 10 grouped by intact experimental regimes (`Loopback+Metro`, `Regional`, `DoS/Fairness`, `Phased P1-P8`, `Chaos P9-P10`); `\FloatBarrier` prevents figure interleaving across Tables 1..10 & Tables S1..S25; top-aligned MDPI float glue (`@fptop=0pt`, `@fpsep=14pt`) eliminates mid-page/top float gaps.
