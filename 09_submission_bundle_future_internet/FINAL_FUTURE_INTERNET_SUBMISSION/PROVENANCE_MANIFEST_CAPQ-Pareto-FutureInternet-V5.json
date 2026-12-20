@@ -38,9 +38,11 @@
     "horiz_breaches": 0,
     "below_footer_overflows": 0
   },
-  "main_tex_sha256": "59049c81544e6f1001bc37aa431b3e0631b8e66bb33eb4c2da0b790d0dd35e9b",
+  "main_tex_sha256": "40ef24e83bc48bdc41f5a96767755f532f6a91349eebabb66b374298863a35bf",
   "template_tex_sha256": "59049c81544e6f1001bc37aa431b3e0631b8e66bb33eb4c2da0b790d0dd35e9b",
   "supplement_tex_sha256": "c33402908d8b400d886001262033f63f57d12f2d8da51d6d1fc85934e7b0a2b4",
-  "main_pdf_sha256": "83f8eb6b93e53ff038789e7ff57728245d3bc308a8553743d476feacfc8d1547",
-  "supplement_pdf_sha256": "fe94f5ab1eeb56bd0355c5cb41230892e44d51b860e5c3045cf71996f59e63ec"
+  "main_pdf_sha256": "f9ce6c2395eba2a2b09594c4df8cb76f5420a6d19a20969c603a3340c4d82f21",
+  "supplement_pdf_sha256": "6a2597ac6b47aeb97a75ac2f8e370eac7f005ea64ac72e4bb1a30fe342823df2",
+  "zenodo_doi": "10.5281/zenodo.25457233",
+  "zenodo_url": "https://doi.org/10.5281/zenodo.25457233"
 }
