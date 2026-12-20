@@ -1,22 +1,30 @@
-Dear Editor-in-Chief and Academic Editors of Future Internet (MDPI),
+Dear Editor-in-Chief and Academic Editors of Future Internet,
 
-Please find enclosed our manuscript (Submission Release CAPQ-Pareto-FutureInternet-V5) entitled:
-"CAPQ-Pareto: Cross-Layer Post-Quantum WAN Transport, Verifiable Single-Ciphertext Aggregation, and Leakage-Aware Multi-Probe Routing for Edge--Cloud Retrieval"
-for consideration as an Original Research Article in Future Internet.
+Please find enclosed our original research manuscript entitled "CAPQ-Pareto: Cross-Layer Post-Quantum WAN Transport, Verifiable Single-Ciphertext Aggregation, and Leakage-Aware Multi-Probe Routing for Edge–Cloud Retrieval" for consideration for publication in Future Internet (Section: Cybersecurity).
 
-1. Central Cross-Layer Architecture & Core Scientific Contributions:
-   - Central Contribution — Verifiable Single-Ciphertext Retrieval (CAPQ-DualScalar / B4): Compresses packed RNS-CKKS responses 7.05x from 931,154 B to a single 132,103-byte (129.01 KiB) ciphertext (analytical downlink crossover B* = 426.16 Mbps, Eq. 3) and enforces two-degree-of-freedom ephemeral scalar verification coupled with ML-DSA-65 owner-signed FP32 cluster anchors (k = 6, 293.50 KiB) without noise-independence assumptions. Across locked real OpenFHE traces (frozen commit b21ec9cb5b), B4 achieves 0/2,000 (0.00%) benign false rejections, 2,000/2,000 (100.00%) primary-slice Rank-11 hijack detection, 0.055%-0.115% coupled-noise FAR for rho in [0, 0.90] (44.3x below 1-DOF B3), 99.90% detection (999/1,000) in OS-isolated blinded zero-reuse red-teaming, and 99.58% detection (1,420/1,426 strikes; 6 singleton escapes across 6 campaigns; 10/16 zero-escape campaigns) in unseen-seed near-margin P10 chaos testing, with primary 10,000-resample campaign-cluster ratio bootstrap 95% CI [99.30%, 99.86%] (BCa [99.30%, 99.79%], all-16 LOCO [99.548%, 99.627%], delete-1 logit-t15 jackknife [99.13%, 99.80%], linear-t15 [99.28%, 99.88%]; pooled strike-level i.i.d. Clopper-Pearson reference [99.09%, 99.85%]).
-   - Supporting Post-Quantum WAN Transport Plane (CAPQ-UDP): A controlled native-C17 user-space datagram framing plane (dual-epoch hybrid X25519+ML-KEM-768 session pooling, 16-KiB dual-Bloom 0-RTT replay filter, AIMD micro-pacing with Jain's fairness J = 0.9050-0.9608 alongside TCP Cubic, and RTT-scaled RFC 9308 TCP failover) achieving 37.49 ms warm 1-CT P99 latency on 36 ms / 2%-burst-loss WAN links (2.92x lower than native-C hybrid-PQC RFC 9000 QUIC at 109.31 ms and 1.97x lower than PQC-TLS 1.3 TCP at 73.81 ms), 0.0000x pre-authentication amplification across 60,000 spoofed packets, 100.00% completion across 12,480 phased soak/restart queries, 24,241/24,241 completed legitimate queries and 767/767 detected tamper events across 25,008 non-i.i.d. Markov-chaos events (P9), and 100.00% legitimate availability (21,417/21,417 queries) across all 16/16 P10 campaigns (exact campaign 95% CI [79.41%, 100.00%]).
-   - Supporting Leakage-Aware Multi-Probe Routing (M3/M4): Under an explicitly scoped passive bucket-ID observer model (leakage attenuation rather than full PIR/ORAM obliviousness), deterministic water-filling dummy probes reduce single-epoch hotspot identification from 58.0% to 8.8% (SIFT1M) and 31.2% to 8.0% (BGE-M3), decaying to 0.081-0.143 bits of bias-corrected mutual information across 100,000 rotated-epoch queries while characterizing the 25K-vector single-node CPU sub-250 ms SLA boundary.
+Significance in the Context of Existing Work:
+Existing cloud-assisted similarity search and post-quantum transport designs typically address transport security, homomorphic encryption (HE) payload compression, result integrity, and access-pattern privacy in isolation. In practice, deploying post-quantum TLS 1.3 or general-purpose QUIC over lossy wide-area networks (WANs) introduces multi-packet handshake amplification and head-of-line blocking stalls, while multi-ciphertext RNS-CKKS responses incur severe downlink overhead and remain vulnerable to pre-transport inner-product slot tampering and multi-probe leakage-abuse attacks.
 
-2. Complete V5 Submission Package & Zero-Trust Reproducibility Suite:
-   - Main Manuscript PDF (29 pages, 10 sections, 5 vector figures, 10 tables, 6 numbered equations; 0 overfull/float/bookmark warnings).
-   - Supplementary Material PDF (27 pages, Sections S1-S8, Figures S1-S13, Tables S1-S25).
-   - LaTeX Source Archive ZIP & Frozen Raw-Artifact Provenance Suite anchored to commit b21ec9cb5b (125 raw experimental CSVs, one-command verifier `run_v5_full_verification_suite.py`, `P10_STATISTICAL_AUDIT_REPORT_V5.md`, `B4_REPRODUCTION_AUDIT_REPORT_V5.md`, and `CRYPTO_PROOF_AUDIT_REPORT_V5.md`, truthfully disclosed as author-packaged machine-verifiable audits for 60-second external reviewer reproduction at https://github.com/preecha-msu/CAPQ-Pareto/releases/tag/CAPQ-Pareto-FutureInternet-V5).
+To bridge this cross-layer gap, we present CAPQ-Pareto, unifying three co-designed mechanisms validated on real OpenFHE and native-C implementations:
+1. Verifiable Single-Ciphertext Aggregation (CAPQ-DualScalar / B4): Packs multi-bucket RNS-CKKS responses 7.05x into a single 132,103-byte ciphertext (analytical downlink crossover B* = 426.16 Mbps) and enforces two-degree-of-freedom ephemeral scalar verification with ML-DSA-65 owner-signed cluster anchors without relying on independent-noise assumptions. Across locked experimental traces, B4 achieves 0/2,000 false rejections, 2,000/2,000 primary-slice Rank-11 hijack detection, 0.055%–0.115% coupled-noise false acceptance, 99.90% (999/1,000) blinded red-team detection, and 99.58% (1,420/1,426) unseen-seed near-margin chaos detection (primary 10k campaign-cluster bootstrap 95% CI [99.30%, 99.86%]; pooled strike-level Clopper–Pearson reference [99.09%, 99.85%]).
+2. Post-Quantum WAN Datagram Framing (CAPQ-UDP): Combines dual-epoch hybrid X25519+ML-KEM-768 session pooling, 0-RTT dual-Bloom replay filtering, TCP-fair AIMD micro-pacing (Jain's fairness J = 0.9050–0.9608), and RTT-scaled RFC 9308 TCP failover, reducing warm 1-CT P99 latency on 36 ms / 2%-burst-loss WAN links to 37.49 ms (2.92x lower than hybrid-PQC RFC 9000 QUIC at 109.31 ms and 1.97x lower than PQC-TLS 1.3 TCP at 73.81 ms) while maintaining 100.00% legitimate query completion across phased soak, 25,008-event Markov-chaos (24,241/24,241 legitimate completions and 767/767 tamper detections), and 16/16 unseen-seed campaigns.
+3. Leakage-Aware Multi-Probe Routing: Attenuates passive bucket-observer hotspot identification to 8.0%–8.8% and bounds long-horizon mutual information leakage to 0.081–0.143 bits across 100,000 rotated-epoch queries within a sub-250 ms single-node CPU SLA envelope.
 
-This manuscript is original, unpublished, and not under consideration elsewhere. The author approves the submission and declares no conflicts of interest.
+Fit with the Scope of Future Internet:
+This work directly aligns with Future Internet's core scope on next-generation Internet protocols, post-quantum network security, resilient edge–cloud architectures, and privacy-preserving distributed systems. Full reproducible code, raw experimental logs, and automated verification scripts are publicly archived at https://github.com/preecha-msu/CAPQ-Pareto/releases/tag/CAPQ-Pareto-FutureInternet-V5.
+
+Prior Submissions and Required Declarations:
+This manuscript has not been previously submitted to Future Internet or any other MDPI journal. Proposed reviewers are entered directly into the Susy submission system and are omitted from this letter per journal guidelines.
+
+- We confirm that neither the manuscript nor any parts of its content are currently under consideration for publication with or published in another journal.
+- All authors have approved the manuscript and agree with its submission to Future Internet.
+
+The author declares no conflicts of interest. Thank you very much for your time and consideration.
 
 Sincerely,
+
 Preecha Noiumkar
-Department of Information Technology, Faculty of Informatics, Mahasarakham University, Thailand
-Email: preecha.n@msu.ac.th | ORCID: https://orcid.org/0009-0000-5964-4896
+Department of Information Technology, Faculty of Informatics
+Mahasarakham University, Maha Sarakham 44150, Thailand
+Email: preecha.n@msu.ac.th
+ORCID: https://orcid.org/0009-0000-5964-4896
