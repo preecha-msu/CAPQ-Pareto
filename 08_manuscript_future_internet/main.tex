@@ -101,7 +101,6 @@ Table~\ref{tab:related} contrasts CAPQ-Pareto against four intersecting research
 \footnotesize
 \setlength{\tabcolsep}{2.2pt}
 \begin{mdpiwidetable}
-\begin{adjustbox}{max width=\linewidth}%
 \capqfitbox{%
 \begin{tabular}{@{}L{3.10cm}L{6.70cm}L{7.00cm}@{}}
 \toprule
@@ -115,7 +114,6 @@ CAPQ-Pareto & Cross-layer integrity, leakage pacing \& WAN dependability under j
 \bottomrule
 \end{tabular}
 }%
-\end{adjustbox}
 \end{mdpiwidetable}
 \end{table}
 \section{System Model, Security Scope, Transport Stack, and Per-Class SLA}\label{sec:model}
@@ -131,14 +129,12 @@ For confidential vector queries ($c_t = \texttt{conf}$), CAPQ-Pareto operates in
 \centering
 \caption{Three-Party Delegated Retrieval Crossover: Edge RAM Footprint, Exact Local Scan vs.\ Cloud Bucketed FHE Kernel, and $5\%$/hr Churn Sync Break-Even}
 \label{tab:crossover_retrieval}
-\setlength{\tabcolsep}{2.3pt}
-\renewcommand{\arraystretch}{1.04}
 \footnotesize
-\begin{adjustbox}{max width=0.82\textwidth}
+\renewcommand{\arraystretch}{1.08}
 \capqfitbox{%
-{\setlength{\tabcolsep}{2.8pt}\begin{tabular}{@{}L{3.91cm}rrrrR{3.27cm}R{4.21cm}@{}}
+{\setlength{\tabcolsep}{4.8pt}\begin{tabular}{@{}L{3.55cm}rrrrrr@{}}
 \toprule
- \textbf{Corpus ($N \times D$)} & \textbf{Raw DB} & \textbf{Manifest} & \textbf{RAM Cut} & \textbf{Edge Scan} & \textbf{Cloud B0/B3} & \textbf{5\%/h Break-Even} \\
+\textbf{Corpus ($N \times D$)} & \textbf{Raw DB} & \textbf{Manifest} & \textbf{RAM Cut} & \textbf{Edge Scan} & \textbf{Cloud B0/B3} & \textbf{5\%/h Break-Even} \\
 \midrule
 $12.3\text{k}\!\times\!128$ (Sub) & $6.0$~MiB & $293.50$~KiB & $20.9\times$ & $\mathbf{0.58}$~\textbf{ms} & $11.28/22.22$~ms & $1.2$~q/h (Local$^\star$) \\
 $100\text{k}\!\times\!128$ & $48.8$~MiB & $293.50$~KiB & $170.4\times$ & $\mathbf{5.17}$~\textbf{ms} & $11.28/22.22$~ms & $9.7$~q/h (Policy$^\star$) \\
@@ -147,9 +143,10 @@ $250\text{k}\!\times\!1024$ & $976.6$~MiB & $2.26$~MiB & $433.0\times$ & $93.56$
 $\mathbf{1\text{M}\!\times\!1024}$ \textbf{(Ent)} & $\mathbf{3.81}$~\textbf{GiB} & $\mathbf{2.26}$~\textbf{MiB} & $\mathbf{1,732.0\times}$ & $498.64$~ms & $\mathbf{11.28/22.22}$~\textbf{ms} & $\mathbf{<\!775.2}$~\textbf{q/h/edge} \\
 $\mathbf{10\text{M}\!\times\!1024}$ & $\mathbf{38.15}$~\textbf{GiB} & $\mathbf{2.26}$~\textbf{MiB} & $\mathbf{17,319.7\times}$ & \textbf{OOM ($8$~GiB)} & $\mathbf{11.28/22.22}$~\textbf{ms} & $\mathbf{<\!7,751.5}$~\textbf{q/h/edge} \\
 \bottomrule
-\multicolumn{7}{@{}L{17.1cm}@{}}{\footnotesize $^\star$At $\le 100$~MiB, self-owned static corpora favor local search; CAPQ targets confidential owner-held/\allowbreak{}churning DBs.}\end{tabular}}%
+\end{tabular}}%
 }
-\end{adjustbox}
+\vspace{3pt}
+\par\noindent{\footnotesize $^\star$At $\le 100$~MiB, self-owned static corpora favor local search; CAPQ-Pareto targets confidential owner-held or churning multi-GiB databases.\par}
 \end{mdpiwidetable}
 \end{table}
 
@@ -319,11 +316,11 @@ Equation~\eqref{eq:sla_lp} measures deadline and cryptographic-privacy complianc
 \textbf{$N_{\text{vec}}$} & \textbf{$K_c$} & \textbf{Indexing \& Return Mode (Ring $N$)} & \textbf{Uniq.\ / Rule} & \capqhdr{r}{\textbf{Plain} \\ \textbf{FP64 R@10}} & \textbf{CKKS R@10 [95\% CI]} & \textbf{$\Delta R_{\text{CKKS}}$} & \textbf{Srv / Dec (ms)} & \capqhdr{r}{\textbf{Med.\ E2E} \\ \textbf{(ms)}} & \textbf{Req / Resp (KiB)} & \textbf{Max $|\Delta\text{IP}|$} & \capqhdr{c}{\textbf{Crossover} \\ \textbf{$B^\star$}} \\
 \midrule
 \multicolumn{12}{@{}L{17.1cm}@{}}{\textit{Part C: Empirical Recall--Latency Provisioning Curve \& 30-Query C++ CKKS Margin Audit at Ring $N=8192$ ($M_{\text{cap}}=3{,}072$, 1 Response CT $= 129.01$~KiB)}} \\
-5,000 & 96 & Provisioned SPANN $r=4, M=512$, 1-CT ($8192$) & $r_{0.90}=4, r_{0.92}=4$ & 0.9218 & 0.9176 [0.9072,\allowbreak{}0.9276] (500q) & -- & 47.23 & -- & \textbf{50.55 (53.62)} & 129.01 (1 CT) & 0.00136 \\
-5,000 & 96 & \textbf{Provisioned SPANN $r=6, M=768$, 1-CT ($8192$)} & $\ge 0.92$ CKKS target & 0.9610 & \textbf{0.9554 [0.9482,\allowbreak{}0.9622] (500q)} & -- & 77.58 & -- & \textbf{81.97 (94.78)} & 129.01 (1 CT) & 0.00152 \\
-25,000 & 384 & \textbf{Provisioned SPANN $r=12, M=1536$, 1-CT ($8192$)} & $r_{0.90}=8, r_{0.92}=12$ & 0.9522 & \textbf{0.9420 [0.9346,\allowbreak{}0.9492] (500q)} & -- & 152.19 & -- & \textbf{155.92 (168.49)} & 129.01 (1 CT) & 0.00204 \\
-100,000 & 1280 & Provisioned SPANN $r=16, M=2048$, 1-CT ($8192$) & $r_{0.90}=16$ (borderline) & 0.9218 & 0.9106 [0.9012,\allowbreak{}0.9196] (500q) & -- & 255.67 & -- & 260.71 (288.13) & 129.01 (1 CT) & 0.00240 \\
-100,000 & 1280 & Provisioned SPANN $r=20, M=2560$, 1-CT ($8192$) & $\ge 0.92$ CKKS crossover & 0.9402 & \textbf{0.9258 [0.9178,\allowbreak{}0.9336] (500q)} & -- & 253.43 & -- & 257.87 (329.22) & 129.01 (1 CT) & 0.00253 \\
+5,000 & 96 & Provisioned SPANN $r=4, M=512$, 1-CT ($8192$) & $r_{0.90}=4, r_{0.92}=4$ & 0.9218 & 0.9176 [0.9072,\allowbreak{}0.9276] (500q) & -- & 47.23 & \textbf{50.55 (53.62)} & 129.01 (1 CT) & 0.00136 & --- \\
+5,000 & 96 & \textbf{Provisioned SPANN $r=6, M=768$, 1-CT ($8192$)} & $\ge 0.92$ CKKS target & 0.9610 & \textbf{0.9554 [0.9482,\allowbreak{}0.9622] (500q)} & -- & 77.58 & \textbf{81.97 (94.78)} & 129.01 (1 CT) & 0.00152 & --- \\
+25,000 & 384 & \textbf{Provisioned SPANN $r=12, M=1536$, 1-CT ($8192$)} & $r_{0.90}=8, r_{0.92}=12$ & 0.9522 & \textbf{0.9420 [0.9346,\allowbreak{}0.9492] (500q)} & -- & 152.19 & \textbf{155.92 (168.49)} & 129.01 (1 CT) & 0.00204 & --- \\
+100,000 & 1280 & Provisioned SPANN $r=16, M=2048$, 1-CT ($8192$) & $r_{0.90}=16$ (borderline) & 0.9218 & 0.9106 [0.9012,\allowbreak{}0.9196] (500q) & -- & 255.67 & 260.71 (288.13) & 129.01 (1 CT) & 0.00240 & --- \\
+100,000 & 1280 & Provisioned SPANN $r=20, M=2560$, 1-CT ($8192$) & $\ge 0.92$ CKKS crossover & 0.9402 & \textbf{0.9258 [0.9178,\allowbreak{}0.9336] (500q)} & -- & 253.43 & 257.87 (329.22) & 129.01 (1 CT) & 0.00253 & --- \\
 \bottomrule
 \end{tabular}}%
 }
