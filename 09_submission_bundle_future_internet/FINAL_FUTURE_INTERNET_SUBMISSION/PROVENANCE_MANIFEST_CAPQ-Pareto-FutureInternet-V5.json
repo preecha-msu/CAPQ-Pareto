@@ -1,0 +1,44 @@
+{
+  "release": "CAPQ-Pareto-FutureInternet-V5",
+  "frozen_measurement_commit": "b21ec9cb5b",
+  "primary_p10_ci_method": "10k_campaign_cluster_ratio_bootstrap",
+  "primary_p10_ci_pct": [
+    99.3,
+    99.86
+  ],
+  "reference_strike_cp95_pct": [
+    99.09,
+    99.85
+  ],
+  "main_pages": 28,
+  "supplement_pages": 27,
+  "latex_gates": {
+    "main": {
+      "pages": 28,
+      "undef": 0,
+      "mult": 0,
+      "ovf_cnt": 0,
+      "max_ovf_pt": 0.0,
+      "float_too_large": 0,
+      "hyperref_warnings": 0
+    },
+    "supplement": {
+      "pages": 27,
+      "undef": 0,
+      "mult": 0,
+      "ovf_cnt": 1,
+      "max_ovf_pt": 0.86,
+      "float_too_large": 0,
+      "hyperref_warnings": 0
+    }
+  },
+  "pixel_4edge_audit": {
+    "pages": 55,
+    "horiz_breaches": 0,
+    "below_footer_overflows": 0
+  },
+  "main_tex_sha256": "2d8354140c8e269c529f2413fb9b4b9f13c6c99fd2b07ac2fadaf2d31606bb8b",
+  "supplement_tex_sha256": "59a38c1d7a9dfddacc3448fe8d9527cc2b756d11f7d555311751690cc3496edd",
+  "main_pdf_sha256": "5d38183096cf72a7e771c092926486704de6cefc52b14b991053b6d7cced42f9",
+  "supplement_pdf_sha256": "e4660ae98fae0218b628c534aa389e739c5bd540738469e5133960b2adb1a0e7"
+}

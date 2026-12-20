@@ -1,0 +1,125 @@
+{
+  "package": "CAPQ-Pareto-FutureInternet-V5",
+  "raw_csv": "06_experiments_results/v11_cleanroom_repro/v14_p10_isolated_16campaigns_raw.csv",
+  "raw_csv_sha256": "5a5df7546a89d7553c1ee493f25011fa2ef435a3d5b5a02163fb2ed8ad086514",
+  "R_campaigns": 16,
+  "strikes_total": 1426,
+  "detections_total": 1420,
+  "escapes_total": 6,
+  "ratio_detection_pct": 99.5792,
+  "unweighted_campaign_mean_pct": 99.5832,
+  "cluster_size_min_max": [
+    80,
+    100
+  ],
+  "cluster_size_mean_sd": [
+    89.12,
+    5.18
+  ],
+  "cluster_size_cv": 0.0581,
+  "effective_clusters_R_eff": 15.95,
+  "primary_ci_10k_cluster_bootstrap_pct": [
+    99.3,
+    99.86
+  ],
+  "sensitivity_10k_bca_bootstrap_pct": [
+    99.3,
+    99.79
+  ],
+  "sensitivity_loco_min_max_pct": [
+    99.548,
+    99.627
+  ],
+  "sensitivity_delete1_linear_jk_t15_pct": [
+    99.28,
+    99.88
+  ],
+  "sensitivity_delete1_logit_jk_t15_pct": [
+    99.13,
+    99.8
+  ],
+  "reference_pooled_iid_strike_cp95_pct": [
+    99.09,
+    99.85
+  ],
+  "campaign_zero_escape_cp95_pct": [
+    35.43,
+    84.8
+  ],
+  "campaign_full_avail_cp95_pct": [
+    79.41,
+    100.0
+  ],
+  "empirical_deff_cochran": 0.661,
+  "quasi_binomial_pearson_phi": 0.659,
+  "anova_icc": -0.0039,
+  "chi2_underdispersion_p": 0.1734,
+  "beta_binomial_boundary_deff": 1.0,
+  "campaign_count_sensitivity": {
+    "8": {
+      "n_subsets": 12870,
+      "prefix_pct": 99.592,
+      "median_pct": 99.579,
+      "iqr_pct": [
+        99.447,
+        99.716
+      ],
+      "min_max_pct": [
+        99.147,
+        100.0
+      ]
+    },
+    "10": {
+      "n_subsets": 8008,
+      "prefix_pct": 99.671,
+      "median_pct": 99.555,
+      "iqr_pct": [
+        99.544,
+        99.663
+      ],
+      "min_max_pct": [
+        99.315,
+        100.0
+      ]
+    },
+    "12": {
+      "n_subsets": 1820,
+      "prefix_pct": 99.542,
+      "median_pct": 99.54,
+      "iqr_pct": [
+        99.531,
+        99.627
+      ],
+      "min_max_pct": [
+        99.43,
+        99.814
+      ]
+    },
+    "14": {
+      "n_subsets": 120,
+      "prefix_pct": 99.524,
+      "median_pct": 99.598,
+      "iqr_pct": [
+        99.521,
+        99.601
+      ],
+      "min_max_pct": [
+        99.513,
+        99.681
+      ]
+    },
+    "16": {
+      "n_subsets": 1,
+      "prefix_pct": 99.579,
+      "median_pct": 99.579,
+      "iqr_pct": [
+        99.579,
+        99.579
+      ],
+      "min_max_pct": [
+        99.579,
+        99.579
+      ]
+    }
+  }
+}
