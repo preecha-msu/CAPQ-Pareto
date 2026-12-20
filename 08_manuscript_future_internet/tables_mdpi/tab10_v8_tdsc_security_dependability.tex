@@ -9,7 +9,7 @@
 \begin{adjustbox}{max width=\linewidth}%
 \footnotesize
 \capqfitbox{%
-{\setlength{\tabcolsep}{2.2pt}\begin{tabular}{@{}lL{2.10cm}L{2.13cm}C{1.84cm}L{2.10cm}L{2.10cm}L{2.10cm}L{2.27cm}C{2.27cm}@{}}
+{\setlength{\tabcolsep}{2.2pt}\begin{tabular}{@{}lL{2.28cm}L{2.31cm}C{2.02cm}L{2.28cm}L{2.28cm}L{2.28cm}L{2.45cm}C{2.45cm}@{}}
 \toprule
  \textbf{Panel} & \textbf{Protocol / Corpus} & \textbf{Configuration or Symmetric Attack Suite} & \textbf{Wire / Provision} & \textbf{Metric 1} & \textbf{Metric 2} & \textbf{Metric 3} & \textbf{Metric 4} & \textbf{FHE Cost / Privacy} \\
 \midrule
@@ -17,7 +17,7 @@
  & \texttt{FP32}+Slack8 Step & $k\!=\!6$/Bkt ($18+8$ Slots, $288.56$~KiB Cache) & $+\!0$~B / $+30.05$~B$^\dagger$ & $\epsilon_{\max}\!=\!0.001116$ & $\delta\!\le\!0.004$: $0.0\%$ & $\mathbf{\delta\!\ge\!0.006}$: $\mathbf{100.0\%}$ & Spill: \textbf{100\%} ($50/50$) & $370/370$ Blind-Spec \\
  & Spread vs.\ $1$-Bkt ($N\!=\!200$) & $(11,11,10), (22,21,21)$ vs.\ $(s,0,0)$ & 132,103~B ($129.01$~KiB) & $s\!=\!1$: $4.5\%$ (Th.\ $4.69\%$) & $s\!=\!32$: $78.0\%$ vs $\mathbf{85.0\%}$ & $s\!=\!64$: $97.5\%$ vs $\mathbf{98.5\%}$ & $s\!=\!8, E\!=\!10$: $\mathbf{97.9\%}$ & GoF $p\!\ge\!0.0749$ \\
  & Top-10 Hijack ($N\!=\!100$) & Blind Random $s\!=\!1..64$ vs.\ Rank-$11$ Oracle & 132,103~B ($1$-CT) & Blind $s\!=\!1,\delta\!=\!.02$: $6.0\%$ & Blind $s\!=\!1,\delta\!=\!.12$: $28.0\%$ & \textbf{Oracle $s\!=\!1$: 93.0\% Undet.} & $s\!=\!64,\delta\!=\!.05$: $\mathbf{1.0\%}$ & \texttt{B0} $s\!=\!1$ Bound \\
- & \textbf{\texttt{B0}: CAPQ-Fast ($k\!=\!6$)} & \textbf{7-Attack}: Rot / Unif / $s\!=\!64$ / R33 / \textbf{Rank11} / $s\!=\!2$ & $+\!0$~B ($293.50$~KiB/\allowbreak{}Ep$^\dagger$) & Rot/\allowbreak{}Unif: $\mathbf{100\%/100\%}$ & Spread $s\!=\!64$: $\mathbf{98.3\%}$ & R33--96: $\mathbf{96.7\%}$ & \textbf{Rank11 $s\!=\!1$: 3.3\%} & $\mathbf{11.28}$~\textbf{ms ($1.00\times$)} / \textbf{0 Leak} \\
+ & \textbf{\texttt{B0}: CAPQ-Fast ($k\!=\!6$)} & \textbf{7-Attack}: Rot / Unif / $s\!=\!64$ / R33 / \textbf{Rank11} / $s\!=\!2$ & $+\!0$~B ($293.50$~KiB/Ep$^\dagger$) & Rot/\allowbreak{}Unif: $\mathbf{100\%/100\%}$ & Spread $s\!=\!64$: $\mathbf{98.3\%}$ & R33--96: $\mathbf{96.7\%}$ & \textbf{Rank11 $s\!=\!1$: 3.3\%} & $\mathbf{11.28}$~\textbf{ms ($1.00\times$)} / \textbf{0 Leak} \\
  & \texttt{B1}: Top-$32$ Plain Fetch & \textbf{Same 7 Attacks} + Fetch $32$ Plain \texttt{FP32} Vecs & $+\!16,384$~B/\allowbreak{}query & Rot/\allowbreak{}Unif: $100\%/100\%$ & Spread $s\!=\!64$: $90.0\%$ & \textbf{R33--96: 0.0\%} & Rank11 $s\!=\!1$: $100\%$ & \textbf{Leaks Top-32 IDs!} \\
  & \texttt{B2}: Unkeyed $2\times$ Dup & \textbf{Same 7 Attacks} + Dual-Half ($\alpha\!=\!1$, No Anchors) & $+\!0$~B ($\le\!1536$) / $2$-CT & Rot/\allowbreak{}\textbf{Unif}: $100\%/\mathbf{0.0\%}$ & Spread $s\!=\!64$: $100\%$ & R33--96: $100\%$ & Rank11: $100\%$ / \textbf{Co-$s\!=\!2$: 0.0\%} & $22.36$~ms ($1.98\times$ FHE) \\
  & \textbf{\texttt{B3}: CAPQ-Hybrid ($k\!=\!6\!+\!\alpha$)} & \textbf{Anchors + Secret-Scalar Dual-Half ($y'\!=\!\alpha y$)} & $+\!0$~B ($\le\!1536$) / $2$-CT & \textbf{Rot/\allowbreak{}Unif: 100\%/100\%} & \textbf{Spread $s\!=\!64$: 100\%} & \textbf{R33--96: 100.0\%} & \textbf{Rank11: 100.0\% / Co-$s\!=\!2$: 95.0\%} & $\mathbf{22.22}$~\textbf{ms ($\mathbf{1.97\times}$ FHE)} \\

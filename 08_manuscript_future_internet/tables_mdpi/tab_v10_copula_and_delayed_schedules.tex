@@ -9,7 +9,7 @@
 \renewcommand{\arraystretch}{1.04}
 \capqfitbox{%
 \footnotesize
-{\setlength{\tabcolsep}{2.2pt}\begin{tabular}{@{}L{3.65cm}L{2.99cm}ccC{2.46cm}ccC{3.73cm}@{}}
+{\setlength{\tabcolsep}{2.2pt}\begin{tabular}{@{}L{3.65cm}L{2.99cm}C{1.70cm}C{1.70cm}C{2.64cm}C{1.70cm}C{1.70cm}C{3.73cm}@{}}
 \toprule
 \multicolumn{8}{@{}L{17.1cm}@{}}{\textbf{Part A: Beyond Gaussian Copulas --- Tail Dependence, Adversarial Correlation Mixture, and Non-Uniform Marginals}} \\
  \textbf{Scalar Joint Distribution Family} & \textbf{Adversary Guess} & \capqhdr{c}{\textbf{Uniform} \\ \textbf{A1?}} & \textbf{Emp.\ $\rho$} & \textbf{Measured $\mathrm{FAR}$ [95\% CI]} & \capqhdr{c}{\textbf{Gaussian} \\ \textbf{$B_{\mathrm{cop}}^{\mathrm{Gauss}}$} \\ \textbf{Ref.}} & \capqhdr{c}{\textbf{Exceeds} \\ \textbf{Gauss?}} & \textbf{Fr\'echet--Hoeffding Univ.} \\
@@ -21,8 +21,8 @@ Clayton lower-tail ($\theta=2.0, \lambda_L=0.71$) & Midpoint ($\hat{\alpha}=1.05
 Clayton lower-tail ($\theta=2.0, \lambda_L=0.71$) & \textbf{Lower-corner ($\hat{\alpha}=0.662$)} & Yes & $+0.675$ & 1.680\% [1.506,\allowbreak{}1.868]\% & 0.117\% & \textbf{Yes} & $\le 2.938\%$ \\
 Clayton lower-tail ($\theta=6.0, \lambda_L=0.89$) & \textbf{Lower-corner ($\hat{\alpha}=0.662$)} & Yes & $+0.911$ & 2.180\% [1.982,\allowbreak{}2.392]\% & 0.209\% & \textbf{Yes} & $\le 2.938\%$ \\
 \textbf{Adversarial mixture $C^{\mathrm{mix}}_{0.50}$} & Midpoint ($\hat{\alpha}=1.05$) & Yes & $+0.512$ & 1.195\% [1.049,\allowbreak{}1.355]\% & 0.101\% & \textbf{Yes} & $\le 2.938\%$ \\
-Non-uniform $\mathrm{Beta}(2,5)$ ($\rho\approx 0$, violates A1) & Naive midpoint ($\hat{\alpha}=1.05$) & \textbf{No} & $+0.001$ & 0.050\% [0.024,\allowbreak{}0.092]\% & 0.086\% & No & N/\allowbreak{}A (non-uniform) \\
-Non-uniform $\mathrm{Beta}(2,5)$ ($\rho\approx 0$, violates A1) & \textbf{Mode-aware ($\hat{\alpha}=0.810$)} & \textbf{No} & $+0.001$ & 0.420\% [0.335,\allowbreak{}0.520]\% & 0.086\% & \textbf{Yes} & N/\allowbreak{}A (non-uniform) \\
+Non-uniform $\mathrm{Beta}(2,5)$ ($\rho\approx 0$, violates A1) & Naive midpoint ($\hat{\alpha}=1.05$) & \textbf{No} & $+0.001$ & 0.050\% [0.024,\allowbreak{}0.092]\% & 0.086\% & No & N/A (non-uniform) \\
+Non-uniform $\mathrm{Beta}(2,5)$ ($\rho\approx 0$, violates A1) & \textbf{Mode-aware ($\hat{\alpha}=0.810$)} & \textbf{No} & $+0.001$ & 0.420\% [0.335,\allowbreak{}0.520]\% & 0.086\% & \textbf{Yes} & N/A (non-uniform) \\
 \midrule
 \multicolumn{8}{@{}L{17.1cm}@{}}{\textbf{Part B: Multi-Epoch Adversarial Schedules Without Mandatory Epoch-1 Detection ($E=20$ Epochs, $N_{\mathrm{camp}}=1{,}000$ Campaigns)}} \\
 \textbf{Multi-Epoch Attack Schedule} & \textbf{Operational Behavior} & \textbf{Active Strikes} & \textbf{Epoch-1 Det.} & \textbf{Active-Strike $P_{\mathrm{det}}$} & \textbf{Active-Strike $\mathrm{ASR}$ [95\% CI]} & \multicolumn{2}{c}{\textbf{Observed Campaign Det.\ [95\% CI]}} \\

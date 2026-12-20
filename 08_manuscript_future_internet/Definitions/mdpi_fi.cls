@@ -65,3 +65,19 @@
 }
 \newcommand{\mdpiBackItem}[2]{\vspace{4pt}\noindent\textbf{#1:} {\small #2}\par}
 \endinput
+
+\AtBeginDocument{%
+  \setlength{\emergencystretch}{2.5em}%
+  \ifdefined\pdfstringdefDisableCommands
+    \pdfstringdefDisableCommands{%
+      \def\allowbreak{}%
+      \def\texttt#1{#1}%
+      \def\textbf#1{#1}%
+      \def\textit#1{#1}%
+      \def\emph#1{#1}%
+      \def\mathrm#1{#1}%
+      \def\mathsf#1{#1}%
+      \def~{ }%
+    }%
+  \fi
+}

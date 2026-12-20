@@ -10,14 +10,14 @@
 \capqfitbox{%
 {\setlength{\tabcolsep}{2.8pt}\begin{tabular}{@{}L{3.91cm}rrrrR{3.27cm}R{4.21cm}@{}}
 \toprule
- \textbf{Corpus ($N \times D$)} & \textbf{Raw DB} & \textbf{Manifest} & \textbf{RAM Cut} & \textbf{Edge Scan} & \textbf{Cloud B0/\allowbreak{}B3} & \textbf{5\%/h Break-Even} \\
+ \textbf{Corpus ($N \times D$)} & \textbf{Raw DB} & \textbf{Manifest} & \textbf{RAM Cut} & \textbf{Edge Scan} & \textbf{Cloud B0/B3} & \textbf{5\%/h Break-Even} \\
 \midrule
-$12.3\text{k}\!\times\!128$ (Sub) & $6.0$~MiB & $293.50$~KiB & $20.9\times$ & $\mathbf{0.58}$~\textbf{ms} & $11.28/22.22$~ms & $1.2$~q/\allowbreak{}h (Local$^\star$) \\
-$100\text{k}\!\times\!128$ & $48.8$~MiB & $293.50$~KiB & $170.4\times$ & $\mathbf{5.17}$~\textbf{ms} & $11.28/22.22$~ms & $9.7$~q/\allowbreak{}h (Policy$^\star$) \\
-$1\text{M}\!\times\!128$ (SIFT) & $488.3$~MiB & $293.50$~KiB & $1,703.5\times$ & $49.05$~ms & $\mathbf{11.28/22.22}$~\textbf{ms} & $<\!96.9$~q/\allowbreak{}h/edge \\
-$250\text{k}\!\times\!1024$ & $976.6$~MiB & $2.26$~MiB & $433.0\times$ & $93.56$~ms & $\mathbf{11.28/22.22}$~\textbf{ms} & $<\!193.8$~q/\allowbreak{}h/edge \\
-$\mathbf{1\text{M}\!\times\!1024}$ \textbf{(Ent)} & $\mathbf{3.81}$~\textbf{GiB} & $\mathbf{2.26}$~\textbf{MiB} & $\mathbf{1,732.0\times}$ & $498.64$~ms & $\mathbf{11.28/22.22}$~\textbf{ms} & $\mathbf{<\!775.2}$~\textbf{q/\allowbreak{}h/edge} \\
-$\mathbf{10\text{M}\!\times\!1024}$ & $\mathbf{38.15}$~\textbf{GiB} & $\mathbf{2.26}$~\textbf{MiB} & $\mathbf{17,319.7\times}$ & \textbf{OOM ($8$~GiB)} & $\mathbf{11.28/22.22}$~\textbf{ms} & $\mathbf{<\!7,751.5}$~\textbf{q/\allowbreak{}h/edge} \\
+$12.3\text{k}\!\times\!128$ (Sub) & $6.0$~MiB & $293.50$~KiB & $20.9\times$ & $\mathbf{0.58}$~\textbf{ms} & $11.28/22.22$~ms & $1.2$~q/h (Local$^\star$) \\
+$100\text{k}\!\times\!128$ & $48.8$~MiB & $293.50$~KiB & $170.4\times$ & $\mathbf{5.17}$~\textbf{ms} & $11.28/22.22$~ms & $9.7$~q/h (Policy$^\star$) \\
+$1\text{M}\!\times\!128$ (SIFT) & $488.3$~MiB & $293.50$~KiB & $1,703.5\times$ & $49.05$~ms & $\mathbf{11.28/22.22}$~\textbf{ms} & $<\!96.9$~q/h/edge \\
+$250\text{k}\!\times\!1024$ & $976.6$~MiB & $2.26$~MiB & $433.0\times$ & $93.56$~ms & $\mathbf{11.28/22.22}$~\textbf{ms} & $<\!193.8$~q/h/edge \\
+$\mathbf{1\text{M}\!\times\!1024}$ \textbf{(Ent)} & $\mathbf{3.81}$~\textbf{GiB} & $\mathbf{2.26}$~\textbf{MiB} & $\mathbf{1,732.0\times}$ & $498.64$~ms & $\mathbf{11.28/22.22}$~\textbf{ms} & $\mathbf{<\!775.2}$~\textbf{q/h/edge} \\
+$\mathbf{10\text{M}\!\times\!1024}$ & $\mathbf{38.15}$~\textbf{GiB} & $\mathbf{2.26}$~\textbf{MiB} & $\mathbf{17,319.7\times}$ & \textbf{OOM ($8$~GiB)} & $\mathbf{11.28/22.22}$~\textbf{ms} & $\mathbf{<\!7,751.5}$~\textbf{q/h/edge} \\
 \bottomrule
 \multicolumn{7}{@{}L{17.1cm}@{}}{\footnotesize $^\star$At $\le 100$~MiB, self-owned static corpora favor local search; CAPQ targets confidential owner-held/\allowbreak{}churning DBs.}\end{tabular}}%
 }

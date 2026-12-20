@@ -12,21 +12,34 @@
   "hardware_policy": "Locked hardware baseline (zero additional hardware)",
   "latex_gates": {
     "main": {
+      "pages": 28,
       "undef": 0,
       "mult": 0,
       "ovf_cnt": 0,
-      "max_ovf_pt": 0.0
+      "max_ovf_pt": 0.0,
+      "float_too_large": 0,
+      "hyperref_warnings": 0
     },
     "supplement": {
+      "pages": 27,
       "undef": 0,
       "mult": 0,
-      "ovf_cnt": 0,
-      "max_ovf_pt": 0.0
+      "ovf_cnt": 1,
+      "max_ovf_pt": 0.86,
+      "float_too_large": 0,
+      "hyperref_warnings": 0
     }
   },
-  "main_tex_sha256": "4ddd96baa8fea5fb27e12303eb7b922c89330c9f4d4c6387e0afe9a775291ea7",
-  "supplement_tex_sha256": "f8bebb7561413d1b7b0b644a363847cc98fb7dbadabdcd40d9c9f777375418a5",
-  "main_pdf_sha256": "c585f104eb24f22bf391fe372a3261923df86598391ec65a3652d8e52f5fd5b2",
-  "supplement_pdf_sha256": "ed4a6799ef599241adc4cc9e709b8e0a1c57a13baf6fb32892da1bf6cb2a64c9",
-  "typography_overhaul": "Symmetric 17.4cm mdpiwidetable/mdpiwidefig, shrink-only capqfitbox, zero \\tiny, native 10pt unresized equations, extracted full-width footnotes"
+  "main_tex_sha256": "f3871e9ef6ca7c52b0b1235e6a2149e4a36b8736a62c858751f034b2540aa5f3",
+  "supplement_tex_sha256": "e7e594e53b05d7835198353c5fd3aa4a8ca9fc9ed06eb16f79b87b69e5dab419",
+  "main_pdf_sha256": "fe53684ef7185803af7e2509752eb3d557d9adb57c97bc311f493270db803a85",
+  "supplement_pdf_sha256": "4e3e491fa7626c2ea7993960795e6339a21a044d4a25bfd5a909c13b61fadf77",
+  "typography_overhaul": "Symmetric 17.4cm mdpiwidetable/mdpiwidefig, shrink-only capqfitbox, native 8pt footnotesize wrapped multi-line columns, ContinuedFloat multi-page splits (0 float-too-large), native 10pt equations, sanitized PDF bookmarks (0 hyperref warnings)",
+  "main_pages": 28,
+  "supplement_pages": 27,
+  "pixel_4edge_audit": {
+    "pages_scanned": 55,
+    "horiz_breaches": 0,
+    "below_footer_overflows": 0
+  }
 }
