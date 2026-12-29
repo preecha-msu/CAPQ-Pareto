@@ -1,7 +1,7 @@
 {
   "title": "CAPQ-Pareto: Cross-Layer Post-Quantum WAN Transport, Verifiable Single-Ciphertext Aggregation, and Leakage-Aware Multi-Probe Routing for Edge-Cloud Retrieval (Artifact & Raw Measurement Archive)",
   "upload_type": "software",
-  "description": "Reproducible C/OpenFHE source code, locked raw experimental CSV traces (commit b21ec9cb5b), and zero-trust statistical/cryptographic verification suite accompanying the Future Internet manuscript CAPQ-Pareto.",
+  "description": "Reproducible native-C and OpenFHE v1.2.3 source code, locked raw experimental CSV/JSON traces (immutable measurement baseline commit b21ec9cb5b), official MDPI LaTeX v7.0a manuscript/supplement sources, and zero-trust statistical/cryptographic verification suite accompanying the Cryptography (MDPI) manuscript CAPQ-Pareto (Release CAPQ-Pareto-Cryptography-V1).",
   "creators": [
     {
       "name": "Noiumkar, Preecha",

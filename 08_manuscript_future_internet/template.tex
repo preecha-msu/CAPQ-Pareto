@@ -1,25 +1,88 @@
 % [Future Internet MDPI Single-Column Manuscript] Auto-built from verified V10 artifacts (Zero Estimation).
-\documentclass[cryptography,article,submit,oneauthor,pdftex]{Definitions/mdpi}
+\documentclass[cryptography,article,submit,oneauthor]{Definitions/mdpi}
+
+%=================================================================
+% MDPI internal commands (v7.0a / 2027 template)
+\firstpage{1}
+\makeatletter
+\setcounter{page}{\@firstpage}
+\makeatother
+\MSidnumber{0}
+\pubvolume{1}
+\articlenumber{0}
+\pubyear{2027}
+\copyrightyear{2027}
+\datereceived{}
+\datedecision{ }
+\dateaccepted{}
+\datepublished{}
+
+% Scalable Type-1 Sans/Mono families alongside MDPI Palatino (mathpazo)
+\setlength{\headheight}{18.5pt}
+\IfFileExists{lmodern.sty}{%
+  \renewcommand{\sfdefault}{lmss}%
+  \renewcommand{\ttdefault}{lmtt}%
+  \DeclareMathAlphabet{\mathsf}{T1}{lmss}{m}{n}%
+  \SetMathAlphabet{\mathsf}{bold}{T1}{lmss}{bx}{n}%
+  \DeclareMathAlphabet{\mathtt}{T1}{lmtt}{m}{n}%
+}{}
+
+% Compatibility bridges for CAPQ-Pareto tables, wide figures, URLs, floats & theorems
+\usepackage{url}
+\usepackage{adjustbox}
+\usepackage{placeins}
+\providecommand{\mdpiBackItem}[2]{\par\vspace{6pt}\noindent{\fontsize{9}{11.2}\selectfont\textbf{#1:} {#2}\par}}
+\providecommand{\makefipaperheader}{}
+\makeatletter
+\@ifundefined{capqtabbox}{\newsavebox{\capqtabbox}}{}
+\providecommand{\capqfitbox}[1]{%
+  \sbox{\capqtabbox}{#1}%
+  \ifdim\wd\capqtabbox>\linewidth
+    \resizebox{\linewidth}{!}{\usebox{\capqtabbox}}%
+  \else
+    \usebox{\capqtabbox}%
+  \fi
+}
+\@ifundefined{mdpiwidetable}{%
+  \newenvironment{mdpiwidetable}{\begin{adjustwidth}{-\extralength}{0cm}}{\end{adjustwidth}}%
+}{%
+  \renewenvironment{mdpiwidetable}{\begin{adjustwidth}{-\extralength}{0cm}}{\end{adjustwidth}}%
+}
+\@ifundefined{mdpiwidefig}{%
+  \newenvironment{mdpiwidefig}{\begin{adjustwidth}{-\extralength}{0cm}\centering}{\end{adjustwidth}}%
+}{%
+  \renewenvironment{mdpiwidefig}{\begin{adjustwidth}{-\extralength}{0cm}\centering}{\end{adjustwidth}}%
+}
+\@ifundefined{mdpiwideeq}{%
+  \newenvironment{mdpiwideeq}{\begin{adjustwidth}{-\extralength}{0cm}}{\end{adjustwidth}}%
+}{%
+  \renewenvironment{mdpiwideeq}{\begin{adjustwidth}{-\extralength}{0cm}}{\end{adjustwidth}}%
+}
+\@ifundefined{theorem}{\newenvironment{theorem}{\begin{Theorem}}{\end{Theorem}}}{}
+\@ifundefined{lemma}{\newenvironment{lemma}{\begin{Lemma}}{\end{Lemma}}}{}
+\@ifundefined{proposition}{\newenvironment{proposition}{\begin{Proposition}}{\end{Proposition}}}{}
+\@ifundefined{corollary}{\newenvironment{corollary}{\begin{Corollary}}{\end{Corollary}}}{}
+\@ifundefined{definition}{\newenvironment{definition}{\begin{Definition}}{\end{Definition}}}{}
+\@ifundefined{remark}{\newenvironment{remark}{\begin{Remark}}{\end{Remark}}}{}
+\@ifundefined{assumption}{\newenvironment{assumption}{\begin{Assumption}}{\end{Assumption}}}{}
+\providecommand{\capqhdr}[2]{\begin{tabular}[t]{@{}#1@{}}#2\end{tabular}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\makeatother
+
 \usepackage{amsmath,amssymb,amsfonts,amsthm}
 \usepackage{mathtools}
-\usepackage{graphicx}
-\usepackage{booktabs}
-\usepackage{multirow}
 \usepackage{array}
-\usepackage{adjustbox}
-\usepackage{xcolor}
-\usepackage[numbers,sort&compress]{natbib}
-\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
 \emergencystretch=1.5em
-\newtheorem{proposition}{Proposition}
 
 \Title{CAPQ-Pareto: Cross-Layer Post-Quantum WAN Transport, Verifiable Single-Ciphertext Aggregation, and Leakage-Aware Multi-Probe Routing for Edge--Cloud Retrieval}
-\TitleCitation{CAPQ-Pareto: Cross-Layer Post-Quantum WAN Transport, Verifiable Single-Ciphertext Aggregation, and Leakage-Aware Multi-Probe Routing for Edge--Cloud Retrieval}
+\newcommand{\orcidauthorA}{0009-0000-5964-4896}
+\Author{Preecha Noiumkar \orcidA{}}
 \AuthorNames{Preecha Noiumkar}
-\AuthorCitation{Noiumkar, P.}
-\Author{Preecha Noiumkar\textsuperscript{1,*} \,(\href{https://orcid.org/0009-0000-5964-4896}{ORCID: 0009-0000-5964-4896})}
-\address[1]{\textsuperscript{1}Department of Information Technology, Faculty of Informatics, Mahasarakham University, Maha Sarakham 44150, Thailand}
-\corres{\textsuperscript{*}Correspondence: \href{mailto:preecha.n@msu.ac.th}{preecha.n@msu.ac.th}}
+\address[1]{%
+Department of Information Technology, Faculty of Informatics, Mahasarakham University, Maha Sarakham 44150, Thailand; preecha.n@msu.ac.th}
+\corres{Correspondence: preecha.n@msu.ac.th}
 \abstract{Deploying confidential vector and hybrid relational retrieval across untrusted cloud servers over wide-area networks (WANs) exposes a three-way cryptographic and systems bottleneck: post-quantum transport head-of-line loss stalls, multi-ciphertext homomorphic downlink expansion, and pre-transport inner-product slot tampering alongside multi-probe access-pattern leakage. We present \textsc{CAPQ-Pareto}, a cross-layer cryptographic architecture integrating post-quantum datagram framing, verifiable single-ciphertext (1-CT) RNS-CKKS aggregation, and leakage-aware multi-probe routing. First, \textsc{CAPQ-DualScalar} (B4) packs multi-bucket RNS-CKKS inner-product responses $7.05\times$ into a single 132,103~B ciphertext (analytical downlink crossover $B^{*}=426.16$~Mbps) and binds two-degree-of-freedom ephemeral scalar verification to \texttt{ML-DSA-65} owner-signed cluster anchors ($k=6$) without independent-noise assumptions, achieving 0/2,000 false rejections, 2,000/2,000 primary-slice Rank-11 hijack detection, 0.055\%--0.115\% coupled-noise false acceptance ($\rho\in[0,0.90]$), 99.90\% (999/1,000) blinded red-team detection, and 99.58\% (1,420/1,426) unseen-seed near-margin chaos detection (10k campaign-cluster bootstrap 95\% CI $[99.30, 99.86]\%$). Second, native-C \textsc{CAPQ-UDP} combines dual-epoch \texttt{X25519+ML-KEM-768} session pooling, 0-RTT dual-Bloom replay filtering, AIMD micro-pacing (Jain's $J=0.9050$--$0.9608$), and RFC~9308 TCP failover, cutting warm 1-CT P99 latency on 36~ms/2\%-burst-loss WANs to 37.49~ms ($2.92\times$ below hybrid-PQC QUIC at 109.31~ms; $1.97\times$ below PQC-TLS~1.3 TCP at 73.81~ms) with 100.00\% legitimate query completion across phased soak, 25,008-event Markov-chaos, and 16/16 unseen-seed campaigns. Third, water-filling dummy probes reduce passive-observer hotspot accuracy to 8.0\%--8.8\% and bound 100,000-query mutual information leakage to 0.081--0.143~bits.}
 \keyword{edge--cloud networks; post-quantum transport; QUIC and UDP fallback; RFC 9308 failover; approximate homomorphic encryption; verifiable vector retrieval; leakage-abuse mitigation; wide-area network dependability}
 
@@ -812,7 +875,7 @@ We presented \textbf{CAPQ-Pareto} for dependable post-quantum confidential vecto
 \vspace{10pt}
 \noindent\rule{\textwidth}{0.4pt}
 
-\supplementary{The following supporting information is provided in the accompanying Supplementary Material document (Revision~\texttt{V5}, unified release package \texttt{CAPQ-\allowbreak{}Pareto-\allowbreak{}FutureInternet-\allowbreak{}V5}): Sections~S1--S8, Figures~S1--S13, and Tables~S1--S25, comprising the complete conditional quantization and hybrid reduction proofs, operational WAN fault-injection and multi-epoch endurance audits, per-campaign leave-one-campaign-out (LOCO) and small-cluster dispersion audit for \texttt{P10} (Table~S22), author-conducted unit-aligned raw-log statistical reanalysis (Table~S23), author-conducted formal proof-to-code verification matrix (Table~S24), author-conducted automated clean-room table recomputation (Table~S25), and full 64-character SHA-256 provenance manifests.}
+\supplementary{The following supporting information is provided in the accompanying Supplementary Material document (Revision~\texttt{V5}, unified release package \texttt{CAPQ-\allowbreak{}Pareto-\allowbreak{}Cryptography-\allowbreak{}V1}): Sections~S1--S8, Figures~S1--S13, and Tables~S1--S25, comprising the complete conditional quantization and hybrid reduction proofs, operational WAN fault-injection and multi-epoch endurance audits, per-campaign leave-one-campaign-out (LOCO) and small-cluster dispersion audit for \texttt{P10} (Table~S22), author-conducted unit-aligned raw-log statistical reanalysis (Table~S23), author-conducted formal proof-to-code verification matrix (Table~S24), author-conducted automated clean-room table recomputation (Table~S25), and full 64-character SHA-256 provenance manifests.}
 
 \authorcontributions{Conceptualization, methodology, software, formal analysis, investigation, resources, data curation, writing---original draft preparation, writing---review and editing, visualization, and validation: P.N. The author has read and agreed to the published version of the manuscript.}
 
@@ -823,7 +886,7 @@ We presented \textbf{CAPQ-Pareto} for dependable post-quantum confidential vecto
 \informedconsent{Not applicable.}
 
 
-\dataavailability{All C/OpenFHE source code, locked raw experimental CSV traces (measurement commit \texttt{b21ec9cb5b}), and zero-trust verification scripts reproducing every table and figure in this study are permanently archived on Zenodo at \url{https://doi.org/10.5281/zenodo.25457233} (DOI: \texttt{10.5281/zenodo.25457233}) and mirrored on GitHub at \url{https://github.com/preecha-msu/CAPQ-Pareto/releases/tag/CAPQ-Pareto-FutureInternet-V5}.}
+\dataavailability{All C/OpenFHE source code, locked raw experimental CSV traces (measurement commit \texttt{b21ec9cb5b}), and zero-trust verification scripts reproducing every table and figure in this study are permanently archived on Zenodo at \url{https://doi.org/10.5281/zenodo.25457233} (DOI: \texttt{10.5281/zenodo.25457233}) and mirrored on GitHub at \url{https://github.com/preecha-msu/CAPQ-Pareto/releases/tag/CAPQ-Pareto-Cryptography-V1}.}
 \acknowledgments{The author thanks the Faculty of Informatics, Mahasarakham University, for laboratory and cloud computing support. \textit{Generative AI Disclosure: During the preparation of this manuscript, generative AI tools were used solely for English language polishing, LaTeX formatting, and automated verification scripting; the author reviewed and edited the content and takes full responsibility for the content of the publication.} Generative AI tools were used exclusively for English language polishing and \LaTeX\ formatting diagnostics; all cryptographic proofs, C/C++ implementations, live and emulated network experiments, and statistical analyses were designed, executed, and verified by the author.}
 
 \conflictsofinterest{The author declares no conflicts of interest. The funders had no role in the design of the study; in the collection, analyses, or interpretation of data; in the writing of the manuscript; or in the decision to publish the results.}
@@ -847,6 +910,8 @@ HNSW & Hierarchical Navigable Small World & WAN & Wide-Area Network \\
 \end{tabular}}
 \vspace{8pt}
 
+\begin{adjustwidth}{-\extralength}{0cm}
+\reftitle{References}
 \begin{thebibliography}{999}
 
 \bibitem{malkov2020hnsw}
@@ -955,4 +1020,6 @@ Rescorla, E. \emph{The Transport Layer Security ({TLS}) Protocol Version 1.3}; R
 K{\"u}nsch, H.R. The jackknife and the bootstrap for general stationary observations. \emph{Ann. Stat.} \textbf{1989}, \emph{17}, 1217--1241.
 
 \end{thebibliography}
+\PublishersNote{}
+\end{adjustwidth}
 \end{document}

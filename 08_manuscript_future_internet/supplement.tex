@@ -1,22 +1,90 @@
 % [Cryptography MDPI Supplementary Material] Auto-built from reconciled V10 supplement.
-\documentclass[cryptography,supplementary,submit,oneauthor,pdftex]{Definitions/mdpi}
+\documentclass[cryptography,supfile,submit,oneauthor]{Definitions/mdpi}
+
+%=================================================================
+% MDPI internal commands (v7.0a / 2027 template)
+\firstpage{1}
+\makeatletter
+\setcounter{page}{\@firstpage}
+\makeatother
+\MSidnumber{0}
+\pubvolume{1}
+\articlenumber{0}
+\pubyear{2027}
+\copyrightyear{2027}
+\datereceived{}
+\datedecision{ }
+\dateaccepted{}
+\datepublished{}
+
+% Scalable Type-1 Sans/Mono families alongside MDPI Palatino (mathpazo)
+\setlength{\headheight}{18.5pt}
+\IfFileExists{lmodern.sty}{%
+  \renewcommand{\sfdefault}{lmss}%
+  \renewcommand{\ttdefault}{lmtt}%
+  \DeclareMathAlphabet{\mathsf}{T1}{lmss}{m}{n}%
+  \SetMathAlphabet{\mathsf}{bold}{T1}{lmss}{bx}{n}%
+  \DeclareMathAlphabet{\mathtt}{T1}{lmtt}{m}{n}%
+}{}
+
+% Compatibility bridges for CAPQ-Pareto tables, wide figures, URLs, floats & theorems
+\usepackage{url}
+\usepackage{adjustbox}
+\usepackage{placeins}
+\providecommand{\mdpiBackItem}[2]{\par\vspace{6pt}\noindent{\fontsize{9}{11.2}\selectfont\textbf{#1:} {#2}\par}}
+\providecommand{\makefipaperheader}{}
+\makeatletter
+\@ifundefined{capqtabbox}{\newsavebox{\capqtabbox}}{}
+\providecommand{\capqfitbox}[1]{%
+  \sbox{\capqtabbox}{#1}%
+  \ifdim\wd\capqtabbox>\linewidth
+    \resizebox{\linewidth}{!}{\usebox{\capqtabbox}}%
+  \else
+    \usebox{\capqtabbox}%
+  \fi
+}
+\@ifundefined{mdpiwidetable}{%
+  \newenvironment{mdpiwidetable}{\begin{adjustwidth}{-\extralength}{0cm}}{\end{adjustwidth}}%
+}{%
+  \renewenvironment{mdpiwidetable}{\begin{adjustwidth}{-\extralength}{0cm}}{\end{adjustwidth}}%
+}
+\@ifundefined{mdpiwidefig}{%
+  \newenvironment{mdpiwidefig}{\begin{adjustwidth}{-\extralength}{0cm}\centering}{\end{adjustwidth}}%
+}{%
+  \renewenvironment{mdpiwidefig}{\begin{adjustwidth}{-\extralength}{0cm}\centering}{\end{adjustwidth}}%
+}
+\@ifundefined{mdpiwideeq}{%
+  \newenvironment{mdpiwideeq}{\begin{adjustwidth}{-\extralength}{0cm}}{\end{adjustwidth}}%
+}{%
+  \renewenvironment{mdpiwideeq}{\begin{adjustwidth}{-\extralength}{0cm}}{\end{adjustwidth}}%
+}
+\@ifundefined{theorem}{\newenvironment{theorem}{\begin{Theorem}}{\end{Theorem}}}{}
+\@ifundefined{lemma}{\newenvironment{lemma}{\begin{Lemma}}{\end{Lemma}}}{}
+\@ifundefined{proposition}{\newenvironment{proposition}{\begin{Proposition}}{\end{Proposition}}}{}
+\@ifundefined{corollary}{\newenvironment{corollary}{\begin{Corollary}}{\end{Corollary}}}{}
+\@ifundefined{definition}{\newenvironment{definition}{\begin{Definition}}{\end{Definition}}}{}
+\@ifundefined{remark}{\newenvironment{remark}{\begin{Remark}}{\end{Remark}}}{}
+\@ifundefined{assumption}{\newenvironment{assumption}{\begin{Assumption}}{\end{Assumption}}}{}
+\providecommand{\capqhdr}[2]{\begin{tabular}[t]{@{}#1@{}}#2\end{tabular}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\makeatother
+
 \usepackage{amsmath,amssymb,amsfonts,amsthm}
 \usepackage{mathtools}
-\usepackage{graphicx}
-\usepackage{booktabs}
-\usepackage{multirow}
 \usepackage{array}
-\usepackage{adjustbox}
-\usepackage{xcolor}
-\usepackage[hidelinks]{hyperref}
 \emergencystretch=1.5em
 
-\fiTitle{Supplementary Material: CAPQ-Pareto Cross-Layer Post-Quantum WAN Transport, Verifiable Single-Ciphertext Aggregation, and Leakage-Aware Multi-Probe Routing}
-\fiAuthor{Preecha Noiumkar\textsuperscript{1,*}}
-\fiAffil{\textsuperscript{1}Department of Information Technology, Faculty of Informatics, Mahasarakham University, Maha Sarakham 44150, Thailand}
-\fiCorresp{\textsuperscript{*}Correspondence: \href{mailto:preecha.n@msu.ac.th}{preecha.n@msu.ac.th}}
-\fiAbstract{Supporting proofs, bandwidth crossover tables, fault-injection audits, energy metrology, and SHA-256 provenance records packaged as release \texttt{CAPQ-\allowbreak{}Pareto-\allowbreak{}FutureInternet-\allowbreak{}V5} from frozen measurement commit \texttt{b21ec9cb5b}.}
-\fiKeywords{supplementary material; SHA-256 provenance; RNS-CKKS; RFC 9308; edge--cloud WAN}
+\Title{Supplementary Material: CAPQ-Pareto Cross-Layer Post-Quantum WAN Transport, Verifiable Single-Ciphertext Aggregation, and Leakage-Aware Multi-Probe Routing}
+\newcommand{\orcidauthorA}{0009-0000-5964-4896}
+\Author{Preecha Noiumkar \orcidA{}}
+\AuthorNames{Preecha Noiumkar}
+\address[1]{%
+Department of Information Technology, Faculty of Informatics, Mahasarakham University, Maha Sarakham 44150, Thailand; preecha.n@msu.ac.th}
+\corres{Correspondence: preecha.n@msu.ac.th}
+\abstract{Supporting proofs, bandwidth crossover tables, fault-injection audits, energy metrology, and SHA-256 provenance records packaged as release \texttt{CAPQ-\allowbreak{}Pareto-\allowbreak{}Cryptography-\allowbreak{}V1} from frozen measurement commit \texttt{b21ec9cb5b}.}
+\keyword{supplementary material; SHA-256 provenance; RNS-CKKS; RFC 9308; edge--cloud WAN}
 
 \Urlmuskip=0mu plus 2mu\relax
 \begin{document}
@@ -1227,17 +1295,17 @@ Table~\ref{tab:v9_sha256_all} embeds the complete 64-character hexadecimal SHA-2
 
 
 \section{V-FI Pre-Submission Statistical Reanalysis and Clean-Room Reproduction Report}
-\noindent Release \texttt{CAPQ-\allowbreak{}Pareto-\allowbreak{}FutureInternet-\allowbreak{}V5} (documented in \texttt{VERSION\_\allowbreak{}MANIFEST.md}) executes an automated raw-log statistical reanalysis, a six-point author-conducted formal proof-to-code verification of Theorem~1 and Eq.~(6), and deterministic table-by-table clean-room recomputation over frozen commit \texttt{b21ec9cb5b} with zero post-freeze edits to any raw CSV/JSON measurement.\par\vspace{4pt}
+\noindent Release \texttt{CAPQ-\allowbreak{}Pareto-\allowbreak{}Cryptography-\allowbreak{}V1} (documented in \texttt{VERSION\_\allowbreak{}MANIFEST.md}) executes an automated raw-log statistical reanalysis, a six-point author-conducted formal proof-to-code verification of Theorem~1 and Eq.~(6), and deterministic table-by-table clean-room recomputation over frozen commit \texttt{b21ec9cb5b} with zero post-freeze edits to any raw CSV/JSON measurement.\par\vspace{4pt}
 \noindent\textbf{1. Unit-Aligned Statistical Reanalysis \& P10 Confidence-Interval Reconciliation:} Across $R=16$ independent unseen-seed chaos campaigns (campaign-level 100\% availability exact 95\% CI $[79.41, 100.00]\%$), near-margin minimax strikes yielded $1{,}420/1{,}426$ detections ($99.58\%$) and $6/1{,}426$ escapes ($0.421\%$). Accounting for intra-campaign dependence and unequal cluster sizes ($m_c\in[80,100]$, $\mathrm{CV}=0.0581$, effective clusters $R_{\mathrm{eff}}=15.95/16$), our \textbf{primary inference} uses the 10,000-resample campaign-cluster ratio bootstrap ($R=16$ whole campaigns resampled with replacement), yielding detection 95\% CI $[99.30, 99.86]\%$ (escape $[0.14, 0.70]\%$, matching Abstract, Main Table~10(c), and Conclusion), supported by small-cluster sensitivity bounds (BCa $[99.30, 99.79]\%$, all-16 LOCO $[99.548, 99.627]\%$, range-preserving delete-1 logit-$t_{15}$ jackknife $[99.13, 99.80]\%$, linear-$t_{15}$ $[99.28, 99.88]\%$). Exact Clopper--Pearson $[99.09, 99.85]\%$ (escape $[0.15, 0.91]\%$) is reported strictly as a pooled i.i.d. strike-level reference ($N=1{,}426$), never as a cluster-adjusted interval. Raw-log verification of Table~S13 Part~A confirmed $7/500$ ciphertexts ($1.40\%$, exact 95\% CI $[0.56, 2.86]\%$, SHA-256 \texttt{dfc045399c30}).\par
 
 % [BEGIN-V4-S8-LOCO]
-\smallskip\noindent \textbf{Unified Version \& Artifact Lineage (\texttt{CAPQ-\allowbreak{}Pareto-\allowbreak{}FutureInternet-\allowbreak{}V5}) and Author-Conducted Verification Disclosure:} Both Main Manuscript (Revision~\texttt{V5}) and Supplementary Material (Revision~\texttt{V5}) share unified release identifier \texttt{CAPQ-\allowbreak{}Pareto-\allowbreak{}FutureInternet-\allowbreak{}V5} on the \texttt{future-internet} branch, preserving 100\% bit-identical raw measurement logs from frozen baseline commit \texttt{b21ec9cb5b} (historical archive tag \texttt{tdsc-\allowbreak{}submission-\allowbreak{}v10}). All statistical reanalyses, formal proof-to-code checks, and container recomputations reported in Tables~S22--S25 represent \emph{author-conducted verification} packaged with standalone raw-log scripts and 64-hex SHA-256 manifests to enable zero-trust external third-party audit. Table~\ref{tab:s22_p10_loco} reports the complete 16-campaign \texttt{P10} audit, LOCO sensitivity, and the strict theoretical separation between empirical finite-sample underdispersion ($\widehat{\mathrm{DEFF}}_{\mathrm{Cochran}}=0.661$, Pearson $\hat{\phi}=0.659$) and the boundary Beta-Binomial overdispersion test ($\hat{\rho}_{\mathrm{BB}}=0 \implies \mathrm{DEFF}_{\mathrm{BB}}=1.000$).
+\smallskip\noindent \textbf{Unified Version \& Artifact Lineage (\texttt{CAPQ-\allowbreak{}Pareto-\allowbreak{}Cryptography-\allowbreak{}V1}) and Author-Conducted Verification Disclosure:} Both Main Manuscript (Revision~\texttt{V5}) and Supplementary Material (Revision~\texttt{V5}) share unified release identifier \texttt{CAPQ-\allowbreak{}Pareto-\allowbreak{}Cryptography-\allowbreak{}V1} on the \texttt{cryptography-\allowbreak{}mdpi} branch, preserving 100\% bit-identical raw measurement logs from frozen baseline commit \texttt{b21ec9cb5b} (historical archive tag \texttt{tdsc-\allowbreak{}submission-\allowbreak{}v10}). All statistical reanalyses, formal proof-to-code checks, and container recomputations reported in Tables~S22--S25 represent \emph{author-conducted verification} packaged with standalone raw-log scripts and 64-hex SHA-256 manifests to enable zero-trust external third-party audit. Table~\ref{tab:s22_p10_loco} reports the complete 16-campaign \texttt{P10} audit, LOCO sensitivity, and the strict theoretical separation between empirical finite-sample underdispersion ($\widehat{\mathrm{DEFF}}_{\mathrm{Cochran}}=0.661$, Pearson $\hat{\phi}=0.659$) and the boundary Beta-Binomial overdispersion test ($\hat{\rho}_{\mathrm{BB}}=0 \implies \mathrm{DEFF}_{\mathrm{BB}}=1.000$).
 
 \input{tables_mdpi/tab_s22_p10_campaign_loco_sensitivity.tex}
 % [END-V4-S8-LOCO]
 
 \begin{table}[!htbp]\centering\footnotesize
-\caption{Unit-Aligned Raw-Log Statistical Reanalysis of Blinded Red-Team Suite (\texttt{CAPQ-\allowbreak{}Pareto-\allowbreak{}FutureInternet-\allowbreak{}V5}).}\label{tab:s23_redteam_reanalysis}
+\caption{Unit-Aligned Raw-Log Statistical Reanalysis of Blinded Red-Team Suite (\texttt{CAPQ-\allowbreak{}Pareto-\allowbreak{}Cryptography-\allowbreak{}V1}).}\label{tab:s23_redteam_reanalysis}
 \begin{mdpiwidetable}\capqfitbox{%
 {\setlength{\tabcolsep}{2.8pt}\begin{tabular}{@{}lL{3.34cm}L{4.52cm}L{4.32cm}L{3.24cm}@{}}\toprule
 Strategy & Independent Unit & Recomputed FAR (Exact 95\% CI) & Recomputed ASR (Exact 95\% CI) & Raw CSV SHA-256 \\\midrule
@@ -1278,8 +1346,9 @@ Supp.\ Table~S13 Part~A & Theorem~1 Shift Audit: $7/500$ CTs ($1.40\%$) & \textt
 
 
 
-\vspace{6pt}\noindent\textbf{Data and Artifact Availability:} Permanently archived on Zenodo at \url{https://doi.org/10.5281/zenodo.25457233} (DOI: \texttt{10.5281/zenodo.25457233}) and mirrored at \url{https://github.com/preecha-msu/CAPQ-Pareto/releases/tag/CAPQ-Pareto-FutureInternet-V5}.
+\vspace{6pt}\noindent\textbf{Data and Artifact Availability:} Permanently archived on Zenodo at \url{https://doi.org/10.5281/zenodo.25457233} (DOI: \texttt{10.5281/zenodo.25457233}) and mirrored at \url{https://github.com/preecha-msu/CAPQ-Pareto/releases/tag/CAPQ-Pareto-Cryptography-V1}.
 
+\reftitle{References}
 \begin{thebibliography}{999}
 
 \bibitem{rfc9308}
