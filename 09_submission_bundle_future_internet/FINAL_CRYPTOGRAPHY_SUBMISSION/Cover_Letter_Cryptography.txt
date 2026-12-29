@@ -2,24 +2,24 @@ Dear Editor-in-Chief and Academic Editors of Cryptography,
 
 Please find enclosed our original research manuscript entitled "CAPQ-Pareto: Cross-Layer Post-Quantum WAN Transport, Verifiable Single-Ciphertext Aggregation, and Leakage-Aware Multi-Probe Routing for Edge-Cloud Retrieval" for consideration for publication in Cryptography (Special Issue: "Applied Cryptography for the Post-Quantum Era: From Practical Protocols to Secure Deployment").
 
-Cryptographic Contribution and Engineering Significance:
-Practical deployments of encrypted cloud similarity search face three tightly coupled cryptographic engineering challenges that existing designs treat in isolation: (i) multi-ciphertext RNS-CKKS downlink expansion and pre-transport inner-product slot tampering under coupled approximation noise, (ii) post-quantum handshake amplification and head-of-line loss stalls when tunneling encrypted payloads over wide-area networks (WANs), and (iii) multi-probe bucket access-pattern leakage.
+Significance in the Context of Existing Work:
+Practical deployments of encrypted cloud similarity search face three tightly coupled cryptographic engineering challenges that existing studies typically address in isolation: (i) multi-ciphertext RNS-CKKS downlink expansion and pre-transport inner-product slot tampering under coupled approximation noise, (ii) post-quantum handshake amplification and head-of-line loss stalls when tunneling encrypted payloads over wide-area networks (WANs), and (iii) multi-probe bucket access-pattern leakage.
 
-To address these challenges simultaneously, we design, analyze, and empirically validate CAPQ-Pareto across native OpenFHE and C implementations:
+To address these challenges jointly, we design, analyze, and empirically validate CAPQ-Pareto across native OpenFHE and C implementations:
 1. Verifiable Single-Ciphertext RNS-CKKS Aggregation (CAPQ-DualScalar / B4): Compresses multi-bucket RNS-CKKS responses 7.05x into a single 132,103-byte ciphertext (analytical crossover B* = 426.16 Mbps) and couples two-degree-of-freedom ephemeral scalar linear checks with ML-DSA-65 owner-signed cluster anchors (k = 6) without assuming independent approximation noise. Across locked empirical traces, B4 achieves 0/2,000 false rejections, 2,000/2,000 primary-slice Rank-11 hijack detection, 0.055%-0.115% coupled-noise false acceptance (rho in [0, 0.90]), 99.90% (999/1,000) blinded red-team detection, and 99.58% (1,420/1,426) unseen-seed near-margin chaos detection (10k campaign-cluster bootstrap 95% CI [99.30%, 99.86%]).
-2. Post-Quantum Datagram Protocol Engineering (CAPQ-UDP): Integrates dual-epoch hybrid X25519+ML-KEM-768 session pooling, 0-RTT dual-Bloom replay protection, AIMD micro-pacing (Jain's fairness J = 0.9050-0.9608), and RTT-scaled RFC 9308 TCP failover, lowering warm 1-CT P99 WAN latency (36 ms RTT, 2% burst loss) to 37.49 ms (2.92x below hybrid-PQC RFC 9000 QUIC at 109.31 ms; 1.97x below PQC-TLS 1.3 TCP at 73.81 ms) with 100.00% legitimate completion across soak, 25,008-event Markov-chaos, and 16/16 unseen-seed campaigns.
+2. Post-Quantum Datagram Protocol Engineering (CAPQ-UDP): Integrates dual-epoch hybrid X25519+ML-KEM-768 session pooling, 0-RTT dual-Bloom replay protection, AIMD micro-pacing (Jain's fairness J = 0.9050-0.9608), and RTT-scaled RFC 9308 TCP failover, lowering warm 1-CT P99 WAN latency (36 ms RTT, 2% burst loss) to 37.49 ms (2.92x below hybrid-PQC RFC 9000 QUIC at 109.31 ms; 1.97x below PQC-TLS 1.3 TCP at 73.81 ms) with 100.00% legitimate query completion across phased soak, 25,008-event Markov-chaos, and 16/16 unseen-seed campaigns.
 3. Leakage-Aware Multi-Probe Routing: Applies water-filling dummy bucket probes with rotated epochs, reducing passive-observer hotspot accuracy to 8.0%-8.8% and bounding 100,000-query mutual information leakage to 0.081-0.143 bits within a sub-250 ms single-node CPU SLA.
 
-Fit with Cryptography:
-This study directly fits Cryptography's core scope in Cryptographic Protocols and Cryptographic Engineering—specifically standardized post-quantum primitives (ML-KEM-768, ML-DSA-65), verifiable approximate homomorphic encryption (RNS-CKKS), leakage mitigation, and reproducible protocol benchmarking. All C/OpenFHE source code, raw experimental traces, and zero-trust verification scripts are archived on Zenodo at DOI: 10.5281/zenodo.25457233 (https://doi.org/10.5281/zenodo.25457233) and mirrored on GitHub at https://github.com/preecha-msu/CAPQ-Pareto/releases/tag/CAPQ-Pareto-FutureInternet-V5.
+Fit with the Scope of Cryptography:
+This study directly aligns with Cryptography's core scope in Cryptographic Protocols and Cryptographic Engineering—specifically standardized post-quantum primitives (ML-KEM-768, ML-DSA-65), verifiable approximate homomorphic encryption (RNS-CKKS), access-pattern leakage mitigation, and reproducible protocol benchmarking. Full reproducible source code, raw experimental traces, and automated verification scripts are archived on Zenodo at DOI: 10.5281/zenodo.25743528 (https://doi.org/10.5281/zenodo.25743528) and mirrored on GitHub at https://github.com/preecha-msu/CAPQ-Pareto/releases/tag/CAPQ-Pareto-Cryptography-V1.
 
 Prior MDPI Submission Disclosure and Required Declarations:
-For full editorial transparency per MDPI guidelines, an earlier version of this manuscript was submitted to Future Internet (Manuscript ID: futureinternet-4826577) and declined at initial editorial scope screening without peer review; we have refined the abstract and cryptographic presentation specifically for Cryptography's specialist readership. Proposed reviewers are entered directly into the Susy submission system and omitted from this letter per journal guidelines.
+In accordance with MDPI editorial guidelines, we acknowledge that an earlier version of this manuscript was submitted to Future Internet (Manuscript ID: futureinternet-4826577) and declined during initial editorial scope screening without peer review; we have reformatted the manuscript to the latest MDPI v7.0a LaTeX template and refined the abstract and cryptographic presentation for Cryptography's specialist readership. Proposed reviewers are entered directly into the Susy submission system and are omitted from this letter per journal guidelines.
+
 - We confirm that neither the manuscript nor any parts of its content are currently under consideration for publication with or published in another journal.
 - All authors have approved the manuscript and agree with its submission to Cryptography.
-The author declares no conflicts of interest.
 
-Thank you very much for your time and consideration.
+The author declares no conflicts of interest. Thank you very much for your time and consideration.
 
 Sincerely,
 

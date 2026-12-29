@@ -1,6 +1,7 @@
 # CAPQ-Pareto: Cross-Layer Post-Quantum WAN Transport, Verifiable Single-Ciphertext Aggregation, and Leakage-Aware Multi-Probe Routing for Edge-Cloud Retrieval
 
-**Target Journal:** *Cryptography* (MDPI) — **Submission Release Package `CAPQ-Pareto-Cryptography-V1` (MDPI LaTeX v7.0a)**
+**Target Journal:** *Cryptography* (MDPI) — **Submission Release Package `CAPQ-Pareto-Cryptography-V1` (MDPI LaTeX v7.0a)**  
+**Zenodo Archival DOI:** [`10.5281/zenodo.25743528`](https://doi.org/10.5281/zenodo.25743528)
 
 ---
 
